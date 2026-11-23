@@ -1,1 +1,2 @@
 model_id,run_id,split_id,dataset_id,seed,accuracy,macro_precision,macro_recall,macro_f1,parameter_count,checkpoint_bytes,training_seconds,inference_mean_ms,inference_p95_ms,device,batch_size,test_images
+cnn,d053c9012200c857,d053c9012200c857,internal_test,42,0.969611,0.923844,0.913326,0.909033,4142053,16851685,4258.9,7.257,7.720,Intel(R) Arc(TM) Graphics,1,11616

@@ -1,3 +1,9 @@
-# Shared evaluation — planned
+# Shared evaluation
+Model-independent (standard library only), so the CNN and the ViT are measured by the same code on the same manifests.
 
-Implement metrics, class-ordered confusion matrices, matched prediction exports, training curves and latency measurement here. Follow `ml/README.md` and the CSV contracts in `ml/results/`. Evaluate both models on identical images and preserve run metadata. No executable evaluator exists yet.
+1. Score a split with the model's own script. CNN: `ml/.venv/bin/python ml/src/models/cnn/score.py --run-dir ml/checkpoints/cnn/<run> --split validation|test`. It writes `scored_<split>.csv` (one row per image with the top-class probability) and `timing_<split>.json` (batch-size-1 latency, device, parameter count).
+2. Choose confidence thresholds on **validation** only: `python ml/src/evaluation/calibrate.py --run-dir ml/checkpoints/cnn/<run>`.
+3. Export test results: `python ml/src/evaluation/export.py --model cnn --run-dir ml/checkpoints/cnn/<run> --split test --dataset-id internal_test --reject-below 0.70`. This fills `ml/results/comparison.csv`, `per_class_metrics.csv`, `predictions.csv`, `confusion/` and `metadata/`. Re-running replaces the same run's rows.
+4. A farmer-photo set goes through the same two steps with `--manifest` and `--dataset-id field_test`.
+
+A ViT only needs a scoring script that writes the same `scored_<split>.csv` and `timing_<split>.json`. Tests: `python -m unittest ml/src/evaluation/test_export.py`.
