@@ -270,5 +270,9 @@ class HealthOut(Wire):
     device: str | None = None
     num_classes: int | None = None
     soil_reader: str
+    #: Status of the advice knowledge base: "draft" until an agronomist has reviewed it.
+    knowledge: str | None = None
+    #: "gemini" when advice can be translated into other languages, else "off" (English only).
+    translation: str | None = None
     detail: str | None = None
     soil_detail: str | None = None

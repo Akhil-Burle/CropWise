@@ -19,6 +19,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .config import Settings, get_settings
 from .jobs import JobManager, ModelHost
 from .ml.base import MlError
+from .advisory import load_knowledge
+from .advisory.translate import build_translator
 from .ml.registry import build_leaf_classifier, build_soil_reader
 from .routes import router
 from .state import AppState
@@ -38,7 +40,10 @@ def create_app(settings: Settings | None = None, *, leaf_factory=build_leaf_clas
         leaf = ModelHost(settings, leaf_factory)
         soil_reader = build_soil_reader(settings)
         jobs = JobManager(settings, uploads, repo, leaf, soil_reader)
-        app.state.cropwise = AppState(settings, uploads, repo, leaf, soil_reader, jobs)
+        kb = load_knowledge()  # fails here, not in front of a farmer, if a data file is broken
+        translator = build_translator(settings)
+        log.info("Advice knowledge base: %s, %d diseases. Translation: %s", kb.sources["status"], len(kb.diseases), "gemini" if translator.available else "off")
+        app.state.cropwise = AppState(settings, uploads, repo, leaf, soil_reader, jobs, translator)
 
         if settings.preload_model:
             try:

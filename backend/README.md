@@ -7,7 +7,8 @@ ML models and returns the result. Everything runs on this machine: no hosted ser
 ```
 Browser ──/api──▶ Vite proxy ──▶ FastAPI (:8000) ──▶ job queue (1 worker) ──▶ LeafClassifier (CNN today, ViT later)
                                       │                                    └─▶ SoilCardReader (local OCR)
-                                      └─ storage/uploads, storage/analyses
+                                      ├─ storage/uploads, storage/analyses
+                                      └─ advisory engine ──▶ knowledge base (data/*.json) ──▶ optional Gemini translation
 ```
 
 ## Run it
@@ -48,19 +49,14 @@ In this mode:
   PDFs, HEIC and TIFF files get a JPEG preview. Photos up to 25 MB are accepted (they are shrunk before sending).
 - **Sample buttons are hidden.** The bundled samples are SVGs the model cannot read; use real photos
   (for example from `ml/data/processed/releases/<release>/imagefolder/test/`).
-- **Advice is bridged to the demo engine.** The mock advisory engine only knows its own database, so each real
-  analysis is registered with it (`syncShadowAnalysis`) to make advice, save, share and spray reminders work.
-  The screen always shows the model's real disease name, confidence and crop. Spray protocols exist in the demo
-  engine for only 3 diseases (`tomato_early_blight`, `tomato_septoria_leaf_spot`, `potato_late_blight`, mapped in
-  `MOCK_PROTOCOL`); every other diagnosis gets general organic guidance, **no chemical dose**, and the message
-  "No chemical advice for this problem yet" (`chemicalUnavailableReason: "no_protocol"`). The app's
-  "demo data, not for real agricultural use" banner stays on.
-
+- **Advice comes from the decision engine** (`GET /analysis/{id}/advisory`, see
+  [docs/ADVICE_ENGINE.md](../docs/ADVICE_ENGINE.md)). It covers all 105 classes the model can name. The old demo
+  engine only answers for the seeded demo analyses that the backend does not know.
 ## Endpoints (prefix `/api`)
 
 | Method & path | Purpose |
 | --- | --- |
-| `GET /health` | model, run id, device, soil reader |
+| `GET /health` | model, run id, device, soil reader, knowledge-base status (`draft` / `reviewed`), translation (`gemini` / `off`) |
 | `GET /crops` | crops the loaded model can diagnose (the website's crop picker uses this) |
 | `POST /uploads` | multipart `kind` (`leaf` \| `soil_card`) + `file` → `UploadRef`. File type is checked from the bytes, not the browser's header |
 | `GET /uploads/{id}/file` | the stored upload as sent |
@@ -73,6 +69,9 @@ In this mode:
 | `GET /analysis` · `GET /analysis/{id}` · `DELETE /analysis/{id}` | history |
 | `PUT /analysis/{id}/soil` | the farmer's final answer for the review form (range-checked). A parameter left out means "not on my report"; at least one value is required |
 | `GET /analysis/{id}/soil/model-input` | the confirmed values in the fixed form a soil model will consume (409 until confirmed) |
+| `GET /analysis/{id}/advisory` | the decision engine's advice: headline, recommendation, doses for the field, safety, next steps, soil fixes. Query: `lang`, `area`, `areaUnit` (default: what the farmer entered), `spread` (`few` \| `some` \| `most`: how much of the field is affected) |
+| `POST /advisory/{advisoryId}/save` | marks the analysis as saved (`advisoryId` is `adv-<analysisId>`) |
+| `GET /advisory/{advisoryId}/share?lang=` | plain text for WhatsApp, in the farmer's language when translation is on |
 
 Payload shapes live in `cropwise_api/schemas.py` and mirror `app/src/services/schemas/`. FastAPI validates
 every response against them. The exported spec is `contracts/openapi.json`; regenerate with
@@ -351,15 +350,25 @@ stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manu
 | `CROPWISE_CORS_ORIGINS` | Vite dev/preview ports | only needed when the browser calls the API directly |
 | `CROPWISE_PRELOAD_MODEL` | `1` | `0` loads the model on the first analysis instead of at startup |
 | `CROPWISE_PORT` | `8000` | used by `start.sh` |
+| `CROPWISE_GEMINI_API_KEY` (or `GEMINI_API_KEY`) | none | turns on translation of the advice into hi, kn, ta, te, mr, bn, gu, ml, pa, or. Without it the advice is served in English and says so |
+| `CROPWISE_GEMINI_MODEL` | `gemini-3.5-flash-lite` | any Gemini text model that your key can use |
+| `CROPWISE_TRANSLATE` | `auto` | `off` never calls Gemini, even with a key |
+
+## Tests
+```bash
+cd backend && ../ml/.venv/bin/python -m unittest discover -s tests -v    # engine, knowledge base, API, translation checks
+```
+No model, network or Gemini key is needed: the translation tests use a fake HTTP layer.
+`tests/dump_fixtures.py` rewrites the advisories that the web app's tests render.
 
 ## Not built yet
-
 - Accounts/OTP, farms, treatments and learning content are still mock.
-- **Real advisory engine** (doses and protocols for all 105 classes, reviewed by an agronomist). Until then advice
-  comes from the demo engine as described above.
+- **Agronomist review of the advice.** The decision engine is complete, but the doses, waiting periods, toxicity
+  colours and wording in `cropwise_api/advisory/data/` are a draft that nobody has signed off. `/health` reports
+  `knowledge: "draft"` and every advice screen says so, until `data/sources.json` is marked `reviewed`.
+- The 3-year organic transition plan still comes from the demo engine (illustrative numbers, mock farms).
 - A soil model (the confirmed values are ready for it, see above), micronutrients, and non-English card labels.
-- Translations of API text: diagnosis names are English (`contentLang: "en"`).
+- Translation needs a Gemini key and internet. It was tested against a fake service only, not the live one.
 - Android app: the same code works once the app can reach the API (it needs the computer's LAN address
   as `VITE_API_BASE_URL` and the matching `CROPWISE_CORS_ORIGINS`); not wired or tested here.
 - Job records live in memory, so a restart drops in-flight jobs. Finished analyses are stored on disk and survive.
-- No automated backend tests yet; the flow was verified by hand against the real checkpoint.

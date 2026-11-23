@@ -1,0 +1,65 @@
+{
+  "_comment": "Soil fixes by nutrient and status. Ported from the demo data (app/src/mock/data/amendments.ts) and kept in English. Quantities are per acre. perAcre 0 means 'do not add this'. STATUS: DRAFT, not yet reviewed by an agronomist. Costs are rough shop prices and differ by place.",
+  "items": [
+    {
+      "id": "n-vermicompost", "nutrient": "N", "when": "deficient",
+      "product": "Vermicompost", "perAcre": 1000, "unit": "kg",
+      "timing": "Side-dress now along the rows, then again before the next sowing",
+      "note": "Gives nitrogen slowly and also raises organic carbon.", "costPerAcre": 8000
+    },
+    {
+      "id": "n-azospirillum", "nutrient": "N", "when": "deficient",
+      "product": "Azospirillum or Azotobacter (bio-nitrogen)", "perAcre": 2, "unit": "kg",
+      "timing": "Mix with 50 kg farmyard manure and put at the root zone",
+      "note": "Takes nitrogen from the air. Over time it can replace about a quarter of the urea.", "costPerAcre": 240
+    },
+    {
+      "id": "p-psb", "nutrient": "P", "when": "deficient",
+      "product": "Phosphate-solubilising bacteria (PSB) with rock phosphate", "perAcre": 100, "unit": "kg",
+      "timing": "At sowing or transplanting",
+      "note": "Use 2 kg of PSB with 100 kg of rock phosphate per acre.", "costPerAcre": 1100
+    },
+    {
+      "id": "p-skip", "nutrient": "P", "when": "excess",
+      "product": "No phosphorus fertiliser this season", "perAcre": 0, "unit": "kg",
+      "timing": "This season and the next",
+      "note": "Phosphorus is already high. Skipping DAP saves money and avoids zinc lock-up.", "costPerAcre": 0
+    },
+    {
+      "id": "k-kmb", "nutrient": "K", "when": "deficient",
+      "product": "Potash-mobilising bacteria (KMB) with wood ash", "perAcre": 200, "unit": "kg",
+      "timing": "Before flowering",
+      "note": "Use 2 kg of KMB with 200 kg of sieved wood ash per acre.", "costPerAcre": 600
+    },
+    {
+      "id": "k-skip", "nutrient": "K", "when": "excess",
+      "product": "No potash fertiliser this season", "perAcre": 0, "unit": "kg",
+      "timing": "This season",
+      "note": "Potassium is already high. Extra potash adds cost and salt.", "costPerAcre": 0
+    },
+    {
+      "id": "ph-lime", "nutrient": "pH", "when": "deficient",
+      "product": "Agricultural lime (dolomite)", "perAcre": 400, "unit": "kg",
+      "timing": "After harvest, 3 to 4 weeks before the next sowing",
+      "note": "Moves acidic soil towards neutral so that nutrients become available.", "costPerAcre": 1400
+    },
+    {
+      "id": "ph-gypsum", "nutrient": "pH", "when": "excess",
+      "product": "Gypsum with extra compost", "perAcre": 200, "unit": "kg",
+      "timing": "Before the next irrigation",
+      "note": "Helps alkaline black soils. Organic matter slowly brings the pH down.", "costPerAcre": 900
+    },
+    {
+      "id": "ec-leach", "nutrient": "EC", "when": "excess",
+      "product": "Well-rotted farmyard manure with a washing irrigation", "perAcre": 2000, "unit": "kg",
+      "timing": "After harvest, before the next crop",
+      "note": "Salty soil stresses the roots. Give one heavy irrigation with good water to wash the salts down, add manure, and avoid chloride fertilisers such as MOP.", "costPerAcre": 3000
+    },
+    {
+      "id": "oc-fym", "nutrient": "OC", "when": "deficient",
+      "product": "Farmyard manure with green manure (sunhemp or dhaincha)", "perAcre": 4000, "unit": "kg",
+      "timing": "Green manure before the next season, manure at land preparation",
+      "note": "Organic carbon below 0.5% means poor water holding and weak soil life. The target is above 0.75%.", "costPerAcre": 4800
+    }
+  ]
+}

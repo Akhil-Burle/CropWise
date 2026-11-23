@@ -1,0 +1,613 @@
+{
+  "_comment": "One record per disease the leaf model can name. Key = '<crop>_<disease>' exactly as the diagnosis diseaseId. 'group' points at groups.json. 'vector' (viruses only) says what carries the virus, which decides whether an insect spray makes sense. 'extraCultural' adds crop- or disease-specific steps in front of the group's list. STATUS: DRAFT, not yet reviewed by an agronomist.",
+  "apple_apple_scab": {
+    "group": "fungal_leaf_spot",
+    "name": "Apple scab",
+    "scientificName": "Venturia inaequalis",
+    "symptoms": ["Olive-green to brown velvety spots on the leaves", "Rough, scabby, cracked patches on the fruit", "Leaves yellowing and dropping early in a wet spring"],
+    "extraCultural": ["Rake up and destroy the fallen leaves in autumn. The fungus survives the winter in them."]
+  },
+  "apple_black_rot": {
+    "group": "fungal_leaf_spot",
+    "name": "Apple black rot (frogeye leaf spot)",
+    "scientificName": "Botryosphaeria obtusa",
+    "symptoms": ["Small purple specks that grow into round brown spots with a purple edge", "Rotting fruit that turns brown then black", "Dead, sunken patches on branches"],
+    "extraCultural": ["Cut out dead branches and cankers and burn them. The fungus lives in the dead wood.", "Remove mummified fruit from the tree and the ground."]
+  },
+  "apple_cedar_apple_rust": {
+    "group": "rust",
+    "name": "Cedar apple rust",
+    "scientificName": "Gymnosporangium juniperi-virginianae",
+    "symptoms": ["Bright yellow-orange spots on the upper side of the leaf", "Small tube-like growths on the underside of the spots", "Leaves and young fruit dropping early"],
+    "extraCultural": ["The fungus spends part of its life on juniper or cedar trees. Remove any growing close to the orchard if you can."]
+  },
+  "banana_cordana_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Cordana leaf spot",
+    "scientificName": "Cordana johnstonii",
+    "symptoms": ["Oval brown patches with a yellow edge, often at the leaf margin", "Patches joining into large dry areas", "Old leaves drying early"],
+    "extraCultural": ["Cut off the badly hit leaf parts and take them out of the plantation. Do not leave them to rot on the ground."]
+  },
+  "banana_pestalotiopsis_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Pestalotiopsis leaf spot",
+    "scientificName": "Pestalotiopsis sp.",
+    "symptoms": ["Grey-brown spots with dark edges and rings inside", "Black dots in the middle of old spots", "Spots joining and drying the leaf"],
+    "extraCultural": ["Cut off the badly hit leaf parts and take them out of the plantation. Do not leave them to rot on the ground."]
+  },
+  "banana_sigatoka_unspecified": {
+    "group": "fungal_leaf_spot",
+    "name": "Sigatoka leaf spot",
+    "scientificName": "Mycosphaerella sp.",
+    "symptoms": ["Pale yellow streaks that turn into long brown streaks with a grey centre", "Streaks joining so large parts of the leaf die", "Fewer green leaves, and fruit that ripens unevenly"],
+    "extraCultural": ["Remove and destroy the badly hit leaves regularly. Fewer healthy leaves means smaller bunches.", "Keep good drainage and do not plant too closely."]
+  },
+  "bell_pepper_bacterial_spot": {
+    "group": "bacterial_disease",
+    "name": "Bacterial spot",
+    "scientificName": "Xanthomonas sp.",
+    "symptoms": ["Small water-soaked spots that turn brown with a yellow edge", "Raised, rough, scabby spots on the fruit", "Leaves dropping from the plant"],
+    "extraCultural": []
+  },
+  "bitter_gourd_anthracnose": {
+    "group": "fungal_leaf_spot",
+    "name": "Anthracnose",
+    "scientificName": "Colletotrichum sp.",
+    "symptoms": ["Brown or black spots on the leaves, sometimes with holes", "Sunken dark spots on the fruit", "Pink spore masses on the spots in humid weather"],
+    "extraCultural": ["Do not save seed from affected fruit."]
+  },
+  "bitter_gourd_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": "Pseudoperonospora cubensis",
+    "symptoms": ["Yellow angular patches on the leaf, stopped by the veins", "Grey or purple fuzz on the underside in the morning", "Patches turning brown and the leaf drying"],
+    "extraCultural": []
+  },
+  "bitter_gourd_fusarium_wilt": {
+    "group": "wilt_soilborne",
+    "name": "Fusarium wilt",
+    "scientificName": "Fusarium oxysporum",
+    "symptoms": ["Vines wilting and leaves yellowing, often on one side first", "Brown colour inside the stem near the base", "Wilting that does not recover in the evening"],
+    "extraCultural": []
+  },
+  "bitter_gourd_mosaic_virus_unspecified": {
+    "group": "virus_disease",
+    "name": "Mosaic virus",
+    "scientificName": null,
+    "vector": "aphid",
+    "symptoms": ["Light and dark green mosaic pattern on the leaves", "Leaves puckered, twisted or smaller", "Fruit small, bumpy and misshapen"],
+    "extraCultural": []
+  },
+  "bottle_gourd_anthracnose": {
+    "group": "fungal_leaf_spot",
+    "name": "Anthracnose",
+    "scientificName": "Colletotrichum sp.",
+    "symptoms": ["Brown or black spots on the leaves, sometimes with holes", "Sunken dark spots on the fruit", "Pink spore masses on the spots in humid weather"],
+    "extraCultural": ["Do not save seed from affected fruit."]
+  },
+  "bottle_gourd_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": "Pseudoperonospora cubensis",
+    "symptoms": ["Yellow angular patches on the leaf, stopped by the veins", "Grey or purple fuzz on the underside in the morning", "Patches turning brown and the leaf drying"],
+    "extraCultural": []
+  },
+  "cauliflower_black_rot": {
+    "group": "bacterial_disease",
+    "name": "Black rot",
+    "scientificName": "Xanthomonas campestris pv. campestris",
+    "symptoms": ["V-shaped yellow patches starting at the leaf edge", "Veins turning black inside the patch", "Black ring inside the stalk when you cut it"],
+    "extraCultural": ["Use certified clean seed. Ask your KVK how to treat seed before sowing.", "Do not grow cabbage-family crops in this plot for 2 to 3 seasons."]
+  },
+  "cauliflower_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": "Hyaloperonospora parasitica",
+    "symptoms": ["Yellow patches on the upper side of the leaf", "White to grey fuzz underneath", "Dark spots or streaks on the curd"],
+    "extraCultural": []
+  },
+  "cherry_powdery_mildew": {
+    "group": "powdery_mildew",
+    "name": "Powdery mildew",
+    "scientificName": "Podosphaera clandestina",
+    "symptoms": ["White powdery patches on young leaves and shoots", "Leaves curling upward and looking twisted", "Powdery patches on the young fruit"],
+    "extraCultural": ["Prune out the white, distorted shoot tips in winter. The fungus lives in the buds."]
+  },
+  "chilli_bacterial_spot": {
+    "group": "bacterial_disease",
+    "name": "Bacterial spot",
+    "scientificName": "Xanthomonas sp.",
+    "symptoms": ["Small water-soaked spots that turn brown with a yellow edge", "Spots joining and the leaf yellowing and dropping", "Raised, scabby spots on the fruit"],
+    "extraCultural": []
+  },
+  "chilli_cercospora_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Cercospora leaf spot (frogeye)",
+    "scientificName": "Cercospora capsici",
+    "symptoms": ["Round spots with a light grey centre and a dark edge", "Spots joining and the leaf yellowing", "Leaves dropping and fewer fruit"],
+    "extraCultural": []
+  },
+  "chilli_leaf_curl_virus_unspecified": {
+    "group": "virus_disease",
+    "name": "Leaf curl virus",
+    "scientificName": "Begomovirus",
+    "vector": "whitefly",
+    "symptoms": ["Leaves curling upward or downward and thickening", "Small, bunched-up new leaves", "Plants staying small with few flowers and fruit"],
+    "extraCultural": []
+  },
+  "chilli_nutrient_deficiency_unspecified": {
+    "group": "nutrient_deficiency",
+    "name": "Nutrient deficiency",
+    "scientificName": null,
+    "symptoms": ["Yellow or pale leaves, often starting on the older ones", "Yellowing between the veins", "Slow growth and small fruit"],
+    "extraCultural": []
+  },
+  "chilli_white_spot_symptoms": {
+    "group": "symptom_only",
+    "name": "White spots on the leaf",
+    "scientificName": null,
+    "symptoms": ["Small white or pale spots on the leaves", "Spots with a papery centre", "More spots on the older leaves"],
+    "extraCultural": []
+  },
+  "cucumber_anthracnose": {
+    "group": "fungal_leaf_spot",
+    "name": "Anthracnose",
+    "scientificName": "Colletotrichum sp.",
+    "symptoms": ["Round brown or black spots on the leaves", "Sunken dark spots on the fruit", "Pink spore masses on the spots in humid weather"],
+    "extraCultural": ["Do not save seed from affected fruit."]
+  },
+  "cucumber_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": "Pseudoperonospora cubensis",
+    "symptoms": ["Yellow angular patches on the leaf, stopped by the veins", "Grey or purple fuzz on the underside in the morning", "Patches turning brown and the leaf drying"],
+    "extraCultural": []
+  },
+  "eggplant_begomovirus_unspecified": {
+    "group": "virus_disease",
+    "name": "Begomovirus (leaf curl and mosaic)",
+    "scientificName": "Begomovirus",
+    "vector": "whitefly",
+    "symptoms": ["Leaves curling, thickening and turning yellow in patches", "Small, bunched-up new leaves", "Plants staying small with little or no fruit"],
+    "extraCultural": []
+  },
+  "eggplant_cercospora_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Cercospora leaf spot",
+    "scientificName": "Cercospora sp.",
+    "symptoms": ["Round to angular spots with a light centre and a dark edge", "Spots joining and the leaf yellowing", "Leaves dropping from the bottom of the plant"],
+    "extraCultural": []
+  },
+  "eggplant_early_blight": {
+    "group": "fungal_leaf_spot",
+    "name": "Early blight",
+    "scientificName": "Alternaria solani",
+    "symptoms": ["Dark brown spots with rings like a target, on the older leaves first", "A yellow patch around each spot", "Leaves drying and dropping from the bottom up"],
+    "extraCultural": []
+  },
+  "eggplant_leaf_curl_symptoms": {
+    "group": "symptom_only",
+    "name": "Leaf curling",
+    "scientificName": null,
+    "symptoms": ["Leaves curling up or down", "Leaves thicker or smaller than normal", "Slow growth"],
+    "extraCultural": []
+  },
+  "eggplant_verticillium_wilt": {
+    "group": "wilt_soilborne",
+    "name": "Verticillium wilt",
+    "scientificName": "Verticillium sp.",
+    "symptoms": ["Lower leaves yellowing and wilting, often on one side", "Brown colour inside the stem near the base", "Plants stunted and fruit small"],
+    "extraCultural": []
+  },
+  "grape_black_rot": {
+    "group": "fungal_leaf_spot",
+    "name": "Black rot",
+    "scientificName": "Guignardia bidwellii",
+    "symptoms": ["Small brown spots with a dark edge on the leaves", "Berries turning brown, then shrivelling into hard black mummies", "Tiny black dots inside the spots"],
+    "extraCultural": ["Remove and destroy the shrivelled berries from the vine and the ground. They carry the fungus to the next season.", "Protect the vine most carefully from flowering until the berries are pea-sized."]
+  },
+  "grape_esca_black_measles": {
+    "group": "trunk_disease",
+    "name": "Esca (black measles)",
+    "scientificName": null,
+    "symptoms": ["Yellow and brown stripes on the leaf between the veins", "Dark spots on the berries", "A branch or the whole vine wilting suddenly in hot weather"],
+    "extraCultural": []
+  },
+  "grape_leaf_blight_isariopsis_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Leaf blight (Isariopsis leaf spot)",
+    "scientificName": "Isariopsis clavispora",
+    "symptoms": ["Dark brown to black angular spots on the leaves", "Spots joining and the leaf drying", "Leaves dropping early, mostly the older ones"],
+    "extraCultural": ["Remove and destroy the fallen leaves after harvest."]
+  },
+  "guava_powdery_mildew": {
+    "group": "powdery_mildew",
+    "name": "Powdery mildew",
+    "scientificName": null,
+    "symptoms": ["White powdery coating on young leaves and flower buds", "Flowers and small fruit dropping", "New leaves small and distorted"],
+    "extraCultural": []
+  },
+  "guava_red_rust": {
+    "group": "rust",
+    "name": "Red rust",
+    "scientificName": "Cephaleuros virescens",
+    "symptoms": ["Rusty red-orange velvety patches on the leaf", "Patches on twigs that make the bark crack", "Weak growth in badly hit trees"],
+    "extraCultural": ["This is caused by an alga that grows in shaded, damp, crowded branches. Prune to open up the tree."]
+  },
+  "guava_sooty_mould": {
+    "group": "sooty_mould",
+    "name": "Sooty mould",
+    "scientificName": null,
+    "symptoms": ["Black dusty coating on the leaves and fruit", "Sticky leaves", "Whitefly, aphids or scale on the young shoots"],
+    "extraCultural": []
+  },
+  "guava_whitefly": {
+    "group": "sucking_pest",
+    "name": "Whitefly",
+    "scientificName": null,
+    "symptoms": ["Small white insects on the underside of the leaves that fly up when you shake the branch", "Pale, curling leaves", "Sticky leaves with black sooty mould"],
+    "extraCultural": []
+  },
+  "lemon_anthracnose": {
+    "group": "fungal_leaf_spot",
+    "name": "Anthracnose",
+    "scientificName": "Colletotrichum sp.",
+    "symptoms": ["Dark spots on leaves and young twigs", "Twigs dying back from the tip", "Dark sunken spots on the fruit"],
+    "extraCultural": ["Prune out dead twigs and burn them."]
+  },
+  "lemon_bacterial_blight": {
+    "group": "bacterial_disease",
+    "name": "Bacterial blight",
+    "scientificName": null,
+    "symptoms": ["Water-soaked spots on the leaves that turn brown", "Twigs and young shoots drying back", "Leaves dropping"],
+    "extraCultural": ["Prune out the affected twigs in dry weather and disinfect the cutters."]
+  },
+  "lemon_black_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Black spot",
+    "scientificName": "Phyllosticta citricarpa",
+    "symptoms": ["Dark, sunken spots with a reddish edge on the leaves and fruit", "Black dots in the middle of the spots", "Fruit spoiled and sold cheaply"],
+    "extraCultural": ["Clear fallen leaves from under the trees, which hold the fungus."]
+  },
+  "lemon_canker": {
+    "group": "bacterial_disease",
+    "name": "Citrus canker",
+    "scientificName": "Xanthomonas citri",
+    "symptoms": ["Raised, corky, brown spots with a yellow ring on leaves, twigs and fruit", "Spots that look rough and crater-like", "Leaves and fruit dropping early"],
+    "extraCultural": ["Control the citrus leaf miner. Its tunnels let the bacteria in.", "Cut off the badly hit twigs and burn them. Disinfect the cutters between trees."]
+  },
+  "lemon_dry_leaf_symptoms": {
+    "group": "symptom_only",
+    "name": "Dry leaves",
+    "scientificName": null,
+    "symptoms": ["Leaves drying from the edge or tip", "Brown, crispy patches", "Leaves dropping"],
+    "extraCultural": []
+  },
+  "lemon_greening": {
+    "group": "incurable_bacterial",
+    "name": "Citrus greening (Huanglongbing)",
+    "scientificName": "Candidatus Liberibacter asiaticus",
+    "symptoms": ["Blotchy yellow patches on the leaves that do not follow the veins", "Small, lopsided fruit with a bitter taste", "Branches dying back from the top"],
+    "extraCultural": []
+  },
+  "lemon_hindu_mite": {
+    "group": "mite_pest",
+    "name": "Citrus Hindu mite",
+    "scientificName": "Schizotetranychus hindustanicus",
+    "symptoms": ["Small yellow or silvery patches on the upper side of the leaf", "Leaves curling and drying", "Fine webbing on the underside"],
+    "extraCultural": []
+  },
+  "lemon_leaf_curl_symptoms": {
+    "group": "symptom_only",
+    "name": "Leaf curling",
+    "scientificName": null,
+    "symptoms": ["Leaves curling or folding", "Leaves smaller or thicker than normal", "Slow growth"],
+    "extraCultural": []
+  },
+  "lemon_leafminer": {
+    "group": "leaf_miner",
+    "name": "Citrus leaf miner",
+    "scientificName": "Phyllocnistis citrella",
+    "symptoms": ["Silvery winding tunnels on young leaves", "Young leaves curling and folding", "Leaves with a lot of tunnels staying small"],
+    "extraCultural": []
+  },
+  "lemon_melanose": {
+    "group": "fungal_leaf_spot",
+    "name": "Melanose",
+    "scientificName": "Diaporthe citri",
+    "symptoms": ["Many tiny dark raised spots that feel rough, like sandpaper", "Streaks or tear-drop marks on the fruit", "Dead twigs in the tree"],
+    "extraCultural": ["Prune out the dead twigs and burn them. The fungus lives in them and spreads in rain."]
+  },
+  "lemon_nutrient_deficiency_unspecified": {
+    "group": "nutrient_deficiency",
+    "name": "Nutrient deficiency",
+    "scientificName": null,
+    "symptoms": ["Yellow or pale leaves, often with green veins", "Small leaves and slow growth", "Fruit small or dropping"],
+    "extraCultural": []
+  },
+  "lemon_spider_mites": {
+    "group": "mite_pest",
+    "name": "Spider mites",
+    "scientificName": null,
+    "symptoms": ["Tiny yellow or white dots on the leaves", "Fine webbing on the underside", "Leaves turning bronze and dropping"],
+    "extraCultural": []
+  },
+  "malabar_spinach_anthracnose": {
+    "group": "fungal_leaf_spot",
+    "name": "Anthracnose",
+    "scientificName": "Colletotrichum sp.",
+    "symptoms": ["Brown spots with a darker edge on the leaves", "Holes where the spots dry and fall out", "Leaves yellowing"],
+    "extraCultural": []
+  },
+  "malabar_spinach_bacterial_spot": {
+    "group": "bacterial_disease",
+    "name": "Bacterial spot",
+    "scientificName": null,
+    "symptoms": ["Small water-soaked spots that turn brown", "Spots with a yellow edge", "Leaves yellowing and dropping"],
+    "extraCultural": []
+  },
+  "malabar_spinach_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": null,
+    "symptoms": ["Yellow patches on the upper side of the leaf", "Grey fuzz on the underside in the morning", "Patches turning brown"],
+    "extraCultural": []
+  },
+  "malabar_spinach_pest_damage_unspecified": {
+    "group": "symptom_only",
+    "name": "Pest damage",
+    "scientificName": null,
+    "symptoms": ["Holes or bite marks on the leaves", "Leaves rolled, webbed or chewed at the edge", "Insects or droppings on the plant"],
+    "extraCultural": []
+  },
+  "okra_cercospora_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Cercospora leaf spot",
+    "scientificName": "Cercospora sp.",
+    "symptoms": ["Round to angular spots with a light centre and a dark edge", "Spots joining and the leaf yellowing", "Leaves dropping from the bottom of the plant"],
+    "extraCultural": []
+  },
+  "okra_leaf_curl_symptoms": {
+    "group": "symptom_only",
+    "name": "Leaf curling",
+    "scientificName": null,
+    "symptoms": ["Leaves curling up or down", "Leaves thicker or smaller than normal", "Slow growth"],
+    "extraCultural": []
+  },
+  "okra_yellow_vein_mosaic_virus": {
+    "group": "virus_disease",
+    "name": "Yellow vein mosaic virus",
+    "scientificName": "Begomovirus",
+    "vector": "whitefly",
+    "symptoms": ["The veins turn bright yellow, forming a net pattern", "In bad cases the whole leaf turns yellow-white", "Small, pale, hard fruit"],
+    "extraCultural": []
+  },
+  "papaya_anthracnose": {
+    "group": "fungal_leaf_spot",
+    "name": "Anthracnose",
+    "scientificName": "Colletotrichum sp.",
+    "symptoms": ["Brown spots with a darker edge on the leaves", "Sunken dark spots on the fruit", "Pink spore masses on the spots in humid weather"],
+    "extraCultural": ["Do not let ripe fruit sit on the plant or ground, and pick carefully to avoid bruises."]
+  },
+  "papaya_bacterial_spot": {
+    "group": "bacterial_disease",
+    "name": "Bacterial spot",
+    "scientificName": null,
+    "symptoms": ["Small water-soaked spots that turn brown", "Spots with a yellow edge", "Leaves yellowing and dropping"],
+    "extraCultural": []
+  },
+  "papaya_leaf_curl_symptoms": {
+    "group": "symptom_only",
+    "name": "Leaf curling",
+    "scientificName": null,
+    "symptoms": ["Leaves curling downward or inward", "Leaves thick and brittle", "Veins swelling or turning dark"],
+    "extraCultural": []
+  },
+  "papaya_ringspot": {
+    "group": "virus_disease",
+    "name": "Papaya ringspot virus",
+    "scientificName": "Papaya ringspot virus",
+    "vector": "aphid",
+    "symptoms": ["Yellow, mottled leaves that are narrow and distorted", "Dark green streaks on the stem and leaf stalks", "Ring-shaped spots on the fruit"],
+    "extraCultural": ["Do not grow cucumber, pumpkin or other gourds close to papaya. They carry the same virus."]
+  },
+  "peach_bacterial_spot": {
+    "group": "bacterial_disease",
+    "name": "Bacterial spot",
+    "scientificName": "Xanthomonas sp.",
+    "symptoms": ["Small angular water-soaked spots on the leaves", "Spots drying and falling out, leaving holes", "Cracked, spotted fruit"],
+    "extraCultural": ["Peach leaves are easily burnt by copper sprays, so ask your horticulture officer before using any copper on peach."]
+  },
+  "potato_early_blight": {
+    "group": "fungal_leaf_spot",
+    "name": "Early blight",
+    "scientificName": "Alternaria solani",
+    "symptoms": ["Dark brown spots with rings like a target, on the older leaves first", "A yellow patch around each spot", "Leaves drying and dropping from the bottom up"],
+    "extraCultural": ["Keep the plants well fed and watered. Stressed, hungry plants are hit hardest."]
+  },
+  "potato_late_blight": {
+    "group": "late_blight",
+    "name": "Late blight",
+    "scientificName": "Phytophthora infestans",
+    "symptoms": ["Dark, water-soaked patches on the leaves, spreading fast", "White fuzz under the leaf in the damp early morning", "Brown, firm rot inside the tubers"],
+    "extraCultural": []
+  },
+  "pumpkin_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": "Pseudoperonospora cubensis",
+    "symptoms": ["Yellow angular patches on the leaf, stopped by the veins", "Grey or purple fuzz on the underside in the morning", "Patches turning brown and the leaf drying"],
+    "extraCultural": []
+  },
+  "ridge_gourd_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": "Pseudoperonospora cubensis",
+    "symptoms": ["Yellow angular patches on the leaf, stopped by the veins", "Grey or purple fuzz on the underside in the morning", "Patches turning brown and the leaf drying"],
+    "extraCultural": []
+  },
+  "snake_gourd_leaf_curl_symptoms": {
+    "group": "symptom_only",
+    "name": "Leaf curling",
+    "scientificName": null,
+    "symptoms": ["Leaves curling or folding", "Leaves smaller or thicker than normal", "Slow growth"],
+    "extraCultural": []
+  },
+  "strawberry_leaf_scorch": {
+    "group": "fungal_leaf_spot",
+    "name": "Leaf scorch",
+    "scientificName": "Diplocarpon earlianum",
+    "symptoms": ["Many small purple spots that look scorched", "Spots joining and the leaf drying like it was burnt", "Weaker plants and fewer fruit"],
+    "extraCultural": ["Cut off and destroy the old leaves after harvest. Do not water over the leaves."]
+  },
+  "tomato_bacterial_spot": {
+    "group": "bacterial_disease",
+    "name": "Bacterial spot",
+    "scientificName": "Xanthomonas sp.",
+    "symptoms": ["Small dark water-soaked spots on the leaves", "Raised, scabby spots on green fruit", "Leaves yellowing and dropping"],
+    "extraCultural": []
+  },
+  "tomato_early_blight": {
+    "group": "fungal_leaf_spot",
+    "name": "Early blight",
+    "scientificName": "Alternaria solani",
+    "symptoms": ["Dark brown spots with rings like a target, on the older leaves first", "A yellow patch around each spot", "Leaves drying and dropping from the bottom up"],
+    "extraCultural": ["Stake the plants and keep the lower leaves off the ground."]
+  },
+  "tomato_late_blight": {
+    "group": "late_blight",
+    "name": "Late blight",
+    "scientificName": "Phytophthora infestans",
+    "symptoms": ["Dark, water-soaked patches on the leaves, spreading fast", "White fuzz under the leaf in the damp early morning", "Large greasy brown patches on the fruit"],
+    "extraCultural": []
+  },
+  "tomato_leaf_mold": {
+    "group": "fungal_leaf_spot",
+    "name": "Leaf mold",
+    "scientificName": "Passalora fulva",
+    "symptoms": ["Pale yellow patches on the upper side of the leaf", "Olive-green to brown velvety mould underneath", "Leaves curling and dropping"],
+    "extraCultural": ["This fungus loves humid, still air. Open the sides of a polyhouse or thin out the plants to let air move."]
+  },
+  "tomato_septoria_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Septoria leaf spot",
+    "scientificName": "Septoria lycopersici",
+    "symptoms": ["Many small round spots with a grey-white centre and a dark edge", "Tiny black dots in the middle of the spots", "Leaves yellowing and dropping from the bottom up"],
+    "extraCultural": ["Stake the plants and keep the lower leaves off the ground."]
+  },
+  "tomato_spider_mites_two_spotted_spider_mite": {
+    "group": "mite_pest",
+    "name": "Two-spotted spider mite",
+    "scientificName": "Tetranychus urticae",
+    "symptoms": ["Tiny yellow or white dots on the leaves", "Fine webbing on the underside", "Leaves turning bronze and drying"],
+    "extraCultural": []
+  },
+  "tomato_spotted_wilt": {
+    "group": "virus_disease",
+    "name": "Spotted wilt virus",
+    "scientificName": "Tomato spotted wilt orthotospovirus",
+    "vector": "thrips",
+    "symptoms": ["Bronze or dark spots and rings on the leaves", "Young shoots bending and dying back", "Fruit with ring patterns and uneven colour"],
+    "extraCultural": [],
+    "traps": [
+      { "name": "Blue sticky traps", "detail": "Hang just above the plant tops. They catch thrips, which carry this virus, and show when they arrive.", "perAcre": 10, "unit": "traps" }
+    ]
+  },
+  "tomato_target_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Target spot",
+    "scientificName": "Corynespora cassiicola",
+    "symptoms": ["Brown spots with rings, like a target, on leaves and stems", "Spots on the fruit that are sunken and brown", "Leaves dropping"],
+    "extraCultural": ["Stake the plants and keep the lower leaves off the ground."]
+  },
+  "tomato_tomato_mosaic_virus": {
+    "group": "virus_disease",
+    "name": "Tomato mosaic virus",
+    "scientificName": "Tomato mosaic virus",
+    "vector": "mechanical",
+    "symptoms": ["Light and dark green mosaic pattern on the leaves", "Leaves narrow, twisted or fern-like", "Fruit with brown patches inside and uneven colour"],
+    "extraCultural": ["This virus spreads mainly on hands, tools and clothes, not by insects. Wash your hands with soap before touching the plants, and wash the tools too. People who use tobacco should wash well, because tobacco carries a related virus."]
+  },
+  "tomato_tomato_yellow_leaf_curl_virus": {
+    "group": "virus_disease",
+    "name": "Tomato yellow leaf curl virus",
+    "scientificName": "Begomovirus",
+    "vector": "whitefly",
+    "symptoms": ["Leaves curling upward and turning yellow at the edges", "Small, thick new leaves", "Plants staying small with few flowers and fruit"],
+    "extraCultural": []
+  },
+  "watermelon_downy_mildew": {
+    "group": "downy_mildew",
+    "name": "Downy mildew",
+    "scientificName": "Pseudoperonospora cubensis",
+    "symptoms": ["Yellow angular patches on the leaf, stopped by the veins", "Grey or purple fuzz on the underside in the morning", "Patches turning brown and the leaf drying"],
+    "extraCultural": []
+  },
+  "watermelon_mosaic_virus_unspecified": {
+    "group": "virus_disease",
+    "name": "Mosaic virus",
+    "scientificName": null,
+    "vector": "aphid",
+    "symptoms": ["Light and dark green mosaic pattern on the leaves", "Leaves puckered, twisted or smaller", "Fruit small and bumpy"],
+    "extraCultural": []
+  },
+  "yardlong_bean_cercospora_leaf_spot": {
+    "group": "fungal_leaf_spot",
+    "name": "Cercospora leaf spot",
+    "scientificName": "Cercospora sp.",
+    "symptoms": ["Round to angular spots with a light centre and a dark edge", "Spots joining and the leaf yellowing", "Leaves dropping from the bottom of the plant"],
+    "extraCultural": []
+  },
+  "yardlong_bean_leaf_curl_symptoms": {
+    "group": "symptom_only",
+    "name": "Leaf curling",
+    "scientificName": null,
+    "symptoms": ["Leaves curling or folding", "Leaves smaller or thicker than normal", "Slow growth"],
+    "extraCultural": []
+  },
+  "yardlong_bean_yellow_mosaic_virus_unspecified": {
+    "group": "virus_disease",
+    "name": "Yellow mosaic virus",
+    "scientificName": "Begomovirus",
+    "vector": "whitefly",
+    "symptoms": ["Bright yellow patches mixed with green on the leaves", "Leaves small and puckered", "Few pods, small and twisted"],
+    "extraCultural": []
+  },
+  "orange_haunglongbing_citrus_greening": {
+    "group": "incurable_bacterial",
+    "name": "Citrus greening (Huanglongbing)",
+    "scientificName": "Candidatus Liberibacter asiaticus",
+    "symptoms": ["Blotchy yellow patches on the leaves that do not follow the veins", "Small, lopsided fruit with a bitter taste", "Branches dying back from the top"],
+    "extraCultural": []
+  },
+  "snake_gourd_anthracnose": {
+    "group": "fungal_leaf_spot",
+    "name": "Anthracnose",
+    "scientificName": "Colletotrichum sp.",
+    "symptoms": ["Brown or black spots on the leaves, sometimes with holes", "Sunken dark spots on the fruit", "Pink spore masses on the spots in humid weather"],
+    "extraCultural": ["Do not save seed from affected fruit."]
+  },
+  "snake_gourd_yellow_mosaic_virus_unspecified": {
+    "group": "virus_disease",
+    "name": "Yellow mosaic virus",
+    "scientificName": "Begomovirus",
+    "vector": "whitefly",
+    "symptoms": ["Bright yellow patches mixed with green on the leaves", "Leaves small and puckered", "Small, twisted fruit"],
+    "extraCultural": []
+  },
+  "squash_powdery_mildew": {
+    "group": "powdery_mildew",
+    "name": "Powdery mildew",
+    "scientificName": null,
+    "symptoms": ["White powdery patches on the top of the leaf", "Leaves yellowing and drying", "Smaller, poorly coloured fruit"],
+    "extraCultural": []
+  },
+  "tomato_leaf_curl_virus_unspecified": {
+    "group": "virus_disease",
+    "name": "Leaf curl virus",
+    "scientificName": "Begomovirus",
+    "vector": "whitefly",
+    "symptoms": ["Leaves curling upward and thickening", "Small, bunched-up new leaves", "Plants staying small with few flowers and fruit"],
+    "extraCultural": []
+  }
+}

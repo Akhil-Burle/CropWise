@@ -1,0 +1,14 @@
+{
+  "_comment": "Where each kind of statement should be checked by the reviewing agronomist. This is the list the reviewer signs against. The app shows it as 'Sources to check'. It does NOT claim these documents were used to produce the records: the records are a draft until reviewed.",
+  "status": "draft",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "sources": [
+    { "title": "Registered pesticide uses, doses and waiting periods (label claims)", "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India" },
+    { "title": "Crop-wise package of practices and plant protection", "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech" },
+    { "title": "Integrated pest management guidelines and crop advisories", "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras" },
+    { "title": "Organic inputs and standards", "org": "National Programme for Organic Production (NPOP) and PGS-India" },
+    { "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon", "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare" },
+    { "title": "Maximum residue limits (the reason for waiting periods)", "org": "Food Safety and Standards Authority of India (FSSAI)" }
+  ]
+}

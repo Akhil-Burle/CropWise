@@ -9,12 +9,16 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Reques
 from fastapi.responses import FileResponse
 
 from . import soil as soil_rules
+from .advisory import build_advisory, load_knowledge
+from .advisory.models import DualAdvisoryOut, Spread
+from .advisory.share import share_lines
 from .diagnosis import humanize, model_crops
 from .ml.base import MlError
 from .previews import ensure_preview
 from .render import preview_url, render_analysis, render_soil, summarize
 from .schemas import (
     AnalysisInputIn,
+    AreaUnit,
     AnalysisPageOut,
     AnalysisResultOut,
     CropOut,
@@ -58,6 +62,8 @@ def health(st: St) -> dict:
         "device": model.info.device if model else None,
         "numClasses": model.info.num_classes if model else None,
         "soilReader": st.soil_reader.name,
+        "knowledge": load_knowledge().sources["status"],
+        "translation": "gemini" if st.translator.available else "off",
         "detail": None if model else (st.leaf.error or "Model not loaded yet"),
         "soilDetail": getattr(st.soil_reader, "reason", None) or None,
     }
@@ -344,3 +350,65 @@ def delete_analysis(analysis_id: str, st: St) -> Response:
     if not st.repo.delete(analysis_id):
         raise _not_found("Analysis")
     return Response(status_code=204)
+
+
+# ---------------------------------------------------------------- advice (decision engine)
+
+
+def _analysis_id_of(advisory_id: str) -> str:
+    analysis_id = advisory_id.removeprefix("adv-")
+    if not is_valid_id(analysis_id):
+        raise _not_found("Advisory")
+    return analysis_id
+
+
+def _advisory(
+    st: AppState,
+    analysis_id: str,
+    *,
+    area: float | None,
+    area_unit: str | None,
+    spread: str | None,
+    lang: str,
+) -> dict:
+    """The advisory as a camelCase dict, translated when asked and possible."""
+    analysis = _analysis_or_404(st, analysis_id)
+    use_area = area if area is not None else analysis["area"]
+    use_unit = area_unit or analysis["areaUnit"]
+    if not (0 < use_area <= 500):
+        raise HTTPException(status_code=422, detail={"fieldErrors": {"area": "range"}})
+    if analysis["diagnosis"] is None and analysis["soil"] is None:
+        raise HTTPException(status_code=422, detail={"message": "Nothing to advise on: the analysis has no leaf result and no soil values"})
+    advisory = build_advisory(analysis, area=use_area, area_unit=use_unit, spread=spread)
+    wire = advisory.model_dump(by_alias=True)
+    return st.translator.translate(wire, lang)
+
+
+@router.get("/analysis/{analysis_id}/advisory", response_model=DualAdvisoryOut, response_model_by_alias=True, tags=["advice"])
+def get_advisory(
+    analysis_id: str,
+    st: St,
+    lang: Lang = "en",
+    area: Annotated[float | None, Query(gt=0, le=500)] = None,
+    area_unit: Annotated[AreaUnit | None, Query(alias="areaUnit")] = None,
+    spread: Spread | None = None,
+) -> dict:
+    """Doses, safety, next steps and soil advice for one analysis, worked out by the decision engine
+    (backend/cropwise_api/advisory). ``area`` and ``areaUnit`` default to what the farmer entered."""
+    return _advisory(st, analysis_id, area=area, area_unit=area_unit, spread=spread, lang=lang)
+
+
+@router.post("/advisory/{advisory_id}/save", tags=["advice"])
+def save_advisory(advisory_id: str, st: St) -> dict:
+    if st.repo.update(_analysis_id_of(advisory_id), saved=True) is None:
+        raise _not_found("Advisory")
+    return {"saved": True}
+
+
+@router.get("/advisory/{advisory_id}/share", tags=["advice"])
+def share_advisory(advisory_id: str, st: St, lang: Lang = "en") -> dict:
+    """Plain text for WhatsApp, in the farmer's language when translation is available."""
+    english = _advisory(st, _analysis_id_of(advisory_id), area=None, area_unit=None, spread=None, lang="en")
+    unit_word = "hectare" if english["areaUnit"] == "hectare" else "acre"
+    lines = st.translator.translate_texts(share_lines(english, unit_word), lang)
+    return {"text": "\n".join(lines)}

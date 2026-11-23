@@ -1,0 +1,230 @@
+{
+  "_comment": "Organic and biological options. STATUS: DRAFT, not yet reviewed by an agronomist. 'foliar' agents are mixed per litre of spray water; 'soil' agents are given per acre. Biological products vary by brand and spore count, so the pack label wins over the dose here.",
+  "neem_oil": {
+    "name": "Neem oil (1500 ppm azadirachtin) with a little soap",
+    "type": "botanical",
+    "mode": "foliar",
+    "dose": {
+      "value": 3.0,
+      "unit": "ml"
+    },
+    "method": "Mix with a few drops of mild liquid soap, shake well and spray both sides of the leaves.",
+    "timing": "Early morning or evening, never in hot midday sun",
+    "frequency": "Every 7 days",
+    "intervalDays": 7,
+    "price": {
+      "perUnit": 500,
+      "unit": "L"
+    },
+    "avoidCrops": []
+  },
+  "nske": {
+    "name": "Neem seed kernel extract (NSKE 5%)",
+    "type": "botanical",
+    "mode": "foliar",
+    "dose": {
+      "value": 50.0,
+      "unit": "g"
+    },
+    "method": "Soak crushed neem kernels overnight, filter through cloth, add a little soap and spray at once.",
+    "timing": "Early morning or evening",
+    "frequency": "Every 7 to 10 days",
+    "intervalDays": 7,
+    "price": {
+      "perUnit": 25,
+      "unit": "kg"
+    },
+    "avoidCrops": []
+  },
+  "trichoderma_foliar": {
+    "name": "Trichoderma (friendly fungus) spray",
+    "type": "fungal",
+    "mode": "foliar",
+    "dose": {
+      "value": 5.0,
+      "unit": "g"
+    },
+    "method": "Stir the powder in clean water, leave 30 minutes, then spray. Do not mix with fungicides.",
+    "timing": "Evening, so sunlight does not kill the spores",
+    "frequency": "Every 10 days",
+    "intervalDays": 10,
+    "price": {
+      "perUnit": 250,
+      "unit": "kg"
+    },
+    "avoidCrops": []
+  },
+  "pseudomonas_foliar": {
+    "name": "Pseudomonas fluorescens (friendly bacteria) spray",
+    "type": "bacterial",
+    "mode": "foliar",
+    "dose": {
+      "value": 5.0,
+      "unit": "g"
+    },
+    "method": "Stir the powder in clean water, leave 30 minutes, then spray both sides of the leaves. Do not mix with copper or other fungicides.",
+    "timing": "Evening",
+    "frequency": "Every 10 days",
+    "intervalDays": 10,
+    "price": {
+      "perUnit": 250,
+      "unit": "kg"
+    },
+    "avoidCrops": []
+  },
+  "bordeaux": {
+    "name": "Copper sulphate for Bordeaux mixture (1%)",
+    "type": "other",
+    "mode": "foliar",
+    "dose": {
+      "value": 10.0,
+      "unit": "g"
+    },
+    "method": "Mix it with the same weight of fresh lime, using the recipe below, and use it the same day.",
+    "timing": "Early morning or evening. Do not use on young tender leaves.",
+    "frequency": "Every 14 days, at most 3 times",
+    "intervalDays": 14,
+    "price": {
+      "perUnit": 400,
+      "unit": "kg"
+    },
+    "avoidCrops": [
+      "peach"
+    ]
+  },
+  "sulphur_organic": {
+    "name": "Wettable sulphur",
+    "type": "other",
+    "mode": "foliar",
+    "dose": {
+      "value": 3.0,
+      "unit": "g"
+    },
+    "method": "Mix in water and spray both sides of the leaves. Allowed in organic farming.",
+    "timing": "Cool morning. Not when the day is hotter than about 32 °C, or the leaves can burn.",
+    "frequency": "Every 10 days, at most 3 times",
+    "intervalDays": 10,
+    "price": {
+      "perUnit": 150,
+      "unit": "kg"
+    },
+    "avoidCrops": [
+      "cucumber",
+      "pumpkin",
+      "watermelon",
+      "bitter_gourd",
+      "bottle_gourd",
+      "ridge_gourd",
+      "snake_gourd",
+      "squash"
+    ]
+  },
+  "garlic_chilli": {
+    "name": "Garlic and chilli extract",
+    "type": "botanical",
+    "mode": "foliar",
+    "dose": {
+      "value": 30.0,
+      "unit": "ml"
+    },
+    "method": "Make it with the recipe below, then mix 30 ml of the extract in each litre of water.",
+    "timing": "Evening. Test on a few plants first.",
+    "frequency": "Every 7 days",
+    "intervalDays": 7,
+    "price": {
+      "perUnit": 60,
+      "unit": "L"
+    },
+    "avoidCrops": []
+  },
+  "soap_spray": {
+    "name": "Mild soap spray",
+    "type": "other",
+    "mode": "foliar",
+    "dose": {
+      "value": 5.0,
+      "unit": "ml"
+    },
+    "method": "Use a mild liquid soap (not detergent or washing powder). Spray hard on the underside of the leaves where the insects sit.",
+    "timing": "Early morning or evening",
+    "frequency": "Every 5 days, 3 times",
+    "intervalDays": 5,
+    "price": {
+      "perUnit": 150,
+      "unit": "L"
+    },
+    "avoidCrops": []
+  },
+  "beauveria": {
+    "name": "Beauveria bassiana (insect-killing fungus)",
+    "type": "fungal",
+    "mode": "foliar",
+    "dose": {
+      "value": 5.0,
+      "unit": "g"
+    },
+    "method": "Stir the powder in clean water and spray the underside of the leaves. Do not mix with fungicides.",
+    "timing": "Evening. It needs humid weather to work.",
+    "frequency": "Every 7 days, 3 times",
+    "intervalDays": 7,
+    "price": {
+      "perUnit": 350,
+      "unit": "kg"
+    },
+    "avoidCrops": []
+  },
+  "starch_wash": {
+    "name": "Starch (maida) wash",
+    "type": "other",
+    "mode": "foliar",
+    "dose": {
+      "value": 10.0,
+      "unit": "g"
+    },
+    "method": "Boil the flour in a little water, let it cool, add the rest of the water and spray. When it dries it flakes off and takes the black mould with it.",
+    "timing": "Morning, on a dry day",
+    "frequency": "Once, repeat after 10 days if needed",
+    "intervalDays": 10,
+    "price": {
+      "perUnit": 40,
+      "unit": "kg"
+    },
+    "avoidCrops": []
+  },
+  "trichoderma_soil": {
+    "name": "Trichoderma mixed with farmyard manure (soil)",
+    "type": "fungal",
+    "mode": "soil",
+    "dose": {
+      "value": 2.0,
+      "unit": "kg"
+    },
+    "method": "Mix 2 kg Trichoderma powder into about 100 kg of well-rotted farmyard manure, keep it moist in shade for 7 days, then spread it around the plant bases and water in.",
+    "timing": "At planting, or around the plants now",
+    "frequency": "Once, repeat each season",
+    "intervalDays": 0,
+    "price": {
+      "perUnit": 250,
+      "unit": "kg"
+    },
+    "avoidCrops": []
+  },
+  "neem_cake": {
+    "name": "Neem cake (soil)",
+    "type": "botanical",
+    "mode": "soil",
+    "dose": {
+      "value": 100.0,
+      "unit": "kg"
+    },
+    "method": "Spread around the plant bases and mix lightly into the soil, then water.",
+    "timing": "Now, and before the next crop",
+    "frequency": "Once each season",
+    "intervalDays": 0,
+    "price": {
+      "perUnit": 25,
+      "unit": "kg"
+    },
+    "avoidCrops": []
+  }
+}

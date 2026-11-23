@@ -1,0 +1,227 @@
+{
+  "_comment": "Chemical options. STATUS: DRAFT, not yet reviewed by an agronomist. Doses are typical label/extension values per litre of spray; PHI (days between last spray and harvest) is set on the cautious side. The product pack label always wins. Toxicity colour is derived from the active ingredient's oral LD50 using the CIB&RC colour bands; the pack colour is final.",
+  "mancozeb": {
+    "active": "Mancozeb 75% WP",
+    "formulation": "Mancozeb 75% WP (wettable powder)",
+    "family": "multi-site contact fungicide",
+    "dosePerL": {
+      "value": 2.0,
+      "unit": "g"
+    },
+    "intervalDays": 10,
+    "maxSprays": 3,
+    "phiDays": 7,
+    "reentryHours": 24,
+    "toxicity": "green",
+    "price": {
+      "perUnit": 600,
+      "unit": "kg"
+    },
+    "timing": "Spray early morning or late evening, covering both sides of the leaves. Do not spray if rain is expected within 4 hours.",
+    "avoidCrops": [],
+    "onlyKinds": []
+  },
+  "chlorothalonil": {
+    "active": "Chlorothalonil 75% WP",
+    "formulation": "Chlorothalonil 75% WP (wettable powder)",
+    "family": "multi-site contact fungicide",
+    "dosePerL": {
+      "value": 2.0,
+      "unit": "g"
+    },
+    "intervalDays": 10,
+    "maxSprays": 3,
+    "phiDays": 7,
+    "reentryHours": 24,
+    "toxicity": "green",
+    "price": {
+      "perUnit": 700,
+      "unit": "kg"
+    },
+    "timing": "Spray early morning or late evening, covering both sides of the leaves. Do not spray if rain is expected within 4 hours.",
+    "avoidCrops": [],
+    "onlyKinds": [
+      "vegetable",
+      "climber"
+    ]
+  },
+  "copper_oxychloride": {
+    "active": "Copper oxychloride 50% WP",
+    "formulation": "Copper oxychloride 50% WP (wettable powder)",
+    "family": "copper contact fungicide and bactericide",
+    "dosePerL": {
+      "value": 3.0,
+      "unit": "g"
+    },
+    "intervalDays": 10,
+    "maxSprays": 3,
+    "phiDays": 7,
+    "reentryHours": 24,
+    "toxicity": "blue",
+    "price": {
+      "perUnit": 450,
+      "unit": "kg"
+    },
+    "timing": "Spray in the cool of the day. Do not mix with other chemicals unless the label says it is allowed.",
+    "avoidCrops": [
+      "peach"
+    ],
+    "onlyKinds": []
+  },
+  "metalaxyl_mancozeb": {
+    "active": "Metalaxyl 8% + Mancozeb 64% WP",
+    "formulation": "Metalaxyl 8% + Mancozeb 64% WP",
+    "family": "systemic + contact fungicide mix (for downy mildew and late blight)",
+    "dosePerL": {
+      "value": 2.5,
+      "unit": "g"
+    },
+    "intervalDays": 10,
+    "maxSprays": 2,
+    "phiDays": 14,
+    "reentryHours": 48,
+    "toxicity": "blue",
+    "price": {
+      "perUnit": 1000,
+      "unit": "kg"
+    },
+    "timing": "Spray at the first signs, before the disease spreads. Use at most 2 times in a season; switch to a different group after that, because the disease becomes resistant to metalaxyl.",
+    "avoidCrops": [],
+    "onlyKinds": []
+  },
+  "cymoxanil_mancozeb": {
+    "active": "Cymoxanil 8% + Mancozeb 64% WP",
+    "formulation": "Cymoxanil 8% + Mancozeb 64% WP",
+    "family": "systemic + contact fungicide mix (for downy mildew and late blight)",
+    "dosePerL": {
+      "value": 3.0,
+      "unit": "g"
+    },
+    "intervalDays": 7,
+    "maxSprays": 3,
+    "phiDays": 14,
+    "reentryHours": 48,
+    "toxicity": "blue",
+    "price": {
+      "perUnit": 1600,
+      "unit": "kg"
+    },
+    "timing": "Spray early morning or late evening. Good as the second product when you alternate groups.",
+    "avoidCrops": [],
+    "onlyKinds": []
+  },
+  "dimethomorph": {
+    "active": "Dimethomorph 50% WP",
+    "formulation": "Dimethomorph 50% WP (wettable powder)",
+    "family": "systemic fungicide (for downy mildew)",
+    "dosePerL": {
+      "value": 1.0,
+      "unit": "g"
+    },
+    "intervalDays": 10,
+    "maxSprays": 2,
+    "phiDays": 10,
+    "reentryHours": 24,
+    "toxicity": "green",
+    "price": {
+      "perUnit": 2000,
+      "unit": "kg"
+    },
+    "timing": "Spray early morning or late evening. Use at most 2 times in a season.",
+    "avoidCrops": [],
+    "onlyKinds": []
+  },
+  "wettable_sulphur": {
+    "active": "Sulphur 80% WP",
+    "formulation": "Sulphur 80% WP (wettable powder)",
+    "family": "contact fungicide and mite killer",
+    "dosePerL": {
+      "value": 3.0,
+      "unit": "g"
+    },
+    "intervalDays": 10,
+    "maxSprays": 3,
+    "phiDays": 5,
+    "reentryHours": 24,
+    "toxicity": "green",
+    "price": {
+      "perUnit": 150,
+      "unit": "kg"
+    },
+    "timing": "Spray in the cool morning. Do not spray when the day is hotter than about 32 °C, and not within 2 weeks of an oil spray, or the leaves can burn.",
+    "avoidCrops": [
+      "cucumber",
+      "pumpkin",
+      "watermelon",
+      "bitter_gourd",
+      "bottle_gourd",
+      "ridge_gourd",
+      "snake_gourd",
+      "squash"
+    ],
+    "onlyKinds": []
+  },
+  "propiconazole": {
+    "active": "Propiconazole 25% EC",
+    "formulation": "Propiconazole 25% EC (emulsifiable concentrate)",
+    "family": "systemic fungicide (for powdery mildew, rusts and leaf spots)",
+    "dosePerL": {
+      "value": 1.0,
+      "unit": "ml"
+    },
+    "intervalDays": 14,
+    "maxSprays": 2,
+    "phiDays": 14,
+    "reentryHours": 24,
+    "toxicity": "blue",
+    "price": {
+      "perUnit": 1500,
+      "unit": "L"
+    },
+    "timing": "Spray at the first signs. Use at most 2 times in a season and alternate with a different group.",
+    "avoidCrops": [],
+    "onlyKinds": []
+  },
+  "abamectin": {
+    "active": "Abamectin 1.9% EC",
+    "formulation": "Abamectin 1.9% EC (emulsifiable concentrate)",
+    "family": "miticide and insecticide",
+    "dosePerL": {
+      "value": 0.5,
+      "unit": "ml"
+    },
+    "intervalDays": 10,
+    "maxSprays": 2,
+    "phiDays": 7,
+    "reentryHours": 48,
+    "toxicity": "yellow",
+    "price": {
+      "perUnit": 2500,
+      "unit": "L"
+    },
+    "timing": "Spray the underside of the leaves in the evening. It is harmful to bees and fish: keep it away from flowering weeds, ponds and canals.",
+    "avoidCrops": [],
+    "onlyKinds": []
+  },
+  "thiamethoxam": {
+    "active": "Thiamethoxam 25% WG",
+    "formulation": "Thiamethoxam 25% WG (water-dispersible granules)",
+    "family": "systemic insecticide (for whitefly, aphids and psyllids)",
+    "dosePerL": {
+      "value": 0.3,
+      "unit": "g"
+    },
+    "intervalDays": 14,
+    "maxSprays": 2,
+    "phiDays": 7,
+    "reentryHours": 48,
+    "toxicity": "blue",
+    "price": {
+      "perUnit": 9000,
+      "unit": "kg"
+    },
+    "timing": "Spray in the evening when bees are not flying, and not on open flowers. Use at most 2 times in a season.",
+    "avoidCrops": [],
+    "onlyKinds": []
+  }
+}

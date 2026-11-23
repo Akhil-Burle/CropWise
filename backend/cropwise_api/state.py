@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .advisory.translate import AdvisoryTranslator
 from .config import Settings
 from .jobs import JobManager, ModelHost
 from .ml.base import SoilCardReader
@@ -18,3 +19,4 @@ class AppState:
     leaf: ModelHost
     soil_reader: SoilCardReader
     jobs: JobManager
+    translator: AdvisoryTranslator

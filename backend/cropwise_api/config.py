@@ -45,6 +45,13 @@ class Settings:
     ocr_max_pages: int = field(default_factory=lambda: int(_env("OCR_MAX_PAGES", "4")))
     #: A value read with less confidence than this is left blank for the farmer to fill in.
     ocr_fill_min_confidence: float = field(default_factory=lambda: float(_env("OCR_FILL_MIN_CONFIDENCE", "0.50")))
+    #: Translation of the advice into other languages with Gemini. Needs an API key (free tier is enough);
+    #: without one the advice is served in English and says so. Only advice text is sent, never photos or names.
+    gemini_api_key: str = field(default_factory=lambda: _env("GEMINI_API_KEY", "") or os.environ.get("GEMINI_API_KEY", ""))
+    #: Any Gemini text model name. The default is the cheap model that Google recommends for translation.
+    gemini_model: str = field(default_factory=lambda: _env("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+    #: "auto" = translate when a key is set, "off" = never call Gemini.
+    translate: str = field(default_factory=lambda: _env("TRANSLATE", "auto"))
     #: Browser origins allowed to call the API directly (the Vite proxy needs none of this).
     cors_origins: list[str] = field(
         default_factory=lambda: _csv(
@@ -61,6 +68,10 @@ class Settings:
     @property
     def analyses_dir(self) -> Path:
         return self.storage_dir / "analyses"
+
+    @property
+    def translations_dir(self) -> Path:
+        return self.storage_dir / "translations"
 
 
 def get_settings() -> Settings:

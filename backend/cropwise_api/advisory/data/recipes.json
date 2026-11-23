@@ -1,0 +1,96 @@
+{
+  "_comment": "Farm-made preparations. STATUS: DRAFT, not yet reviewed by an agronomist.",
+  "nske": {
+    "title": "Neem seed kernel extract (NSKE 5%)",
+    "yields": "10 litres of spray",
+    "prepTime": "Overnight (about 15 minutes of work)",
+    "ingredients": [
+      { "name": "Dry neem seed kernels, crushed", "quantity": "500 g" },
+      { "name": "Clean water", "quantity": "10 litres" },
+      { "name": "Mild liquid soap", "quantity": "10 ml" }
+    ],
+    "steps": [
+      "Tie the crushed kernels in a cloth and soak it in the water overnight.",
+      "In the morning, squeeze the cloth well until the water turns milky.",
+      "Add the soap and stir.",
+      "Strain through a clean cloth so the sprayer nozzle does not block, and spray the same day."
+    ],
+    "shelfLife": "Use within 1 day. It loses strength in sunlight.",
+    "caution": "Keep it away from ponds and drinking water. Wash your hands after mixing."
+  },
+  "bordeaux": {
+    "title": "Bordeaux mixture 1%",
+    "yields": "10 litres of spray",
+    "prepTime": "20 minutes",
+    "ingredients": [
+      { "name": "Copper sulphate (blue vitriol)", "quantity": "100 g" },
+      { "name": "Fresh quicklime (or 130 g slaked lime)", "quantity": "100 g" },
+      { "name": "Clean water, in two plastic or earthen pots (never metal)", "quantity": "10 litres in all" }
+    ],
+    "steps": [
+      "Dissolve the copper sulphate in 5 litres of water in one pot.",
+      "Mix the lime in 5 litres of water in the other pot.",
+      "Pour the copper sulphate solution slowly into the lime milk while stirring.",
+      "Dip a clean iron nail for one minute. If it turns reddish, add a little more lime until it stays clean.",
+      "Strain and spray the same day."
+    ],
+    "shelfLife": "Use within 24 hours.",
+    "caution": "Do not mix or store in metal vessels. Wear gloves and goggles. Copper builds up in soil, so do not use it more than the 3 sprays suggested."
+  },
+  "garlic_chilli": {
+    "title": "Garlic and chilli extract",
+    "yields": "About 1 litre of extract (makes 30 litres of spray)",
+    "prepTime": "Overnight (about 20 minutes of work)",
+    "ingredients": [
+      { "name": "Garlic", "quantity": "100 g" },
+      { "name": "Green chillies", "quantity": "100 g" },
+      { "name": "Water", "quantity": "1 litre" },
+      { "name": "Mild liquid soap", "quantity": "5 ml" }
+    ],
+    "steps": [
+      "Grind the garlic and chillies to a fine paste.",
+      "Mix the paste into the water and leave it overnight.",
+      "Strain through a cloth and add the soap.",
+      "Mix 30 ml of this extract in each litre of spray water."
+    ],
+    "shelfLife": "Keeps for up to 3 days in a cool, shaded place.",
+    "caution": "Wear gloves and keep it away from your eyes. Test on a few plants first."
+  },
+  "starch_wash": {
+    "title": "Starch (maida) wash for black mould",
+    "yields": "10 litres of spray",
+    "prepTime": "15 minutes",
+    "ingredients": [
+      { "name": "Maida or rice flour", "quantity": "100 g" },
+      { "name": "Water", "quantity": "10 litres" }
+    ],
+    "steps": [
+      "Mix the flour in 1 litre of cold water into a paste.",
+      "Pour in 1 more litre of boiling water, stirring until it thickens, then let it cool.",
+      "Add the rest of the water and stir well.",
+      "Spray on the dusty black leaves on a dry morning. It dries and flakes off with the mould."
+    ],
+    "shelfLife": "Use the same day.",
+    "caution": null
+  },
+  "jeevamrut": {
+    "title": "Jeevamrut (soil booster)",
+    "yields": "200 litres, for 1 acre",
+    "prepTime": "2 to 3 days of fermenting",
+    "ingredients": [
+      { "name": "Fresh desi cow dung", "quantity": "10 kg" },
+      { "name": "Cow urine", "quantity": "10 litres" },
+      { "name": "Jaggery (gud)", "quantity": "2 kg" },
+      { "name": "Pulse flour (gram or tur)", "quantity": "2 kg" },
+      { "name": "Handful of soil from under an old tree or your bund", "quantity": "1 handful" },
+      { "name": "Water", "quantity": "200 litres" }
+    ],
+    "steps": [
+      "Put everything in a drum in shade and mix well.",
+      "Stir clockwise twice a day for 2 to 3 days.",
+      "Pour it along the plant rows with the irrigation water, or spray it diluted 1 to 10."
+    ],
+    "shelfLife": "Use within 7 days.",
+    "caution": null
+  }
+}

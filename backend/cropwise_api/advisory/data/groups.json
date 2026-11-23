@@ -1,0 +1,847 @@
+{
+  "_comment": "Disease groups: what each kind of problem is, how it spreads and what to do. Each disease in diseases.json points at one group. STATUS: DRAFT, not yet reviewed by an agronomist. 'organic' and 'chemical' list ids from agents.json and chemicals.json in order of preference. 'chemicalReason' says why no spray is offered (no_cure or symptom_only).",
+  "fungal_leaf_spot": {
+    "kind": "fungal",
+    "label": "a fungal leaf disease",
+    "what": "A fungus living on the leaf makes spots. The spots grow and join up, and badly hit leaves dry out and fall early. Fewer leaves means less food for the fruit.",
+    "spread": "The spores travel by wind, rain splash, and on tools, hands and clothes. It grows fastest in warm, humid or wet weather.",
+    "fast": false,
+    "needsExpert": false,
+    "onsetDays": 5,
+    "recheckDays": 7,
+    "cultural": [
+      "Pick off the worst leaves and bury or burn them away from the field. Do not put them in the compost.",
+      "Water at the base of the plant, in the morning. Leaves that stay wet overnight help the fungus.",
+      "Keep plants spaced and remove low leaves touching the soil, so air can pass between them.",
+      "Do not walk or work in the field when the leaves are wet. This carries spores from plant to plant.",
+      "Next season, do not grow {crop} or its close relatives in this plot again. Rotate with a different kind of crop."
+    ],
+    "organic": [
+      "neem_oil",
+      "trichoderma_foliar",
+      "pseudomonas_foliar"
+    ],
+    "recipes": [
+      "nske"
+    ],
+    "traps": [],
+    "companions": [],
+    "chemical": [
+      "mancozeb",
+      "copper_oxychloride",
+      "chlorothalonil"
+    ],
+    "vectorChem": false,
+    "organicNote": "Organic sprays protect new leaves but do not heal spots that are already there. They work best started early.",
+    "watch": [
+      "New spots appearing on young leaves",
+      "Spots reaching the stem or the fruit",
+      "More leaves yellowing and falling each week"
+    ],
+    "callExpert": [
+      "The spots reach the fruit or the stem",
+      "It has spread to more plants after 7 days of treatment",
+      "More than half of the leaves are affected"
+    ],
+    "soilLinks": [
+      {
+        "key": "K",
+        "status": "deficient",
+        "text": "Low potassium makes leaves weaker against leaf spots. Fixing potassium helps the plant resist this disease."
+      },
+      {
+        "key": "N",
+        "status": "deficient",
+        "text": "Plants short of nitrogen are weak and get leaf spots more easily, so fixing nitrogen is part of controlling this disease."
+      },
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft, leafy growth that these fungi like. Do not add more nitrogen now."
+      }
+    ]
+  },
+  "late_blight": {
+    "kind": "fungal",
+    "label": "a fast-moving blight disease",
+    "what": "A water mould that makes dark, greasy patches on leaves and stems. In damp weather you may see white fuzz under the leaf. In cool, wet weather it can destroy a field in a few days.",
+    "spread": "Spores travel on wind and rain, and also on infected seed potatoes and seedlings. It spreads fastest in cool, cloudy, wet or foggy weather.",
+    "fast": true,
+    "needsExpert": false,
+    "onsetDays": 5,
+    "recheckDays": 4,
+    "cultural": [
+      "Remove and bury the badly hit leaves and stems at once. Take them out in a bag so spores do not fall on healthy plants.",
+      "Do not irrigate by sprinkler and do not water in the evening. Keep the leaves as dry as you can.",
+      "Earth up potato rows well so tubers are covered. Do not store tubers from badly hit plants.",
+      "Check the field every 2 to 3 days while the weather stays cool and wet.",
+      "Next season, use healthy seed and do not grow {crop} or its relatives in this plot again."
+    ],
+    "organic": [
+      "bordeaux",
+      "trichoderma_foliar",
+      "pseudomonas_foliar"
+    ],
+    "recipes": [
+      "bordeaux"
+    ],
+    "traps": [],
+    "companions": [],
+    "chemical": [
+      "metalaxyl_mancozeb",
+      "cymoxanil_mancozeb",
+      "mancozeb"
+    ],
+    "vectorChem": false,
+    "organicNote": "Organic sprays only protect healthy leaves. This disease is too fast for them alone once it is spreading, so act early.",
+    "watch": [
+      "New dark patches on young leaves or stems",
+      "White fuzz under the leaves in the morning",
+      "Brown, firm rot on fruit or tubers"
+    ],
+    "callExpert": [
+      "It reaches the fruit, tubers or stems",
+      "It has spread to more plants after 3 days of treatment",
+      "The weather stays cool and wet for several more days"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft, leafy growth that blight attacks first. Do not add more nitrogen now."
+      },
+      {
+        "key": "K",
+        "status": "deficient",
+        "text": "Low potassium makes plants weaker against blight. Fixing potassium helps them resist it."
+      }
+    ]
+  },
+  "downy_mildew": {
+    "kind": "fungal",
+    "label": "a mildew disease",
+    "what": "A water mould that makes yellow patches on top of the leaf, shaped by the veins, with grey or purple fuzz on the underside. Hit leaves turn brown and dry out quickly.",
+    "spread": "Spores travel by wind and splash. It spreads fastest when nights are cool and humid, or when there is dew or drizzle.",
+    "fast": true,
+    "needsExpert": false,
+    "onsetDays": 5,
+    "recheckDays": 5,
+    "cultural": [
+      "Pick off the worst leaves and bury or burn them away from the field.",
+      "Water in the morning at the base of the plant. Do not let leaves stay wet overnight.",
+      "Train climbing crops on a trellis so air moves through, and thin out crowded vines.",
+      "Check the underside of leaves every 3 days while nights are cool and humid.",
+      "Next season, choose a tolerant variety if you can, and rotate with a different kind of crop."
+    ],
+    "organic": [
+      "bordeaux",
+      "trichoderma_foliar",
+      "pseudomonas_foliar"
+    ],
+    "recipes": [
+      "bordeaux"
+    ],
+    "traps": [],
+    "companions": [],
+    "chemical": [
+      "metalaxyl_mancozeb",
+      "cymoxanil_mancozeb",
+      "dimethomorph"
+    ],
+    "vectorChem": false,
+    "organicNote": "Organic sprays protect healthy leaves but cannot stop a disease that is already spreading, so start them early.",
+    "watch": [
+      "New yellow patches on young leaves",
+      "Grey or purple fuzz under the leaf in the morning",
+      "Leaves browning and curling from the edges"
+    ],
+    "callExpert": [
+      "It has spread to more plants after 5 days of treatment",
+      "More than half of the leaves are affected",
+      "The fruit is getting spots or shrinking"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft, leafy growth that mildew likes. Do not add more nitrogen now."
+      },
+      {
+        "key": "K",
+        "status": "deficient",
+        "text": "Low potassium makes plants weaker against mildew. Fixing potassium helps them resist it."
+      }
+    ]
+  },
+  "powdery_mildew": {
+    "kind": "fungal",
+    "label": "a mildew disease",
+    "what": "A fungus that coats the leaf with a white, flour-like powder. Leaves curl, turn yellow and dry up, and the plant grows poorly.",
+    "spread": "Spores travel on the wind. Unlike most fungi it does not need wet leaves: it likes warm days, cool nights, humid air and shade.",
+    "fast": false,
+    "needsExpert": false,
+    "onsetDays": 5,
+    "recheckDays": 7,
+    "cultural": [
+      "Pick off the worst leaves and bury or burn them away from the field.",
+      "Thin out crowded branches so sun and air reach the middle of the plant.",
+      "Do not give extra nitrogen. Soft new growth catches powdery mildew first.",
+      "Check the underside of the lower leaves every 4 days.",
+      "Next season, choose a tolerant variety if you can and avoid planting in deep shade."
+    ],
+    "organic": [
+      "sulphur_organic",
+      "neem_oil",
+      "pseudomonas_foliar"
+    ],
+    "recipes": [],
+    "traps": [],
+    "companions": [],
+    "chemical": [
+      "wettable_sulphur",
+      "propiconazole"
+    ],
+    "vectorChem": false,
+    "organicNote": "Sulphur and neem sprays work well on powdery mildew when started early.",
+    "watch": [
+      "White powder on new leaves or young shoots",
+      "Leaves curling or twisting",
+      "Powder on the flowers or fruit"
+    ],
+    "callExpert": [
+      "The powder reaches the fruit",
+      "It has spread to more plants after 7 days of treatment",
+      "More than half of the leaves are affected"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft new growth that powdery mildew attacks first. Do not add more nitrogen now."
+      }
+    ]
+  },
+  "rust": {
+    "kind": "fungal",
+    "label": "a rust disease",
+    "what": "A fungus (or in guava, an alga) that makes orange, yellow or rusty-red spots on the leaf. Badly hit leaves fall early and the plant weakens.",
+    "spread": "The spores travel on wind and rain. It spreads fastest in warm, wet weather.",
+    "fast": false,
+    "needsExpert": false,
+    "onsetDays": 5,
+    "recheckDays": 7,
+    "cultural": [
+      "Pick off the worst leaves and bury or burn them away from the field.",
+      "Prune crowded branches so sun and air reach the inside of the plant.",
+      "Do not water over the leaves. Water at the base in the morning.",
+      "Clear fallen leaves under the plant, which hold spores for the next season.",
+      "Do not give extra nitrogen. It makes soft new growth that rust attacks."
+    ],
+    "organic": [
+      "bordeaux",
+      "neem_oil",
+      "pseudomonas_foliar"
+    ],
+    "recipes": [
+      "bordeaux"
+    ],
+    "traps": [],
+    "companions": [],
+    "chemical": [
+      "copper_oxychloride",
+      "mancozeb",
+      "propiconazole"
+    ],
+    "vectorChem": false,
+    "organicNote": "Copper-based and neem sprays protect new leaves. They need to be started early.",
+    "watch": [
+      "New orange or rusty spots on young leaves",
+      "Spots on twigs or fruit",
+      "Leaves falling in large numbers"
+    ],
+    "callExpert": [
+      "The spots reach the fruit or twigs",
+      "It has spread to more plants after 7 days of treatment",
+      "More than half of the leaves are affected"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft new growth that rust attacks first. Do not add more nitrogen now."
+      }
+    ]
+  },
+  "bacterial_disease": {
+    "kind": "bacterial",
+    "label": "a bacterial disease",
+    "what": "Bacteria living in the leaf make small, water-soaked spots that turn brown or black, often with a yellow edge. Spots can also appear on fruit and stems. Spraying cannot cure the bacteria inside a leaf. It can only protect new growth.",
+    "spread": "Bacteria spread in splashing rain and irrigation water, on tools and hands, and on seed or seedlings. They get in through small wounds, so heavy winds and hail make it worse.",
+    "fast": true,
+    "needsExpert": false,
+    "onsetDays": 7,
+    "recheckDays": 5,
+    "cultural": [
+      "Pick off the worst leaves and bury or burn them away from the field.",
+      "Do not work in the field or touch plants when the leaves are wet. Hands and tools carry the bacteria.",
+      "Avoid sprinkler irrigation and water at the base of the plant.",
+      "Wash your tools and hands with soap after working on affected plants.",
+      "Next season, use clean seed or healthy seedlings and rotate with a different kind of crop for at least 2 seasons."
+    ],
+    "organic": [
+      "bordeaux",
+      "pseudomonas_foliar",
+      "neem_oil"
+    ],
+    "recipes": [
+      "bordeaux"
+    ],
+    "traps": [],
+    "companions": [],
+    "chemical": [
+      "copper_oxychloride"
+    ],
+    "vectorChem": false,
+    "organicNote": "Copper-based sprays slow the spread but cannot cure a leaf that is already infected. Remove badly hit leaves as well.",
+    "watch": [
+      "New water-soaked spots on young leaves",
+      "Spots on the stem, flower stalk or fruit",
+      "Leaves turning yellow and dropping after the spots"
+    ],
+    "callExpert": [
+      "The spots reach the fruit or the stem",
+      "It has spread to more plants after 5 days of treatment",
+      "Plants start to wilt or ooze"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft, lush growth that bacteria enter easily. Do not add more nitrogen now."
+      },
+      {
+        "key": "EC",
+        "status": "excess",
+        "text": "Salty soil stresses the roots and makes the plant weaker against disease. Washing the salts down with good water helps."
+      }
+    ]
+  },
+  "virus_disease": {
+    "kind": "viral",
+    "label": "a virus disease",
+    "what": "A virus inside the plant. It makes leaves curl, twist, turn yellow or show a light and dark green mosaic, and the plant stays small with poor fruit. There is no medicine that cures a virus. The aim is to stop it reaching healthy plants.",
+    "spread": "Small insects such as whitefly, aphids and thrips carry the virus from sick plants to healthy ones. Some viruses also spread on hands and tools, or through seed.",
+    "fast": true,
+    "needsExpert": false,
+    "onsetDays": 0,
+    "recheckDays": 5,
+    "cultural": [
+      "Pull out the plants that are clearly sick, put them in a bag and bury or burn them. Do not leave them lying in the field.",
+      "Control the small insects that carry the virus. Look under the leaves and use the sticky traps below.",
+      "Weed the field and bunds. Weeds hide the insects and the virus.",
+      "Wash your hands with soap before touching healthy plants after you have handled sick ones.",
+      "Next season, buy healthy seedlings or seed, and choose a variety that is tolerant to this virus if one is sold near you."
+    ],
+    "organic": [
+      "neem_oil",
+      "beauveria",
+      "garlic_chilli"
+    ],
+    "recipes": [
+      "garlic_chilli"
+    ],
+    "traps": [
+      {
+        "name": "Yellow sticky traps",
+        "detail": "Hang just above the plant tops. They catch whitefly and aphids and tell you how many insects there are. Clean or replace when full.",
+        "perAcre": 10,
+        "unit": "traps"
+      }
+    ],
+    "companions": [
+      {
+        "name": "Maize or sorghum border rows",
+        "benefit": "Tall rows around the field stop insects flying in and carrying the virus"
+      }
+    ],
+    "chemical": [
+      "thiamethoxam"
+    ],
+    "vectorChem": true,
+    "organicNote": "Nothing cures a plant that already has the virus. These steps only protect the healthy plants by keeping the insects down.",
+    "watch": [
+      "New plants with curled, twisted or mottled leaves",
+      "Many small white insects flying up when you shake the plants",
+      "Plants that stay small and flower poorly"
+    ],
+    "callExpert": [
+      "More than a quarter of the plants show the symptoms",
+      "New plants keep showing it after you removed the sick ones",
+      "You cannot tell which insect is spreading it"
+    ],
+    "soilLinks": []
+  },
+  "wilt_soilborne": {
+    "kind": "soilborne",
+    "label": "a soil-borne wilt disease",
+    "what": "A fungus living in the soil blocks the water pipes inside the plant. The plant wilts and the leaves yellow, often starting on one side or at the bottom, even when the soil is wet. Cut the stem near the base: the inside is brown. Spraying the leaves does not help, because the problem is in the soil and the stem.",
+    "spread": "It lives in the soil for years and spreads through infected plants, soil, irrigation water, and tools or boots. Warm soil and poor drainage make it worse.",
+    "fast": false,
+    "needsExpert": true,
+    "onsetDays": 14,
+    "recheckDays": 7,
+    "cultural": [
+      "Pull out wilted plants with the soil around the roots, put them in a bag and take them out of the field. Do not compost them.",
+      "Do not let water run from affected rows into healthy ones. Make a small bund if needed.",
+      "Wash boots, tools and tyres before moving to a healthy part of the farm.",
+      "Improve drainage, and add well-rotted compost, which feeds friendly soil organisms.",
+      "Do not grow {crop} or its close relatives in this plot for at least 3 seasons. Grow cereals or other non-host crops instead."
+    ],
+    "organic": [
+      "trichoderma_soil",
+      "neem_cake"
+    ],
+    "recipes": [],
+    "traps": [],
+    "companions": [],
+    "chemical": [],
+    "chemicalReason": "no_cure",
+    "vectorChem": false,
+    "organicNote": "Soil treatments can protect healthy neighbouring plants. A plant that is already wilting rarely recovers.",
+    "watch": [
+      "Plants wilting in the heat and not recovering in the evening",
+      "Yellowing that starts on one side of the plant",
+      "Brown colour inside the stem near the base"
+    ],
+    "callExpert": [
+      "More than 1 in 10 plants are wilting",
+      "New plants keep wilting after you removed the sick ones",
+      "You want to know whether it is a wilt or a root or water problem"
+    ],
+    "soilLinks": [
+      {
+        "key": "pH",
+        "status": "deficient",
+        "text": "Acidic soil helps wilt fungi. Liming, as advised below, will help over time."
+      },
+      {
+        "key": "OC",
+        "status": "deficient",
+        "text": "Soil low in organic matter has fewer friendly organisms to hold wilt fungi back. Adding compost helps."
+      }
+    ]
+  },
+  "mite_pest": {
+    "kind": "pest",
+    "label": "a mite attack",
+    "what": "Tiny mites, too small to see clearly, live on the underside of the leaf and suck the sap. The leaf shows tiny yellow or white dots, then turns bronze or dry, and you may see fine webbing. Look with a magnifying glass or a white paper held under the leaf.",
+    "spread": "Mites multiply very fast in hot, dry, dusty weather. They spread on the wind, on clothes and on tools.",
+    "fast": true,
+    "needsExpert": false,
+    "onsetDays": 3,
+    "recheckDays": 5,
+    "cultural": [
+      "Pick off and destroy the worst leaves. Keep the field and bunds free of weeds, which hide mites.",
+      "Do not let plants get water-stressed in hot weather. Regular irrigation helps.",
+      "Wash dust off the leaves with a strong jet of water in the morning if you can.",
+      "Do not use broad insecticide sprays unless you must. They kill the beetles and bugs that eat mites.",
+      "Check the underside of leaves every 3 days while the weather is hot and dry."
+    ],
+    "organic": [
+      "neem_oil",
+      "soap_spray",
+      "beauveria"
+    ],
+    "recipes": [],
+    "traps": [],
+    "companions": [],
+    "chemical": [
+      "abamectin",
+      "wettable_sulphur"
+    ],
+    "vectorChem": false,
+    "organicNote": "Sprays only work if they wet the underside of the leaves, where the mites live. Spray carefully.",
+    "watch": [
+      "Fine webbing on the underside of the leaves",
+      "New leaves with tiny yellow dots",
+      "Leaves turning bronze, curling or drying"
+    ],
+    "callExpert": [
+      "Webbing covers whole plants",
+      "It has spread to more plants after 5 days of treatment",
+      "Leaves are falling in large numbers"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft leaves that mites multiply on. Do not add more nitrogen now."
+      }
+    ]
+  },
+  "sucking_pest": {
+    "kind": "pest",
+    "label": "an attack by sap-sucking insects",
+    "what": "Small insects such as whitefly sit on the underside of the leaves and suck the sap. Leaves turn pale and curl, the plant weakens, and the sticky honeydew they leave grows black sooty mould. They also carry virus diseases from plant to plant.",
+    "spread": "They multiply quickly in warm weather and fly from plant to plant and from field to field. Dense, soft growth and too much nitrogen attract them.",
+    "fast": true,
+    "needsExpert": false,
+    "onsetDays": 3,
+    "recheckDays": 5,
+    "cultural": [
+      "Shake a branch gently. If a cloud of small white insects flies up, you have whitefly.",
+      "Pick off and destroy the worst leaves. Keep the field and bunds free of weeds.",
+      "Do not give extra nitrogen. It makes the soft growth the insects like.",
+      "Do not use broad insecticide sprays unless you must. They kill the friendly insects that eat whitefly.",
+      "Check the underside of leaves every 3 days."
+    ],
+    "organic": [
+      "neem_oil",
+      "beauveria",
+      "soap_spray"
+    ],
+    "recipes": [
+      "garlic_chilli"
+    ],
+    "traps": [
+      {
+        "name": "Yellow sticky traps",
+        "detail": "Hang just above the plant tops. They catch the flying insects and tell you how many there are. Clean or replace when full.",
+        "perAcre": 10,
+        "unit": "traps"
+      }
+    ],
+    "companions": [
+      {
+        "name": "Marigold border rows",
+        "benefit": "Helps draw insects away from the main crop and brings in the insects that eat pests"
+      }
+    ],
+    "chemical": [
+      "thiamethoxam"
+    ],
+    "vectorChem": false,
+    "organicNote": "Sprays only work if they wet the underside of the leaves, where the insects sit. Spray carefully.",
+    "watch": [
+      "A cloud of small white insects when you shake the plant",
+      "Sticky leaves or black sooty dust on them",
+      "New leaves curling or turning pale"
+    ],
+    "callExpert": [
+      "The insects keep coming back after 2 sprays",
+      "You see curling or mottled leaves that may be a virus",
+      "It has spread to more plants after 5 days of treatment"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft growth that these insects love. Do not add more nitrogen now."
+      }
+    ]
+  },
+  "leaf_miner": {
+    "kind": "pest",
+    "label": "an attack by leaf miner insects",
+    "what": "Tiny grubs live inside the leaf and eat the green tissue, leaving pale, winding tunnels. On young citrus leaves they make the leaf curl and open the way for other diseases such as canker.",
+    "spread": "Small flies lay eggs on new, soft leaves. The problem is worst when plants put out a lot of new growth, and in warm, humid weather.",
+    "fast": false,
+    "needsExpert": false,
+    "onsetDays": 5,
+    "recheckDays": 7,
+    "cultural": [
+      "Pick off and destroy the worst leaves, which hold the grubs inside.",
+      "Do not prune or feed heavily to force a lot of new growth at once. Soft new leaves are what the insect attacks.",
+      "Hang sticky traps to see how many flies there are.",
+      "Keep the area under the trees free of weeds.",
+      "Do not use broad insecticide sprays unless you must. They kill the tiny wasps that attack leaf miners."
+    ],
+    "organic": [
+      "neem_oil",
+      "nske",
+      "beauveria"
+    ],
+    "recipes": [
+      "nske"
+    ],
+    "traps": [
+      {
+        "name": "Yellow sticky traps",
+        "detail": "Hang just above the plant tops to catch the adult flies and to see when to spray.",
+        "perAcre": 10,
+        "unit": "traps"
+      }
+    ],
+    "companions": [],
+    "chemical": [
+      "abamectin",
+      "thiamethoxam"
+    ],
+    "vectorChem": false,
+    "organicNote": "Spray when new leaves come out. A leaf that is already mined does not recover, so protect the new ones.",
+    "watch": [
+      "Silvery, winding tunnels on new leaves",
+      "Young leaves curling or twisted",
+      "Spots on the leaves that may be canker"
+    ],
+    "callExpert": [
+      "Most of the new leaves are damaged",
+      "Plants are very young and slow growing",
+      "Many plants are affected after 2 sprays"
+    ],
+    "soilLinks": []
+  },
+  "sooty_mould": {
+    "kind": "pest",
+    "label": "a black mould that grows on insect honeydew",
+    "what": "A black, dusty coating on the leaves. The mould grows on sticky honeydew left by sap-sucking insects such as whitefly, aphids and scale. It blocks sunlight and slows the plant, but the real problem is the insects.",
+    "spread": "The mould only grows where the insects have left honeydew. Getting rid of the insects is what stops it.",
+    "fast": false,
+    "needsExpert": false,
+    "onsetDays": 5,
+    "recheckDays": 7,
+    "cultural": [
+      "Look under the leaves and on young shoots for whitefly, aphids and scale. These are the cause.",
+      "Prune out the worst shoots and destroy them.",
+      "Ants carry the insects up the plant. Keep ants off the trunk with a band of sticky tape or grease.",
+      "Do not give extra nitrogen. It makes soft growth that insects like.",
+      "Do not use broad insecticide sprays unless you must. They kill the friendly insects that eat the pests."
+    ],
+    "organic": [
+      "starch_wash",
+      "neem_oil",
+      "beauveria"
+    ],
+    "recipes": [
+      "starch_wash"
+    ],
+    "traps": [
+      {
+        "name": "Yellow sticky traps",
+        "detail": "Hang just above the plant tops to catch whitefly and aphids.",
+        "perAcre": 10,
+        "unit": "traps"
+      }
+    ],
+    "companions": [],
+    "chemical": [
+      "thiamethoxam"
+    ],
+    "vectorChem": true,
+    "organicNote": "The starch wash takes off the black mould. Neem and the other sprays must also deal with the insects, or it will come back.",
+    "watch": [
+      "Sticky leaves with black dust",
+      "Whitefly, aphids or scale on young shoots",
+      "Ants walking up the trunk"
+    ],
+    "callExpert": [
+      "The mould comes back after 2 weeks",
+      "You cannot find the insects that cause it",
+      "It has spread to the fruit"
+    ],
+    "soilLinks": [
+      {
+        "key": "N",
+        "status": "excess",
+        "text": "Too much nitrogen gives soft growth that the sap-sucking insects love. Do not add more nitrogen now."
+      }
+    ]
+  },
+  "nutrient_deficiency": {
+    "kind": "deficiency",
+    "label": "a plant nutrition problem",
+    "what": "The leaf pattern points to the plant not getting enough of one or more nutrients, not to an infection. Different nutrients show up differently, such as yellowing of old leaves, yellowing between veins, or pale new leaves, and the photo alone cannot say which one. A soil test shows what is missing.",
+    "spread": "A nutrition problem does not spread from plant to plant. It follows the soil: patches of poor soil, high or low pH, too much water, damaged roots or salty soil.",
+    "fast": false,
+    "needsExpert": false,
+    "onsetDays": 14,
+    "recheckDays": 14,
+    "cultural": [
+      "Get a soil test done at your nearest soil testing laboratory or KVK. Do this before buying any fertiliser.",
+      "Check the roots. Wet, waterlogged or damaged roots cause the same yellowing as a missing nutrient.",
+      "Look under the leaves for insects or mites, which can cause similar patterns.",
+      "Add well-rotted compost or farmyard manure. It improves almost every soil nutrient problem slowly.",
+      "Do not pour extra fertiliser on to try to fix it. Too much is harmful, and you may be fixing the wrong nutrient."
+    ],
+    "organic": [],
+    "recipes": [
+      "jeevamrut"
+    ],
+    "traps": [],
+    "companions": [],
+    "chemical": [],
+    "chemicalReason": "symptom_only",
+    "vectorChem": false,
+    "organicNote": "The best fix depends on what the soil test shows. Compost and the soil advice below are safe to start with.",
+    "watch": [
+      "Yellowing spreading to new leaves",
+      "Patches in the field where plants are smaller",
+      "Leaf edges drying or curling"
+    ],
+    "callExpert": [
+      "The yellowing keeps spreading after 2 weeks",
+      "You do not have a soil test yet",
+      "Roots look brown, soft or damaged"
+    ],
+    "soilLinks": [
+      {
+        "key": "pH",
+        "status": "deficient",
+        "text": "Acidic soil locks up some nutrients, so plants show deficiency even when the nutrient is in the soil. Liming, as advised below, helps."
+      },
+      {
+        "key": "pH",
+        "status": "excess",
+        "text": "Alkaline soil locks up iron, zinc and other nutrients, so the new leaves turn pale. Compost and the soil advice below help."
+      },
+      {
+        "key": "EC",
+        "status": "excess",
+        "text": "Salty soil stops roots taking up water and nutrients, which looks like a deficiency. Washing the salts down with good water helps."
+      }
+    ]
+  },
+  "symptom_only": {
+    "kind": "symptom",
+    "label": "a sign that can have more than one cause",
+    "what": "The photo shows a sign, such as curled, dry or spotted leaves, that many different things can cause: a virus, insects or mites, a nutrient problem, heat, wind or too little or too much water. The photo alone cannot say which one, so we do not suggest a spray for it.",
+    "spread": "That depends on the cause. If it is a virus or insects it will spread to nearby plants. If it is heat, water or soil it will follow the soil and the weather.",
+    "fast": false,
+    "needsExpert": false,
+    "onsetDays": 14,
+    "recheckDays": 7,
+    "cultural": [
+      "Look under the leaves with a magnifying glass for tiny insects, mites or webbing.",
+      "Shake the plant gently to see if small white or green insects fly up.",
+      "Check if the symptom is only in some plants (insect or virus) or follows the soil and watering pattern.",
+      "Check the roots and the water. Both too much and too little water cause the same signs.",
+      "Take clear photos of the whole plant, one leaf close-up and the underside of a leaf to show the agriculture officer."
+    ],
+    "organic": [
+      "neem_oil"
+    ],
+    "recipes": [],
+    "traps": [
+      {
+        "name": "Yellow sticky traps",
+        "detail": "Hang just above the plant tops. They show quickly whether flying insects such as whitefly are present.",
+        "perAcre": 10,
+        "unit": "traps"
+      }
+    ],
+    "companions": [],
+    "chemical": [],
+    "chemicalReason": "symptom_only",
+    "vectorChem": false,
+    "organicNote": "Neem is a safe first step if insects are the cause. It does no harm if they are not.",
+    "watch": [
+      "More plants showing the same signs",
+      "Insects under the leaves",
+      "The signs reaching new leaves"
+    ],
+    "callExpert": [
+      "More plants show the same signs after a week",
+      "You find insects, mites or webbing",
+      "You are not sure what is causing it"
+    ],
+    "soilLinks": [
+      {
+        "key": "EC",
+        "status": "excess",
+        "text": "Salty soil can curl and dry leaves. Washing the salts down with good water helps."
+      },
+      {
+        "key": "pH",
+        "status": "excess",
+        "text": "Alkaline soil locks up some nutrients and can pale the new leaves. Compost and the soil advice below help."
+      },
+      {
+        "key": "pH",
+        "status": "deficient",
+        "text": "Acidic soil locks up some nutrients. Liming, as advised below, helps."
+      }
+    ]
+  },
+  "incurable_bacterial": {
+    "kind": "incurable",
+    "label": "a serious disease with no cure",
+    "what": "Citrus greening (Huanglongbing) is a bacterial disease carried by a small jumping insect called the citrus psyllid. Leaves show blotchy yellow patches that do not match the veins, the fruit stays small, lopsided and bitter, and the tree slowly declines. There is no cure. Sprays cannot clean a tree that already has it.",
+    "spread": "The psyllid feeds on a sick tree and carries the bacteria to healthy trees. It also spreads on infected plants and budwood.",
+    "fast": false,
+    "needsExpert": true,
+    "onsetDays": 0,
+    "recheckDays": 7,
+    "cultural": [
+      "Tell your horticulture officer or KVK soon, with a photo. This disease is monitored and the officer may want to take a sample.",
+      "Look at the new shoots for tiny, brownish jumping insects (psyllids) and control them.",
+      "Do not take cuttings, buds or seedlings from affected trees, and do not sell them.",
+      "On the advice of the officer, remove and destroy trees that are confirmed to have it, so they do not infect the others.",
+      "Plant only certified disease-free seedlings and keep new young trees protected from psyllids."
+    ],
+    "organic": [
+      "neem_oil",
+      "beauveria"
+    ],
+    "recipes": [],
+    "traps": [
+      {
+        "name": "Yellow sticky traps",
+        "detail": "Hang near new shoots. They help to see psyllids early.",
+        "perAcre": 10,
+        "unit": "traps"
+      }
+    ],
+    "companions": [],
+    "chemical": [],
+    "chemicalReason": "no_cure",
+    "vectorChem": false,
+    "organicNote": "Neem sprays only help keep the psyllid down on healthy trees. They cannot cure a sick tree.",
+    "watch": [
+      "New shoots with yellow blotchy leaves",
+      "Small, lopsided, bitter fruit",
+      "Brownish insects on the new shoots"
+    ],
+    "callExpert": [
+      "You see the blotchy yellow leaves on more than one tree",
+      "Fruit is small, lopsided and bitter",
+      "Before you remove any tree"
+    ],
+    "soilLinks": []
+  },
+  "trunk_disease": {
+    "kind": "incurable",
+    "label": "a trunk and wood disease",
+    "what": "Esca (black measles) is a group of fungi living inside the old wood of the vine. Leaves show yellow and brown stripes between the veins, berries get dark spots and the vine can suddenly wilt in hot weather. Spraying the leaves cannot reach the fungus inside the wood.",
+    "spread": "The fungi enter through pruning wounds and old cuts, mainly in wet weather. The damage builds up over years.",
+    "fast": false,
+    "needsExpert": true,
+    "onsetDays": 0,
+    "recheckDays": 14,
+    "cultural": [
+      "Mark the affected vines, so you can follow them and prune them last.",
+      "Prune in dry weather and cover large pruning cuts with a wound paste or a fungus-protecting paint as advised by your officer.",
+      "Cut out dead arms and remove them from the vineyard. Burn them.",
+      "Clean your pruning tools with spirit or bleach between vines.",
+      "Do not plant new vines from cuttings taken from affected ones."
+    ],
+    "organic": [],
+    "recipes": [],
+    "traps": [],
+    "companions": [],
+    "chemical": [],
+    "chemicalReason": "no_cure",
+    "vectorChem": false,
+    "organicNote": "No spray or soil treatment cures a vine that has this disease. Careful pruning and wound care protect the other vines. A vine that is badly hit usually cannot be saved.",
+    "watch": [
+      "New stripes on the leaves between the veins",
+      "Sudden wilting of a branch in hot weather",
+      "Dark spots on the berries"
+    ],
+    "callExpert": [
+      "A whole vine wilts suddenly",
+      "You see it on more than a few vines",
+      "Before you cut away a large arm"
+    ],
+    "soilLinks": []
+  }
+}
