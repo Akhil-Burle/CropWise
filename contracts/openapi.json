@@ -875,10 +875,295 @@
                     }
                 }
             }
+        },
+        "/api/analysis/{analysis_id}/advisory": {
+            "get": {
+                "tags": [
+                    "advice"
+                ],
+                "summary": "Get Advisory",
+                "description": "Doses, safety, next steps and soil advice for one analysis, worked out by the decision engine\n(backend/cropwise_api/advisory). ``area`` and ``areaUnit`` default to what the farmer entered.",
+                "operationId": "get_advisory_api_analysis__analysis_id__advisory_get",
+                "parameters": [
+                    {
+                        "name": "analysis_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Analysis Id"
+                        }
+                    },
+                    {
+                        "name": "lang",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "en",
+                                "hi",
+                                "kn",
+                                "ta",
+                                "te",
+                                "mr",
+                                "bn",
+                                "gu",
+                                "ml",
+                                "pa",
+                                "or"
+                            ],
+                            "type": "string",
+                            "default": "en",
+                            "title": "Lang"
+                        }
+                    },
+                    {
+                        "name": "area",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "number",
+                                    "maximum": 500,
+                                    "exclusiveMinimum": 0
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Area"
+                        }
+                    },
+                    {
+                        "name": "areaUnit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "acre",
+                                        "hectare"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Areaunit"
+                        }
+                    },
+                    {
+                        "name": "spread",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "enum": [
+                                        "few",
+                                        "some",
+                                        "most"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Spread"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DualAdvisoryOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/advisory/{advisory_id}/save": {
+            "post": {
+                "tags": [
+                    "advice"
+                ],
+                "summary": "Save Advisory",
+                "operationId": "save_advisory_api_advisory__advisory_id__save_post",
+                "parameters": [
+                    {
+                        "name": "advisory_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Advisory Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": true,
+                                    "title": "Response Save Advisory Api Advisory  Advisory Id  Save Post"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/advisory/{advisory_id}/share": {
+            "get": {
+                "tags": [
+                    "advice"
+                ],
+                "summary": "Share Advisory",
+                "description": "Plain text for WhatsApp, in the farmer's language when translation is available.",
+                "operationId": "share_advisory_api_advisory__advisory_id__share_get",
+                "parameters": [
+                    {
+                        "name": "advisory_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Advisory Id"
+                        }
+                    },
+                    {
+                        "name": "lang",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "en",
+                                "hi",
+                                "kn",
+                                "ta",
+                                "te",
+                                "mr",
+                                "bn",
+                                "gu",
+                                "ml",
+                                "pa",
+                                "or"
+                            ],
+                            "type": "string",
+                            "default": "en",
+                            "title": "Lang"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": true,
+                                    "title": "Response Share Advisory Api Advisory  Advisory Id  Share Get"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
         "schemas": {
+            "AgentOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "fungal",
+                            "bacterial",
+                            "botanical",
+                            "other"
+                        ],
+                        "title": "Type"
+                    },
+                    "dose": {
+                        "$ref": "#/components/schemas/DoseOut"
+                    },
+                    "method": {
+                        "type": "string",
+                        "title": "Method"
+                    },
+                    "timing": {
+                        "type": "string",
+                        "title": "Timing"
+                    },
+                    "frequency": {
+                        "type": "string",
+                        "title": "Frequency"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "type",
+                    "dose",
+                    "method",
+                    "timing",
+                    "frequency"
+                ],
+                "title": "AgentOut"
+            },
             "AlternativeOut": {
                 "properties": {
                     "diseaseId": {
@@ -909,6 +1194,61 @@
                     "probability"
                 ],
                 "title": "AlternativeOut"
+            },
+            "AmendmentOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "nutrient": {
+                        "type": "string",
+                        "enum": [
+                            "N",
+                            "P",
+                            "K",
+                            "pH",
+                            "EC",
+                            "OC"
+                        ],
+                        "title": "Nutrient"
+                    },
+                    "nutrientStatus": {
+                        "type": "string",
+                        "enum": [
+                            "deficient",
+                            "sufficient",
+                            "excess"
+                        ],
+                        "title": "Nutrientstatus"
+                    },
+                    "product": {
+                        "type": "string",
+                        "title": "Product"
+                    },
+                    "dose": {
+                        "$ref": "#/components/schemas/DoseOut"
+                    },
+                    "timing": {
+                        "type": "string",
+                        "title": "Timing"
+                    },
+                    "note": {
+                        "type": "string",
+                        "title": "Note"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "nutrient",
+                    "nutrientStatus",
+                    "product",
+                    "dose",
+                    "timing",
+                    "note"
+                ],
+                "title": "AmendmentOut"
             },
             "AnalysisInputIn": {
                 "properties": {
@@ -1319,6 +1659,237 @@
                 "type": "object",
                 "title": "CancelledOut"
             },
+            "ChemicalOut": {
+                "properties": {
+                    "productName": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Productname"
+                    },
+                    "activeIngredient": {
+                        "type": "string",
+                        "title": "Activeingredient"
+                    },
+                    "formulation": {
+                        "type": "string",
+                        "title": "Formulation"
+                    },
+                    "dose": {
+                        "$ref": "#/components/schemas/DoseOut"
+                    },
+                    "water": {
+                        "$ref": "#/components/schemas/DoseOut"
+                    },
+                    "tank": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/TankOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "toxicity": {
+                        "$ref": "#/components/schemas/ToxicityOut"
+                    },
+                    "phiDays": {
+                        "type": "integer",
+                        "title": "Phidays"
+                    },
+                    "reentryHours": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reentryhours"
+                    },
+                    "sprayTiming": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Spraytiming"
+                    },
+                    "maxApplications": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Maxapplications"
+                    },
+                    "intervalDays": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Intervaldays"
+                    },
+                    "ppe": {
+                        "items": {
+                            "$ref": "#/components/schemas/PpeOut"
+                        },
+                        "type": "array",
+                        "title": "Ppe"
+                    },
+                    "storage": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Storage"
+                    },
+                    "disposal": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Disposal"
+                    },
+                    "firstAid": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Firstaid"
+                    },
+                    "warnings": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Warnings"
+                    },
+                    "complianceNote": {
+                        "type": "string",
+                        "title": "Compliancenote"
+                    },
+                    "rotationNote": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Rotationnote"
+                    },
+                    "requiresAcknowledgement": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Requiresacknowledgement"
+                    },
+                    "safeHarvestDate": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Safeharvestdate"
+                    },
+                    "why": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Why"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "activeIngredient",
+                    "formulation",
+                    "dose",
+                    "water",
+                    "toxicity",
+                    "phiDays",
+                    "ppe",
+                    "complianceNote"
+                ],
+                "title": "ChemicalOut"
+            },
+            "CompanionOut": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "benefit": {
+                        "type": "string",
+                        "title": "Benefit"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "benefit"
+                ],
+                "title": "CompanionOut"
+            },
             "CompletedOut": {
                 "properties": {
                     "state": {
@@ -1360,6 +1931,88 @@
                 ],
                 "title": "ConfirmSoilIn",
                 "description": "The farmer's final answer for the form. A parameter left out means \"not on my report\"."
+            },
+            "CostBreakdownOut": {
+                "properties": {
+                    "total": {
+                        "type": "number",
+                        "title": "Total"
+                    },
+                    "perArea": {
+                        "type": "number",
+                        "title": "Perarea"
+                    },
+                    "lines": {
+                        "items": {
+                            "$ref": "#/components/schemas/CostLineOut"
+                        },
+                        "type": "array",
+                        "title": "Lines"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "total",
+                    "perArea",
+                    "lines"
+                ],
+                "title": "CostBreakdownOut"
+            },
+            "CostLineOut": {
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "title": "Label"
+                    },
+                    "amount": {
+                        "type": "number",
+                        "title": "Amount"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "label",
+                    "amount"
+                ],
+                "title": "CostLineOut"
+            },
+            "CostOut": {
+                "properties": {
+                    "currency": {
+                        "type": "string",
+                        "title": "Currency"
+                    },
+                    "chemical": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/CostBreakdownOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "organic": {
+                        "$ref": "#/components/schemas/CostBreakdownOut"
+                    },
+                    "note": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Note"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "currency",
+                    "organic"
+                ],
+                "title": "CostOut"
             },
             "CropOut": {
                 "properties": {
@@ -1577,6 +2230,343 @@
                 ],
                 "title": "DiseasePredictionOut"
             },
+            "DoseOut": {
+                "properties": {
+                    "perArea": {
+                        "$ref": "#/components/schemas/QuantityOut"
+                    },
+                    "total": {
+                        "$ref": "#/components/schemas/QuantityOut"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "perArea",
+                    "total"
+                ],
+                "title": "DoseOut"
+            },
+            "DualAdvisoryOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "analysisId": {
+                        "type": "string",
+                        "title": "Analysisid"
+                    },
+                    "cropName": {
+                        "type": "string",
+                        "title": "Cropname"
+                    },
+                    "diseaseName": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Diseasename"
+                    },
+                    "isHealthy": {
+                        "type": "boolean",
+                        "title": "Ishealthy"
+                    },
+                    "lowConfidence": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Lowconfidence"
+                    },
+                    "area": {
+                        "type": "number",
+                        "exclusiveMinimum": 0.0,
+                        "title": "Area"
+                    },
+                    "areaUnit": {
+                        "type": "string",
+                        "enum": [
+                            "acre",
+                            "hectare"
+                        ],
+                        "title": "Areaunit"
+                    },
+                    "chemical": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ChemicalOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "chemicalUnavailableReason": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "healthy",
+                                    "no_diagnosis",
+                                    "no_protocol",
+                                    "low_confidence",
+                                    "no_cure",
+                                    "symptom_only"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chemicalunavailablereason"
+                    },
+                    "organic": {
+                        "$ref": "#/components/schemas/OrganicOut"
+                    },
+                    "cost": {
+                        "$ref": "#/components/schemas/CostOut"
+                    },
+                    "rationale": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/RationaleOut"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Rationale"
+                    },
+                    "disclaimer": {
+                        "type": "string",
+                        "title": "Disclaimer"
+                    },
+                    "saved": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Saved"
+                    },
+                    "generatedAt": {
+                        "type": "string",
+                        "title": "Generatedat"
+                    },
+                    "contentLang": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "en",
+                                    "hi",
+                                    "kn",
+                                    "ta",
+                                    "te",
+                                    "mr",
+                                    "bn",
+                                    "gu",
+                                    "ml",
+                                    "pa",
+                                    "or"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Contentlang"
+                    },
+                    "headline": {
+                        "type": "string",
+                        "title": "Headline"
+                    },
+                    "summary": {
+                        "type": "string",
+                        "title": "Summary"
+                    },
+                    "howItSpreads": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Howitspreads"
+                    },
+                    "recommendation": {
+                        "type": "string",
+                        "enum": [
+                            "monitor",
+                            "organic_first",
+                            "combined",
+                            "chemical_advised",
+                            "remove_and_protect",
+                            "investigate",
+                            "see_expert",
+                            "soil_only"
+                        ],
+                        "title": "Recommendation"
+                    },
+                    "recommendationText": {
+                        "type": "string",
+                        "title": "Recommendationtext"
+                    },
+                    "urgency": {
+                        "type": "string",
+                        "enum": [
+                            "none",
+                            "low",
+                            "medium",
+                            "high"
+                        ],
+                        "title": "Urgency"
+                    },
+                    "confidenceTier": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "sure",
+                                    "likely",
+                                    "unsure"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Confidencetier"
+                    },
+                    "spread": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "few",
+                                    "some",
+                                    "most"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Spread"
+                    },
+                    "steps": {
+                        "items": {
+                            "$ref": "#/components/schemas/StepOut"
+                        },
+                        "type": "array",
+                        "title": "Steps"
+                    },
+                    "watchFor": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Watchfor"
+                    },
+                    "callExpertIf": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Callexpertif"
+                    },
+                    "knowledge": {
+                        "$ref": "#/components/schemas/KnowledgeOut"
+                    },
+                    "chemicalNote": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chemicalnote"
+                    },
+                    "machineTranslated": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Machinetranslated"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "analysisId",
+                    "cropName",
+                    "isHealthy",
+                    "area",
+                    "areaUnit",
+                    "organic",
+                    "cost",
+                    "disclaimer",
+                    "generatedAt",
+                    "headline",
+                    "summary",
+                    "recommendation",
+                    "recommendationText",
+                    "urgency",
+                    "steps",
+                    "watchFor",
+                    "callExpertIf",
+                    "knowledge"
+                ],
+                "title": "DualAdvisoryOut"
+            },
+            "EffectivenessOut": {
+                "properties": {
+                    "relativePct": {
+                        "type": "number",
+                        "maximum": 100.0,
+                        "minimum": 0.0,
+                        "title": "Relativepct"
+                    },
+                    "onsetDays": {
+                        "type": "number",
+                        "minimum": 0.0,
+                        "title": "Onsetdays"
+                    },
+                    "note": {
+                        "type": "string",
+                        "title": "Note"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "relativePct",
+                    "onsetDays",
+                    "note"
+                ],
+                "title": "EffectivenessOut"
+            },
             "FailedOut": {
                 "properties": {
                     "state": {
@@ -1700,6 +2690,28 @@
                         "type": "string",
                         "title": "Soilreader"
                     },
+                    "knowledge": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Knowledge"
+                    },
+                    "translation": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Translation"
+                    },
                     "detail": {
                         "anyOf": [
                             {
@@ -1731,6 +2743,24 @@
                 ],
                 "title": "HealthOut"
             },
+            "IngredientOut": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "quantity": {
+                        "type": "string",
+                        "title": "Quantity"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "quantity"
+                ],
+                "title": "IngredientOut"
+            },
             "JobRefOut": {
                 "properties": {
                     "jobId": {
@@ -1743,6 +2773,155 @@
                     "jobId"
                 ],
                 "title": "JobRefOut"
+            },
+            "KnowledgeOut": {
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "draft",
+                            "reviewed"
+                        ],
+                        "title": "Status"
+                    },
+                    "reviewedBy": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reviewedby"
+                    },
+                    "reviewedOn": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reviewedon"
+                    },
+                    "sources": {
+                        "items": {
+                            "$ref": "#/components/schemas/SourceOut"
+                        },
+                        "type": "array",
+                        "title": "Sources"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "status",
+                    "sources"
+                ],
+                "title": "KnowledgeOut",
+                "description": "NEW: how far the content behind this advice has been checked."
+            },
+            "OrganicOut": {
+                "properties": {
+                    "agents": {
+                        "items": {
+                            "$ref": "#/components/schemas/AgentOut"
+                        },
+                        "type": "array",
+                        "title": "Agents"
+                    },
+                    "effectiveness": {
+                        "$ref": "#/components/schemas/EffectivenessOut"
+                    },
+                    "recipes": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/RecipeOut"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recipes"
+                    },
+                    "traps": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/TrapOut"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Traps"
+                    },
+                    "companionCrops": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/CompanionOut"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Companioncrops"
+                    },
+                    "amendments": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "$ref": "#/components/schemas/AmendmentOut"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Amendments"
+                    },
+                    "culturalPractices": {
+                        "anyOf": [
+                            {
+                                "items": {
+                                    "type": "string"
+                                },
+                                "type": "array"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Culturalpractices"
+                    },
+                    "usage": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Usage"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "agents",
+                    "effectiveness"
+                ],
+                "title": "OrganicOut"
             },
             "PartsOut": {
                 "properties": {
@@ -1771,6 +2950,48 @@
                     "leaf"
                 ],
                 "title": "PartsOut"
+            },
+            "PpeOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "label": {
+                        "type": "string",
+                        "title": "Label"
+                    },
+                    "icon": {
+                        "type": "string",
+                        "enum": [
+                            "gloves",
+                            "mask",
+                            "goggles",
+                            "coverall",
+                            "boots",
+                            "cap"
+                        ],
+                        "title": "Icon"
+                    },
+                    "required": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Required"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "label",
+                    "icon"
+                ],
+                "title": "PpeOut"
             },
             "ProcessingOut": {
                 "properties": {
@@ -1817,6 +3038,24 @@
                     "progress"
                 ],
                 "title": "ProcessingOut"
+            },
+            "QuantityOut": {
+                "properties": {
+                    "value": {
+                        "type": "number",
+                        "title": "Value"
+                    },
+                    "unit": {
+                        "type": "string",
+                        "title": "Unit"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "value",
+                    "unit"
+                ],
+                "title": "QuantityOut"
             },
             "QueuedOut": {
                 "properties": {
@@ -1868,6 +3107,95 @@
                 },
                 "type": "object",
                 "title": "RangeOut"
+            },
+            "RationaleOut": {
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "enum": [
+                            "soil",
+                            "diagnosis",
+                            "crop",
+                            "stage"
+                        ],
+                        "title": "Source"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "detail": {
+                        "type": "string",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "source",
+                    "title",
+                    "detail"
+                ],
+                "title": "RationaleOut"
+            },
+            "RecipeOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "yields": {
+                        "type": "string",
+                        "title": "Yields"
+                    },
+                    "prepTime": {
+                        "type": "string",
+                        "title": "Preptime"
+                    },
+                    "ingredients": {
+                        "items": {
+                            "$ref": "#/components/schemas/IngredientOut"
+                        },
+                        "type": "array",
+                        "title": "Ingredients"
+                    },
+                    "steps": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Steps"
+                    },
+                    "shelfLife": {
+                        "type": "string",
+                        "title": "Shelflife"
+                    },
+                    "caution": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Caution"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "yields",
+                    "prepTime",
+                    "ingredients",
+                    "steps",
+                    "shelfLife"
+                ],
+                "title": "RecipeOut"
             },
             "RegionOut": {
                 "properties": {
@@ -2281,6 +3609,145 @@
                     "unit"
                 ],
                 "title": "SoilValueOut"
+            },
+            "SourceOut": {
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "org": {
+                        "type": "string",
+                        "title": "Org"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "title",
+                    "org"
+                ],
+                "title": "SourceOut"
+            },
+            "StepOut": {
+                "properties": {
+                    "when": {
+                        "type": "string",
+                        "enum": [
+                            "today",
+                            "day3",
+                            "day7",
+                            "day14",
+                            "ongoing"
+                        ],
+                        "title": "When"
+                    },
+                    "dayOffset": {
+                        "type": "integer",
+                        "title": "Dayoffset"
+                    },
+                    "title": {
+                        "type": "string",
+                        "title": "Title"
+                    },
+                    "detail": {
+                        "type": "string",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "when",
+                    "dayOffset",
+                    "title",
+                    "detail"
+                ],
+                "title": "StepOut",
+                "description": "NEW: one item of the next-steps timeline."
+            },
+            "TankOut": {
+                "properties": {
+                    "tankSizeL": {
+                        "type": "number",
+                        "title": "Tanksizel"
+                    },
+                    "tankCount": {
+                        "type": "integer",
+                        "title": "Tankcount"
+                    },
+                    "dosePerTank": {
+                        "$ref": "#/components/schemas/QuantityOut"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "tankSizeL",
+                    "tankCount",
+                    "dosePerTank"
+                ],
+                "title": "TankOut"
+            },
+            "ToxicityOut": {
+                "properties": {
+                    "class": {
+                        "type": "string",
+                        "enum": [
+                            "red",
+                            "yellow",
+                            "blue",
+                            "green"
+                        ],
+                        "title": "Class"
+                    },
+                    "label": {
+                        "type": "string",
+                        "title": "Label"
+                    },
+                    "description": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Description"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "class",
+                    "label"
+                ],
+                "title": "ToxicityOut"
+            },
+            "TrapOut": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "detail": {
+                        "type": "string",
+                        "title": "Detail"
+                    },
+                    "perArea": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/QuantityOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name",
+                    "detail"
+                ],
+                "title": "TrapOut"
             },
             "UploadRefOut": {
                 "properties": {
