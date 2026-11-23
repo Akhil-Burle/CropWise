@@ -3,7 +3,8 @@ Model-independent (standard library only), so the CNN and the ViT are measured b
 
 1. Score a split with the model's own script. CNN: `ml/.venv/bin/python ml/src/models/cnn/score.py --run-dir ml/checkpoints/cnn/<run> --split validation|test`. It writes `scored_<split>.csv` (one row per image with the top-class probability) and `timing_<split>.json` (batch-size-1 latency, device, parameter count).
 2. Choose confidence thresholds on **validation** only: `python ml/src/evaluation/calibrate.py --run-dir ml/checkpoints/cnn/<run>`.
-3. Export test results: `python ml/src/evaluation/export.py --model cnn --run-dir ml/checkpoints/cnn/<run> --split test --dataset-id internal_test --reject-below 0.70`. This fills `ml/results/comparison.csv`, `per_class_metrics.csv`, `predictions.csv`, `confusion/` and `metadata/`. Re-running replaces the same run's rows.
-4. A farmer-photo set goes through the same two steps with `--manifest` and `--dataset-id field_test`.
+3. Rate each class from validation: `python ml/src/evaluation/reliability.py --run-dir ml/checkpoints/cnn/<run> --backend --decisions`. This writes the table the advice engine uses to answer "not sure" for classes the model often gets wrong (see `docs/ADVICE_ENGINE.md`) and `ml/configs/class_decisions.csv`.
+4. Export test results: `python ml/src/evaluation/export.py --model cnn --run-dir ml/checkpoints/cnn/<run> --split test --dataset-id internal_test --reject-below 0.70`. This fills `ml/results/comparison.csv`, `per_class_metrics.csv`, `predictions.csv`, `confusion/` and `metadata/`. Re-running replaces the same run's rows.
+5. A farmer-photo set goes through the same two steps with `--manifest` and `--dataset-id field_test`.
 
-A ViT only needs a scoring script that writes the same `scored_<split>.csv` and `timing_<split>.json`. Tests: `python -m unittest ml/src/evaluation/test_export.py`.
+A ViT only needs a scoring script that writes the same `scored_<split>.csv` and `timing_<split>.json`. Tests: `python -m unittest ml/src/evaluation/test_export.py`. Retraining steps: `ml/RETRAIN.md`.

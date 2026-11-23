@@ -1,0 +1,1066 @@
+{
+  "run_id": "d053c9012200c857",
+  "release_id": "d053c9012200c857",
+  "model_id": "cnn",
+  "split": "validation",
+  "validation_images": 9083,
+  "thresholds": {
+    "low_if_precision_below": 0.7,
+    "low_if_precision_below_for_healthy_classes": 0.85,
+    "moderate_if_f1_below": 0.85,
+    "moderate_if_precision_lower_bound_below": 0.85
+  },
+  "note": "Measured on validation photos from the same public datasets as training, not on farmer photos. Validation was also used to pick the best epoch, so these numbers are slightly optimistic.",
+  "classes": {
+    "apple__leaf__apple_scab": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 78,
+      "predicted": 78,
+      "precision_lower_bound": 0.9531,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "apple__leaf__black_rot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 73,
+      "predicted": 73,
+      "precision_lower_bound": 0.95,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "apple__leaf__cedar_apple_rust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 36,
+      "predicted": 36,
+      "precision_lower_bound": 0.9036,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "apple__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 205,
+      "predicted": 205,
+      "precision_lower_bound": 0.9816,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "banana__leaf__cordana_leaf_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25,
+      "predicted": 25,
+      "precision_lower_bound": 0.8668,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "banana__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 14,
+      "predicted": 14,
+      "precision_lower_bound": 0.7847,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "banana__leaf__pestalotiopsis_leaf_spot": {
+      "precision": 1.0,
+      "recall": 0.9615,
+      "f1": 0.9804,
+      "support": 26,
+      "predicted": 25,
+      "precision_lower_bound": 0.8668,
+      "tier": "reliable",
+      "most_confused_with": "peach__leaf__bacterial_spot"
+    },
+    "banana__leaf__sigatoka_unspecified": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 71,
+      "predicted": 71,
+      "precision_lower_bound": 0.9487,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bell_pepper__leaf__bacterial_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 127,
+      "predicted": 127,
+      "precision_lower_bound": 0.9706,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bell_pepper__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 181,
+      "predicted": 181,
+      "precision_lower_bound": 0.9792,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bitter_gourd__leaf__anthracnose": {
+      "precision": 0.9833,
+      "recall": 0.9516,
+      "f1": 0.9672,
+      "support": 62,
+      "predicted": 60,
+      "precision_lower_bound": 0.9114,
+      "tier": "reliable",
+      "most_confused_with": "bitter_gourd__leaf__downy_mildew"
+    },
+    "bitter_gourd__leaf__downy_mildew": {
+      "precision": 0.9829,
+      "recall": 0.9885,
+      "f1": 0.9857,
+      "support": 174,
+      "predicted": 175,
+      "precision_lower_bound": 0.9508,
+      "tier": "reliable",
+      "most_confused_with": "bitter_gourd__leaf__healthy"
+    },
+    "bitter_gourd__leaf__fusarium_wilt": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60,
+      "predicted": 60,
+      "precision_lower_bound": 0.9398,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bitter_gourd__leaf__healthy": {
+      "precision": 0.9939,
+      "recall": 1.0,
+      "f1": 0.9969,
+      "support": 163,
+      "predicted": 164,
+      "precision_lower_bound": 0.9663,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bitter_gourd__leaf__mosaic_virus_unspecified": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 59,
+      "predicted": 59,
+      "precision_lower_bound": 0.9389,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bottle_gourd__leaf__anthracnose": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60,
+      "predicted": 60,
+      "precision_lower_bound": 0.9398,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bottle_gourd__leaf__downy_mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 109,
+      "predicted": 109,
+      "precision_lower_bound": 0.966,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "bottle_gourd__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 105,
+      "predicted": 105,
+      "precision_lower_bound": 0.9647,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "cauliflower__leaf__black_rot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 84,
+      "predicted": 84,
+      "precision_lower_bound": 0.9563,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "cauliflower__leaf__downy_mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 79,
+      "predicted": 79,
+      "precision_lower_bound": 0.9536,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "cauliflower__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 84,
+      "predicted": 84,
+      "precision_lower_bound": 0.9563,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "cherry__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 109,
+      "predicted": 109,
+      "precision_lower_bound": 0.966,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "cherry__leaf__powdery_mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 127,
+      "predicted": 127,
+      "precision_lower_bound": 0.9706,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "chilli__leaf__bacterial_spot": {
+      "precision": 0.9565,
+      "recall": 1.0,
+      "f1": 0.9778,
+      "support": 22,
+      "predicted": 23,
+      "precision_lower_bound": 0.7901,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "chilli__leaf__cercospora_leaf_spot": {
+      "precision": 1.0,
+      "recall": 0.963,
+      "f1": 0.9811,
+      "support": 27,
+      "predicted": 26,
+      "precision_lower_bound": 0.8713,
+      "tier": "reliable",
+      "most_confused_with": "chilli__leaf__bacterial_spot"
+    },
+    "chilli__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 69,
+      "predicted": 69,
+      "precision_lower_bound": 0.9473,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "chilli__leaf__leaf_curl_virus_unspecified": {
+      "precision": 0.9846,
+      "recall": 1.0,
+      "f1": 0.9922,
+      "support": 64,
+      "predicted": 65,
+      "precision_lower_bound": 0.9179,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "chilli__leaf__nutrient_deficiency_unspecified": {
+      "precision": 1.0,
+      "recall": 0.9851,
+      "f1": 0.9925,
+      "support": 67,
+      "predicted": 66,
+      "precision_lower_bound": 0.945,
+      "tier": "reliable",
+      "most_confused_with": "chilli__leaf__white_spot_symptoms"
+    },
+    "chilli__leaf__white_spot_symptoms": {
+      "precision": 0.9677,
+      "recall": 1.0,
+      "f1": 0.9836,
+      "support": 30,
+      "predicted": 31,
+      "precision_lower_bound": 0.8381,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "cucumber__leaf__anthracnose": {
+      "precision": 0.988,
+      "recall": 1.0,
+      "f1": 0.9939,
+      "support": 82,
+      "predicted": 83,
+      "precision_lower_bound": 0.9349,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "cucumber__leaf__downy_mildew": {
+      "precision": 1.0,
+      "recall": 0.9889,
+      "f1": 0.9944,
+      "support": 90,
+      "predicted": 89,
+      "precision_lower_bound": 0.9586,
+      "tier": "reliable",
+      "most_confused_with": "cucumber__leaf__anthracnose"
+    },
+    "cucumber__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 78,
+      "predicted": 78,
+      "precision_lower_bound": 0.9531,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "eggplant__leaf__begomovirus_unspecified": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 107,
+      "predicted": 107,
+      "precision_lower_bound": 0.9653,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "eggplant__leaf__cercospora_leaf_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 126,
+      "predicted": 126,
+      "precision_lower_bound": 0.9704,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "eggplant__leaf__early_blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 24,
+      "predicted": 24,
+      "precision_lower_bound": 0.862,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "eggplant__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 120,
+      "predicted": 120,
+      "precision_lower_bound": 0.969,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "eggplant__leaf__leaf_curl_symptoms": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "predicted": 10,
+      "precision_lower_bound": 0.7225,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "eggplant__leaf__verticillium_wilt": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 106,
+      "predicted": 106,
+      "precision_lower_bound": 0.965,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "grape__leaf__black_rot": {
+      "precision": 0.9935,
+      "recall": 1.0,
+      "f1": 0.9967,
+      "support": 152,
+      "predicted": 153,
+      "precision_lower_bound": 0.9639,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "grape__leaf__esca_black_measles": {
+      "precision": 1.0,
+      "recall": 0.994,
+      "f1": 0.997,
+      "support": 167,
+      "predicted": 166,
+      "precision_lower_bound": 0.9774,
+      "tier": "reliable",
+      "most_confused_with": "grape__leaf__black_rot"
+    },
+    "grape__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 49,
+      "predicted": 49,
+      "precision_lower_bound": 0.9273,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "grape__leaf__leaf_blight_isariopsis_leaf_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 132,
+      "predicted": 132,
+      "precision_lower_bound": 0.9717,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "guava__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 75,
+      "predicted": 75,
+      "precision_lower_bound": 0.9513,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "guava__leaf__powdery_mildew": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.9677,
+      "support": 75,
+      "predicted": 80,
+      "precision_lower_bound": 0.8619,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "guava__leaf__red_rust": {
+      "precision": 1.0,
+      "recall": 0.9867,
+      "f1": 0.9933,
+      "support": 75,
+      "predicted": 74,
+      "precision_lower_bound": 0.9506,
+      "tier": "reliable",
+      "most_confused_with": "guava__leaf__sooty_mould"
+    },
+    "guava__leaf__sooty_mould": {
+      "precision": 0.9474,
+      "recall": 0.96,
+      "f1": 0.9536,
+      "support": 75,
+      "predicted": 76,
+      "precision_lower_bound": 0.8723,
+      "tier": "reliable",
+      "most_confused_with": "guava__leaf__powdery_mildew"
+    },
+    "guava__leaf__whitefly": {
+      "precision": 1.0,
+      "recall": 0.9733,
+      "f1": 0.9865,
+      "support": 75,
+      "predicted": 73,
+      "precision_lower_bound": 0.95,
+      "tier": "reliable",
+      "most_confused_with": "guava__leaf__sooty_mould"
+    },
+    "lemon__leaf__anthracnose": {
+      "precision": 0.65,
+      "recall": 0.4194,
+      "f1": 0.5098,
+      "support": 31,
+      "predicted": 20,
+      "precision_lower_bound": 0.4329,
+      "tier": "low",
+      "most_confused_with": "lemon__leaf__canker"
+    },
+    "lemon__leaf__bacterial_blight": {
+      "precision": 0.5385,
+      "recall": 0.4118,
+      "f1": 0.4667,
+      "support": 17,
+      "predicted": 13,
+      "precision_lower_bound": 0.2914,
+      "tier": "low",
+      "most_confused_with": "lemon__leaf__melanose"
+    },
+    "lemon__leaf__black_spot": {
+      "precision": 0.8,
+      "recall": 0.2857,
+      "f1": 0.4211,
+      "support": 14,
+      "predicted": 5,
+      "precision_lower_bound": 0.3755,
+      "tier": "moderate",
+      "most_confused_with": "lemon__leaf__melanose"
+    },
+    "lemon__leaf__canker": {
+      "precision": 0.6471,
+      "recall": 0.6111,
+      "f1": 0.6286,
+      "support": 36,
+      "predicted": 34,
+      "precision_lower_bound": 0.4791,
+      "tier": "low",
+      "most_confused_with": "lemon__leaf__melanose"
+    },
+    "lemon__leaf__dry_leaf_symptoms": {
+      "precision": 0.9286,
+      "recall": 0.52,
+      "f1": 0.6667,
+      "support": 25,
+      "predicted": 14,
+      "precision_lower_bound": 0.6853,
+      "tier": "moderate",
+      "most_confused_with": "lemon__leaf__greening"
+    },
+    "lemon__leaf__greening": {
+      "precision": 0.6957,
+      "recall": 0.7442,
+      "f1": 0.7191,
+      "support": 86,
+      "predicted": 92,
+      "precision_lower_bound": 0.5954,
+      "tier": "low",
+      "most_confused_with": "lemon__leaf__melanose"
+    },
+    "lemon__leaf__healthy": {
+      "precision": 0.7692,
+      "recall": 0.625,
+      "f1": 0.6897,
+      "support": 32,
+      "predicted": 26,
+      "precision_lower_bound": 0.5795,
+      "tier": "low",
+      "most_confused_with": "lemon__leaf__greening"
+    },
+    "lemon__leaf__hindu_mite": {
+      "precision": 0.8556,
+      "recall": 0.9747,
+      "f1": 0.9112,
+      "support": 79,
+      "predicted": 90,
+      "precision_lower_bound": 0.7684,
+      "tier": "moderate",
+      "most_confused_with": "lemon__leaf__greening"
+    },
+    "lemon__leaf__leaf_curl_symptoms": {
+      "precision": 0.9286,
+      "recall": 0.6842,
+      "f1": 0.7879,
+      "support": 38,
+      "predicted": 28,
+      "precision_lower_bound": 0.7735,
+      "tier": "moderate",
+      "most_confused_with": "lemon__leaf__greening"
+    },
+    "lemon__leaf__leafminer": {
+      "precision": 0.3333,
+      "recall": 0.6,
+      "f1": 0.4286,
+      "support": 15,
+      "predicted": 27,
+      "precision_lower_bound": 0.1864,
+      "tier": "low",
+      "most_confused_with": "lemon__leaf__canker"
+    },
+    "lemon__leaf__melanose": {
+      "precision": 0.4444,
+      "recall": 0.8889,
+      "f1": 0.5926,
+      "support": 27,
+      "predicted": 54,
+      "precision_lower_bound": 0.32,
+      "tier": "low",
+      "most_confused_with": "lemon__leaf__nutrient_deficiency_unspecified"
+    },
+    "lemon__leaf__nutrient_deficiency_unspecified": {
+      "precision": 0.8043,
+      "recall": 0.6981,
+      "f1": 0.7475,
+      "support": 53,
+      "predicted": 46,
+      "precision_lower_bound": 0.6683,
+      "tier": "moderate",
+      "most_confused_with": "lemon__leaf__hindu_mite"
+    },
+    "lemon__leaf__spider_mites": {
+      "precision": 0.7368,
+      "recall": 0.7778,
+      "f1": 0.7568,
+      "support": 18,
+      "predicted": 19,
+      "precision_lower_bound": 0.5121,
+      "tier": "moderate",
+      "most_confused_with": "lemon__leaf__nutrient_deficiency_unspecified"
+    },
+    "malabar_spinach__leaf__anthracnose": {
+      "precision": 0.5909,
+      "recall": 0.8125,
+      "f1": 0.6842,
+      "support": 16,
+      "predicted": 22,
+      "precision_lower_bound": 0.3873,
+      "tier": "low",
+      "most_confused_with": "malabar_spinach__leaf__pest_damage_unspecified"
+    },
+    "malabar_spinach__leaf__bacterial_spot": {
+      "precision": 0.7658,
+      "recall": 0.7589,
+      "f1": 0.7623,
+      "support": 112,
+      "predicted": 111,
+      "precision_lower_bound": 0.6789,
+      "tier": "moderate",
+      "most_confused_with": "malabar_spinach__leaf__pest_damage_unspecified"
+    },
+    "malabar_spinach__leaf__downy_mildew": {
+      "precision": 0.6774,
+      "recall": 0.5833,
+      "f1": 0.6269,
+      "support": 36,
+      "predicted": 31,
+      "precision_lower_bound": 0.5014,
+      "tier": "low",
+      "most_confused_with": "malabar_spinach__leaf__healthy"
+    },
+    "malabar_spinach__leaf__healthy": {
+      "precision": 0.8664,
+      "recall": 0.8995,
+      "f1": 0.8826,
+      "support": 209,
+      "predicted": 217,
+      "precision_lower_bound": 0.8147,
+      "tier": "moderate",
+      "most_confused_with": "malabar_spinach__leaf__bacterial_spot"
+    },
+    "malabar_spinach__leaf__pest_damage_unspecified": {
+      "precision": 0.7286,
+      "recall": 0.6623,
+      "f1": 0.6939,
+      "support": 77,
+      "predicted": 70,
+      "precision_lower_bound": 0.6146,
+      "tier": "moderate",
+      "most_confused_with": "malabar_spinach__leaf__healthy"
+    },
+    "okra__leaf__cercospora_leaf_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 87,
+      "predicted": 87,
+      "precision_lower_bound": 0.9577,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "okra__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 89,
+      "predicted": 89,
+      "precision_lower_bound": 0.9586,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "okra__leaf__leaf_curl_symptoms": {
+      "precision": 1.0,
+      "recall": 0.8462,
+      "f1": 0.9167,
+      "support": 13,
+      "predicted": 11,
+      "precision_lower_bound": 0.7412,
+      "tier": "moderate",
+      "most_confused_with": "okra__leaf__yellow_vein_mosaic_virus"
+    },
+    "okra__leaf__yellow_vein_mosaic_virus": {
+      "precision": 0.8824,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "support": 15,
+      "predicted": 17,
+      "precision_lower_bound": 0.6566,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "papaya__leaf__anthracnose": {
+      "precision": 0.8983,
+      "recall": 0.9815,
+      "f1": 0.9381,
+      "support": 54,
+      "predicted": 59,
+      "precision_lower_bound": 0.7954,
+      "tier": "moderate",
+      "most_confused_with": "papaya__leaf__leaf_curl_symptoms"
+    },
+    "papaya__leaf__bacterial_spot": {
+      "precision": 0.7021,
+      "recall": 0.9429,
+      "f1": 0.8049,
+      "support": 35,
+      "predicted": 47,
+      "precision_lower_bound": 0.5602,
+      "tier": "moderate",
+      "most_confused_with": "papaya__leaf__healthy"
+    },
+    "papaya__leaf__healthy": {
+      "precision": 0.8824,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "support": 30,
+      "predicted": 34,
+      "precision_lower_bound": 0.7338,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "papaya__leaf__leaf_curl_symptoms": {
+      "precision": 0.9615,
+      "recall": 0.9434,
+      "f1": 0.9524,
+      "support": 53,
+      "predicted": 52,
+      "precision_lower_bound": 0.8702,
+      "tier": "reliable",
+      "most_confused_with": "papaya__leaf__bacterial_spot"
+    },
+    "papaya__leaf__ringspot": {
+      "precision": 0.9811,
+      "recall": 0.7027,
+      "f1": 0.8189,
+      "support": 74,
+      "predicted": 53,
+      "precision_lower_bound": 0.9006,
+      "tier": "moderate",
+      "most_confused_with": "papaya__leaf__bacterial_spot"
+    },
+    "peach__leaf__bacterial_spot": {
+      "precision": 0.9962,
+      "recall": 1.0,
+      "f1": 0.9981,
+      "support": 265,
+      "predicted": 266,
+      "precision_lower_bound": 0.979,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "peach__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 44,
+      "predicted": 44,
+      "precision_lower_bound": 0.9197,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "potato__leaf__early_blight": {
+      "precision": 1.0,
+      "recall": 0.9922,
+      "f1": 0.9961,
+      "support": 128,
+      "predicted": 127,
+      "precision_lower_bound": 0.9706,
+      "tier": "reliable",
+      "most_confused_with": "potato__leaf__late_blight"
+    },
+    "potato__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20,
+      "predicted": 20,
+      "precision_lower_bound": 0.8389,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "potato__leaf__late_blight": {
+      "precision": 0.9917,
+      "recall": 1.0,
+      "f1": 0.9959,
+      "support": 120,
+      "predicted": 121,
+      "precision_lower_bound": 0.9547,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "pumpkin__leaf__downy_mildew": {
+      "precision": 1.0,
+      "recall": 0.987,
+      "f1": 0.9935,
+      "support": 77,
+      "predicted": 76,
+      "precision_lower_bound": 0.9519,
+      "tier": "reliable",
+      "most_confused_with": "pumpkin__leaf__healthy"
+    },
+    "pumpkin__leaf__healthy": {
+      "precision": 0.9877,
+      "recall": 1.0,
+      "f1": 0.9938,
+      "support": 80,
+      "predicted": 81,
+      "precision_lower_bound": 0.9333,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "ridge_gourd__leaf__downy_mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 82,
+      "predicted": 82,
+      "precision_lower_bound": 0.9552,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "ridge_gourd__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 76,
+      "predicted": 76,
+      "precision_lower_bound": 0.9519,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "snake_gourd__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "predicted": 10,
+      "precision_lower_bound": 0.7225,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "snake_gourd__leaf__leaf_curl_symptoms": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 14,
+      "predicted": 14,
+      "precision_lower_bound": 0.7847,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "strawberry__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 58,
+      "predicted": 58,
+      "precision_lower_bound": 0.9379,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "strawberry__leaf__leaf_scorch": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 137,
+      "predicted": 137,
+      "precision_lower_bound": 0.9727,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "tomato__leaf__bacterial_spot": {
+      "precision": 0.9933,
+      "recall": 0.9966,
+      "f1": 0.995,
+      "support": 298,
+      "predicted": 299,
+      "precision_lower_bound": 0.9759,
+      "tier": "reliable",
+      "most_confused_with": "tomato__leaf__late_blight"
+    },
+    "tomato__leaf__early_blight": {
+      "precision": 0.9909,
+      "recall": 0.9083,
+      "f1": 0.9478,
+      "support": 120,
+      "predicted": 110,
+      "precision_lower_bound": 0.9503,
+      "tier": "reliable",
+      "most_confused_with": "tomato__leaf__late_blight"
+    },
+    "tomato__leaf__healthy": {
+      "precision": 0.9964,
+      "recall": 1.0,
+      "f1": 0.9982,
+      "support": 278,
+      "predicted": 279,
+      "precision_lower_bound": 0.98,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "tomato__leaf__late_blight": {
+      "precision": 0.9742,
+      "recall": 0.9913,
+      "f1": 0.9827,
+      "support": 229,
+      "predicted": 233,
+      "precision_lower_bound": 0.945,
+      "tier": "reliable",
+      "most_confused_with": "tomato__leaf__healthy"
+    },
+    "tomato__leaf__leaf_mold": {
+      "precision": 0.9756,
+      "recall": 1.0,
+      "f1": 0.9877,
+      "support": 120,
+      "predicted": 123,
+      "precision_lower_bound": 0.9307,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "tomato__leaf__septoria_leaf_spot": {
+      "precision": 0.9862,
+      "recall": 1.0,
+      "f1": 0.9931,
+      "support": 215,
+      "predicted": 218,
+      "precision_lower_bound": 0.9603,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "tomato__leaf__spider_mites_two_spotted_spider_mite": {
+      "precision": 0.9901,
+      "recall": 0.9853,
+      "f1": 0.9877,
+      "support": 204,
+      "predicted": 203,
+      "precision_lower_bound": 0.9648,
+      "tier": "reliable",
+      "most_confused_with": "tomato__leaf__target_spot"
+    },
+    "tomato__leaf__spotted_wilt": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 80,
+      "predicted": 80,
+      "precision_lower_bound": 0.9542,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "tomato__leaf__target_spot": {
+      "precision": 0.9711,
+      "recall": 1.0,
+      "f1": 0.9853,
+      "support": 168,
+      "predicted": 173,
+      "precision_lower_bound": 0.9341,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "tomato__leaf__tomato_mosaic_virus": {
+      "precision": 1.0,
+      "recall": 0.9783,
+      "f1": 0.989,
+      "support": 46,
+      "predicted": 45,
+      "precision_lower_bound": 0.9213,
+      "tier": "reliable",
+      "most_confused_with": "tomato__leaf__target_spot"
+    },
+    "tomato__leaf__tomato_yellow_leaf_curl_virus": {
+      "precision": 1.0,
+      "recall": 0.9922,
+      "f1": 0.9961,
+      "support": 639,
+      "predicted": 634,
+      "precision_lower_bound": 0.994,
+      "tier": "reliable",
+      "most_confused_with": "tomato__leaf__leaf_mold"
+    },
+    "watermelon__leaf__downy_mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 57,
+      "predicted": 57,
+      "precision_lower_bound": 0.9369,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "watermelon__leaf__healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 31,
+      "predicted": 31,
+      "precision_lower_bound": 0.8897,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "watermelon__leaf__mosaic_virus_unspecified": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 63,
+      "predicted": 63,
+      "precision_lower_bound": 0.9425,
+      "tier": "reliable",
+      "most_confused_with": null
+    },
+    "yardlong_bean__leaf__cercospora_leaf_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10,
+      "predicted": 10,
+      "precision_lower_bound": 0.7225,
+      "tier": "moderate",
+      "most_confused_with": null
+    },
+    "yardlong_bean__leaf__healthy": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889,
+      "support": 8,
+      "predicted": 10,
+      "precision_lower_bound": 0.4902,
+      "tier": "low",
+      "most_confused_with": null
+    },
+    "yardlong_bean__leaf__leaf_curl_symptoms": {
+      "precision": 1.0,
+      "recall": 0.7857,
+      "f1": 0.88,
+      "support": 14,
+      "predicted": 11,
+      "precision_lower_bound": 0.7412,
+      "tier": "moderate",
+      "most_confused_with": "yardlong_bean__leaf__healthy"
+    },
+    "yardlong_bean__leaf__yellow_mosaic_virus_unspecified": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 13,
+      "predicted": 13,
+      "precision_lower_bound": 0.7719,
+      "tier": "moderate",
+      "most_confused_with": null
+    }
+  }
+}
