@@ -525,6 +525,18 @@
       "no_protocol": {
         "title": "No chemical advice for this problem yet",
         "text": "We don't have a safe spray recommendation for this problem yet. Follow the general organic steps and ask your local Krishi Vigyan Kendra or agriculture officer."
+      },
+      "low_confidence": {
+        "title": "No chemical advice until we are sure",
+        "text": "We are not sure enough about the problem. A wrong spray costs money, can harm the crop and does not help. Check with your agriculture officer first."
+      },
+      "no_cure": {
+        "title": "No spray cures this",
+        "text": "A spray cannot cure this problem. Follow the steps to protect the healthy plants, and ask your agriculture officer."
+      },
+      "symptom_only": {
+        "title": "Find the cause before you spray",
+        "text": "This sign has more than one possible cause, so we do not suggest a spray for it."
       }
     },
     "product": "Product",
@@ -1235,7 +1247,32 @@
       "soil": "Your soil",
       "soilFix": "Add {{product}}: {{dose}} for your field. {{when}}.",
       "remind": "Remind me to spray",
-      "details": "See all details"
+      "details": "See all details",
+      "urgency": {
+        "high": "Act today",
+        "medium": "Act this week",
+        "low": "Keep watching",
+        "none": "No action needed"
+      },
+      "spreadTitle": "How much of your field has this?",
+      "spreadHint": "Your answer changes the advice.",
+      "spread": {
+        "few": "A few plants",
+        "some": "A quarter to half",
+        "most": "Most of the field"
+      },
+      "nextSteps": "Next steps",
+      "stepToday": "Today",
+      "stepDay_one": "In {{count}} day",
+      "stepDay_other": "In {{count}} days",
+      "watchFor": "Keep an eye out for",
+      "callIf": "Call an expert if",
+      "safeFrom": "If you spray today, safe to harvest from {{date}}",
+      "draftBanner": "Draft advice. An agronomist has not checked it yet. Read the product label and ask your KVK before you spray.",
+      "translatedNote": "Translated by computer. Check every number against the product label.",
+      "sources": "Where to check this advice",
+      "howItSpreads": "How it spreads",
+      "practices": "More things you can do"
     },
     "sprays": {
       "title": "My sprays",

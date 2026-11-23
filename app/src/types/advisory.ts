@@ -46,6 +46,10 @@ export interface ChemicalAdvisory {
   complianceNote: string;
   rotationNote: string | null;
   requiresAcknowledgement: boolean;
+  /** First day it is safe to harvest if sprayed today (ISO date). Only from the decision engine. */
+  safeHarvestDate: string | null;
+  /** One plain sentence on why this product. */
+  why: string | null;
 }
 
 export interface BioAgent {
@@ -87,6 +91,8 @@ export interface OrganicAdvisory {
   companionCrops: { name: string; benefit: string }[];
   amendments: SoilAmendment[];
   culturalPractices: string[];
+  /** How to use the listed options together (one at a time, switch each spray). */
+  usage: string | null;
 }
 
 export interface CostBreakdown {
@@ -108,7 +114,41 @@ export interface RationaleItem {
   detail: string;
 }
 
-export type ChemicalUnavailableReason = 'healthy' | 'no_diagnosis' | 'no_protocol';
+export type ChemicalUnavailableReason =
+  | 'healthy'
+  | 'no_diagnosis'
+  | 'no_protocol'
+  | 'low_confidence'
+  | 'no_cure'
+  | 'symptom_only';
+
+export type Recommendation =
+  | 'monitor'
+  | 'organic_first'
+  | 'combined'
+  | 'chemical_advised'
+  | 'remove_and_protect'
+  | 'investigate'
+  | 'see_expert'
+  | 'soil_only';
+export type Urgency = 'none' | 'low' | 'medium' | 'high';
+export type ConfidenceTier = 'sure' | 'likely' | 'unsure';
+/** How much of the field shows the problem, as told by the farmer. */
+export type Spread = 'few' | 'some' | 'most';
+
+export interface AdviceStep {
+  when: 'today' | 'day3' | 'day7' | 'day14' | 'ongoing';
+  dayOffset: number;
+  title: string;
+  detail: string;
+}
+
+export interface KnowledgeInfo {
+  status: 'draft' | 'reviewed';
+  reviewedBy: string | null;
+  reviewedOn: string | null;
+  sources: { title: string; org: string }[];
+}
 
 export interface DualAdvisory extends Localized {
   id: string;
@@ -127,6 +167,21 @@ export interface DualAdvisory extends Localized {
   disclaimer: string;
   saved: boolean;
   generatedAt: ISODate;
+  /** Decision-engine fields. Null when the demo (mock) engine produced the advisory. */
+  headline: string | null;
+  summary: string | null;
+  howItSpreads: string | null;
+  recommendation: Recommendation | null;
+  recommendationText: string | null;
+  urgency: Urgency | null;
+  confidenceTier: ConfidenceTier | null;
+  spread: Spread | null;
+  steps: AdviceStep[];
+  watchFor: string[];
+  callExpertIf: string[];
+  knowledge: KnowledgeInfo | null;
+  chemicalNote: string | null;
+  machineTranslated: boolean;
 }
 
 export interface AdvisoryParams {
@@ -134,6 +189,8 @@ export interface AdvisoryParams {
   area: number;
   areaUnit: AreaUnit;
   lang: Lang;
+  /** How much of the field is affected. Changes the recommendation. */
+  spread?: Spread | null;
 }
 
 export type AdvisoryReport =

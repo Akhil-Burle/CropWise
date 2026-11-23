@@ -26,6 +26,7 @@ import { useDemo } from '@/store/demoStore';
 import { useIsFarmer } from '@/store/authStore';
 import { useWizard } from '@/store/wizardStore';
 import FarmerAnswer from '@/farmer/FarmerAnswer';
+import { KnowledgeBanner, KnowledgeSources, NextSteps, SpreadChooser, UrgencyChip, WatchAndCall } from '@/farmer/FarmerBits';
 import { toast } from '@/store/toastStore';
 import { Button, Card, ContentLangNotice, ErrorState, NumberInput, PageHeader, SkeletonCards, Spinner, Tabs } from '@/components/ui';
 import ChemicalCard from '@/components/features/advisory/ChemicalCard';
@@ -77,6 +78,26 @@ function CompareSummary({ advisory }) {
   );
 }
 
+/** Expert view: what the decision engine concluded, before the two option cards. */
+function EngineSummary({ adv, spread, onSpread, busy }) {
+  if (!adv.headline && !adv.recommendationText) return null;
+  const asks = ['organic_first', 'combined', 'chemical_advised', 'remove_and_protect'].includes(adv.recommendation) || Boolean(spread);
+  return (
+    <div className="space-y-3">
+      <Card>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-display text-xl font-semibold">{adv.headline}</h2>
+          <UrgencyChip urgency={adv.urgency} />
+        </div>
+        {adv.summary ? <p className="mt-2">{adv.summary}</p> : null}
+        {adv.recommendationText ? <p className="mt-3 font-semibold">{adv.recommendationText}</p> : null}
+      </Card>
+      {asks ? <SpreadChooser value={spread} onChange={onSpread} busy={busy} /> : null}
+      <KnowledgeBanner knowledge={adv.knowledge} machineTranslated={adv.machineTranslated} />
+    </div>
+  );
+}
+
 export default function Advisory() {
   const { t } = useTranslation();
   const lang = useLang();
@@ -91,6 +112,7 @@ export default function Advisory() {
 
   const analysis = useServiceQuery((s) => s.analysis.get(id, lang), [id, lang]);
   const [area, setArea] = useState(null);
+  const [spread, setSpread] = useState(null);
   const [view, setView] = useState('chemical');
   const [acknowledged, setAcknowledged] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -105,8 +127,8 @@ export default function Advisory() {
   const areaUnit = analysis.data?.areaUnit ?? 'acre';
   const validArea = typeof debouncedArea === 'number' && debouncedArea > 0 && debouncedArea <= 500;
   const advisory = useServiceQuery(
-    (s) => s.advisory.getAdvisory({ analysisId: id, area: debouncedArea, areaUnit, lang }),
-    [id, debouncedArea, areaUnit, lang],
+    (s) => s.advisory.getAdvisory({ analysisId: id, area: debouncedArea, areaUnit, lang, spread }),
+    [id, debouncedArea, areaUnit, lang, spread],
     { enabled: Boolean(analysis.data) && validArea },
   );
   const adv = advisory.data;
@@ -281,8 +303,11 @@ export default function Advisory() {
           <div className="hidden lg:block">
             <CompareSummary advisory={adv} />
           </div>
+          {!isFarmer ? <NextSteps steps={adv.steps} /> : null}
+          {!isFarmer ? <WatchAndCall watchFor={adv.watchFor} callExpertIf={adv.callExpertIf} /> : null}
           <CostStrip cost={adv.cost} areaUnit={adv.areaUnit} />
           <WhyPanel rationale={adv.rationale} />
+          {!isFarmer ? <KnowledgeSources knowledge={adv.knowledge} howItSpreads={adv.howItSpreads} /> : null}
 
           <Card tone="forest" className="no-print">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -333,6 +358,9 @@ export default function Advisory() {
           scheduling={busy === 'schedule'}
           retake={retake}
           details={detailBlock}
+          spread={spread}
+          onSpread={setSpread}
+          spreadBusy={advisory.refreshing}
         />
       </>
     );

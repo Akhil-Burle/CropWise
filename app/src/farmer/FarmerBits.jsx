@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Flag } from 'lucide-react';
+import { AlertTriangle, CalendarDays, Eye, FileWarning, Flag, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/services';
 import { useLang } from '@/hooks/useLang';
 import { toast } from '@/store/toastStore';
-import { Button, Modal, Textarea } from '@/components/ui';
-import { formatNumber } from '@/utils/format';
+import { Button, Disclosure, Modal, Textarea } from '@/components/ui';
+import { formatDate, formatNumber } from '@/utils/format';
 import { cx } from '@/utils/browser';
 
 const DOT = { deficient: 'bg-status-deficient', sufficient: 'bg-status-sufficient', excess: 'bg-status-excess' };
@@ -111,5 +111,155 @@ export function ReportTranslation({ screen }) {
         <Textarea id="tr-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('farmer.report.placeholder')} />
       </Modal>
     </>
+  );
+}
+
+const URGENCY_TONE = {
+  high: 'bg-danger/10 text-danger',
+  medium: 'bg-warn/15 text-warn',
+  low: 'bg-surface-2 text-ink',
+  none: 'bg-success/10 text-success',
+};
+
+/** "Act today / this week / keep watching" – one chip, colour and words, never colour alone. */
+export function UrgencyChip({ urgency }) {
+  const { t } = useTranslation();
+  if (!urgency) return null;
+  return (
+    <p className={cx('inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold', URGENCY_TONE[urgency])}>
+      <CalendarDays className="h-4 w-4" aria-hidden="true" />
+      {t(`farmer.answer.urgency.${urgency}`)}
+    </p>
+  );
+}
+
+const SPREADS = ['few', 'some', 'most'];
+
+/** The one question the photo cannot answer: how much of the field has it. The advice changes with it. */
+export function SpreadChooser({ value, onChange, busy }) {
+  const { t } = useTranslation();
+  return (
+    <section className="rounded-xl border-2 border-line bg-surface p-4" aria-labelledby="spread-h">
+      <h2 id="spread-h" className="text-lg font-bold">{t('farmer.answer.spreadTitle')}</h2>
+      <p className="text-sm text-ink-muted">{t('farmer.answer.spreadHint')}</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-3" role="radiogroup" aria-labelledby="spread-h" aria-busy={busy}>
+        {SPREADS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={value === id}
+            onClick={() => onChange(value === id ? null : id)}
+            className={cx(
+              'min-h-[56px] rounded-lg border-2 px-3 py-2 text-left text-base font-semibold transition-colors',
+              value === id ? 'border-forest bg-forest text-on-forest' : 'border-line bg-surface hover:border-forest/60',
+            )}
+          >
+            {t(`farmer.answer.spread.${id}`)}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** The day-by-day plan: what to do today, what to check, when to spray again, when to look again. */
+export function NextSteps({ steps }) {
+  const { t } = useTranslation();
+  if (!steps?.length) return null;
+  return (
+    <section aria-labelledby="steps-h">
+      <h2 id="steps-h" className="mb-2 text-2xl font-semibold">{t('farmer.answer.nextSteps')}</h2>
+      <ol className="space-y-3">
+        {steps.map((s, i) => (
+          <li key={`${s.dayOffset}-${i}`} className="flex gap-3 rounded-xl border-2 border-line bg-surface p-3">
+            <span className="grid min-h-[56px] w-16 shrink-0 place-items-center rounded-lg bg-forest px-1 text-center text-sm font-bold leading-tight text-on-forest">
+              {s.dayOffset === 0 ? t('farmer.answer.stepToday') : t('farmer.answer.stepDay', { count: s.dayOffset })}
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-bold leading-snug">{s.title}</p>
+              <p className="mt-0.5 text-base">{s.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** "Keep an eye out for" and "Call an expert if", side by side on a wide screen. */
+export function WatchAndCall({ watchFor, callExpertIf }) {
+  const { t } = useTranslation();
+  if (!watchFor?.length && !callExpertIf?.length) return null;
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {watchFor?.length ? (
+        <section className="rounded-xl border-2 border-line bg-surface p-4" aria-labelledby="watch-h">
+          <h2 id="watch-h" className="mb-2 flex items-center gap-2 text-lg font-bold">
+            <Eye className="h-5 w-5 text-forest" aria-hidden="true" /> {t('farmer.answer.watchFor')}
+          </h2>
+          <ul className="list-disc space-y-1 pl-5">{watchFor.map((w) => <li key={w}>{w}</li>)}</ul>
+        </section>
+      ) : null}
+      {callExpertIf?.length ? (
+        <section className="rounded-xl border-2 border-warn/60 bg-warn/5 p-4" aria-labelledby="call-h">
+          <h2 id="call-h" className="mb-2 flex items-center gap-2 text-lg font-bold">
+            <Phone className="h-5 w-5 text-warn" aria-hidden="true" /> {t('farmer.answer.callIf')}
+          </h2>
+          <ul className="list-disc space-y-1 pl-5">{callExpertIf.map((w) => <li key={w}>{w}</li>)}</ul>
+          <Button className="mt-3" variant="secondary" icon={Phone} href="tel:18001801551">{t('diagnosis.callKcc')}</Button>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+/** Says plainly how far the advice has been checked, and by whom. Shown on every advice screen. */
+export function KnowledgeBanner({ knowledge, machineTranslated }) {
+  const { t } = useTranslation();
+  if (!knowledge && !machineTranslated) return null;
+  const draft = knowledge?.status !== 'reviewed';
+  return (
+    <div className="space-y-2">
+      {knowledge && draft ? (
+        <p className="flex items-start gap-2 rounded-lg border border-warn/50 bg-warn/10 p-3 text-sm" role="note">
+          <FileWarning className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
+          {t('farmer.answer.draftBanner')}
+        </p>
+      ) : null}
+      {machineTranslated ? (
+        <p className="flex items-start gap-2 rounded-lg bg-surface-2 p-3 text-sm" role="note">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          {t('farmer.answer.translatedNote')}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** Where a reviewer, or a curious farmer, can check the advice. Collapsed by default. */
+export function KnowledgeSources({ knowledge, howItSpreads }) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  if (!knowledge?.sources?.length && !howItSpreads) return null;
+  return (
+    <div className="space-y-3">
+      {howItSpreads ? (
+        <div>
+          <h3 className="font-semibold">{t('farmer.answer.howItSpreads')}</h3>
+          <p className="text-ink-muted">{howItSpreads}</p>
+        </div>
+      ) : null}
+      {knowledge?.sources?.length ? (
+        <Disclosure summary={t('farmer.answer.sources')}>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {knowledge.sources.map((src) => <li key={src.title}><strong>{src.org}</strong>: {src.title}</li>)}
+          </ul>
+          {knowledge.status === 'reviewed' && knowledge.reviewedBy ? (
+            <p className="mt-2 text-sm text-ink-muted">{knowledge.reviewedBy}{knowledge.reviewedOn ? ` · ${formatDate(knowledge.reviewedOn, lang)}` : ''}</p>
+          ) : null}
+        </Disclosure>
+      ) : null}
+    </div>
   );
 }

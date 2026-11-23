@@ -29,8 +29,26 @@ import { notImplemented } from '../errors';
 import { absolutizeAssetUrls, apiUrl, request, sendWithProgress, tokenStore } from './client';
 import { createUploadService, type UploadTransport } from '../upload/pipeline';
 import { decode, decodeList, decodePage } from '../decode';
-import { AnalysisResultSchema, AnalysisSummarySchema, CropSchema, JobRefSchema, JobStatusSchema } from '../schemas';
-import { toAnalysisResult, toAnalysisSummary, toCrop, toJobRef, toJobStatus } from '../mappers';
+import {
+  AnalysisResultSchema,
+  AnalysisSummarySchema,
+  CropSchema,
+  DualAdvisorySchema,
+  JobRefSchema,
+  JobStatusSchema,
+  SavedSchema,
+  ShareMessageSchema,
+} from '../schemas';
+import {
+  toAdvisory,
+  toAnalysisResult,
+  toAnalysisSummary,
+  toCrop,
+  toJobRef,
+  toJobStatus,
+  toSaved,
+  toShareMessage,
+} from '../mappers';
 
 const todo = (method: string) => (): Promise<never> => Promise.reject(notImplemented(method));
 
@@ -161,14 +179,27 @@ const soil: SoilService = {
   compare: todo('soil.compare'),
 };
 
-const advisory: AdvisoryService = {
-  // TODO: DualAdvisorySchema → toAdvisory. Doses must be computed server-side for params.area.
-  getAdvisory: todo('advisory.getAdvisory'),
-  save: todo('advisory.save'),
-  // TODO: AdvisoryReportSchema → toAdvisoryReport. Return { kind: 'unavailable' } to use print fallback.
+/**
+ * Advice from the decision engine (backend/cropwise_api/advisory): doses, safety, next steps and soil
+ * advice worked out from the diagnosis and the farmer's field. The server computes every number.
+ */
+export const httpAdvisory: AdvisoryService = {
+  async getAdvisory({ analysisId, area, areaUnit, lang, spread }) {
+    const raw = await request(`/analysis/${seg(analysisId)}/advisory`, {
+      query: { area, areaUnit, lang, spread: spread ?? undefined },
+    });
+    return decode(DualAdvisorySchema, raw, toAdvisory);
+  },
+  async save(advisoryId) {
+    return decode(SavedSchema, await request(`/advisory/${seg(advisoryId)}/save`, { method: 'POST' }), toSaved);
+  },
+  // No server-side PDF: the UI falls back to the print stylesheet.
   getAdvisoryReport: () => Promise.resolve({ kind: 'unavailable' as const }),
-  getShareMessage: todo('advisory.getShareMessage'),
+  async getShareMessage(advisoryId, lang) {
+    return decode(ShareMessageSchema, await request(`/advisory/${seg(advisoryId)}/share`, { query: { lang } }), toShareMessage);
+  },
 };
+const advisory: AdvisoryService = httpAdvisory;
 
 const transition: TransitionService = {
   // TODO: TransitionPlanSchema → toTransitionPlan.

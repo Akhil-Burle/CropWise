@@ -326,6 +326,8 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
         complianceNote: d.chemical.complianceNote,
         rotationNote: d.chemical.rotationNote ?? null,
         requiresAcknowledgement: d.chemical.requiresAcknowledgement ?? true,
+        safeHarvestDate: d.chemical.safeHarvestDate ?? null,
+        why: d.chemical.why ?? null,
       }
     : null,
   chemicalUnavailableReason: d.chemicalUnavailableReason ?? null,
@@ -337,6 +339,7 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
     companionCrops: d.organic.companionCrops ?? [],
     amendments: d.organic.amendments ?? [],
     culturalPractices: d.organic.culturalPractices ?? [],
+    usage: d.organic.usage ?? null,
   },
   cost: {
     currency: d.cost.currency,
@@ -349,6 +352,20 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
   saved: d.saved ?? false,
   generatedAt: d.generatedAt,
   contentLang: lang(d.contentLang),
+  headline: d.headline ?? null,
+  summary: d.summary ?? null,
+  howItSpreads: d.howItSpreads ?? null,
+  recommendation: d.recommendation ?? null,
+  recommendationText: d.recommendationText ?? null,
+  urgency: d.urgency ?? null,
+  confidenceTier: d.confidenceTier ?? null,
+  spread: d.spread ?? null,
+  steps: d.steps ?? [],
+  watchFor: d.watchFor ?? [],
+  callExpertIf: d.callExpertIf ?? [],
+  knowledge: d.knowledge ? { ...d.knowledge, reviewedBy: d.knowledge.reviewedBy ?? null, reviewedOn: d.knowledge.reviewedOn ?? null } : null,
+  chemicalNote: d.chemicalNote ?? null,
+  machineTranslated: d.machineTranslated ?? false,
 });
 
 export const toAdvisoryReport = (d: S.AdvisoryReportDto): AdvisoryReport => d;

@@ -1,0 +1,1145 @@
+{
+  "late_blight": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Potato",
+    "diseaseName": "Late blight",
+    "isHealthy": false,
+    "lowConfidence": false,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": {
+      "productName": null,
+      "activeIngredient": "Metalaxyl 8% + Mancozeb 64% WP",
+      "formulation": "Metalaxyl 8% + Mancozeb 64% WP",
+      "dose": {
+        "perArea": {
+          "value": 425.0,
+          "unit": "g"
+        },
+        "total": {
+          "value": 850.0,
+          "unit": "g"
+        }
+      },
+      "water": {
+        "perArea": {
+          "value": 170.0,
+          "unit": "L"
+        },
+        "total": {
+          "value": 340.0,
+          "unit": "L"
+        }
+      },
+      "tank": {
+        "tankSizeL": 16.0,
+        "tankCount": 22,
+        "dosePerTank": {
+          "value": 40.0,
+          "unit": "g"
+        }
+      },
+      "toxicity": {
+        "class": "blue",
+        "label": "Moderately toxic (blue)",
+        "description": "Blue triangle. Harmful. Always wear protective gear and keep away from children and animals."
+      },
+      "phiDays": 14,
+      "reentryHours": 48.0,
+      "sprayTiming": "Spray at the first signs, before the disease spreads. Use at most 2 times in a season; switch to a different group after that, because the disease becomes resistant to metalaxyl.",
+      "maxApplications": 2,
+      "intervalDays": 10,
+      "ppe": [
+        {
+          "id": "gloves",
+          "label": "Nitrile gloves (not cloth)",
+          "icon": "gloves",
+          "required": true
+        },
+        {
+          "id": "mask",
+          "label": "Respirator mask (N95 or better)",
+          "icon": "mask",
+          "required": true
+        },
+        {
+          "id": "goggles",
+          "label": "Splash goggles",
+          "icon": "goggles",
+          "required": true
+        },
+        {
+          "id": "coverall",
+          "label": "Full-sleeve coverall or apron",
+          "icon": "coverall",
+          "required": true
+        },
+        {
+          "id": "boots",
+          "label": "Rubber boots",
+          "icon": "boots",
+          "required": true
+        },
+        {
+          "id": "cap",
+          "label": "Head cover",
+          "icon": "cap",
+          "required": true
+        }
+      ],
+      "storage": [
+        "Keep it in the original labelled container, locked, away from food, feed and children.",
+        "Store it in a dry, shaded, ventilated place."
+      ],
+      "disposal": [
+        "Rinse the empty pack three times, pour the rinse water into the spray tank, then puncture the pack.",
+        "Never wash sprayers in ponds, wells or streams. Bury empty packs away from water or give them back to the dealer."
+      ],
+      "firstAid": [
+        "Skin: take off soaked clothes and wash the skin with soap and plenty of water for 15 minutes.",
+        "Eyes: rinse with clean running water for 15 minutes.",
+        "Swallowed or feeling dizzy: do not make the person vomit. Call 108 and take the product label to the doctor."
+      ],
+      "warnings": [
+        "Do not eat, drink, smoke or chew tobacco while mixing or spraying.",
+        "Spray with the wind at your back. Do not spray when the wind is strong or when rain is expected within 6 hours.",
+        "Keep children, pregnant women and animals out of the field until the re-entry time has passed."
+      ],
+      "complianceNote": "Use only a product that is registered in India for potato and for this problem, and follow its label. Check the registration number and expiry date before you buy, buy from a licensed dealer and keep the bill. If the label says something different from this advice, follow the label.",
+      "rotationNote": "For the next spray use Cymoxanil 8% + Mancozeb 64% WP instead of this one. Using the same product again and again makes the disease get used to it. This product is a systemic + contact fungicide mix (for downy mildew and late blight).",
+      "requiresAcknowledgement": true,
+      "safeHarvestDate": "2026-06-15",
+      "why": "Metalaxyl 8% + Mancozeb 64% WP is a standard choice against a fast-moving blight disease. It is a systemic + contact fungicide mix (for downy mildew and late blight)."
+    },
+    "chemicalUnavailableReason": null,
+    "organic": {
+      "agents": [
+        {
+          "id": "bordeaux",
+          "name": "Copper sulphate for Bordeaux mixture (1%)",
+          "type": "other",
+          "dose": {
+            "perArea": {
+              "value": 1.7,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 3.4,
+              "unit": "kg"
+            }
+          },
+          "method": "Mix it with the same weight of fresh lime, using the recipe below, and use it the same day.",
+          "timing": "Early morning or evening. Do not use on young tender leaves",
+          "frequency": "Every 14 days, at most 3 times"
+        },
+        {
+          "id": "trichoderma_foliar",
+          "name": "Trichoderma (friendly fungus) spray",
+          "type": "fungal",
+          "dose": {
+            "perArea": {
+              "value": 850.0,
+              "unit": "g"
+            },
+            "total": {
+              "value": 1.7,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray. Do not mix with fungicides.",
+          "timing": "Evening, so sunlight does not kill the spores",
+          "frequency": "Every 10 days"
+        },
+        {
+          "id": "pseudomonas_foliar",
+          "name": "Pseudomonas fluorescens (friendly bacteria) spray",
+          "type": "bacterial",
+          "dose": {
+            "perArea": {
+              "value": 850.0,
+              "unit": "g"
+            },
+            "total": {
+              "value": 1.7,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray both sides of the leaves. Do not mix with copper or other fungicides.",
+          "timing": "Evening",
+          "frequency": "Every 10 days"
+        }
+      ],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 5.0,
+        "note": "Organic sprays only protect healthy leaves. This disease is too fast for them alone once it is spreading, so act early."
+      },
+      "recipes": [
+        {
+          "id": "bordeaux",
+          "title": "Bordeaux mixture 1%",
+          "yields": "10 litres of spray",
+          "prepTime": "20 minutes",
+          "ingredients": [
+            {
+              "name": "Copper sulphate (blue vitriol)",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Fresh quicklime (or 130 g slaked lime)",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Clean water, in two plastic or earthen pots (never metal)",
+              "quantity": "10 litres in all"
+            }
+          ],
+          "steps": [
+            "Dissolve the copper sulphate in 5 litres of water in one pot.",
+            "Mix the lime in 5 litres of water in the other pot.",
+            "Pour the copper sulphate solution slowly into the lime milk while stirring.",
+            "Dip a clean iron nail for one minute. If it turns reddish, add a little more lime until it stays clean.",
+            "Strain and spray the same day."
+          ],
+          "shelfLife": "Use within 24 hours.",
+          "caution": "Do not mix or store in metal vessels. Wear gloves and goggles. Copper builds up in soil, so do not use it more than the 3 sprays suggested."
+        }
+      ],
+      "traps": [],
+      "companionCrops": [],
+      "amendments": [
+        {
+          "id": "n-vermicompost",
+          "nutrient": "N",
+          "nutrientStatus": "deficient",
+          "product": "Vermicompost",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "t"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "t"
+            }
+          },
+          "timing": "Side-dress now along the rows, then again before the next sowing",
+          "note": "Gives nitrogen slowly and also raises organic carbon."
+        },
+        {
+          "id": "n-azospirillum",
+          "nutrient": "N",
+          "nutrientStatus": "deficient",
+          "product": "Azospirillum or Azotobacter (bio-nitrogen)",
+          "dose": {
+            "perArea": {
+              "value": 2.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 4.0,
+              "unit": "kg"
+            }
+          },
+          "timing": "Mix with 50 kg farmyard manure and put at the root zone",
+          "note": "Takes nitrogen from the air. Over time it can replace about a quarter of the urea."
+        },
+        {
+          "id": "p-skip",
+          "nutrient": "P",
+          "nutrientStatus": "excess",
+          "product": "No phosphorus fertiliser this season",
+          "dose": {
+            "perArea": {
+              "value": 0.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 0.0,
+              "unit": "kg"
+            }
+          },
+          "timing": "This season and the next",
+          "note": "Phosphorus is already high. Skipping DAP saves money and avoids zinc lock-up."
+        },
+        {
+          "id": "ph-lime",
+          "nutrient": "pH",
+          "nutrientStatus": "deficient",
+          "product": "Agricultural lime (dolomite)",
+          "dose": {
+            "perArea": {
+              "value": 400.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 800.0,
+              "unit": "kg"
+            }
+          },
+          "timing": "After harvest, 3 to 4 weeks before the next sowing",
+          "note": "Moves acidic soil towards neutral so that nutrients become available."
+        },
+        {
+          "id": "ec-leach",
+          "nutrient": "EC",
+          "nutrientStatus": "excess",
+          "product": "Well-rotted farmyard manure with a washing irrigation",
+          "dose": {
+            "perArea": {
+              "value": 2.0,
+              "unit": "t"
+            },
+            "total": {
+              "value": 4.0,
+              "unit": "t"
+            }
+          },
+          "timing": "After harvest, before the next crop",
+          "note": "Salty soil stresses the roots. Give one heavy irrigation with good water to wash the salts down, add manure, and avoid chloride fertilisers such as MOP."
+        },
+        {
+          "id": "oc-fym",
+          "nutrient": "OC",
+          "nutrientStatus": "deficient",
+          "product": "Farmyard manure with green manure (sunhemp or dhaincha)",
+          "dose": {
+            "perArea": {
+              "value": 4.0,
+              "unit": "t"
+            },
+            "total": {
+              "value": 8.0,
+              "unit": "t"
+            }
+          },
+          "timing": "Green manure before the next season, manure at land preparation",
+          "note": "Organic carbon below 0.5% means poor water holding and weak soil life. The target is above 0.75%."
+        }
+      ],
+      "culturalPractices": [
+        "Remove and bury the badly hit leaves and stems at once. Take them out in a bag so spores do not fall on healthy plants.",
+        "Do not irrigate by sprinkler and do not water in the evening. Keep the leaves as dry as you can.",
+        "Earth up potato rows well so tubers are covered. Do not store tubers from badly hit plants.",
+        "Check the field every 2 to 3 days while the weather stays cool and wet.",
+        "Next season, use healthy seed and do not grow potato or its relatives in this plot again."
+      ],
+      "usage": "Use one of these at each spray and switch between them. Do not mix them in one tank unless the pack says you can."
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": {
+        "total": 3800.0,
+        "perArea": 1900.0,
+        "lines": [
+          {
+            "label": "Product (2 sprays)",
+            "amount": 1700.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 1800.0
+          },
+          {
+            "label": "Protective gear (share per acre)",
+            "amount": 300.0
+          }
+        ]
+      },
+      "organic": {
+        "total": 6780.0,
+        "perArea": 3390.0,
+        "lines": [
+          {
+            "label": "Copper sulphate for Bordeaux mixture (1%) (3 sprays)",
+            "amount": 4080.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 2700.0
+          }
+        ]
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown. Soil fixes are a separate, longer-term cost of about ₹34,880 for your field."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Late blight",
+        "detail": "The leaf photo matched Late blight at 93% confidence."
+      },
+      {
+        "source": "diagnosis",
+        "title": "How much of the field",
+        "detail": "You told us a good part of the field is affected, so we do not suggest waiting."
+      },
+      {
+        "source": "soil",
+        "title": "Nitrogen (N): 200 is low",
+        "detail": "Your soil is low in this. The soil advice adds: Vermicompost, Azospirillum or Azotobacter (bio-nitrogen)."
+      },
+      {
+        "source": "soil",
+        "title": "Phosphorus (P): 30 is high",
+        "detail": "Your soil is high in this. The soil advice adds: No phosphorus fertiliser this season."
+      },
+      {
+        "source": "soil",
+        "title": "Soil pH: 6 is low",
+        "detail": "Your soil is low in this. The soil advice adds: Agricultural lime (dolomite)."
+      },
+      {
+        "source": "soil",
+        "title": "Salinity (EC): 1.4 is high",
+        "detail": "Your soil is high in this. The soil advice adds: Well-rotted farmyard manure with a washing irrigation."
+      },
+      {
+        "source": "soil",
+        "title": "Organic carbon (OC): 0.4 is low",
+        "detail": "Your soil is low in this. The soil advice adds: Farmyard manure with green manure (sunhemp or dhaincha)."
+      },
+      {
+        "source": "stage",
+        "title": "Flowering",
+        "detail": "Flowering stage: the spray volume is set to 170 litres per acre for the size of the plants."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "Your potato has late blight",
+    "summary": "This is a fast-moving blight disease. A water mould that makes dark, greasy patches on leaves and stems. In damp weather you may see white fuzz under the leaf. In cool, wet weather it can destroy a field in a few days.",
+    "howItSpreads": "Spores travel on wind and rain, and also on infected seed potatoes and seedlings. It spreads fastest in cool, cloudy, wet or foggy weather.",
+    "recommendation": "combined",
+    "recommendationText": "Spray today and repeat on schedule. This problem spreads fast, so do not wait. You can choose the organic or the chemical option.",
+    "urgency": "high",
+    "confidenceTier": "sure",
+    "spread": "some",
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Clean up and spray today",
+        "detail": "Remove and bury the badly hit leaves and stems at once. Take them out in a bag so spores do not fall on healthy plants. Then spray today. Choose the organic or the chemical option shown above. If you spray today, the crop is safe to harvest from 15 June 2026."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 4,
+        "title": "Is it still spreading?",
+        "detail": "Look at the new leaves and at the plants nearby. If it is still spreading after this spray, call your agriculture officer or KVK. Do not keep spraying more and more."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 10,
+        "title": "Spray again",
+        "detail": "Repeat the spray. Organic option: every 14 days. Chemical option: not sooner than 10 days, and no more than 2 sprays in a season, using a different product group each time."
+      },
+      {
+        "when": "day14",
+        "dayOffset": 14,
+        "title": "Check again with CropWise",
+        "detail": "Take a new leaf photo. If it looks healthy, stop spraying and keep watching for two more weeks. If not, show it to your agriculture officer."
+      },
+      {
+        "when": "ongoing",
+        "dayOffset": 30,
+        "title": "Fix the soil before the next crop",
+        "detail": "Follow the soil advice shown above. Soil fixes work slowly, so start them after this harvest."
+      }
+    ],
+    "watchFor": [
+      "New dark patches on young leaves or stems",
+      "White fuzz under the leaves in the morning",
+      "Brown, firm rot on fruit or tubers"
+    ],
+    "callExpertIf": [
+      "It reaches the fruit, tubers or stems",
+      "It has spread to more plants after 3 days of treatment",
+      "The weather stays cool and wet for several more days"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": null,
+    "machineTranslated": null
+  },
+  "healthy": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Tomato",
+    "diseaseName": null,
+    "isHealthy": true,
+    "lowConfidence": false,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": null,
+    "chemicalUnavailableReason": "healthy",
+    "organic": {
+      "agents": [],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 0.0,
+        "note": "A healthy crop needs no treatment. The steps below keep it that way."
+      },
+      "recipes": [],
+      "traps": [],
+      "companionCrops": [],
+      "amendments": [],
+      "culturalPractices": [
+        "Water at the base of the plants in the morning. Wet leaves overnight help diseases.",
+        "Keep weeds down in the field and on the bunds. They hide insects and diseases.",
+        "Clean your tools and wash your hands when you move from one plot to another.",
+        "Give plants room, and prune crowded growth so air can pass through.",
+        "Rotate with a different kind of crop each season so that diseases in the soil die out."
+      ],
+      "usage": null
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": null,
+      "organic": {
+        "total": 0.0,
+        "perArea": 0.0,
+        "lines": []
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Healthy leaf",
+        "detail": "The leaf photo matched a healthy leaf at 93% confidence."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "Your tomato looks healthy",
+    "summary": "We could not find any sign of disease on the leaf in the photo. A healthy crop does not need a spray: it only costs money and leaves residue. Keep looking at your plants every few days, because a single leaf does not show the whole field.",
+    "howItSpreads": null,
+    "recommendation": "monitor",
+    "recommendationText": "Nothing to spray. Keep watching your crop every few days and follow the steps below.",
+    "urgency": "none",
+    "confidenceTier": "sure",
+    "spread": null,
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "No spray needed",
+        "detail": "Your leaf looks healthy. Do not spray. It only costs money and leaves residue."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 3,
+        "title": "Walk the field",
+        "detail": "Look at the underside of the leaves too, and at the plants near the edges. Early signs show there first."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Keep a simple routine",
+        "detail": "Water at the base of the plants in the morning, keep weeds down and clean your tools when you move between plots."
+      },
+      {
+        "when": "day14",
+        "dayOffset": 14,
+        "title": "Check again",
+        "detail": "Take a new leaf photo with CropWise in two weeks, or sooner if you see spots, curling or insects."
+      }
+    ],
+    "watchFor": [
+      "Spots, yellowing or curling on new leaves",
+      "Small insects on the underside of the leaves",
+      "Plants that look different from their neighbours"
+    ],
+    "callExpertIf": [
+      "Many plants show the same new sign within a few days",
+      "You see webbing, white powder or sticky leaves"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": "Your plant looks healthy, so no spray is needed. Spraying a healthy crop only adds cost and residue.",
+    "machineTranslated": null
+  },
+  "unsure": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Tomato",
+    "diseaseName": "Early blight",
+    "isHealthy": false,
+    "lowConfidence": true,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": null,
+    "chemicalUnavailableReason": "low_confidence",
+    "organic": {
+      "agents": [],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 0.0,
+        "note": "Wait until you know what the problem is before you treat it."
+      },
+      "recipes": [],
+      "traps": [],
+      "companionCrops": [],
+      "amendments": [],
+      "culturalPractices": [
+        "Pick off the leaves that are worst hit and bury or burn them away from the field.",
+        "Do not work in the field when the leaves are wet. Hands and tools carry diseases from plant to plant.",
+        "Look under the leaves for small insects, mites or webbing. Many problems that look like a disease are insects.",
+        "Water at the base of the plants in the morning and do not let water stand around the roots.",
+        "Take clear photos of the whole plant, a close-up of a leaf and the underside of a leaf, to show your agriculture officer."
+      ],
+      "usage": null
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": null,
+      "organic": {
+        "total": 0.0,
+        "perArea": 0.0,
+        "lines": []
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Early blight",
+        "detail": "The leaf photo matched Early blight at 50% confidence. That is below the level where we are comfortable giving a spray advice."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "We are not sure what is wrong with your tomato",
+    "summary": "The photo is not clear enough for us to be sure. The closest match is shown below, but please do not buy a pesticide because of it. Show the plant to your agriculture officer first.",
+    "howItSpreads": null,
+    "recommendation": "see_expert",
+    "recommendationText": "Do not spray yet. Show the plant to your agriculture officer, or call the Kisan Call Centre on 1800-180-1551. Only buy a pesticide once you know the problem.",
+    "urgency": "medium",
+    "confidenceTier": "unsure",
+    "spread": null,
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Do not buy a pesticide yet",
+        "detail": "We are not sure what this is. Take 3 clear photos (the whole plant, a close-up of a leaf and the underside of a leaf) and show them to your agriculture officer, or call the Kisan Call Centre on 1800-180-1551."
+      },
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Keep the plants clean",
+        "detail": "Pick off the leaves that are worst hit and bury or burn them. Do not work in the field when the leaves are wet."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 3,
+        "title": "Take a new photo with CropWise",
+        "detail": "Use one leaf in daylight, flat, with the spot in the middle. Do not stand in your own shadow, and keep the leaf in focus."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Look at how it has changed",
+        "detail": "Is it on more plants or higher up? Tell your agriculture officer. This helps to find the cause."
+      }
+    ],
+    "watchFor": [
+      "More plants showing the same signs",
+      "Spots or curling reaching new leaves",
+      "Insects under the leaves"
+    ],
+    "callExpertIf": [
+      "You are still not sure what is wrong",
+      "It is spreading to more plants",
+      "Before you buy any pesticide"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": "We are not sure enough about the problem to suggest a pesticide. A wrong spray costs money, can harm the crop and does not help. Check with your agriculture officer first.",
+    "machineTranslated": null
+  },
+  "virus": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Tomato",
+    "diseaseName": "Tomato yellow leaf curl virus",
+    "isHealthy": false,
+    "lowConfidence": false,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": {
+      "productName": null,
+      "activeIngredient": "Thiamethoxam 25% WG",
+      "formulation": "Thiamethoxam 25% WG (water-dispersible granules)",
+      "dose": {
+        "perArea": {
+          "value": 60.0,
+          "unit": "g"
+        },
+        "total": {
+          "value": 120.0,
+          "unit": "g"
+        }
+      },
+      "water": {
+        "perArea": {
+          "value": 200.0,
+          "unit": "L"
+        },
+        "total": {
+          "value": 400.0,
+          "unit": "L"
+        }
+      },
+      "tank": {
+        "tankSizeL": 16.0,
+        "tankCount": 25,
+        "dosePerTank": {
+          "value": 4.8,
+          "unit": "g"
+        }
+      },
+      "toxicity": {
+        "class": "blue",
+        "label": "Moderately toxic (blue)",
+        "description": "Blue triangle. Harmful. Always wear protective gear and keep away from children and animals."
+      },
+      "phiDays": 7,
+      "reentryHours": 48.0,
+      "sprayTiming": "Spray in the evening when bees are not flying, and not on open flowers. Use at most 2 times in a season.",
+      "maxApplications": 2,
+      "intervalDays": 14,
+      "ppe": [
+        {
+          "id": "gloves",
+          "label": "Nitrile gloves (not cloth)",
+          "icon": "gloves",
+          "required": true
+        },
+        {
+          "id": "mask",
+          "label": "Respirator mask (N95 or better)",
+          "icon": "mask",
+          "required": true
+        },
+        {
+          "id": "goggles",
+          "label": "Splash goggles",
+          "icon": "goggles",
+          "required": true
+        },
+        {
+          "id": "coverall",
+          "label": "Full-sleeve coverall or apron",
+          "icon": "coverall",
+          "required": true
+        },
+        {
+          "id": "boots",
+          "label": "Rubber boots",
+          "icon": "boots",
+          "required": true
+        },
+        {
+          "id": "cap",
+          "label": "Head cover",
+          "icon": "cap",
+          "required": true
+        }
+      ],
+      "storage": [
+        "Keep it in the original labelled container, locked, away from food, feed and children.",
+        "Store it in a dry, shaded, ventilated place."
+      ],
+      "disposal": [
+        "Rinse the empty pack three times, pour the rinse water into the spray tank, then puncture the pack.",
+        "Never wash sprayers in ponds, wells or streams. Bury empty packs away from water or give them back to the dealer."
+      ],
+      "firstAid": [
+        "Skin: take off soaked clothes and wash the skin with soap and plenty of water for 15 minutes.",
+        "Eyes: rinse with clean running water for 15 minutes.",
+        "Swallowed or feeling dizzy: do not make the person vomit. Call 108 and take the product label to the doctor."
+      ],
+      "warnings": [
+        "Pick all the ripe fruit before you spray. You cannot harvest for the waiting period afterwards.",
+        "Do not eat, drink, smoke or chew tobacco while mixing or spraying.",
+        "Spray with the wind at your back. Do not spray when the wind is strong or when rain is expected within 6 hours.",
+        "Keep children, pregnant women and animals out of the field until the re-entry time has passed."
+      ],
+      "complianceNote": "Use only a product that is registered in India for tomato and for this problem, and follow its label. Check the registration number and expiry date before you buy, buy from a licensed dealer and keep the bill. If the label says something different from this advice, follow the label.",
+      "rotationNote": null,
+      "requiresAcknowledgement": true,
+      "safeHarvestDate": "2026-06-08",
+      "why": "Thiamethoxam 25% WG kills the insects that spread this disease. It will not cure plants that already have it."
+    },
+    "chemicalUnavailableReason": null,
+    "organic": {
+      "agents": [
+        {
+          "id": "neem_oil",
+          "name": "Neem oil (1500 ppm azadirachtin) with a little soap",
+          "type": "botanical",
+          "dose": {
+            "perArea": {
+              "value": 600.0,
+              "unit": "ml"
+            },
+            "total": {
+              "value": 1.2,
+              "unit": "L"
+            }
+          },
+          "method": "Mix with a few drops of mild liquid soap, shake well and spray both sides of the leaves.",
+          "timing": "Early morning or evening, never in hot midday sun",
+          "frequency": "Every 7 days"
+        },
+        {
+          "id": "beauveria",
+          "name": "Beauveria bassiana (insect-killing fungus)",
+          "type": "fungal",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water and spray the underside of the leaves. Do not mix with fungicides.",
+          "timing": "Evening. It needs humid weather to work",
+          "frequency": "Every 7 days, 3 times"
+        },
+        {
+          "id": "garlic_chilli",
+          "name": "Garlic and chilli extract",
+          "type": "botanical",
+          "dose": {
+            "perArea": {
+              "value": 6.0,
+              "unit": "L"
+            },
+            "total": {
+              "value": 12.0,
+              "unit": "L"
+            }
+          },
+          "method": "Make it with the recipe below, then mix 30 ml of the extract in each litre of water.",
+          "timing": "Evening. Test on a few plants first",
+          "frequency": "Every 7 days"
+        }
+      ],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 0.0,
+        "note": "Nothing cures a plant that already has the virus. These steps only protect the healthy plants by keeping the insects down."
+      },
+      "recipes": [
+        {
+          "id": "garlic_chilli",
+          "title": "Garlic and chilli extract",
+          "yields": "About 1 litre of extract (makes 30 litres of spray)",
+          "prepTime": "Overnight (about 20 minutes of work)",
+          "ingredients": [
+            {
+              "name": "Garlic",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Green chillies",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Water",
+              "quantity": "1 litre"
+            },
+            {
+              "name": "Mild liquid soap",
+              "quantity": "5 ml"
+            }
+          ],
+          "steps": [
+            "Grind the garlic and chillies to a fine paste.",
+            "Mix the paste into the water and leave it overnight.",
+            "Strain through a cloth and add the soap.",
+            "Mix 30 ml of this extract in each litre of spray water."
+          ],
+          "shelfLife": "Keeps for up to 3 days in a cool, shaded place.",
+          "caution": "Wear gloves and keep it away from your eyes. Test on a few plants first."
+        }
+      ],
+      "traps": [
+        {
+          "name": "Yellow sticky traps",
+          "detail": "Hang just above the plant tops. They catch whitefly and aphids and tell you how many insects there are. Clean or replace when full.",
+          "perArea": {
+            "value": 20.0,
+            "unit": "traps"
+          }
+        }
+      ],
+      "companionCrops": [
+        {
+          "name": "Maize or sorghum border rows",
+          "benefit": "Tall rows around the field stop insects flying in and carrying the virus"
+        }
+      ],
+      "amendments": [],
+      "culturalPractices": [
+        "Pull out the plants that are clearly sick, put them in a bag and bury or burn them. Do not leave them lying in the field.",
+        "Control the small insects that carry the virus. Look under the leaves and use the sticky traps below.",
+        "Weed the field and bunds. Weeds hide the insects and the virus.",
+        "Wash your hands with soap before touching healthy plants after you have handled sick ones.",
+        "Next season, buy healthy seedlings or seed, and choose a variety that is tolerant to this virus if one is sold near you."
+      ],
+      "usage": "Use one of these at each spray and switch between them. Do not mix them in one tank unless the pack says you can."
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": {
+        "total": 4260.0,
+        "perArea": 2130.0,
+        "lines": [
+          {
+            "label": "Product (2 sprays)",
+            "amount": 2160.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 1800.0
+          },
+          {
+            "label": "Protective gear (share per acre)",
+            "amount": 300.0
+          }
+        ]
+      },
+      "organic": {
+        "total": 4500.0,
+        "perArea": 2250.0,
+        "lines": [
+          {
+            "label": "Neem oil (1500 ppm azadirachtin) with a little soap (3 sprays)",
+            "amount": 1800.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 2700.0
+          }
+        ]
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Tomato yellow leaf curl virus",
+        "detail": "The leaf photo matched Tomato yellow leaf curl virus at 93% confidence."
+      },
+      {
+        "source": "diagnosis",
+        "title": "How much of the field",
+        "detail": "We do not know how much of the field is affected. Tell us below, and the advice will change if needed."
+      },
+      {
+        "source": "stage",
+        "title": "Fruiting",
+        "detail": "Fruiting stage: the spray volume is set to 200 litres per acre for the size of the plants. Pick ripe fruit before spraying, because of the waiting period."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "Your tomato has yellow leaf curl virus",
+    "summary": "This is a virus disease. A virus inside the plant. It makes leaves curl, twist, turn yellow or show a light and dark green mosaic, and the plant stays small with poor fruit. There is no medicine that cures a virus. The aim is to stop it reaching healthy plants.",
+    "howItSpreads": "Small insects such as whitefly, aphids and thrips carry the virus from sick plants to healthy ones. Some viruses also spread on hands and tools, or through seed.",
+    "recommendation": "remove_and_protect",
+    "recommendationText": "There is no medicine for a virus. Remove the sick plants and keep the small insects down, to protect the healthy plants.",
+    "urgency": "medium",
+    "confidenceTier": "sure",
+    "spread": null,
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Remove sick plants and set traps",
+        "detail": "Pull out the plants that are clearly sick, put them in a bag and bury or burn them. Do not leave them lying in the field. Hang the sticky traps shown below, just above the plant tops."
+      },
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Spray to keep the insects down",
+        "detail": "Use Neem oil (1500 ppm azadirachtin) with a little soap: 1.2 L for your 2 acres. Early morning or evening, never in hot midday sun. Spray the underside of the leaves."
+      },
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "If the insects are many, use the chemical option",
+        "detail": "The chemical option shown above kills the insects that spread the virus, but it will not cure plants that already have it. Use it only if the traps are full or the insects keep coming back. If you spray today, the crop is safe to harvest from 8 June 2026."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 3,
+        "title": "Check the traps and the plants",
+        "detail": "Count the insects on the traps. If the number grows, spray again. Pull out any new plants that show the signs."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Spray again",
+        "detail": "Repeat the spray, and clear the weeds on the bunds and around the field, where the insects live."
+      },
+      {
+        "when": "day14",
+        "dayOffset": 14,
+        "title": "Check the whole field",
+        "detail": "Walk the field and look for new plants with curled or mottled leaves. Remove them at once."
+      },
+      {
+        "when": "ongoing",
+        "dayOffset": 30,
+        "title": "Next season",
+        "detail": "Next season, buy healthy seedlings or seed, and choose a variety that is tolerant to this virus if one is sold near you."
+      }
+    ],
+    "watchFor": [
+      "New plants with curled, twisted or mottled leaves",
+      "Many small white insects flying up when you shake the plants",
+      "Plants that stay small and flower poorly"
+    ],
+    "callExpertIf": [
+      "More than a quarter of the plants show the symptoms",
+      "New plants keep showing it after you removed the sick ones",
+      "You cannot tell which insect is spreading it"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": null,
+    "machineTranslated": null
+  }
+}

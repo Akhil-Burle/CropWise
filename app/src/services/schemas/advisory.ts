@@ -34,6 +34,8 @@ export const ChemicalAdvisorySchema = z.object({
   complianceNote: z.string(),
   rotationNote: z.string().nullish(),
   requiresAcknowledgement: z.boolean().nullish(),
+  safeHarvestDate: z.string().nullish(),
+  why: z.string().nullish(),
 });
 
 export const OrganicAdvisorySchema = z.object({
@@ -85,6 +87,21 @@ export const OrganicAdvisorySchema = z.object({
     )
     .nullish(),
   culturalPractices: z.array(z.string()).nullish(),
+  usage: z.string().nullish(),
+});
+
+const StepSchema = z.object({
+  when: z.enum(['today', 'day3', 'day7', 'day14', 'ongoing']),
+  dayOffset: z.number().int(),
+  title: z.string(),
+  detail: z.string(),
+});
+
+const KnowledgeSchema = z.object({
+  status: z.enum(['draft', 'reviewed']),
+  reviewedBy: z.string().nullish(),
+  reviewedOn: z.string().nullish(),
+  sources: z.array(z.object({ title: z.string(), org: z.string() })),
 });
 
 const CostBreakdownSchema = z.object({
@@ -103,7 +120,9 @@ export const DualAdvisorySchema = z.object({
   area: z.number().positive(),
   areaUnit: AreaUnitSchema,
   chemical: ChemicalAdvisorySchema.nullish(),
-  chemicalUnavailableReason: z.enum(['healthy', 'no_diagnosis', 'no_protocol']).nullish(),
+  chemicalUnavailableReason: z
+    .enum(['healthy', 'no_diagnosis', 'no_protocol', 'low_confidence', 'no_cure', 'symptom_only'])
+    .nullish(),
   organic: OrganicAdvisorySchema,
   cost: z.object({
     currency: z.string(),
@@ -118,6 +137,23 @@ export const DualAdvisorySchema = z.object({
   saved: z.boolean().nullish(),
   generatedAt: z.string(),
   contentLang: LangSchema.nullish(),
+  // Added by the decision engine (backend/cropwise_api/advisory). The mock engine leaves them out.
+  headline: z.string().nullish(),
+  summary: z.string().nullish(),
+  howItSpreads: z.string().nullish(),
+  recommendation: z
+    .enum(['monitor', 'organic_first', 'combined', 'chemical_advised', 'remove_and_protect', 'investigate', 'see_expert', 'soil_only'])
+    .nullish(),
+  recommendationText: z.string().nullish(),
+  urgency: z.enum(['none', 'low', 'medium', 'high']).nullish(),
+  confidenceTier: z.enum(['sure', 'likely', 'unsure']).nullish(),
+  spread: z.enum(['few', 'some', 'most']).nullish(),
+  steps: z.array(StepSchema).nullish(),
+  watchFor: z.array(z.string()).nullish(),
+  callExpertIf: z.array(z.string()).nullish(),
+  knowledge: KnowledgeSchema.nullish(),
+  chemicalNote: z.string().nullish(),
+  machineTranslated: z.boolean().nullish(),
 });
 
 export const AdvisoryReportSchema = z.discriminatedUnion('kind', [
