@@ -142,8 +142,38 @@ def capture_group(source, path, label, leaf_map):
     return ''
 
 
-def assign_splits(rows, seed=42, radius=2, minimum=30):
-    """Exact duplicates collapse; related/perceptually similar images share one partition."""
+OVERRIDE_FIELDS = ['relative_path', 'action', 'label', 'reviewer', 'reason']
+SPLIT_PRIORITY = ['test', 'validation', 'train']  # when related images were split differently, keep the safest side
+
+
+def load_overrides(path):
+    """Manual review outcomes: exclude one image, or move it to another existing label. Errors list every problem."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    result, problems = {}, []
+    for number, row in enumerate(csv.DictReader(path.open(newline='')), start=2):
+        where = f'{path.name} line {number}'
+        if row.get('action') not in ('exclude', 'relabel'):
+            problems.append(f'{where}: action must be exclude or relabel')
+        if row.get('action') == 'relabel' and not row.get('label'):
+            problems.append(f'{where}: relabel needs a label')
+        if not row.get('reviewer') or not row.get('reason'):
+            problems.append(f'{where}: reviewer and reason are required')
+        if row['relative_path'] in result:
+            problems.append(f'{where}: duplicate entry for {row["relative_path"]}')
+        result[row['relative_path']] = row
+    if problems:
+        raise SystemExit('Invalid image overrides:\n- ' + '\n- '.join(problems))
+    return result
+
+
+def assign_splits(rows, seed=42, radius=2, minimum=30, inherited=None):
+    """Exact duplicates collapse; related/perceptually similar images share one partition.
+
+    ``inherited`` maps image_id -> split from an earlier release. A group containing any such image keeps that
+    split (the safest one if its members disagree), so a rebuilt release has the same test set as before and no
+    image the earlier model was tested on is trained on now. Only genuinely new groups are placed by the rules below."""
     uf, exact, pixels, groups = UnionFind(len(rows)), {}, {}, {}
     tree = BKTree()
     hash_index = {}
@@ -230,6 +260,13 @@ def assign_splits(rows, seed=42, radius=2, minimum=30):
         if any(r['official_split'] == 'test' for r in items):
             assigned[group_id] = 'test'
             counts['test'].update(r['label'] for r in items)
+    for group_id, items in sorted(global_groups.items()):
+        if group_id in assigned or not inherited:
+            continue
+        earlier = {inherited[r['image_id']] for r in items if r['image_id'] in inherited}
+        if earlier:
+            assigned[group_id] = next(part for part in SPLIT_PRIORITY if part in earlier)
+            counts[assigned[group_id]].update(r['label'] for r in items)
     remaining = [(key, items) for key, items in sorted(global_groups.items()) if key not in assigned]
     random.Random(seed).shuffle(remaining)
     remaining.sort(key=lambda pair: -len(pair[1]))
@@ -277,6 +314,10 @@ def main():
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--near-radius', type=int, default=2)
     parser.add_argument('--minimum-class-images', type=int, default=30)
+    parser.add_argument('--overrides', default=str(ML / 'configs/image_overrides.csv'),
+                        help='Manual review outcomes (exclude/relabel single images); see ml/src/data/apply_review.py')
+    parser.add_argument('--inherit-splits', metavar='RELEASE_ID',
+                        help='Keep every image that was in this earlier release in the same split')
     parser.add_argument('--allow-incomplete-crops', action='store_true',
                         help='Research-only: retain crops missing healthy or affected examples')
     args = parser.parse_args()
@@ -292,6 +333,18 @@ def main():
     metadata['plantvillage'] = {'version': json.loads((RAW / 'plantvillage/metadata/repository.json').read_text())['sha'],
                                'license': 'CC BY-SA 3.0'}
     leaf_map, official = known_groups()
+    overrides = load_overrides(args.overrides)
+    label_facts = {r['label']: r for r in rules if r['admit'] == 'yes' and r['label']}
+    unknown_targets = sorted({o['label'] for o in overrides.values() if o['action'] == 'relabel'} - set(label_facts))
+    if unknown_targets:
+        raise SystemExit(f'Overrides relabel to labels that do not exist in the mapping: {unknown_targets}')
+    used_overrides = set()
+    inherited = None
+    if args.inherit_splits:
+        earlier = PROCESSED / 'releases' / args.inherit_splits / 'manifest.csv'
+        if not earlier.exists():
+            raise SystemExit(f'Release to inherit from not found: {earlier}')
+        inherited = {r['image_id']: r['split'] for r in csv.DictReader(earlier.open(newline=''))}
     PROCESSED.mkdir(parents=True, exist_ok=True)
     cache = sqlite3.connect(PROCESSED / f'fingerprints-{cache_signature()}.sqlite')
     cache.execute('CREATE TABLE IF NOT EXISTS images (path TEXT PRIMARY KEY, size INT, mtime INT, result TEXT)')
@@ -307,6 +360,14 @@ def main():
                             'reason': rule['reason'] if rule else 'unmapped_source_folder'})
             continue
         relative = path.relative_to(ML).as_posix()
+        override = overrides.get(relative)
+        if override:
+            used_overrides.add(relative)
+            if override['action'] == 'exclude':
+                skipped.append({'relative_path': relative, 'dataset_id': source, 'reason': 'manual_review_exclusion'})
+                continue
+            rule = {**rule, 'label': override['label'], 'crop_id': label_facts[override['label']]['crop_id'],
+                    'condition_type': label_facts[override['label']]['condition_type']}
         identity = hashlib.sha256((source + ':' + relative).encode()).hexdigest()[:24]
         row = {'image_id': identity, 'relative_path': relative, 'label': rule['label'],
                'crop_id': rule['crop_id'], 'organ': rule['organ'], 'condition_type': rule['condition_type'],
@@ -314,7 +375,8 @@ def main():
                'license': metadata[source]['license'], 'source_label': path.parent.name,
                'capture_group': capture_group(source, path, rule['label'], leaf_map),
                'official_split': official.get('/'.join(path.parts[-2:]), '') if source == 'plantvillage' else '',
-               'annotation_status': 'publisher_label_not_independently_verified'}
+               'annotation_status': ('label_changed_by_manual_review' if override and override['action'] == 'relabel'
+                                     else 'publisher_label_not_independently_verified')}
         stat = path.stat()
         hit = cache.execute('SELECT result FROM images WHERE path=? AND size=? AND mtime=?',
                             (relative, stat.st_size, stat.st_mtime_ns)).fetchone()
@@ -322,6 +384,9 @@ def main():
             cached.append((row, json.loads(hit[0])))
         else:
             pending.append((row, path, stat.st_size, stat.st_mtime_ns))
+    missing = sorted(set(overrides) - used_overrides)
+    if missing:
+        raise SystemExit(f'{len(missing)} override paths match no admitted image, for example: {missing[:3]}')
     print(f'INDEX cached={len(cached)} new={len(pending)} excluded={len(skipped)}', flush=True)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for index, ((row, path, size, mtime), result) in enumerate(zip(pending, pool.map(fingerprint, (item[1] for item in pending)))):
@@ -340,7 +405,7 @@ def main():
         else:
             rows.append({**row, **result})
     rows.sort(key=lambda r: r['image_id'])
-    final, quarantine, duplicates, near = assign_splits(rows, args.seed, args.near_radius, args.minimum_class_images)
+    final, quarantine, duplicates, near = assign_splits(rows, args.seed, args.near_radius, args.minimum_class_images, inherited)
     coverage = defaultdict(set)
     for row in final:
         coverage[row['crop_id']].add(row['condition_type'])
@@ -354,6 +419,10 @@ def main():
         raise SystemExit('No usable classes survived admission checks; review quarantine and label mapping.')
     settings = {'seed': args.seed, 'near_radius': args.near_radius, 'minimum_class_images': args.minimum_class_images,
                 'allow_incomplete_crops': args.allow_incomplete_crops,
+                'inherit_splits': args.inherit_splits,
+                'overrides': {'excluded': sum(o['action'] == 'exclude' for o in overrides.values()),
+                              'relabelled': sum(o['action'] == 'relabel' for o in overrides.values()),
+                              'sha256': hashlib.sha256(Path(args.overrides).read_bytes()).hexdigest() if overrides else None},
                 'software_versions': {name: package_version(name) for name in ['Pillow', 'numpy', 'ImageHash', 'scipy']},
                 'pipeline_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'mapping_sha256': hashlib.sha256(Path(args.mapping).read_bytes()).hexdigest(),

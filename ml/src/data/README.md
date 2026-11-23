@@ -13,6 +13,9 @@ Executable tools:
 - `report.py`: frozen dataset configuration, admission catalog and college review report.
 - `review_dataset.py`: evaluates a saved CNN checkpoint on validation data and creates a class/image review queue; never deletes data.
 - `review_images.py`: local browser interface for inspecting the error images and saving manual review proposals.
+- `confident_errors.py`: lists the validation errors the model was sure about, the best label-error candidates for `review_images.py`.
+- `apply_review.py`: turns saved review decisions into `ml/configs/image_overrides.csv` (exclude or relabel single images; test images are refused).
+- `prepare.py --inherit-splits <release>`: rebuild a release with every earlier image in the same split, and `--overrides` to apply the file above.
 - `test_prepare.py`: regression tests for leakage, duplicate handling and conflicting labels.
 
 Use commands from `ml/data/README.md`. Both models must consume the same release and class map.

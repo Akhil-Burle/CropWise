@@ -31,6 +31,7 @@ ML = Path(__file__).resolve().parents[3]
 if str(ML) not in sys.path:
     sys.path.insert(0, str(ML))
 from src.data.dataset import CropWiseDataset
+from src.models.cnn.weights import class_weights
 
 DEFAULT_RELEASE = "d053c9012200c857"
 DEFAULT_SHA256 = "9d5d535aa6482c7c3522dc7bc77f0ea885429244da261a959fa75ace73d7a106"
@@ -61,6 +62,10 @@ def parse_args():
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--patience", type=int, default=5)
+    parser.add_argument("--class-weights", choices=["none", "sqrt_inverse"], default="none",
+                        help="weight the training loss by 1/sqrt(class size); validation loss stays unweighted")
+    parser.add_argument("--label-smoothing", type=float, default=0.0,
+                        help="0 (default) to 0.2; softens targets, which can make confidence scores more honest")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda", "xpu"], default="auto")
     parser.add_argument("--amp", choices=["off", "bf16"], default="off",
@@ -70,6 +75,8 @@ def parse_args():
     parser.add_argument("--no-pretrained", action="store_true", help="Do not download ImageNet weights")
     parser.add_argument("--force-extract", action="store_true", help="Replace the extracted release directory")
     args = parser.parse_args()
+    if not 0.0 <= args.label_smoothing < 0.5:
+        parser.error("label-smoothing must be in [0, 0.5)")
     if args.epochs < 1 or args.batch_size < 1 or args.num_workers < 0:
         parser.error("epochs/batch-size must be positive and num-workers cannot be negative")
     if args.part_count < 1 or args.archive_bytes < 1:
@@ -345,7 +352,13 @@ def main():
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", factor=0.5, patience=2)
     # Keep Intel Arc on FP32 initially; GradScaler has hardware limitations on some Arc GPUs.
     scaler = torch.amp.GradScaler("cuda") if device.type == "cuda" else None
-    loss_fn = nn.CrossEntropyLoss()
+    loss_fn = nn.CrossEntropyLoss()  # validation and test: always plain, so runs stay comparable
+    class_names_in_order = [name for name, _ in sorted(class_to_idx.items(), key=lambda item: item[1])]
+    weight_list = class_weights([row["label"] for row in loaders_by_split["train"].dataset.rows],
+                                class_names_in_order, args.class_weights)
+    train_loss_fn = nn.CrossEntropyLoss(
+        weight=None if weight_list is None else torch.tensor(weight_list, dtype=torch.float32, device=device),
+        label_smoothing=args.label_smoothing)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     history, best_f1, stale_epochs = [], -1.0, 0
     start = time.time()
@@ -354,7 +367,7 @@ def main():
           f"classes={len(class_to_idx)} device={device}", flush=True)
     for epoch in range(1, args.epochs + 1):
         epoch_start = time.time()
-        train_metrics = run_epoch(model, loaders_by_split["train"], loss_fn, device, optimizer, scaler,
+        train_metrics = run_epoch(model, loaders_by_split["train"], train_loss_fn, device, optimizer, scaler,
                           args.amp, args.channels_last)        
         val_metrics = run_epoch(model, loaders_by_split["validation"], loss_fn, device,
                         amp=args.amp, channels_last=args.channels_last)        
@@ -401,6 +414,7 @@ def main():
         "batch_size": args.batch_size, "image_size": args.image_size,
         "learning_rate": args.learning_rate, "weight_decay": args.weight_decay,
         "amp": args.amp, "channels_last": args.channels_last,
+        "class_weights": args.class_weights, "label_smoothing": args.label_smoothing,
         "device": str(device), "torch_version": torch.__version__,
         "torchvision_version": __import__("torchvision").__version__,
         "class_to_idx": class_to_idx, "test_metrics": {k: v for k, v in test_metrics.items() if k not in ("y_true", "y_pred")},
