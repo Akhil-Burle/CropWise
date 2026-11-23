@@ -87,7 +87,7 @@ every response against them. The exported spec is `contracts/openapi.json`; rege
    `CROPWISE_MIN_CROP_MASS` (0.20) of its probability on that crop (wrong crop picked, or a crop it has never
    seen), it diagnoses over all classes instead and the result carries the crop the photo actually looks like,
    with a plain note saying so. Nothing is rejected: a photo that is not a leaf simply comes back with a low
-   confidence (under `CROPWISE_CONFIDENCE_THRESHOLD`, 0.70), which the UI shows as "not sure, ask an expert".
+   confidence (under `CROPWISE_CONFIDENCE_THRESHOLD`, 0.70), which the UI shows as "not sure, ask an expert". The advice engine also answers "not sure" for classes the model is often wrong about, even when it is confident (`advisory/data/class_reliability.json`, see [docs/ADVICE_ENGINE.md](../docs/ADVICE_ENGINE.md)).
 4. Each diagnosis carries `modelId` and `runId` so results stay traceable to a checkpoint.
 
 Partial results work as the UI expects: if only one of leaf/soil succeeds the analysis completes with

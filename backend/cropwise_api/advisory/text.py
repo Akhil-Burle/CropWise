@@ -83,13 +83,23 @@ def headline(*, crop: str, disease: str | None, healthy: bool, tier: str | None,
     return f"Your {crop} has {disease}"
 
 
-def summary(*, crop: str, disease: str | None, group_label: str | None, what: str | None, healthy: bool, tier: str | None, mismatch: str | None, has_leaf: bool) -> str:
+def summary(*, crop: str, disease: str | None, group_label: str | None, what: str | None, healthy: bool, tier: str | None, mismatch: str | None, has_leaf: bool, weak_class: bool = False) -> str:
     if not has_leaf:
         return "You did not add a leaf photo, so this advice is about your soil only. Add a leaf photo to also check the plant."
     if mismatch:
         return (
             f"You chose {crop}, but the photo looks like a {mismatch} leaf. We do not give spray advice when the crop does not match, "
             f"because the right product depends on the crop. Take a new photo of a {crop} leaf, or choose the right crop and try again."
+        )
+    if weak_class:
+        if healthy:
+            return (
+                f"Our checker is often wrong about {crop} leaves that look healthy, so we cannot say your plant is healthy from one photo. "
+                "Look at the plant yourself for spots, curling or insects, and show it to your agriculture officer if you are worried."
+            )
+        return (
+            f"Our checker is often wrong about this problem on {crop} leaves, even when it looks sure. The closest match is shown below, "
+            "but please do not buy a pesticide because of it. Show the plant to your agriculture officer first."
         )
     if healthy and tier == "unsure":
         return (
@@ -288,10 +298,12 @@ def steps(
 # ----------------------------------------------------------------------------- rationale
 
 
-def rationale_diagnosis(*, name: str, confidence: float, tier: str, alt: str | None, alt_prob: float | None) -> str:
+def rationale_diagnosis(*, name: str, confidence: float, tier: str, alt: str | None, alt_prob: float | None, weak_class: bool = False) -> str:
     pct = round(confidence * 100)
     base = f"The leaf photo matched {name} at {pct}% confidence."
-    if tier == "unsure":
+    if weak_class:
+        base += " The checker was confident, but it is often wrong about this one, so we do not base advice on it."
+    elif tier == "unsure":
         base += " That is below the level where we are comfortable giving a spray advice."
     if alt and alt_prob is not None and alt_prob >= 0.10:
         base += f" The next closest match was {alt} ({round(alt_prob * 100)}%)."
@@ -365,3 +377,17 @@ def chem_why(active: str, label: str, family: str, vector: bool) -> str:
     if vector:
         return f"{active} kills the insects that spread this disease. It will not cure plants that already have it."
     return f"{active} is a standard choice against {label}. It is a {family}."
+
+def rationale_reliability(*, name: str, crop: str, tier: str, precision: float, support: int) -> str:
+    """Why the answer is capped. ``precision`` is measured on validation photos from the public datasets, not on farm photos."""
+    right = int(precision * 100 // 5 * 5)  # round down to 5%, never overstate
+    if tier == "low":
+        return (
+            f"In our tests on {crop} photos, when the checker named {name} it was right only about {right} times in 100. "
+            "We therefore answer 'not sure' for it, however confident the checker looks."
+        )
+    few = f", and it was tested on only {support} photos of this kind" if support < 30 else ""
+    return (
+        f"In our tests on {crop} photos, when the checker named {name} it was right about {right} times in 100{few}. "
+        "We therefore never say 'sure' for it."
+    )

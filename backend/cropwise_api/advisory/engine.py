@@ -21,6 +21,7 @@ from typing import Any
 from . import text
 from .kb import SPRAYABLE_VECTORS, KnowledgeBase, load
 from .models import DualAdvisoryOut
+from .reliability import ClassReliability, Reliability, load as load_reliability
 from .units import (
     KNAPSACK_L,
     STAGE_WATER_FACTOR,
@@ -32,6 +33,7 @@ from .units import (
     to_acres,
 )
 
+_DEFAULT = object()  # "use the installed reliability table"; pass None to switch the check off
 SURE_AT = 0.85
 CLOSE_CALL_MARGIN = 0.15
 LABOUR_PER_SPRAY_ACRE = 450
@@ -116,6 +118,7 @@ def build_advisory(
     today: date | None = None,
     now: datetime | None = None,
     kb: KnowledgeBase | None = None,
+    reliability: Reliability | None | object = _DEFAULT,
 ) -> DualAdvisoryOut:
     """``analysis`` is the rendered analysis (render.render_analysis): crop, stage, diagnosis, soil."""
     kb = kb or load()
@@ -158,6 +161,15 @@ def build_advisory(
                 # healthy vs this disease, or two problems that need different treatment
                 close_call = alt.get("diseaseId") is None or _group_of(kb, alt.get("diseaseId")) != group_id
     tier = _tier(diag, close_call) if diag else None
+    # The model can be confident and still often wrong about a particular class (measured on validation photos).
+    table = load_reliability() if reliability is _DEFAULT else reliability
+    rating: ClassReliability | None = table.lookup(diag) if (table and diag) else None
+    weak_class = False
+    if tier and rating:
+        if rating.tier == "low" and tier != "unsure":
+            tier, weak_class = "unsure", True
+        elif rating.tier == "moderate" and tier == "sure":
+            tier = "likely"
     low_confidence = tier == "unsure"
     effectively_healthy = healthy and not low_confidence
     trusted = has_leaf and not low_confidence and not mismatch  # the diagnosis can drive advice
@@ -372,7 +384,7 @@ def build_advisory(
     summ = text.summary(
         crop=sentence_case(selected_name), disease=disease_name, group_label=group["label"] if group else None,
         what=group["what"] if group else None, healthy=healthy, tier=tier,
-        mismatch=sentence_case(crop_name) if mismatch else None, has_leaf=has_leaf,
+        mismatch=sentence_case(crop_name) if mismatch else None, has_leaf=has_leaf, weak_class=weak_class,
     )
     rec_text = text.recommendation_text(rec, recheck=recheck, has_chem=bool(chem_candidates), fast=fast, needs_expert=needs_expert, mismatch=bool(mismatch))
 
@@ -417,6 +429,7 @@ def build_advisory(
         crop_name=crop_name, spread=spread, rec=rec, group=group if trusted else None, statuses=statuses,
         deviations=deviations, amendment_specs=amendment_specs, stage=stage, volume=volume,
         pick_first=stage == "fruiting" and bool(chem_candidates), has_leaf=has_leaf,
+        rating=rating, weak_class=weak_class, crop_label=sentence_case(selected_name),
     )
 
     reviewed = kb.is_reviewed()
@@ -487,15 +500,18 @@ def build_advisory(
 
 def _rationale(*, diag, tier, healthy, effectively_healthy, disease_name, alt_name, alt_prob, close_call, mismatch,
                selected_name, crop_name, spread, rec, group, statuses, deviations, amendment_specs, stage, volume,
-               pick_first, has_leaf) -> list[dict[str, str]]:
+               pick_first, has_leaf, rating=None, weak_class=False, crop_label="") -> list[dict[str, str]]:
     out: list[dict[str, str]] = []
     if diag:
         name = "a healthy leaf" if healthy else (disease_name or diag.get("name") or "an unknown problem")
         out.append({
             "source": "diagnosis",
             "title": "Healthy leaf" if healthy else (disease_name or "Diagnosis"),
-            "detail": text.rationale_diagnosis(name=name, confidence=diag["confidence"], tier=tier or "likely", alt=alt_name, alt_prob=alt_prob),
+            "detail": text.rationale_diagnosis(name=name, confidence=diag["confidence"], tier=tier or "likely", alt=alt_name, alt_prob=alt_prob, weak_class=weak_class),
         })
+        if rating and rating.tier != "reliable":
+            out.append({"source": "diagnosis", "title": "How well we know this problem", "detail": text.rationale_reliability(
+                name=name, crop=crop_label, tier=rating.tier, precision=rating.precision, support=rating.support)})
         if close_call and alt_name:
             out.append({"source": "diagnosis", "title": "Close call", "detail": text.rationale_close_call("a healthy leaf" if healthy else (disease_name or "this problem"), alt_name)})
         if mismatch:
