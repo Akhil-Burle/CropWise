@@ -4,7 +4,7 @@ Frontend prototype for a VTU community/societal project (RV Institute of Technol
 The planned ML study will train and evaluate **both a CNN and a Vision Transformer (ViT)** on the
 same held-out images, retaining both models' results for college review. No winner is assumed.
 See the [project synopsis](docs/SYNOPSIS.md) and [ML experiment plan](ml/README.md).
-The initial EfficientNet-B0 CNN training script is implemented; training and measured model results are pending.
+The EfficientNet-B0 CNN has been trained once (run `d053c9012200c857`: internal test accuracy 0.970, macro-F1 0.909; these are source-split numbers, not field accuracy). ViT training and the shared CNN/ViT comparison are pending.
 For the expanded crop scope, see the [fruit and vegetable dataset plan](docs/FRUIT_VEGETABLE_DATASETS.md)
 and [source catalog](ml/data/dataset_catalog.csv), which distinguishes candidates from admitted data.
 The selected sources have been curated into shared CNN/ViT training partitions. The dataset images
@@ -27,8 +27,8 @@ Use Python 3.11 or newer. The initial setup needs an internet connection, about 
 downloads**, and roughly **35–40 GB of free disk space**. Later runs reuse the downloaded and
 prepared data. PyTorch uses CUDA or Intel XPU when installed and available; otherwise training runs
 on CPU and may take much longer. See the [CNN training guide](ml/src/models/cnn/README.md) for GPU setup
-and options. No
-model has been trained yet, so there are no measured results or checkpoints in the repository.
+and options. Checkpoints
+and the prepared data stay on the training machine and are not committed to the repository.
 
 React 18 + Vite (JSX components, TypeScript services/types), Tailwind, React Router, Recharts (expert
 screens only), Zustand, Zod, react-i18next, Capacitor for Android. No animation library. Runs fully
@@ -148,10 +148,12 @@ the toxicity band. 48px minimum targets, 3px focus ring, reduced-motion respecte
 ## Running the website against the local ML backend
 
 The leaf photo and soil report can go to the models on this machine (nothing is hosted). Start the API with
-`backend/start.sh`, then `cd app && npm run dev:local`. Uploads, analysis and the crop list are real; accounts
-and learning content stay mock, and advice follows the real diagnosis but uses the demo protocols (only 3
-diseases have a spray dose; the rest get general organic guidance). Use real photos: the bundled sample
-buttons are hidden in this mode. See [backend/README.md](backend/README.md).
+`backend/start.sh`, then `cd app && npm run dev:local`. Uploads, analysis, the crop list and the **advice** are real; accounts, farms, learning content and the 3-year plan
+stay mock. The advice (what is wrong, what to do today, doses for the farmer's field, safety, next steps, soil fixes)
+comes from a rule-based decision engine over a knowledge base for all 105 classes the model can name, with optional
+Gemini translation. The knowledge base is a **draft until an agronomist reviews it**; the app says so on every advice
+screen. Use real photos: the bundled sample buttons are hidden in this mode. See [backend/README.md](backend/README.md)
+and [docs/ADVICE_ENGINE.md](docs/ADVICE_ENGINE.md).
 
 **Soil report flow.** Upload the report as a camera photo, a scan or a PDF (JPG, PNG, WebP, HEIC, TIFF, PDF).
 Local OCR reads pH, EC, organic carbon, N, P and K (converting ppm, kg/acre, µS/cm etc.), and the next page shows

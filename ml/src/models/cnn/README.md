@@ -99,7 +99,7 @@ will train slowly; use a supported GPU for practical training time.
 
 The selected checkpoint, run metadata, epoch history, per-class metrics, and image-level test
 predictions go under `ml/checkpoints/cnn/d053c9012200c857/`. The checkpoint directory is ignored by
-Git. No model results are recorded until an actual training run completes. Test results are internal source-split results,
+Git. Run `d053c9012200c857` has completed; its test metrics are in `run.json`. Test results are internal source-split results,
 not a substitute for a separately collected field test. Publisher labels are experimental and are
 not independently verified diagnoses.
 

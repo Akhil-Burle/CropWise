@@ -1,6 +1,6 @@
 # College review results
 
-The CSVs currently contain headers only. Populate them from actual evaluation runs; neither model has been trained or measured yet.
+The CSVs currently contain headers only. Populate them from actual evaluation runs; the CNN has one training run (metrics in its `run.json`) but nothing has been exported here yet, and the ViT has not been trained.
 
 - `comparison.csv`: one row per model/run/split/evaluation dataset. Scores are fractions in [0,1], parameter count is total parameters, checkpoint size is bytes, training time is seconds, and latency is milliseconds.
 - `per_class_metrics.csv`: one row per class/model/run/dataset. Scores use [0,1]; support counts test images of that class.

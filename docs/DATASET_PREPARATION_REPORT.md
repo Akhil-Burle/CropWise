@@ -1,6 +1,6 @@
 # CropWise dataset preparation report
 
-Release: `d053c9012200c857`. Status: **prepared for CNN and ViT experiments; no models trained**.
+Release: `d053c9012200c857`. Status: **prepared for CNN and ViT experiments; first CNN run completed (see ml/checkpoints/cnn/d053c9012200c857/run.json); ViT not trained**.
 
 - Downloaded **13 selected sources**, totaling **8,473,512,370 archive bytes**.
 - Each downloaded archive passed its publisher-provided SHA-256 check. Source metadata, versions, licenses and receipts remain under `ml/data/raw/`.
