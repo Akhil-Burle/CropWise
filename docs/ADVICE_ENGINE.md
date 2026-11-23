@@ -24,6 +24,8 @@ Knowledge base (data/*.json) ─────────────────
    threshold, when the top two answers are within 0.15 and need *different* treatment (for example early blight
    and late blight), or when the photo looks like a different crop than the farmer chose. In those cases there is
    no spray at all: the advice is to show the plant to an agriculture officer, with what to photograph.
+   It is also not trusted when the model is known to be often wrong about the class it named, whatever its
+   confidence (see *Class reliability* below).
 2. **Look up.** `disease → group → organic agents, chemical options, cultural steps, what to watch, when to call`.
    A disease the knowledge base does not know is treated as an unexplained symptom, with no spray.
 3. **Filter by crop.** Sulphur is never offered on gourds, copper never on peach, chlorothalonil only on vegetables and
@@ -98,7 +100,30 @@ The checks cannot tell whether "days" became "weeks": a native speaker should re
 Only advice text is sent: no photos, names, phone numbers or soil cards. Free-tier content may be used by Google to
 improve its products (see Google's current terms). Translations are cached per sentence in `storage/translations/`;
 `python -m cropwise_api.advisory.prewarm --lang hi,kn` translates the standard sentences ahead of time
-(about 800 per language).
+(about 800 per language). The reliability sentences are new: they are translated on first use when Gemini is configured, and otherwise appear in English.
+
+## Class reliability (`reliability.py`)
+A model can be 97% confident and still wrong about a class it has seen few examples of. `data/class_reliability.json`
+records, for every class, how often the model was right when it named that class on the **validation** photos
+(precision), its recall, F1 and the number of photos. It is produced by `ml/src/evaluation/reliability.py`, not written
+by hand, and is only used for the checkpoint it was measured on (its `run_id` must equal the diagnosis's `runId`;
+after a retrain the old table is ignored until a new one is installed).
+
+| Tier | Rule | What the engine does |
+| --- | --- | --- |
+| low | precision below 0.70 (below 0.85 for a "healthy" class) | Answers "not sure": no spray, see an expert, even at 97% confidence |
+| moderate | F1 below 0.85, or the 95% lower bound of precision below 0.85 (few photos) | Never "sure"; advice is still given as "likely" |
+| reliable | everything else | No change |
+
+Precision decides "low" because it is the chance that the answer shown to the farmer is right. A class the model
+rarely names (low recall) is not distrusted on that account, because the photos it misses lower the precision of the
+classes they are assigned to instead. A "healthy" answer has the stricter limit because it tells the farmer to do
+nothing. The check can only make the answer more cautious, never more confident, and it does nothing for a run that
+has no table. For the CNN run `d053c9012200c857` it affects 10 low and 25 moderate classes (mostly lemon, malabar
+spinach, papaya and yardlong bean, plus a few small classes). The rationale list on the advice shows the measured
+figure ("right about 40 times in 100"), rounded down to the nearest 5.
+These figures come from the same public datasets as the training photos, and the validation split also chose the best
+epoch, so they are optimistic for photos taken on a farm.
 
 ## Known limits
 
