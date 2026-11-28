@@ -2,17 +2,21 @@
 /**
  * CropWise translation pipeline – whole sentences, not words.
  *
+ *   node tools/i18n/translate.mjs translate                    # every language, provider chosen from the key
  *   node tools/i18n/translate.mjs translate --lang=ta,te,mr --provider=bhashini
  *   node tools/i18n/translate.mjs review-export --lang=ta      # safety sentences → CSV for a native speaker
  *   node tools/i18n/translate.mjs review-import --lang=ta --file=review-ta.csv
  *   node tools/i18n/translate.mjs check                        # coverage per language
+ *
+ * Keys: put them in tools/i18n/.env (git-ignored, see .env.example there), or export them in the shell.
+ * Without --provider, the provider is picked from whichever key is set (Bhashini first).
  *
  * Providers (set the env vars shown):
  *   bhashini     BHASHINI_API_KEY, optional BHASHINI_URL, BHASHINI_SERVICE_ID
  *   indictrans2  INDICTRANS2_URL – a small self-hosted HTTP wrapper around AI4Bharat IndicTrans2
  *                (POST {sentences, src_lang, tgt_lang} → {translations})
  *   google       GOOGLE_TRANSLATE_KEY
- *   dry          no network; copies English and marks every key "needs translation" (for testing)
+ *   dry          no network; copies English (for testing only, and only with --provider=dry --out=<dir>)
  *
  * Safety rules built in:
  *   - {{placeholders}} (doses, days, names) are replaced by tokens before sending, then restored,
@@ -27,7 +31,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const LOCALES = path.resolve(HERE, '../../app/src/i18n/locales');
+const ENV_FILE = path.join(HERE, '.env');
+if (fs.existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
 const GLOSSARY = JSON.parse(fs.readFileSync(path.join(HERE, 'glossary.json'), 'utf8'));
 const META_FILE = path.join(HERE, 'reviewed.json');
 
@@ -40,6 +45,9 @@ const SAFETY = /(phi|harvest|ppe|wear|promise|dose|toxic|gate|ackLabel|ackHint|a
 /* ---------------- helpers ---------------- */
 
 const args = Object.fromEntries(process.argv.slice(3).map((a) => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
+const SOURCE_LOCALES = path.resolve(HERE, '../../app/src/i18n/locales');
+// --out writes somewhere else (tests); English is always read from the app.
+const LOCALES = args.out ? path.resolve(String(args.out)) : SOURCE_LOCALES;
 const cmd = process.argv[2];
 
 function flatten(obj, prefix = '', out = {}) {
@@ -63,7 +71,7 @@ function unflatten(flat) {
 }
 
 const readLocale = (lang) => {
-  const f = path.join(LOCALES, `${lang}.json`);
+  const f = path.join(lang === 'en' ? SOURCE_LOCALES : LOCALES, `${lang}.json`);
   return fs.existsSync(f) ? flatten(JSON.parse(fs.readFileSync(f, 'utf8'))) : {};
 };
 const writeLocale = (lang, flat) => fs.writeFileSync(path.join(LOCALES, `${lang}.json`), `${JSON.stringify(unflatten(flat), null, 2)}\n`);
@@ -135,12 +143,41 @@ async function viaGoogle(sentences, lang) {
 
 const PROVIDERS = { bhashini: viaBhashini, indictrans2: viaIndicTrans2, google: viaGoogle, dry: async (s) => s };
 
+/** The provider whose key is configured. Never falls back to "dry": that would ship English as a translation. */
+function chooseProvider() {
+  if (args.provider) return String(args.provider);
+  if (process.env.BHASHINI_API_KEY) return 'bhashini';
+  if (process.env.GOOGLE_TRANSLATE_KEY) return 'google';
+  if (process.env.INDICTRANS2_URL) return 'indictrans2';
+  throw new Error(
+    'No translation key found. Add BHASHINI_API_KEY=... or GOOGLE_TRANSLATE_KEY=... to tools/i18n/.env (see tools/i18n/.env.example).',
+  );
+}
+
+/** Rate limits and short outages are normal on free tiers: wait and try again, up to 5 times. */
+async function withRetry(fn, label) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      const transient = /HTTP (429|5\d\d)|fetch failed|ECONNRESET|ETIMEDOUT/.test(String(e?.message ?? e));
+      if (!transient || attempt >= 5) throw e;
+      const wait = 2 ** attempt * 1000;
+      console.warn(`\n  ${label}: ${String(e.message ?? e).slice(0, 120)} – retrying in ${wait / 1000}s`);
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+}
+
 /* ---------------- commands ---------------- */
 
 async function translate() {
   const langs = String(args.lang ?? Object.keys(FLORES).join(',')).split(',');
-  const provider = PROVIDERS[args.provider ?? 'dry'];
-  if (!provider) throw new Error(`Unknown provider ${args.provider}`);
+  const providerName = chooseProvider();
+  const provider = PROVIDERS[providerName];
+  if (!provider) throw new Error(`Unknown provider ${providerName}`);
+  if (providerName === 'dry' && !args.out) throw new Error('--provider=dry copies English; use it only with --out=<a test folder>');
+  console.log(`provider: ${providerName}`);
   const en = readLocale('en');
   const meta = readMeta();
   const batch = Number(args.batch ?? 25);
@@ -155,7 +192,8 @@ async function translate() {
     for (let i = 0; i < todo.length; i += batch) {
       const keys = todo.slice(i, i + batch);
       const prepared = keys.map((k) => protect(String(en[k])));
-      const results = await provider(prepared.map((p) => p.out), lang);
+      const results = await withRetry(() => provider(prepared.map((p) => p.out), lang), `${lang} ${i}`);
+      if (!Array.isArray(results) || results.length !== keys.length) throw new Error(`${providerName} returned ${results?.length} sentences for ${keys.length}`);
       keys.forEach((k, j) => {
         const { out, lost } = restore(results[j] ?? '', prepared[j].kept, lang);
         if (lost.length) {
@@ -164,6 +202,8 @@ async function translate() {
         }
         current[k] = out;
       });
+      // Saved after every batch, so an interrupted run continues where it stopped.
+      writeLocale(lang, current);
       process.stdout.write(`  ${Math.min(i + batch, todo.length)}/${todo.length}\r`);
     }
     writeLocale(lang, current);
@@ -171,7 +211,7 @@ async function translate() {
     if (problems.length) console.warn(`\n  ${problems.length} sentences kept in English because a placeholder was lost:\n  ${problems.join('\n  ')}`);
     console.log(`\n${lang}: written`);
   }
-  fs.writeFileSync(META_FILE, `${JSON.stringify(meta, null, 2)}\n`);
+  if (!args.out) fs.writeFileSync(META_FILE, `${JSON.stringify(meta, null, 2)}\n`);
 }
 
 const csvCell = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
