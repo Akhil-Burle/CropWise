@@ -9,8 +9,10 @@ from PIL import Image, ImageOps
 
 from .base import MlError, ModelInfo
 
-#: Run used when no checkpoint is configured (same default as ml/src/models/cnn/predict.py).
-DEFAULT_RUN_ID = "d053c9012200c857"
+#: The model the app serves: run 2, ConvNeXt-Tiny (ml/results/CNN_TRAINING_LOG.md). Same default as
+#: ml/src/models/cnn/predict.py. There is deliberately no fallback to run 1: if this checkpoint is missing the
+#: API reports it instead of silently serving the older model.
+DEFAULT_RUN_ID = "d053c9012200c857_convnext_tiny"
 SUPPORTED_ARCHS = {"efficientnet_b0", "efficientnet_b2", "efficientnet_v2_s", "convnext_tiny"}
 IMAGE_SIZE = 224  # fallback for first-run checkpoints; newer ones store their own `image_size`
 

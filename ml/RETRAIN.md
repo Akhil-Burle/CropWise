@@ -70,7 +70,10 @@ and `export.py` (fills `ml/results/`, rejecting scores below the threshold chose
 for a variant you will not serve. The individual commands are listed in `ml/src/evaluation/README.md`.
 Until the class table is installed for the new run, the API ignores the old table and judges the new model by confidence only.
 ## 5. Serve and check
-`CROPWISE_LEAF_CHECKPOINT=ml/checkpoints/cnn/<id>_convnext_tiny/best.pt backend/start.sh`, then
+The app always serves the run named by `DEFAULT_RUN_ID` in `backend/cropwise_api/ml/cnn.py`, currently run 2
+(`d053c9012200c857_convnext_tiny`). Try a new run first with
+`CROPWISE_LEAF_CHECKPOINT=ml/checkpoints/cnn/<id>_convnext_tiny/best.pt backend/start.sh`. Change `DEFAULT_RUN_ID`
+(and the `predict.py` default) only once its `evaluate_run.py` table is installed, because a table applies only to its own run. Then
 `cd backend && ../.venv/bin/python -m pytest tests`. If the class list changed (a class fell below 30 images), the
 knowledge-base coverage test names the classes that need an entry.
 ## 6. Compare

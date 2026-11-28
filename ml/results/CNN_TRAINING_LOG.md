@@ -217,11 +217,12 @@ malabar spinach downy mildew. These are the classes the label review in `docs/CL
 
 **Serving state.** `evaluate_run.py` installed run 2's table in
 `backend/cropwise_api/advisory/data/class_reliability.json` and rewrote `ml/configs/class_decisions.csv` with run
-2's numbers. The API still loads run 1's checkpoint by default (`DEFAULT_RUN_ID` in
-`backend/cropwise_api/ml/cnn.py`). The table only applies to the run it was measured on, so until the API
-serves run 2, it judges run 1 by confidence alone. Serve run 2 with
-`CROPWISE_LEAF_CHECKPOINT=ml/checkpoints/cnn/d053c9012200c857_convnext_tiny/best.pt backend/start.sh`, or change
-`DEFAULT_RUN_ID`. Run 1's table is kept in `metadata/cnn_d053c9012200c857_class_reliability.json`.
+2's numbers. Since 28 Nov 2026 the app serves run 2 by default (`DEFAULT_RUN_ID` in
+`backend/cropwise_api/ml/cnn.py` and the default of `predict.py`), so the table is active. This was checked
+by starting the API with no settings: `/api/health` reports `convnext_tiny`, run `d053c9012200c857_convnext_tiny`.
+A lemon "healthy" test photo predicted at 0.94 came back as "We are not sure if your lemon is healthy",
+because run 2 is right only about 60 times in 100 when it names that class. Run 1 is kept for comparison and
+is not served. Its table is in `metadata/cnn_d053c9012200c857_class_reliability.json`.
 
 ## 9. Files and checksums
 
