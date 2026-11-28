@@ -30,6 +30,8 @@ class Settings:
     leaf_model: str = field(default_factory=lambda: _env("LEAF_MODEL", "cnn"))
     #: Checkpoint file for the chosen model. Empty = default for that model.
     leaf_checkpoint: str = field(default_factory=lambda: _env("LEAF_CHECKPOINT", ""))
+    #: Serving config (models + test-time views) chosen by ml/src/evaluation/ensemble.py. Empty = the default file.
+    leaf_serving: str = field(default_factory=lambda: _env("LEAF_SERVING", ""))
     #: "cpu" (default, always works), "auto" (cuda > xpu > cpu), or an explicit torch device.
     device: str = field(default_factory=lambda: _env("DEVICE", "cpu"))
     #: Below this top-1 confidence the UI tells the farmer to consult an expert.

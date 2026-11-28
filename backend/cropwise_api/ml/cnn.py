@@ -87,3 +87,108 @@ class CnnLeafClassifier:
         with self._lock, torch.inference_mode():
             probs = torch.softmax(self._model(batch) / self._temperature, dim=1)[0].cpu().tolist()
         return dict(zip(self._labels, probs))
+
+
+#: The served configuration, chosen on validation by ml/src/evaluation/ensemble.py (tracked in Git).
+SERVING_CONFIG = "ml/configs/cnn_serving.json"
+
+
+def default_serving_config(repo_root: Path) -> Path:
+    return repo_root / SERVING_CONFIG
+
+
+def _load_member(torch, models, nn, checkpoint: Path):
+    if not checkpoint.is_file():
+        raise MlError("SERVER", f"CNN checkpoint not found: {checkpoint}")
+    ckpt = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    arch = str(ckpt.get("architecture", "efficientnet_b0")).removeprefix("torchvision.")
+    builder = getattr(models, arch, None)
+    if arch not in SUPPORTED_ARCHS or builder is None:
+        raise MlError("SERVER", f"Unsupported CNN architecture in checkpoint: {arch}")
+    labels = [label for label, _ in sorted(ckpt["class_to_idx"].items(), key=lambda kv: kv[1])]
+    model = builder(weights=None)
+    model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, len(labels))
+    model.load_state_dict(ckpt["state_dict"])
+    return model, labels, float(ckpt.get("temperature", 1.0)), arch
+
+
+class EnsembleLeafClassifier:
+    """Several CNN checkpoints and test-time views averaged, exactly as ml/src/evaluation/ensemble.py scores them.
+
+    The config names each member run, its weight and its views ("<size>:<flip>": Resize(size + 32),
+    CenterCrop(size), optional left-right "h" / up-down "v" flip). Per member, the view probabilities (with the
+    checkpoint's own temperature) are averaged; members are averaged by weight; classes of `excluded_crops` are
+    dropped and the rest renormalised; then `temperature` is applied to the log of the result. `info.run_id` is the config name, which is the run the reliability table describes.
+    """
+
+    def __init__(self, config_path: Path, device: str = "cpu", checkpoints_root: Path | None = None) -> None:
+        import json
+
+        import torch
+        from torch import nn
+        from torchvision import models, transforms
+
+        if not config_path.is_file():
+            raise MlError("SERVER", f"CNN serving config not found: {config_path}")
+        cfg = json.loads(config_path.read_text())
+        root = checkpoints_root or config_path.resolve().parents[1] / "checkpoints" / "cnn"
+        self._torch = torch
+        self._device = pick_device(device)
+        self._temperature = float(cfg.get("temperature", 1.0))
+        total = sum(float(w) for w in cfg["weights"].values())
+        self._members = []
+        labels = None
+        archs = []
+        sizes: set[int] = set()
+        for run, weight in cfg["weights"].items():
+            model, member_labels, member_t, arch = _load_member(torch, models, nn, root / run / "best.pt")
+            if labels is not None and member_labels != labels:
+                raise MlError("SERVER", f"Ensemble member {run} has a different class list")
+            labels = member_labels
+            views = []
+            for view in cfg["views"][run]:
+                size, flip = view.split(":")
+                if flip not in ("none", "h", "v", "hv"):
+                    raise MlError("SERVER", f"Unknown view {view!r} in {config_path}")
+                views.append((int(size), {"none": None, "h": [3], "v": [2], "hv": [2, 3]}[flip]))
+                sizes.add(int(size))
+            self._members.append((model.to(self._device).eval(), member_t, float(weight) / total, views))
+            archs.append(arch)
+        all_labels = labels or []
+        # Crops the app does not offer (e.g. lemon, malabar spinach): their classes are removed and the remaining
+        # probabilities renormalised, so they never appear in an answer or in /api/crops.
+        excluded = set(cfg.get("excluded_crops") or [])
+        self._keep = [i for i, label in enumerate(all_labels) if label.split("__")[0] not in excluded]
+        self._labels = [all_labels[i] for i in self._keep]
+        self._keep_index = torch.tensor(self._keep, dtype=torch.long, device=self._device)
+        norm = transforms.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+        self._transforms = {s: transforms.Compose([transforms.Resize(s + 32), transforms.CenterCrop(s), transforms.ToTensor(), norm]) for s in sizes}
+        self._lock = threading.Lock()
+        self.info = ModelInfo(
+            # e.g. "convnext_tiny" (one model, flip-averaged) or "efficientnet_b0+convnext_tiny" (two models)
+            model_id="+".join(archs),
+            run_id=str(cfg["name"]),
+            device=self._device,
+            num_classes=len(self._labels),
+        )
+
+    @property
+    def labels(self) -> list[str]:
+        return self._labels
+
+    def predict(self, image: Image.Image) -> dict[str, float]:
+        torch = self._torch
+        rgb = ImageOps.exif_transpose(image).convert("RGB")
+        keep = self._keep_index
+        with self._lock, torch.inference_mode():
+            inputs = {s: tf(rgb).unsqueeze(0).to(self._device) for s, tf in self._transforms.items()}
+            mixed = None
+            for model, member_t, weight, views in self._members:
+                # excluded classes are dropped from each view's logits before its softmax, as ensemble.py scores it
+                probs = torch.stack([
+                    torch.softmax(model(inputs[s] if dims is None else torch.flip(inputs[s], dims)).float()[:, keep] / member_t, dim=1)[0]
+                    for s, dims in views
+                ]).mean(0)
+                mixed = probs * weight if mixed is None else mixed + probs * weight
+            out = torch.softmax(torch.log(mixed.clamp_min(1e-12)) / self._temperature, dim=0).cpu().tolist()
+        return dict(zip(self._labels, out))

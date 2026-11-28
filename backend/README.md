@@ -50,7 +50,8 @@ In this mode:
 - **Sample buttons are hidden.** The bundled samples are SVGs the model cannot read; use real photos
   (for example from `ml/data/processed/releases/<release>/imagefolder/test/`).
 - **Advice comes from the decision engine** (`GET /analysis/{id}/advisory`, see
-  [docs/ADVICE_ENGINE.md](../docs/ADVICE_ENGINE.md)). It covers all 105 classes the model can name. The old demo
+  [docs/ADVICE_ENGINE.md](../docs/ADVICE_ENGINE.md)). It covers all 105 classes the model can name; the served setup
+  offers 23 crops (87 classes), without lemon and malabar spinach. The old demo
   engine only answers for the seeded demo analyses that the backend does not know.
 ## Endpoints (prefix `/api`)
 
@@ -82,7 +83,10 @@ every response against them. The exported spec is `contracts/openapi.json`; rege
 1. Upload bytes are verified (real image/PDF, size cap) and stored.
 2. A job runs through the stages the UI already shows: `cleaning` → `reading_soil` → `analysing_leaf` → `matching_protocols`.
    One worker thread runs jobs in order, so the machine is never asked to run two inferences at once.
-3. The model returns a probability for every class. `diagnosis.py` then uses the **crop the farmer selected**:
+3. The served setup (`ml/configs/cnn_serving.json`) runs the ConvNeXt-Tiny model on the photo and on its mirror
+   images and averages the probabilities. It drops the classes of crops the app does not offer (lemon, malabar
+   spinach) and rescales the rest; the result is exactly what `ml/src/evaluation/ensemble.py` measured.
+   It returns a probability for every remaining class. `diagnosis.py` then uses the **crop the farmer selected**:
    the disease is chosen among that crop's classes and renormalised. If the model puts less than
    `CROPWISE_MIN_CROP_MASS` (0.20) of its probability on that crop (wrong crop picked, or a crop it has never
    seen), it diagnoses over all classes instead and the result carries the crop the photo actually looks like,
@@ -329,6 +333,7 @@ The API only knows the protocols in `cropwise_api/ml/base.py`:
 
 To add the ViT: implement `LeafClassifier` (e.g. `ml/vit.py`), return it from `_build_vit` in `ml/registry.py`,
 then start with `CROPWISE_LEAF_MODEL=vit` (and `CROPWISE_LEAF_CHECKPOINT=…`). No route, schema or website change.
+A new CNN run is served by `ml/tune_serving.py`, which rewrites `ml/configs/cnn_serving.json` and the reliability table.
 If the OCR packages are missing (or `CROPWISE_SOIL_READER=unavailable`), `UnavailableSoilReader` takes over: cards are
 stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manual entry of N, P, K, pH, EC, OC.
 `/health` shows which reader is active and why.
@@ -338,7 +343,8 @@ stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manu
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `CROPWISE_LEAF_MODEL` | `cnn` | `cnn` or `vit` |
-| `CROPWISE_LEAF_CHECKPOINT` | `ml/checkpoints/cnn/d053c9012200c857_convnext_tiny/best.pt` (run 2, ConvNeXt-Tiny; the app always serves this one, see `ml/results/CNN_TRAINING_LOG.md`) | weights file. Leave it unset for normal use. Any CNN run from `ml/src/models/cnn/train.py` works: the architecture, input size and score temperature are read from the checkpoint |
+| `CROPWISE_LEAF_SERVING` | `ml/configs/cnn_serving.json` (run 2, ConvNeXt-Tiny, with flip averaging, 23 crops: `run2_tta_23crops_v1`, chosen on validation by `ml/src/evaluation/ensemble.py`) | which checkpoints and test-time views the API averages, and which crops it does not offer (`excluded_crops`: lemon, malabar spinach). Leave it unset for normal use. |
+| `CROPWISE_LEAF_CHECKPOINT` | unset | one weights file, for experiments; overrides the serving config. Any CNN run from `ml/src/models/cnn/train.py` works: the architecture, input size and score temperature are read from the checkpoint |
 | `CROPWISE_DEVICE` | `cpu` | `cpu`, `auto` (cuda > xpu > cpu), or an explicit torch device |
 | `CROPWISE_CONFIDENCE_THRESHOLD` | `0.70` | below this the UI asks the farmer to consult an expert |
 | `CROPWISE_MIN_CROP_MASS` | `0.20` | below this share on the selected crop, diagnose as the crop the model sees |

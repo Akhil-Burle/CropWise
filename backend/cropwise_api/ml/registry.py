@@ -14,10 +14,18 @@ log = logging.getLogger("cropwise.ml")
 
 
 def _build_cnn(settings: Settings) -> LeafClassifier:
-    from .cnn import CnnLeafClassifier, default_checkpoint
+    """CROPWISE_LEAF_CHECKPOINT (one checkpoint, for experiments) wins; otherwise the serving config chosen on
+    validation (ml/configs/cnn_serving.json, or CROPWISE_LEAF_SERVING); without a config, run 2 alone."""
+    from .cnn import CnnLeafClassifier, EnsembleLeafClassifier, default_checkpoint, default_serving_config
 
-    checkpoint = Path(settings.leaf_checkpoint) if settings.leaf_checkpoint else default_checkpoint(REPO_ROOT)
-    return CnnLeafClassifier(checkpoint, settings.device)
+    if settings.leaf_checkpoint:
+        return CnnLeafClassifier(Path(settings.leaf_checkpoint), settings.device)
+    serving = Path(settings.leaf_serving) if settings.leaf_serving else default_serving_config(REPO_ROOT)
+    if serving.is_file():
+        return EnsembleLeafClassifier(serving, settings.device)
+    if settings.leaf_serving:
+        raise MlError("SERVER", f"CNN serving config not found: {serving}")
+    return CnnLeafClassifier(default_checkpoint(REPO_ROOT), settings.device)
 
 
 def _build_vit(settings: Settings) -> LeafClassifier:
