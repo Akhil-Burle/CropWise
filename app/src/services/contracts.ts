@@ -74,6 +74,7 @@ import type {
   UploadRef,
   User,
   WeatherReport,
+  LocalProfileInput,
 } from '@/types';
 
 export interface AuthService {
@@ -89,6 +90,13 @@ export interface AuthService {
   logout(): Promise<void>;
   /** Null when there is no valid session. */
   getCurrentUser(): Promise<User | null>;
+  /**
+   * Device mode only (config.flags.deviceProfile): create the profile kept on this phone and sign in.
+   * Other data sources leave it undefined and use phone number + OTP.
+   */
+  createLocalProfile?(input: LocalProfileInput): Promise<Session>;
+  /** Device mode only: erase the profile and every record kept on this phone. */
+  deleteLocalData?(): Promise<void>;
 }
 
 export interface ProfileService {

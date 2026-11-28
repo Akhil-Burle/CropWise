@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Phone, Send, User } from 'lucide-react';
+import { Bot, ExternalLink, Phone, Send, User } from 'lucide-react';
+import { config } from '@/config';
 import { useTranslation } from 'react-i18next';
 import { toAppError, useServices } from '@/services';
 import { useServiceQuery } from '@/hooks/useServiceQuery';
@@ -14,7 +15,9 @@ export default function Helpline() {
   const lang = useLang();
   const services = useServices();
   const toMessage = useErrorMessage();
-  const thread = useServiceQuery((s) => s.chat.getThread(lang), [lang]);
+  // The rule-based assistant is a demo; production shows only real numbers until an expert service exists.
+  const showAssistant = config.flags.serverFeedback;
+  const thread = useServiceQuery((s) => s.chat.getThread(lang), [lang], { enabled: showAssistant });
   const helplines = useServiceQuery((s) => s.chat.getHelplines(lang), [lang]);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
@@ -47,7 +50,8 @@ export default function Helpline() {
   return (
     <div>
       <PageHeader eyebrow={t('help.eyebrow')} title={t('help.title')} subtitle={t('help.subtitle')} />
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className={cx('grid gap-6', showAssistant ? 'lg:grid-cols-3' : 'mx-auto max-w-2xl')}>
+        {showAssistant ? (
         <Card padded={false} className="flex h-[70vh] min-h-[480px] flex-col overflow-hidden lg:col-span-2">
           <div className="flex items-center gap-3 border-b border-line px-5 py-3">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-forest text-on-forest" aria-hidden="true"><Bot className="h-5 w-5" /></span>
@@ -105,13 +109,14 @@ export default function Helpline() {
             <Button type="submit" icon={Send} disabled={!text.trim() || sending}>{t('help.send')}</Button>
           </form>
         </Card>
+        ) : null}
 
         <div className="space-y-4">
           <Card>
             <CardHeader icon={Phone} title={t('help.helplines')} subtitle={t('help.helplinesNote')} />
             {helplines.loading ? <SkeletonCards count={3} cardClassName="h-24" /> : helplines.error ? <ErrorState error={helplines.error} onRetry={helplines.reload} compact /> : (
               <ul className="space-y-3">
-                {helplines.data.map((h) => (
+                {helplines.data.filter((h) => !(h.isDemo && config.flags.deviceProfile)).map((h) => (
                   <li key={h.id} className="rounded-lg border border-line p-4">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-semibold">{h.name}</p>
@@ -130,8 +135,17 @@ export default function Helpline() {
               </ul>
             )}
           </Card>
+          {config.flags.deviceProfile ? (
+            <Card>
+              <p className="font-semibold">{t('help.kvkTitle')}</p>
+              <p className="mt-1 text-sm text-ink-muted">{t('help.kvkText')}</p>
+              <Button variant="secondary" size="sm" icon={ExternalLink} href="https://kvk.icar.gov.in/" target="_blank" rel="noopener noreferrer" className="mt-3">
+                {t('help.kvkLink')}
+              </Button>
+            </Card>
+          ) : null}
           <Card tone="inset">
-            <p className="text-sm text-ink-muted">{t('help.disclaimer')}</p>
+            <p className="text-sm text-ink-muted">{showAssistant ? t('help.disclaimer') : t('help.disclaimerLive')}</p>
           </Card>
         </div>
       </div>

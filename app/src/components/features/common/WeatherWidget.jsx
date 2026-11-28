@@ -26,6 +26,7 @@ export default function WeatherWidget({ farmId }) {
           <div>
             <p className="text-sm font-semibold text-ink-muted">{t('weather.title')}</p>
             <p className="text-sm text-ink-muted">{w.location}</p>
+            {!w.isDemo ? <p className="text-xs text-ink-muted">{t('weather.source')}</p> : null}
           </div>
           {w.isDemo ? <Badge tone="ochre" size="sm">{t('demo.badge')}</Badge> : null}
         </div>

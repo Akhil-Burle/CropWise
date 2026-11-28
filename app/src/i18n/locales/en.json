@@ -110,7 +110,7 @@
     },
     "lang": {
       "title": "Your language",
-      "body": "Switch between English, हिन्दी and ಕನ್ನಡ at any time."
+      "body": "Change the language at any time from the top of the screen."
     },
     "phi": {
       "title": "Safe-to-harvest alerts",
@@ -222,6 +222,17 @@
       "cloudy": "Cloudy",
       "rain": "Rain",
       "storm": "Thunderstorm"
+    },
+    "source": "Weather: Open-Meteo.com",
+    "window": {
+      "now": "Good time to spray now, until {{to}}.",
+      "later": "Best time to spray: {{day}}, {{from}} to {{to}}.",
+      "today": "today",
+      "none": {
+        "rain": "Do not spray in the next 2 days: rain is expected and would wash the spray off.",
+        "wind": "Do not spray in the next 2 days: wind is above {{wind}} km/h and the spray would drift.",
+        "heat": "Too hot to spray in the next 2 days (above {{temp}} °C). Ask your agriculture officer."
+      }
     }
   },
   "stage": {
@@ -315,7 +326,21 @@
     },
     "tipLight": "Use daylight, but avoid harsh midday glare.",
     "tipSingle": "Hold one affected leaf flat against your palm.",
-    "tipClose": "Fill most of the photo with the leaf."
+    "tipClose": "Fill most of the photo with the leaf.",
+    "quality": {
+      "title": "This photo may give a wrong answer",
+      "checking": "Checking the photo…",
+      "dark": "Too dark",
+      "darkFix": "Take the photo in daylight, not in deep shade or at night.",
+      "bright": "Too bright",
+      "brightFix": "Move out of strong sunlight, or shade the leaf with your hand.",
+      "blurry": "Blurry",
+      "blurryFix": "Hold the phone still, come closer, and tap the leaf on the screen so it is sharp.",
+      "small": "Too small",
+      "smallFix": "Take a new photo with the camera. Screenshots and forwarded photos are too small.",
+      "retake": "Take the photo again",
+      "useAnyway": "Send this photo anyway"
+    }
   },
   "processing": {
     "eyebrow": "Please wait",
@@ -800,7 +825,8 @@
     "emptyText": "Add your farm to get doses and plans for your field.",
     "deleteTitle": "Delete this farm?",
     "deleteText": "{{name}} will be removed from your list.",
-    "deleteNote": "Soil tests and treatments linked to it will no longer show on your dashboard."
+    "deleteNote": "Soil tests and treatments linked to it will no longer show on your dashboard.",
+    "chooseState": "Choose state"
   },
   "reports": {
     "eyebrow": "History",
@@ -891,7 +917,11 @@
     "helplinesNote": "Talk to a person",
     "placeholderNumber": "Placeholder",
     "call": "Call",
-    "disclaimer": "This chat is a demo. For decisions about your crop, always talk to your agriculture officer or KVK."
+    "disclaimer": "This chat is a demo. For decisions about your crop, always talk to your agriculture officer or KVK.",
+    "kvkTitle": "Your nearest Krishi Vigyan Kendra",
+    "kvkText": "Every district has a KVK with crop experts. Find its address and phone number on the official ICAR list.",
+    "kvkLink": "Find my KVK",
+    "disclaimerLive": "For decisions about your crop, always talk to your agriculture officer or Krishi Vigyan Kendra."
   },
   "settings": {
     "eyebrow": "Settings",
@@ -942,7 +972,13 @@
     "resetDemo": "Reset demo data",
     "demoReset": "Demo data reset",
     "simulateExpiry": "Simulate session expiry",
-    "expiryArmed": "The next request will behave as an expired session."
+    "expiryArmed": "The next request will behave as an expired session.",
+    "dataHintDevice": "Your profile, fields and sprays are kept only on this phone. Save a copy before you change or reset your phone.",
+    "deleteLocal": "Delete my data from this phone",
+    "deleteLocalTitle": "Delete everything on this phone?",
+    "deleteLocalText": "Your name, fields, sprays, reminders and soil history will be removed from this phone. This cannot be undone. Save a copy first if you want to keep it.",
+    "deleteLocalCheck": "I understand that this cannot be undone",
+    "deleteLocalConfirm": "Delete"
   },
   "admin": {
     "eyebrow": "Agronomist",
@@ -995,7 +1031,8 @@
       "card": "Soil Health Card",
       "perAcre": "per acre",
       "days": "days",
-      "preventive": "Preventive"
+      "preventive": "Preventive",
+      "leaf": "Leaf check"
     },
     "howEyebrow": "How it works",
     "howTitle": "Three steps, about two minutes",
@@ -1018,7 +1055,8 @@
       "tracker": "Spray tracker",
       "trackerText": "Know exactly when each crop is safe to harvest.",
       "language": "Your language",
-      "languageText": "English, हिन्दी and ಕನ್ನಡ, large text and read-aloud."
+      "languageText": "English, हिन्दी and ಕನ್ನಡ, large text and read-aloud.",
+      "languageTextAny": "{{languages}}, large text and read-aloud."
     },
     "whyEyebrow": "Why phased?",
     "whyTitle": "Going organic overnight can hurt income",
@@ -1044,7 +1082,11 @@
     "team": "Team",
     "teamMember": "Team member {{n}} · USN (to be added)",
     "guide": "Project guide (to be added)",
-    "disclaimer": "Demo prototype. Advice is generated from sample data and is not a substitute for your local Krishi Vigyan Kendra or agriculture officer."
+    "disclaimer": "Demo prototype. Advice is generated from sample data and is not a substitute for your local Krishi Vigyan Kendra or agriculture officer.",
+    "ctaStart": "Start now",
+    "ctaTextDevice": "No account and no OTP: tell us your name and village, and check your first leaf.",
+    "guideName": "Guide: {{name}}",
+    "disclaimerLive": "CropWise gives general guidance from a photo. Always follow the product label, and check with your Krishi Vigyan Kendra or agriculture officer before you spray."
   },
   "notFound": {
     "title": "This page is not in our field",
@@ -1184,7 +1226,9 @@
       "noteFrom": "Message from {{name}}",
       "openCheck": "Open the check",
       "gotIt": "OK, got it",
-      "kvk": "For any doubt, talk to your agriculture officer or call 1800-180-1551 (free)."
+      "kvk": "For any doubt, talk to your agriculture officer or call 1800-180-1551 (free).",
+      "noFarm": "Add your field first",
+      "noFarmText": "Tell us the crop and the size of your field, so the advice fits it."
     },
     "outbox": {
       "sending_one": "Sending {{count}} saved check…",
@@ -1321,5 +1365,25 @@
     },
     "advise": "Advise farmer",
     "openFarmer": "Open farmer"
+  },
+  "setup": {
+    "title": "Set up CropWise",
+    "subtitle": "Two short questions. Nothing to type from an SMS.",
+    "step1": "About you",
+    "step2": "Your field",
+    "stepOf": "Step {{step}} of {{total}}",
+    "nameLabel": "Your name",
+    "villageLabel": "Village",
+    "villageHint": "Used to find the weather for your field.",
+    "next": "Next",
+    "back": "Back",
+    "cropQ": "What do you grow?",
+    "cropHint": "Choose your main crop. You can add more fields and crops later.",
+    "cropSearch": "Find your crop",
+    "areaQ": "How big is this field?",
+    "start": "Start",
+    "farmName": "{{place}} field",
+    "privacy": "Your name, fields and sprays stay on this phone. Leaf and soil-card photos are sent to the CropWise server to be checked.",
+    "nameRequired": "Please write your name."
   }
 }

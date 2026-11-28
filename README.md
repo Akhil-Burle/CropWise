@@ -1,6 +1,6 @@
 # CropWise – Pesticide Usage Advisory & Organic Farming Awareness System
 
-Frontend prototype for a VTU community/societal project (RV Institute of Technology and Management).
+Website and Android app for a VTU community/societal project (RV Institute of Technology and Management).
 The planned ML study will train and evaluate **both a CNN and a Vision Transformer (ViT)** on the
 same held-out images, retaining both models' results for college review. No winner is assumed.
 See the [project synopsis](docs/SYNOPSIS.md) and [ML experiment plan](ml/README.md).
@@ -32,7 +32,7 @@ and the prepared data stay on the training machine and are not committed to the 
 
 React 18 + Vite (JSX components, TypeScript services/types), Tailwind, React Router, Recharts (expert
 screens only), Zustand, Zod, react-i18next, Capacitor for Android. No animation library. Runs fully
-offline on mock data.
+offline on mock data in the demo build; the production build is described under "Production".
 
 ## Repo layout
 
@@ -46,7 +46,7 @@ cropwise/
       services/     data layer: contracts, Zod schemas, mappers, http stubs, offline cache
       mock/         mock data + engine (all agronomic maths) – delete when the backend is live
       components/   design system (ui/) and shared feature components
-      i18n/         locales (en, hi complete; kn covers every farmer screen; others via pipeline)
+      i18n/         locales (English by hand; the other languages from tools/i18n)
     android/      generated Android project
   tools/i18n/   full-sentence translation pipeline + glossary
   contracts/    openapi.json from FastAPI goes here
@@ -67,7 +67,9 @@ cd app
 npm install
 npm run dev        # website at http://localhost:5173 (all mock data, fully offline)
 npm run dev:local  # same site, but leaf photo + soil card go to the local ML backend (see below)
-npm run build
+npm run dev:device # the production app against the local backend (see "Production")
+npm run build      # demo build (mock data)
+npm run build:prod # production website build (device mode)
 npm test           # vitest --run
 npm run typecheck
 ```
@@ -80,13 +82,49 @@ Needs Android Studio (SDK) and JDK 17+ on your machine.
 cd app
 npm run android:sync     # build web + copy into android/
 npm run android:open     # open in Android Studio → Run on a phone
-npm run android:apk      # debug APK: android/app/build/outputs/apk/debug/app-debug.apk
-npm run android:release  # .aab for the Play Store (configure signing in Android Studio first)
+npm run android:apk      # demo debug APK (sample data): android/app/build/outputs/apk/debug/app-debug.apk
+npm run android:apk:prod # production debug APK, for testing on real phones
+npm run android:release  # production .aab for the Play Store (configure signing in Android Studio first)
 ```
+
+The two production commands need `VITE_API_BASE_URL=https://<your-server>/api` (in `app/.env` or the shell).
+The build stops with an error if it is missing, because the app's files are on the phone and a relative
+`/api` would point at the phone itself.
 
 Every change in `app/src` appears in both the website and the app after `android:sync`.
 In the app: native camera, login token kept in native storage (log in once), Android text-to-speech,
 real local notifications when a crop becomes safe to harvest, and an offline outbox.
+
+## Production
+
+`VITE_DATA_SOURCE=device` (`npm run build:prod`, `android:apk:prod`, `android:release`) is the build for
+real farmers:
+
+- **Real:** leaf diagnosis, soil-card reading and advice from the CropWise backend; the weather and
+  "can I spray today?" from [Open-Meteo](https://open-meteo.com) (free, no key; the village or district is
+  geocoded once and remembered).
+- **On the phone:** the farmer's profile, fields, sprays, harvest countdowns and soil history start empty
+  and stay on the phone. Setup is one short form (name, state, district, village, main crop, field size),
+  with no phone number and no OTP. Settings → "Delete my data from this phone" erases it; "Save a copy"
+  exports it as a file.
+- **Switched off:** demo accounts, sample farms and photos, the demo banner, the demo chat assistant,
+  placeholder helpline numbers, the expert/admin screens, notification switches that send nothing, and
+  "Wrong translation?" reports (there is no server to receive them yet).
+- **Leaf photo check:** before a leaf photo is sent, the app checks it on the phone and warns if it is too
+  dark, too bright, blurry or too small (limits measured on the training photos; see
+  `src/services/upload/quality.ts`). The farmer can retake it with one tap or send it anyway.
+
+**Deploying.** Host the backend (`backend/`) on a server with HTTPS. Set its `CROPWISE_CORS_ORIGINS` to the
+website's origin and `https://localhost` (the Android app). Build the app with
+`VITE_API_BASE_URL=https://<your-server>/api npm run build:prod` and upload `app/dist/` to any static host
+(`vercel.json` and `public/_redirects` are included). Put the college team in
+`app/src/content/project.ts` for the website footer.
+
+**What still needs the backend.** The backend has no user accounts yet. It lists every analysis it holds,
+and anyone who knows an analysis id can open or delete it. The app shows each phone only its own fields'
+checks, but that is a convenience, not access control. Before a public launch, the backend needs accounts
+(phone + OTP through an SMS provider), per-user data and rate limits; the `http` data source then takes
+over from `device` (see "Connecting a real backend").
 
 ## Two experiences, same data
 
@@ -112,13 +150,20 @@ The role returned at login decides the view.
 
 ## Languages
 
-11 languages in the picker (first launch, each in its own script). Language files load on demand.
-English and Hindi are complete; Kannada covers every farmer screen (expert-only screens fall back to
-English). Generate the rest with the pipeline:
+The picker offers every language that has a file in `app/src/i18n/locales/` (first launch, each name in
+its own script); files load on demand and fonts for all 11 scripts are bundled. Only English is written by
+hand. Everything else comes from a machine-translation provider, once, at build time: the result is plain
+JSON in the app, so it works offline and the key never reaches a phone.
+
+1. Copy `tools/i18n/.env.example` to `tools/i18n/.env` (git-ignored) and fill in **one** key:
+   `BHASHINI_API_KEY` (Government of India, free, built for Indian languages) or `GOOGLE_TRANSLATE_KEY`
+   (Cloud Translation API; the whole app is about 27,000 characters, so 10 languages fit the free tier).
+2. Run `cd app && npm run i18n:translate`. It fills every missing sentence in Hindi, Kannada, Tamil,
+   Telugu, Marathi, Bengali, Gujarati, Punjabi, Malayalam and Odia, keeps existing translations, saves after
+   every batch (a rerun continues), and retries rate limits. After you add English text, run it again.
 
 ```bash
-BHASHINI_API_KEY=... node tools/i18n/translate.mjs translate --lang=ta,te,mr,bn,gu,pa,ml,or --provider=bhashini
-# or --provider=indictrans2 (INDICTRANS2_URL) or --provider=google (GOOGLE_TRANSLATE_KEY)
+npm run i18n:translate -- --lang=ta,te                  # only some languages
 node tools/i18n/translate.mjs review-export --lang=ta     # safety sentences → CSV for a native speaker
 node tools/i18n/translate.mjs review-import --lang=ta --file=review-ta.csv
 node tools/i18n/translate.mjs check                       # coverage + reviewed safety text
@@ -126,8 +171,9 @@ node tools/i18n/translate.mjs check                       # coverage + reviewed 
 
 Placeholders such as `{{dose}}` and protected terms (product names, PHI…) are tokenised before
 translation; a sentence that loses one is kept in English, so a translation can never change a dose.
-`tools/i18n/glossary.json` maps terms to the local words farmers use. Farmers can tap
-"Wrong translation?" on key screens.
+`tools/i18n/glossary.json` maps terms to the local words farmers use. Have a native speaker check the
+safety sentences (`review-export`) before a language goes to farmers. Farmers can tap "Wrong translation?"
+on key screens (demo and local builds).
 
 ## Running the demo
 
@@ -168,7 +214,7 @@ mostly empty). The demo SVG cards in `app/public/samples/` are mock-mode only; t
 
 Layering: **component → hook → service interface → adapter**. Components never import `src/mock` or
 call fetch (checked with grep). The adapter is chosen once in `src/services/index.ts` from
-`VITE_DATA_SOURCE` (`mock` | `local` | `http`; `local` = real uploads/analysis, mock for the rest, see `src/services/source.local.ts`). Base URL: `VITE_API_BASE_URL` (used only in `app/src/services/http`). For FastAPI, export
+`VITE_DATA_SOURCE` (`mock` | `local` | `device` | `http`; `local` = real uploads/analysis, mock for the rest, see `src/services/source.local.ts`; `device` = production, see "Production" and `src/services/source.device.ts`). Base URL: `VITE_API_BASE_URL` (used only in `app/src/services/http`). For FastAPI, export
 `openapi.json` into `contracts/` and run `npm run api:types` (see `contracts/README.md`).
 
 To connect a backend, implement the methods in `src/services/http/index.ts` (each has a TODO). For each
@@ -203,6 +249,9 @@ When `http` is complete, delete `app/src/mock/` and its import in `src/services/
 `app/src/test/services.test.jsx` renders a page against the mock services, swaps in a fake
 `AnalysisService` with no component change, checks the uniform error state, checks Zod boundary
 validation and checks dose scaling with acreage, and renders the farmer home (harvest alert + expert message).
+`app/src/test/production.test.jsx` covers the production build: spray-timing rules, geocoding, the live
+weather report, the photo check, the on-phone store (empty start, no data loss across versions), each
+phone seeing only its own checks, the setup screen and the blurry-photo warning.
 
 > Demo data – not for real agricultural use. Always consult your local Krishi Vigyan Kendra or
 > agriculture officer.

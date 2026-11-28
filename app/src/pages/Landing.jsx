@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from '@/components/ui/motion';
 import { useAuthStore } from '@/store/authStore';
 import { config } from '@/config';
+import { LANGUAGE_OPTIONS } from '@/i18n';
+import { PROJECT_GUIDE, PROJECT_TEAM } from '@/content/project';
 import { Badge, Button } from '@/components/ui';
 import Logo from '@/components/features/brand/Logo';
 import { LanguageSwitcher, ThemeToggle } from '@/components/features/layout/Controls';
@@ -34,7 +36,7 @@ function HeroVisual() {
       </motion.div>
       <motion.div {...rise(0.25)} className="absolute right-0 top-28 grid h-36 w-36 place-items-center rounded-full border-4 border-surface bg-gradient-to-br from-organic/30 to-forest/40 shadow-pop">
         <Leaf className="h-16 w-16 text-forest" />
-        <span className="absolute -bottom-2 rounded-full bg-surface px-3 py-1 text-xs font-bold text-clay shadow-card">91%</span>
+        <span className="absolute -bottom-2 rounded-full bg-surface px-3 py-1 text-xs font-bold text-clay shadow-card">{t('landing.visual.leaf')}</span>
       </motion.div>
       <motion.div {...rise(0.4)} className="absolute bottom-0 left-4 right-2 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface shadow-pop">
         <div className="border-r border-line p-4">
@@ -59,6 +61,9 @@ export default function Landing() {
   const status = useAuthStore((s) => s.status);
   const signedIn = status === 'authenticated';
   const appLink = signedIn ? '/app' : '/login';
+  const ctaLabel = signedIn ? t('landing.openApp') : config.flags.demoMode ? t('landing.cta') : t('landing.ctaStart');
+  const languages = LANGUAGE_OPTIONS.map((l) => l.label).join(' · ');
+  const ctaText = config.flags.demoMode ? t('landing.ctaTextDemo') : config.flags.deviceProfile ? t('landing.ctaTextDevice') : t('landing.ctaText');
 
   const steps = [
     { icon: TestTube, title: t('landing.step1'), text: t('landing.step1Text') },
@@ -71,7 +76,7 @@ export default function Landing() {
     { icon: Leaf, title: t('landing.f.organic'), text: t('landing.f.organicText') },
     { icon: Recycle, title: t('landing.f.transition'), text: t('landing.f.transitionText') },
     { icon: CalendarDays, title: t('landing.f.tracker'), text: t('landing.f.trackerText') },
-    { icon: Languages, title: t('landing.f.language'), text: t('landing.f.languageText') },
+    { icon: Languages, title: t('landing.f.language'), text: t('landing.f.languageTextAny', { languages }) },
   ];
   const years = [
     { y: 1, chem: 75, org: 25 },
@@ -81,7 +86,7 @@ export default function Landing() {
   const stats = [
     { v: '30–40%', l: t('landing.stat1') },
     { v: '0.41 → 0.80%', l: t('landing.stat2') },
-    { v: '3', l: t('landing.stat3') },
+    { v: String(LANGUAGE_OPTIONS.length), l: t('landing.stat3') },
     { v: '1800-180-1551', l: t('landing.stat4') },
   ];
 
@@ -106,11 +111,11 @@ export default function Landing() {
             <h1 className="mt-4 text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">{t('landing.title')}</h1>
             <p className="mt-5 max-w-xl text-lg text-ink-muted">{t('landing.subtitle')}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button to={appLink} size="lg" iconRight={ArrowRight}>{signedIn ? t('landing.openApp') : t('landing.cta')}</Button>
+              <Button to={appLink} size="lg" iconRight={ArrowRight}>{ctaLabel}</Button>
               <Button href="#how" size="lg" variant="secondary">{t('landing.how')}</Button>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
-              <li className="flex items-center gap-2"><Languages className="h-4 w-4 text-forest" aria-hidden="true" />English · हिन्दी · ಕನ್ನಡ</li>
+              <li className="flex items-center gap-2"><Languages className="h-4 w-4 text-forest" aria-hidden="true" />{languages}</li>
               <li className="flex items-center gap-2"><Volume2 className="h-4 w-4 text-forest" aria-hidden="true" />{t('landing.readAloud')}</li>
               <li className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-forest" aria-hidden="true" />{t('landing.offline')}</li>
             </ul>
@@ -199,9 +204,9 @@ export default function Landing() {
           <div className="flex flex-col items-start gap-6 rounded-xl bg-clay p-8 text-white dark:text-forest-deep sm:flex-row sm:items-center">
             <div className="flex-1">
               <h2 className="text-3xl font-semibold text-inherit">{t('landing.ctaTitle')}</h2>
-              <p className="mt-2 opacity-90">{config.flags.demoMode ? t('landing.ctaTextDemo') : t('landing.ctaText')}</p>
+              <p className="mt-2 opacity-90">{ctaText}</p>
             </div>
-            <Button to={appLink} size="lg" variant="secondary" iconRight={ArrowRight}>{signedIn ? t('landing.openApp') : t('landing.cta')}</Button>
+            <Button to={appLink} size="lg" variant="secondary" iconRight={ArrowRight}>{ctaLabel}</Button>
           </div>
         </section>
       </main>
@@ -218,15 +223,17 @@ export default function Landing() {
             <p className="text-sm text-ink-muted">{t('landing.vtu')}</p>
             <p className="text-sm text-ink-muted">{t('landing.projectType')}</p>
           </div>
-          <div>
-            <h2 className="font-sans text-sm font-semibold uppercase tracking-wider text-ink-muted">{t('landing.team')}</h2>
-            <ul className="mt-2 space-y-1 text-sm">
-              {[1, 2, 3, 4].map((n) => <li key={n}>{t('landing.teamMember', { n })}</li>)}
-              <li className="pt-1 text-ink-muted">{t('landing.guide')}</li>
-            </ul>
-          </div>
+          {PROJECT_TEAM.length || PROJECT_GUIDE ? (
+            <div>
+              <h2 className="font-sans text-sm font-semibold uppercase tracking-wider text-ink-muted">{t('landing.team')}</h2>
+              <ul className="mt-2 space-y-1 text-sm">
+                {PROJECT_TEAM.map((m) => <li key={m.name}>{m.name}{m.usn ? ` · ${m.usn}` : ''}</li>)}
+                {PROJECT_GUIDE ? <li className="pt-1 text-ink-muted">{t('landing.guideName', { name: PROJECT_GUIDE })}</li> : null}
+              </ul>
+            </div>
+          ) : null}
         </div>
-        <p className="border-t border-line px-4 py-4 text-center text-xs text-ink-muted">{t('landing.disclaimer')}</p>
+        <p className="border-t border-line px-4 py-4 text-center text-xs text-ink-muted">{config.flags.demoMode || config.dataSource === 'local' ? t('landing.disclaimer') : t('landing.disclaimerLive')}</p>
       </footer>
     </div>
   );

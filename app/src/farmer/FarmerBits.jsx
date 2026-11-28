@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, CalendarDays, Eye, FileWarning, Flag, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { config } from '@/config';
 import { useServices } from '@/services';
 import { useLang } from '@/hooks/useLang';
 import { toast } from '@/store/toastStore';
@@ -75,7 +76,8 @@ export function ReportTranslation({ screen }) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
-  if (lang === 'en') return null;
+  // Reports need a server to land on; production has none yet, so the button would be a dead end.
+  if (lang === 'en' || !config.flags.serverFeedback) return null;
   const send = async () => {
     setBusy(true);
     try {

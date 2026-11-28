@@ -37,6 +37,15 @@ export interface RegisterInput {
   lang: Lang;
 }
 
+/** Device mode: the profile kept on the farmer's phone. No phone number, no OTP. */
+export interface LocalProfileInput {
+  name: string;
+  village: string;
+  state: string;
+  district: string;
+  lang: Lang;
+}
+
 export interface DemoAccount {
   id: string;
   name: string;

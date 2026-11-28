@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { config } from '@/config';
 import { MotionConfig } from '@/components/ui/motion';
 import { ServicesProvider } from '@/services';
 import { useAuthBootstrap } from '@/hooks/useAuth';
@@ -15,6 +16,7 @@ const Landing = lazy(() => import('@/pages/Landing'));
 const Login = lazy(() => import('@/pages/auth/Login'));
 const Register = lazy(() => import('@/pages/auth/Register'));
 const Verify = lazy(() => import('@/pages/auth/Verify'));
+const Setup = lazy(() => import('@/pages/auth/Setup'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const NewAnalysis = lazy(() => import('@/pages/analysis/NewAnalysis'));
 const Processing = lazy(() => import('@/pages/analysis/Processing'));
@@ -56,9 +58,10 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route element={<PublicOnly />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/verify" element={<Verify />} />
+          {/* Device mode keeps the profile on the phone: one setup form instead of phone number + OTP. */}
+          <Route path="/login" element={config.flags.deviceProfile ? <Setup /> : <Login />} />
+          <Route path="/register" element={config.flags.deviceProfile ? <Setup /> : <Register />} />
+          <Route path="/verify" element={config.flags.deviceProfile ? <Navigate to="/login" replace /> : <Verify />} />
         </Route>
         <Route path="/app" element={<RequireAuth />}>
           <Route element={<AppShell />}>
@@ -78,7 +81,7 @@ function AppRoutes() {
             <Route path="learn/:articleId" element={<Article />} />
             <Route path="help" element={<Helpline />} />
             <Route path="settings" element={<Settings />} />
-            <Route path="admin" element={<RequireRole roles={STAFF} />}>
+            <Route path="admin" element={config.flags.adminArea ? <RequireRole roles={STAFF} /> : <Navigate to="/app" replace />}>
               <Route index element={<AdminOverview />} />
               <Route path="farmers" element={<AdminFarmers />} />
               <Route path="farmers/:farmerId" element={<FarmerDetail />} />

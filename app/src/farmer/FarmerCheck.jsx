@@ -10,6 +10,7 @@ import { usePrefs } from '@/store/prefsStore';
 import { toast } from '@/store/toastStore';
 import { Button, Card, EmptyState, ErrorState, Field, NumberInput, Select, SkeletonCards } from '@/components/ui';
 import UploadPanel from '@/components/features/analysis/UploadPanel';
+import PhotoTips from '@/components/features/analysis/PhotoTips';
 import { formatNumber } from '@/utils/format';
 import { cx } from '@/utils/browser';
 
@@ -142,6 +143,7 @@ export default function FarmerCheck() {
       <section aria-labelledby="leaf-q">
         <h2 id="leaf-q" className="mb-1 text-xl font-semibold">{t('farmer.check.leafQ')}</h2>
         <p className="mb-3 text-ink-muted">{t('farmer.check.leafHint')}</p>
+        {!leaf ? <div className="mb-3"><PhotoTips /></div> : null}
         <UploadPanel kind="leaf" value={leaf} onChange={setLeaf} allowOffline />
       </section>
 

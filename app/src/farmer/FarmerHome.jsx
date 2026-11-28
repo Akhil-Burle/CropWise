@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, BookOpen, CalendarCheck, Clock, CloudUpload, Leaf, Phone, ScanLine, Sprout, UserRound } from 'lucide-react';
+import { AlertTriangle, BookOpen, CalendarCheck, Clock, CloudUpload, Leaf, Phone, Plus, ScanLine, Sprout, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/services';
 import { useServiceQuery } from '@/hooks/useServiceQuery';
 import { useLang } from '@/hooks/useLang';
 import { useOutbox } from '@/hooks/useOutbox';
 import { useAuthStore } from '@/store/authStore';
+import { usePrefs } from '@/store/prefsStore';
 import { Button, Card, Skeleton } from '@/components/ui';
 import ReadAloudButton from '@/components/features/common/ReadAloudButton';
 import { formatDate } from '@/utils/format';
 import { BigTile, ReportTranslation } from './FarmerBits';
+import SprayWeather from './SprayWeather';
 
 /** Farmer home: one alert when it matters, four big buttons, nothing else to learn. */
 export default function FarmerHome() {
@@ -21,6 +23,10 @@ export default function FarmerHome() {
   const phi = useServiceQuery((s) => s.treatments.getPhiAlerts(lang), [lang]);
   const todo = useServiceQuery((s) => s.treatments.list({ lang, openOnly: true, pageSize: 3, sort: 'date_asc' }), [lang]);
   const notes = useServiceQuery((s) => s.chat.listExpertNotes(), []);
+  const farms = useServiceQuery((s) => s.farms.list({ pageSize: 50 }), []);
+  const activeFarmId = usePrefs((s) => s.activeFarmId);
+  const farmList = farms.data?.items ?? [];
+  const farm = farmList.find((f) => f.id === activeFarmId) ?? farmList[0] ?? null;
   const name = user?.name.split(' ')[0] ?? '';
   const firstPhi = phi.data?.[0];
   const overdue = todo.data?.items.filter((x) => x.status === 'overdue') ?? [];
@@ -68,6 +74,16 @@ export default function FarmerHome() {
           </div>
         </div>
       ) : null}
+
+      {!farms.loading && !farms.error && !farmList.length ? (
+        <Card className="border-2 border-forest/40">
+          <p className="text-lg font-bold">{t('farmer.home.noFarm')}</p>
+          <p className="mt-1 text-ink-muted">{t('farmer.home.noFarmText')}</p>
+          <Button className="mt-3" size="lg" icon={Plus} to="/app/farms">{t('farms.add')}</Button>
+        </Card>
+      ) : null}
+
+      {farm ? <SprayWeather farmId={farm.id} /> : null}
 
       {overdue.length ? (
         <Link to="/app/tracker" className="flex items-center gap-3 rounded-xl border-2 border-warn bg-warn/10 p-4 font-semibold">

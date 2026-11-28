@@ -10,28 +10,31 @@ import { usePrefs } from '@/store/prefsStore';
 import { toast } from '@/store/toastStore';
 import { Badge, Button, Card, Checkbox, EmptyState, ErrorState, Field, Modal, NumberInput, PageHeader, SegmentedControl, Select, SkeletonCards, TextInput } from '@/components/ui';
 import MapPlaceholder from '@/components/features/common/MapPlaceholder';
+import PlaceFields from '@/components/features/common/PlaceFields';
+import { useRegions } from '@/hooks/useRegions';
+import { useAuthStore } from '@/store/authStore';
 import { formatDate, formatNumber } from '@/utils/format';
 
-const EMPTY = { name: '', village: '', state: 'Karnataka', district: '', area: 1, areaUnit: 'acre', cropIds: [], soilType: null };
+const EMPTY = { name: '', village: '', state: '', district: '', area: 1, areaUnit: 'acre', cropIds: [], soilType: null };
 
 function FarmForm({ open, onClose, farm, crops, regions, onSaved }) {
   const { t } = useTranslation();
   const services = useServices();
   const toMessage = useErrorMessage();
   const defaultUnit = usePrefs((s) => s.areaUnit);
+  const user = useAuthStore((s) => s.user);
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setForm(farm ? { name: farm.name, village: farm.village, state: farm.state, district: farm.district, area: farm.area, areaUnit: farm.areaUnit, cropIds: farm.cropIds, soilType: farm.soilType } : { ...EMPTY, areaUnit: defaultUnit });
+      setForm(farm ? { name: farm.name, village: farm.village, state: farm.state, district: farm.district, area: farm.area, areaUnit: farm.areaUnit, cropIds: farm.cropIds, soilType: farm.soilType } : { ...EMPTY, areaUnit: defaultUnit, state: user?.state ?? '', district: user?.district ?? '', village: user?.village ?? '' });
       setError(null);
     }
-  }, [open, farm, defaultUnit]);
+  }, [open, farm, defaultUnit, user]);
 
   const set = (p) => setForm((f) => ({ ...f, ...p }));
-  const districts = regions.find((r) => r.state === form.state)?.districts ?? [];
   const fe = error?.fieldErrors ?? {};
 
   const save = async () => {
@@ -67,17 +70,7 @@ function FarmForm({ open, onClose, farm, crops, regions, onSaved }) {
         <Field label={t('farms.name')} error={fe.name ? t('wizard.required') : undefined} required className="sm:col-span-2">
           <TextInput value={form.name} onChange={(e) => set({ name: e.target.value })} placeholder={t('farms.namePlaceholder')} />
         </Field>
-        <Field label={t('farms.state')} error={fe.state ? t('wizard.required') : undefined} required>
-          <Select value={form.state} onChange={(e) => set({ state: e.target.value, district: '' })}>
-            {regions.map((r) => <option key={r.state} value={r.state}>{r.state}</option>)}
-          </Select>
-        </Field>
-        <Field label={t('farms.district')} error={fe.district ? t('wizard.required') : undefined} required>
-          <Select value={form.district} onChange={(e) => set({ district: e.target.value })}>
-            <option value="">{t('farms.chooseDistrict')}</option>
-            {districts.map((d) => <option key={d} value={d}>{d}</option>)}
-          </Select>
-        </Field>
+        <PlaceFields regions={regions} state={form.state} district={form.district} onChange={set} errors={fe} className="contents" />
         <Field label={t('farms.village')} className="sm:col-span-2">
           <TextInput value={form.village} onChange={(e) => set({ village: e.target.value })} />
         </Field>
@@ -121,7 +114,7 @@ export default function Farms() {
   const toMessage = useErrorMessage();
   const farms = useServiceQuery((s) => s.farms.list({ pageSize: 50 }), []);
   const crops = useServiceQuery((s) => s.farms.listCrops(lang), [lang]);
-  const regions = useServiceQuery((s) => s.farms.listRegions(), []);
+  const { regions, loading: regionsLoading } = useRegions();
   const [editing, setEditing] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
   const [deleting, setDeleting] = useState(null);
@@ -149,7 +142,7 @@ export default function Farms() {
 
   return (
     <div>
-      <PageHeader eyebrow={t('farms.eyebrow')} title={t('farms.title')} subtitle={t('farms.subtitle')} actions={<Button icon={Plus} onClick={() => openForm(null)} disabled={!regions.data}>{t('farms.add')}</Button>} />
+      <PageHeader eyebrow={t('farms.eyebrow')} title={t('farms.title')} subtitle={t('farms.subtitle')} actions={<Button icon={Plus} onClick={() => openForm(null)} disabled={regionsLoading}>{t('farms.add')}</Button>} />
       {farms.loading ? (
         <SkeletonCards count={3} className="md:grid-cols-2 xl:grid-cols-3" cardClassName="h-80" />
       ) : farms.error ? (
@@ -173,7 +166,7 @@ export default function Farms() {
                   {f.cropIds.map((c) => <Badge key={c} tone="organic">{cropName(c)}</Badge>)}
                 </div>
                 <div className="mt-auto flex gap-2 pt-4">
-                  <Button variant="secondary" size="sm" icon={Pencil} onClick={() => openForm(f)} disabled={!regions.data}>{t('common.edit')}</Button>
+                  <Button variant="secondary" size="sm" icon={Pencil} onClick={() => openForm(f)} disabled={regionsLoading}>{t('common.edit')}</Button>
                   <Button variant="ghost" size="sm" icon={Trash2} onClick={() => setDeleting(f)}>{t('common.delete')}</Button>
                 </div>
               </Card>
@@ -181,8 +174,8 @@ export default function Farms() {
           ))}
         </ul>
       )}
-      {regions.data && crops.data ? (
-        <FarmForm open={formOpen} onClose={() => setFormOpen(false)} farm={editing} crops={crops.data} regions={regions.data} onSaved={farms.reload} />
+      {!regionsLoading && crops.data ? (
+        <FarmForm open={formOpen} onClose={() => setFormOpen(false)} farm={editing} crops={crops.data} regions={regions} onSaved={farms.reload} />
       ) : null}
       <Modal
         open={Boolean(deleting)}

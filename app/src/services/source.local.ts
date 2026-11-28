@@ -2,6 +2,7 @@
  * "local" data source: the leaf photo, soil card and the advice really come from the backend on this
  * machine (uploads, analysis jobs and the decision engine in backend/cropwise_api/advisory), while
  * everything the backend does not serve yet (accounts, farms, learning content…) keeps using the mock data.
+ * Weather is live (Open-Meteo).
  * Select it with VITE_DATA_SOURCE=local.
  *
  * Delete the mock overrides here as the backend grows; when nothing is left, switch to "http".
@@ -9,6 +10,7 @@
 import { createMockServices } from '@/mock';
 import type { AdvisoryService, Services } from './contracts';
 import { httpAdvisory, httpAnalysis, httpListCrops, httpUploads } from './http';
+import { createOpenMeteoWeather } from './weather/openMeteo';
 
 const isNotFound = (error: unknown): boolean => (error as { code?: string }).code === 'NOT_FOUND';
 
@@ -41,6 +43,8 @@ export function createServices(): Services {
     uploads: httpUploads,
     analysis: httpAnalysis,
     advisory,
+    // Real forecast for the farm's village; the mock's sample weather is for the offline demo only.
+    weather: createOpenMeteoWeather((id) => mock.farms.get(id)),
     // Bundled sample images are mock-only (SVGs the model cannot read).
     demo: {
       ...mock.demo,

@@ -13,6 +13,7 @@ import type {
   RegisterInput,
   TreatmentType,
 } from '@/types';
+import { config } from '@/config';
 import { SEED_FARMS, SEED_USERS, type MockFarm, type MockUser } from './data/reference';
 import { SCENARIOS, SOIL_OUTCOMES } from './data/scenarios';
 import { dayOffset, todayIso } from './engine/dates';
@@ -224,7 +225,68 @@ function seed(): MockDb {
   };
 }
 
+/**
+ * Device mode (production) keeps a real farmer's own records on the phone. It must never be
+ * re-seeded, never mixed with the demo data, and never lost when the schema version changes.
+ */
+const DEVICE = config.dataSource === 'device';
+const DEVICE_KEY = 'cropwise-device-db';
+
+/** A new phone: no sample farmers, farms, sprays, expert notes or analyses. */
+export function emptyDb(): MockDb {
+  return {
+    version: VERSION,
+    users: [],
+    farms: [],
+    uploads: [],
+    jobs: [],
+    analyses: [],
+    treatments: [],
+    soilRecords: [],
+    bookmarks: [],
+    planTasks: {},
+    chat: [],
+    notifications: { sprayReminders: true, phiAlerts: true, weatherAlerts: true, learningTips: false, channel: 'push' },
+    sessionUserId: null,
+    userLang: {},
+    pendingOtp: null,
+    expertNotes: [],
+    translationReports: [],
+  };
+}
+
+/** Keeps every stored record; fields added by a newer version start empty. Unknown data is never dropped. */
+export function migrateDeviceDb(stored: Partial<MockDb> | null): MockDb {
+  const fresh = emptyDb();
+  if (!stored || typeof stored !== 'object') return fresh;
+  const merged = { ...fresh, ...stored, version: VERSION } as MockDb;
+  for (const key of Object.keys(fresh) as (keyof MockDb)[]) {
+    const want = fresh[key];
+    const have = merged[key];
+    if (Array.isArray(want) && !Array.isArray(have)) (merged as unknown as Record<string, unknown>)[key] = want;
+  }
+  merged.pendingOtp = null;
+  return merged;
+}
+
+function loadDevice(): MockDb {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(DEVICE_KEY) : null;
+    return migrateDeviceDb(raw ? (JSON.parse(raw) as Partial<MockDb>) : null);
+  } catch {
+    // Unreadable storage: start empty but keep the bad copy so nothing is overwritten silently.
+    try {
+      const raw = localStorage.getItem(DEVICE_KEY);
+      if (raw) localStorage.setItem(`${DEVICE_KEY}-unreadable-${Date.now()}`, raw);
+    } catch {
+      /* storage unavailable */
+    }
+    return emptyDb();
+  }
+}
+
 function load(): MockDb {
+  if (DEVICE) return loadDevice();
   try {
     const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null;
     if (raw) {
@@ -244,22 +306,35 @@ function load(): MockDb {
 
 export const db: MockDb = load();
 
+/** Set when the phone refuses to store more (full storage); the UI warns instead of losing data silently. */
+export let lastCommitFailed = false;
+
 export function commit(): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...db, seededOn: todayIso() }));
+    if (DEVICE) localStorage.setItem(DEVICE_KEY, JSON.stringify(db));
+    else localStorage.setItem(KEY, JSON.stringify({ ...db, seededOn: todayIso() }));
+    lastCommitFailed = false;
   } catch {
-    /* storage full or unavailable – the demo keeps working in memory */
+    // Storage full or unavailable: the app keeps working in memory.
+    lastCommitFailed = true;
   }
 }
 
 export function resetDb(): void {
+  if (DEVICE) {
+    // "Delete my data from this phone": everything goes, including the profile.
+    Object.assign(db, emptyDb());
+    commit();
+    return;
+  }
   const fresh = seed();
   const sessionUserId = db.sessionUserId;
   Object.assign(db, fresh, { sessionUserId });
   commit();
 }
 
-export const currentUserId = (): string => db.sessionUserId ?? 'user-ramesh';
+/** The demo falls back to its sample farmer; a real phone has no user until the farmer sets up a profile. */
+export const currentUserId = (): string => db.sessionUserId ?? (DEVICE ? '' : 'user-ramesh');
 
 /** Agronomists and admins work across the farmers they support, so they see every farm. */
 export const isStaff = (): boolean => {

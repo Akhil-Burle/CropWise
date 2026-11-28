@@ -4,7 +4,7 @@ import { appError } from '@/services/errors';
 import { DataExportSchema, DemoAccountSchema, OtpChallengeSchema, ProfileSchema, SessionSchema, UserSchema } from '@/services/schemas';
 import { toDataExport, toDemoAccount, toOtpChallenge, toProfile, toSession, toUser } from '@/services/mappers';
 import type { Lang, User } from '@/types';
-import { commit, currentUserId, db } from '../db';
+import { commit, currentUserId, db, resetDb } from '../db';
 import { DEMO_ACCOUNTS, type MockUser } from '../data/reference';
 import { translator } from '../data/localize';
 import { fail, respond, uid } from '../latency';
@@ -126,6 +126,59 @@ export const mockAuth: AuthService = {
     const user = db.users.find((u) => u.id === db.sessionUserId);
     const raw = await respond(user ? userDto(user) : null, 120, 260);
     return raw ? decode(UserSchema, raw, toUser) : null;
+  },
+};
+
+const PHONE_LOGIN_OFF = 'Phone number login needs the CropWise server; this phone keeps a local profile instead.';
+
+/**
+ * Device mode (production without accounts on a server): the profile lives on the phone. Setting it
+ * up is one short form (name, village, district), with nothing to type from an SMS. Demo accounts and
+ * OTP are switched off so a real farmer never lands in sample data.
+ */
+export const deviceAuth: AuthService = {
+  ...mockAuth,
+  async getDemoAccounts() {
+    return [];
+  },
+  requestOtp: () => fail('FORBIDDEN', PHONE_LOGIN_OFF, 0, 0),
+  verifyOtp: () => fail('FORBIDDEN', PHONE_LOGIN_OFF, 0, 0),
+  register: () => fail('FORBIDDEN', PHONE_LOGIN_OFF, 0, 0),
+  loginAsDemo: () => fail('FORBIDDEN', 'There are no demo accounts on a real phone', 0, 0),
+  async createLocalProfile(input) {
+    const fieldErrors: Record<string, string> = {};
+    if (input.name.trim().length < 2) fieldErrors.name = 'required';
+    if (!input.state) fieldErrors.state = 'required';
+    if (!input.district) fieldErrors.district = 'required';
+    if (Object.keys(fieldErrors).length) throw appError('VALIDATION', 'Profile incomplete', { retryable: false, fieldErrors });
+    // One profile per phone. Setting up again (after "delete my data") starts a new one.
+    const user: MockUser = {
+      id: uid('user'),
+      name: input.name.trim(),
+      phone: '',
+      roles: ['farmer'],
+      village: input.village.trim() || null,
+      district: input.district,
+      state: input.state,
+    };
+    db.users = [user];
+    db.userLang = { [user.id]: input.lang };
+    return decode(SessionSchema, sessionFor(user), toSession);
+  },
+  async logout() {
+    // The profile stays on the phone; "sign out" only makes sense with accounts on a server.
+    await respond(null, 0, 0);
+  },
+  async deleteLocalData() {
+    resetDb();
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (key && (key.startsWith('cw-cache:') || key.startsWith('cw-outbox') || key.startsWith('cw-my-'))) localStorage.removeItem(key);
+      }
+    } catch {
+      /* storage unavailable */
+    }
   },
 };
 

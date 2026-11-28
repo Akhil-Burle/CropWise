@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { sessionEvents, useServices } from '@/services';
 import { useAuthStore } from '@/store/authStore';
 import { usePrefs } from '@/store/prefsStore';
-import type { RegisterInput, Session } from '@/types';
+import type { LocalProfileInput, RegisterInput, Session } from '@/types';
 
 /** Resolves the current session once and listens for UNAUTHORIZED from any service. */
 export function useAuthBootstrap(): void {
@@ -43,6 +43,16 @@ export function useAuthActions() {
     register: (input: RegisterInput) => services.auth.register(input),
     verifyOtp: async (challengeId: string, code: string) => onSession(await services.auth.verifyOtp(challengeId, code)),
     loginAsDemo: async (accountId: string) => onSession(await services.auth.loginAsDemo(accountId)),
+    /** Device mode: create the on-phone profile and sign in. */
+    createLocalProfile: async (input: LocalProfileInput) => {
+      if (!services.auth.createLocalProfile) throw new Error('This data source uses phone number + OTP');
+      return onSession(await services.auth.createLocalProfile(input));
+    },
+    /** Device mode: erase everything stored on this phone, then show the setup screen again. */
+    deleteLocalData: async () => {
+      await services.auth.deleteLocalData?.();
+      setUser(null);
+    },
     logout: async () => {
       await services.auth.logout().catch(() => undefined);
       setUser(null);

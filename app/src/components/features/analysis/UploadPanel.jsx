@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Crop, FileText, RefreshCw, RotateCw, FileImage, Trash2, X } from 'lucide-react';
+import { AlertTriangle, Camera, Crop, FileText, RefreshCw, RotateCw, FileImage, Send, Trash2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { config } from '@/config';
 import { toAppError, useServices } from '@/services';
@@ -8,6 +8,43 @@ import { useLang } from '@/hooks/useLang';
 import { Badge, Button, ErrorState, FileDropzone, Meter } from '@/components/ui';
 import { cx } from '@/utils/browser';
 import { readAsLocalPhoto } from '@/hooks/useOutbox';
+import { checkPhoto } from '@/services/upload/quality';
+import ReadAloudButton from '@/components/features/common/ReadAloudButton';
+
+/**
+ * Shown when a leaf photo looks too dark, too bright, blurry or too small. Retaking is the big button;
+ * sending anyway is always possible, because the check can be wrong.
+ */
+function QualityWarning({ pending, onRetake, onUseAnyway }) {
+  const { t } = useTranslation();
+  const spoken = () => [t('upload.quality.title'), ...pending.issues.flatMap((i) => [t(`upload.quality.${i}`), t(`upload.quality.${i}Fix`)])].join('. ');
+  return (
+    <div className="overflow-hidden rounded-xl border-2 border-warn bg-surface" role="alert">
+      <div className="flex gap-4 p-4">
+        <img src={pending.previewUrl} alt="" aria-hidden="true" className="h-28 w-24 shrink-0 rounded-lg object-cover" />
+        <div className="min-w-0 flex-1">
+          <p className="flex items-start gap-2 text-lg font-bold leading-snug">
+            <AlertTriangle className="mt-1 h-5 w-5 shrink-0 text-warn" aria-hidden="true" />
+            {t('upload.quality.title')}
+          </p>
+          <ul className="mt-2 space-y-2">
+            {pending.issues.map((i) => (
+              <li key={i}>
+                <p className="font-semibold">{t(`upload.quality.${i}`)}</p>
+                <p className="text-ink-muted">{t(`upload.quality.${i}Fix`)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2 border-t border-line p-3">
+        <Button size="lg" icon={Camera} onClick={onRetake} className="flex-1">{t('upload.quality.retake')}</Button>
+        <Button size="lg" variant="secondary" icon={Send} onClick={onUseAnyway}>{t('upload.quality.useAnyway')}</Button>
+        <ReadAloudButton getText={spoken} />
+      </div>
+    </div>
+  );
+}
 
 const ACCEPT = {
   soil_card: 'image/jpeg,image/png,image/webp,image/heic,image/heif,image/tiff,application/pdf,.heic,.heif,.tif,.tiff,.pdf',
@@ -28,16 +65,27 @@ export default function UploadPanel({ kind, value, onChange, hint, allowOffline 
   const [rotation, setRotation] = useState(0);
   const [cropping, setCropping] = useState(false);
   const abortRef = useRef(null);
+  const [pending, setPending] = useState(null);
   const samples = useServiceQuery((s) => s.demo.listSamples(kind, lang), [kind, lang], { enabled: config.flags.demoMode });
   const constraints = services.uploads.constraints(kind);
   const maxMb = Math.round(constraints.maxBytes / (1024 * 1024));
 
-  const startUpload = async (file) => {
+  const startUpload = async (file, { checked = false } = {}) => {
     const invalid = services.uploads.validate(file, kind);
     if (invalid) {
       setError(invalid);
       setPhase('error');
       return;
+    }
+    if (kind === 'leaf' && !checked) {
+      setError(null);
+      setPhase('checking');
+      const verdict = await checkPhoto(file);
+      setPhase('idle');
+      if (verdict?.issues.length) {
+        setPending({ file, issues: verdict.issues, previewUrl: URL.createObjectURL(file) });
+        return;
+      }
     }
     if (allowOffline && typeof navigator !== 'undefined' && !navigator.onLine) {
       // No network: keep the photo on the phone; the outbox uploads it later.
@@ -81,6 +129,25 @@ export default function UploadPanel({ kind, value, onChange, hint, allowOffline 
   };
 
   const mainSample = samples.data?.[0];
+
+  const closePending = () => {
+    if (pending) URL.revokeObjectURL(pending.previewUrl);
+    setPending(null);
+  };
+
+  if (pending) {
+    return (
+      <QualityWarning
+        pending={pending}
+        onRetake={closePending}
+        onUseAnyway={() => {
+          const { file } = pending;
+          closePending();
+          void startUpload(file, { checked: true });
+        }}
+      />
+    );
+  }
 
   if (value) {
     const isPdf = value.mimeType === 'application/pdf';
@@ -155,6 +222,8 @@ export default function UploadPanel({ kind, value, onChange, hint, allowOffline 
             </Button>
           </div>
         </div>
+      ) : phase === 'checking' ? (
+        <p className="rounded-xl border border-line bg-surface p-5 font-semibold" role="status" aria-live="polite">{t('upload.quality.checking')}</p>
       ) : (
         <FileDropzone
           accept={ACCEPT[kind]}

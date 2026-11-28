@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, Database, Download, FlaskConical, HelpCircle, Languages, LogOut, Monitor, Moon, Palette, RefreshCw, Ruler, Sun, Timer, Type, User } from 'lucide-react';
+import { Bell, Database, Download, FlaskConical, HelpCircle, Languages, LogOut, Monitor, Moon, Palette, RefreshCw, Ruler, Sun, Timer, Trash2, Type, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { config } from '@/config';
 import { LANGUAGE_OPTIONS } from '@/i18n';
@@ -11,7 +11,9 @@ import { useErrorMessage } from '@/hooks/useErrorMessage';
 import { usePrefs, TEXT_SIZES } from '@/store/prefsStore';
 import { useAuthStore } from '@/store/authStore';
 import { toast } from '@/store/toastStore';
-import { Button, Card, CardHeader, ErrorState, Field, PageHeader, SegmentedControl, Select, SkeletonCards, Switch, TextInput } from '@/components/ui';
+import { Button, Card, CardHeader, Checkbox, ErrorState, Field, Modal, PageHeader, SegmentedControl, Select, SkeletonCards, Switch, TextInput } from '@/components/ui';
+import PlaceFields from '@/components/features/common/PlaceFields';
+import { useRegions } from '@/hooks/useRegions';
 import { downloadText } from '@/utils/browser';
 
 function ProfileCard() {
@@ -20,7 +22,7 @@ function ProfileCard() {
   const toMessage = useErrorMessage();
   const setUser = useAuthStore((s) => s.setUser);
   const profile = useServiceQuery((s) => s.profile.getProfile(), []);
-  const regions = useServiceQuery((s) => s.farms.listRegions(), []);
+  const { regions } = useRegions();
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -28,13 +30,12 @@ function ProfileCard() {
   useEffect(() => {
     if (profile.data) {
       const u = profile.data.user;
-      setForm({ name: u.name, village: u.village ?? '', state: u.state ?? 'Karnataka', district: u.district ?? '' });
+      setForm({ name: u.name, village: u.village ?? '', state: u.state ?? '', district: u.district ?? '' });
     }
   }, [profile.data]);
 
   if (profile.loading || !form) return <SkeletonCards count={1} cardClassName="h-72" />;
   if (profile.error) return <ErrorState error={profile.error} onRetry={profile.reload} />;
-  const districts = regions.data?.find((r) => r.state === form.state)?.districts ?? [];
   const save = async () => {
     setSaving(true);
     setError(null);
@@ -51,22 +52,12 @@ function ProfileCard() {
 
   return (
     <Card>
-      <CardHeader icon={User} title={t('settings.profile')} subtitle={profile.data.user.phone} />
+      <CardHeader icon={User} title={t('settings.profile')} subtitle={profile.data.user.phone || undefined} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t('settings.name')} error={error?.fieldErrors?.name ? t('wizard.required') : undefined} className="sm:col-span-2">
           <TextInput value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" />
         </Field>
-        <Field label={t('farms.state')}>
-          <Select value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value, district: '' })}>
-            {(regions.data ?? []).map((r) => <option key={r.state} value={r.state}>{r.state}</option>)}
-          </Select>
-        </Field>
-        <Field label={t('farms.district')}>
-          <Select value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })}>
-            <option value="">{t('farms.chooseDistrict')}</option>
-            {districts.map((d) => <option key={d} value={d}>{d}</option>)}
-          </Select>
-        </Field>
+        <PlaceFields regions={regions} state={form.state} district={form.district} onChange={(p) => setForm({ ...form, ...p })} errors={error?.fieldErrors} className="contents" />
         <Field label={t('farms.village')} className="sm:col-span-2">
           <TextInput value={form.village} onChange={(e) => setForm({ ...form, village: e.target.value })} />
         </Field>
@@ -111,6 +102,45 @@ function NotificationsCard() {
         </div>
       )}
     </Card>
+  );
+}
+
+/** Device mode: the profile and records exist only on this phone, so "sign out" would mean "delete". Said plainly, asked twice. */
+function DeleteLocalData() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { deleteLocalData } = useAuthActions();
+  const [open, setOpen] = useState(false);
+  const [sure, setSure] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const run = async () => {
+    setBusy(true);
+    await deleteLocalData();
+    setBusy(false);
+    setOpen(false);
+    navigate('/login', { replace: true });
+  };
+  return (
+    <>
+      <Button variant="danger" icon={Trash2} fullWidth size="lg" onClick={() => { setSure(false); setOpen(true); }}>
+        {t('settings.deleteLocal')}
+      </Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t('settings.deleteLocalTitle')}
+        description={t('settings.deleteLocalText')}
+        size="sm"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>{t('common.cancel')}</Button>
+            <Button variant="danger" icon={Trash2} onClick={run} loading={busy} disabled={!sure}>{t('settings.deleteLocalConfirm')}</Button>
+          </>
+        }
+      >
+        <Checkbox checked={sure} onChange={setSure} label={t('settings.deleteLocalCheck')} />
+      </Modal>
+    </>
   );
 }
 
@@ -197,12 +227,13 @@ export default function Settings() {
               </div>
             </div>
           </Card>
-          <NotificationsCard />
+          {/* Device mode sends nothing by SMS or WhatsApp: reminders are set from each spray instead. */}
+          {config.flags.deviceProfile ? null : <NotificationsCard />}
         </div>
         <div className="space-y-6">
           <ProfileCard />
           <Card>
-            <CardHeader icon={Database} title={t('settings.data')} subtitle={t('settings.dataHint')} />
+            <CardHeader icon={Database} title={t('settings.data')} subtitle={config.flags.deviceProfile ? t('settings.dataHintDevice') : t('settings.dataHint')} />
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" icon={Download} onClick={exportData} loading={exporting}>{t('settings.export')}</Button>
               <Button variant="secondary" icon={HelpCircle} onClick={() => { setTourDone(false); navigate('/app'); }}>{t('tour.restart')}</Button>
@@ -217,9 +248,13 @@ export default function Settings() {
               </div>
             </Card>
           ) : null}
-          <Button variant="danger" icon={LogOut} fullWidth size="lg" onClick={async () => { await logout(); navigate('/login'); }}>
-            {t('auth.logout')}
-          </Button>
+          {config.flags.deviceProfile ? (
+            <DeleteLocalData />
+          ) : (
+            <Button variant="danger" icon={LogOut} fullWidth size="lg" onClick={async () => { await logout(); navigate('/login'); }}>
+              {t('auth.logout')}
+            </Button>
+          )}
         </div>
       </div>
     </div>
