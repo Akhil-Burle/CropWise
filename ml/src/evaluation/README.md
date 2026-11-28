@@ -10,4 +10,6 @@ For a finished CNN run, `ml/.venv/bin/python ml/evaluate_run.py --run-dir ml/che
 
 Compare two exported runs on the same images: `python3 ml/src/evaluation/compare_runs.py --a <run> --b <run>` (add `--split validation` for validation). It writes `ml/results/comparisons/`: both runs' metrics with paired bootstrap 95% intervals, McNemar's exact test, and per-class and per-crop changes. Tests: `python -m unittest ml/src/evaluation/test_compare_runs.py`.
 
+Test-time setups without training: `logits.py` saves logits for several views (sizes, flips), and `ensemble.py select` chooses views and model weights on validation and writes `ml/configs/cnn_serving.json` (what the API serves). `ensemble.py apply` scores the frozen choice for calibrate/reliability/export. `ml/tune_serving.py` runs the whole sequence. Tests: `ml/.venv/bin/python -m unittest ml/src/evaluation/test_ensemble.py`.
+
 A ViT only needs a scoring script that writes the same `scored_<split>.csv` and `timing_<split>.json`. Tests: `python -m unittest ml/src/evaluation/test_export.py`. Retraining steps: `ml/RETRAIN.md`.

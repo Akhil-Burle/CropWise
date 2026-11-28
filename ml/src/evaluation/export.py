@@ -139,7 +139,9 @@ def main() -> None:
 
     (RESULTS / "metadata").mkdir(exist_ok=True)
     meta = {**ident, "training_run": {k: v for k, v in run.items() if k not in ("class_to_idx", "test_metrics")},
-            "timing": timing, "checkpoint_sha256": sha256(args.run_dir / "best.pt"),
+            "timing": timing, "checkpoint_sha256": sha256(args.run_dir / "best.pt") if (args.run_dir / "best.pt").exists()
+        # a test-time configuration of existing checkpoints (ml/src/evaluation/ensemble.py) records its members
+        else {m: v["checkpoint_sha256"] for m, v in run.get("members", {}).items()},
             "scored_file_sha256": sha256(args.run_dir / f"scored_{args.split}.csv"),
             "rejection_threshold": args.reject_below,
             "rejection_threshold_note": "selected on the validation split" if args.reject_below is not None else None,
