@@ -5,9 +5,10 @@ The CNN fine-tunes an ImageNet-pretrained torchvision backbone on the prepared C
 augmentation to training images only, selects the checkpoint by validation macro-F1, fits a score temperature on
 validation, then evaluates the selected checkpoint once on the held-out test split.
 
-Run 1 used EfficientNet-B0 with the original settings (see its `run.json`). The trainer's defaults are now the
-ConvNeXt-Tiny recipe for the next run. [ml/RETRAIN.md](../../../RETRAIN.md) lists every default with its measured
-evidence, and the commands for retraining, scoring and publishing a run.
+Run 1 used EfficientNet-B0 with the original settings (see its `run.json`). Run 2, the final CNN, used the
+trainer's defaults, the ConvNeXt-Tiny recipe; its results are in
+[ml/results/CNN_TRAINING_LOG.md](../../../results/CNN_TRAINING_LOG.md). [ml/RETRAIN.md](../../../RETRAIN.md) lists every
+default with its measured evidence, and the commands for retraining, scoring, choosing test-time views and serving a run.
 
 Files: `arch.py` (backbones: `efficientnet_b0`, `efficientnet_b2`, `efficientnet_v2_s`, `convnext_tiny`), `train.py`,
 `temperature.py` (score temperature), `sampling.py` (optional per-class cap), `weights.py` (class weights),

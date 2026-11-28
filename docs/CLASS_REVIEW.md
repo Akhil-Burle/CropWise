@@ -7,6 +7,13 @@ Evidence used for decisions: validation results (`scored_validation.csv`, `class
 decide anything. (I read the test per-class table once while summarising the run. Its weakest classes are the same ones
 that validation flags.) The per-class record is `ml/configs/class_decisions.csv`.
 
+## Update, 29 Nov 2026: the app no longer offers lemon and malabar spinach
+
+CropWise is a learning project, so the two weakest crops were taken out of the app; the training data and the
+model keep all 105 classes. On test the other 23 crops score 0.995 accuracy, and no photo of them was ever
+answered as lemon or malabar spinach. 31 of 105 flagged validation labels were corrected by hand (release
+`57b84ac26435c2a8`). See section 13 of `ml/results/CNN_TRAINING_LOG.md`. The original decision follows.
+
 ## Decision: keep all 105 classes, and make the app cautious about the weak ones
 
 - **The weak classes are real diseases that need different treatment.** Lemon greening, canker, melanose, anthracnose and
@@ -68,10 +75,11 @@ So a retrained model is tested on the same test photos as the first one, and the
 flag a rebuild reshuffles the groups, and old test photos could become training photos. (The two trial releases were
 moved to `/tmp/verify_releases/`; `data/processed/latest.json` still points at `d053c9012200c857`.)
 
-## Settings for the next training run
+## Settings of training run 2
 
-The trainer's defaults are now the recipe for the next run (ConvNeXt-Tiny, class weights, label smoothing, strong
-augmentation, cosine schedule, moving-average weights, CutMix; details and measurements in `ml/RETRAIN.md`). It has not
-been run to completion. None of these settings changes labels, so the weak classes still depend on the review above.
+Run 2 used the trainer's defaults (ConvNeXt-Tiny, class weights, label smoothing, strong augmentation, cosine
+schedule, moving-average weights, CutMix; details in `ml/RETRAIN.md`, results in `ml/results/CNN_TRAINING_LOG.md`).
+It lifted papaya most (test accuracy 0.865 → 0.955); lemon (0.711 → 0.749) and malabar spinach stayed weak, because
+none of these settings changes labels.
 `--image-size 288` remains available for lemon, whose lesions are small. It is slower, and the backend reads the size from
 the checkpoint, so no serving change is needed. Judge any variant by validation macro-F1, not by the test split.

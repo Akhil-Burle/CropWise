@@ -4,7 +4,7 @@ Website and Android app for a VTU community/societal project (RV Institute of Te
 The planned ML study will train and evaluate **both a CNN and a Vision Transformer (ViT)** on the
 same held-out images, retaining both models' results for college review. No winner is assumed.
 See the [project synopsis](docs/SYNOPSIS.md) and [ML experiment plan](ml/README.md).
-The CNN has been trained twice on the same split (internal test set of 11,616 images; source-split numbers, not field accuracy): EfficientNet-B0, run `d053c9012200c857` (accuracy 0.970, macro-F1 0.909), and ConvNeXt-Tiny, run `d053c9012200c857_convnext_tiny` (accuracy 0.976, macro-F1 0.928). Settings, every epoch, paired statistics and limits are in the [CNN training log](ml/results/CNN_TRAINING_LOG.md). ViT training and the shared CNN/ViT comparison are pending. See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
+**CNN: complete.** It was trained twice on the same split (internal test set of 11,616 images; source-split numbers, not field accuracy): EfficientNet-B0, run `d053c9012200c857` (accuracy 0.970, macro-F1 0.909), and ConvNeXt-Tiny, run `d053c9012200c857_convnext_tiny` (accuracy 0.976, macro-F1 0.928). The app serves the ConvNeXt-Tiny model with flip averaging for 23 crops; lemon and malabar spinach are not offered. On those crops test accuracy is 0.995 and macro-F1 0.975. Settings, every epoch, paired statistics, the label review and limits are in the [CNN training log](ml/results/CNN_TRAINING_LOG.md). **Next:** ViT training and the shared CNN/ViT comparison. See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
 For the expanded crop scope, see the [fruit and vegetable dataset plan](docs/FRUIT_VEGETABLE_DATASETS.md)
 and [source catalog](ml/data/dataset_catalog.csv), which distinguishes candidates from admitted data.
 The selected sources have been curated into shared CNN/ViT training partitions. The dataset images
@@ -196,7 +196,8 @@ the toxicity band. 48px minimum targets, 3px focus ring, reduced-motion respecte
 The leaf photo and soil report can go to the models on this machine (nothing is hosted). Start the API with
 `backend/start.sh`, then `cd app && npm run dev:local`. Uploads, analysis, the crop list and the **advice** are real; accounts, farms, learning content and the 3-year plan
 stay mock. The advice (what is wrong, what to do today, doses for the farmer's field, safety, next steps, soil fixes)
-comes from a rule-based decision engine over a knowledge base for all 105 classes the model can name, with optional
+comes from a rule-based decision engine over a knowledge base for all 105 classes the model can name (the app offers 23
+crops, 87 of those classes), with optional
 Gemini translation. The knowledge base is a **draft until an agronomist reviews it**; the app says so on every advice
 screen. Use real photos: the bundled sample buttons are hidden in this mode. See [backend/README.md](backend/README.md)
 and [docs/ADVICE_ENGINE.md](docs/ADVICE_ENGINE.md).

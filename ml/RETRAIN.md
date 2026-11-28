@@ -1,9 +1,14 @@
 # Retraining checklist (CNN)
+CNN development is closed: the final model is run 2, served as `run2_tta_23crops_v1` (see
+`ml/results/CNN_TRAINING_LOG.md`). Use this checklist only for a future retrain, or as the template for the ViT.
+
 Run from the repository root. `train.py` defaults are the final recipe, so one short command trains the model, and
 `evaluate_run.py` measures and publishes it. Steps 1 and 2 are optional and need a person.
 ## 1. Optional: review the labels (the one step that can still move the weak classes)
 The weakest classes (lemon, malabar spinach, papaya ringspot) are limited by noisy labels and few photos, which no
-training setting fixes. Two lists of suspect images exist for the first run (`ml/checkpoints/cnn/d053c9012200c857/`):
+training setting fixes. The 105-photo validation list (`ml/results/label_review/validation_candidates_ensemble_v1.csv`)
+has been reviewed (31 corrected, release `57b84ac26435c2a8`). Older lists from the first run
+(`ml/checkpoints/cnn/d053c9012200c857/`):
 - `high_confidence_errors_validation.csv`: 98 validation images the model got wrong at 85%+ confidence.
 - `high_confidence_errors_train.csv`: 77 training images the model fits almost everywhere else but still calls another
   class at 90%+ (mostly papaya ringspot and malabar spinach). Rebuild it with
@@ -17,7 +22,8 @@ Only relabel and exclude decisions change anything, and test images are refused.
 `ml/.venv/bin/python ml/src/data/prepare.py --inherit-splits d053c9012200c857` keeps every image in the split it had, so the
 new model is tested on the same photos as the first one. Then run `ml/.venv/bin/python ml/src/data/validate.py` and
 `ml/.venv/bin/python -m unittest discover -s ml/src/data -p 'test_*.py'`. `prepare.py` prints the new release id and writes it
-to `data/processed/latest.json`. Use that id as `<id>` below. Without a review, use `d053c9012200c857`.
+to `data/processed/latest.json`. Use that id as `<id>` below. The latest release is `57b84ac26435c2a8` (the reviewed
+validation labels; training labels and all splits are the same as `d053c9012200c857`).
 ## 3. Train
 ```
 ml/.venv/bin/python ml/src/models/cnn/train.py --release <id> --dataset-dir ml/data/processed/releases/<id>
@@ -50,8 +56,9 @@ images above 0.85, 98.6% of them correct. It never changes which class is predic
 
 **Time and accuracy.** On this machine (Intel Arc, batch 32) an epoch takes about 10 minutes, so 8 epochs is about 80
 minutes (the first run took 71). Measured on the full train split with the same recipe: 3 epochs of `convnext_tiny`
-reached 0.9285 validation macro-F1, matching the first run's 0.930 after 13 epochs. The 8-epoch run has not been
-measured; the longer cosine schedule should score higher, not lower. Judge it on validation macro-F1, not on the test split.
+reached 0.9285 validation macro-F1, matching the first run's 0.930 after 13 epochs. The 8-epoch run (run 2) reached
+0.9307 at epoch 6 and took 99 minutes, including a 20-minute slowdown from another job sharing the GPU (log, section 4).
+Judge any run on validation macro-F1, not on the test split.
 
 **If you want it faster**, at some cost in accuracy:
 - `--max-per-class 400` shows at most 400 random images per class each epoch (redrawn every epoch, so every image is
@@ -60,6 +67,13 @@ measured; the longer cosine schedule should score higher, not lower. Judge it on
 - `--arch efficientnet_b0` takes about 5.6 minutes per epoch against about 10 for `convnext_tiny`, and scored lower in the
   same-epoch trial (0.917 against 0.9285). `efficientnet_b2` and `efficientnet_v2_s` are available but were not trialled.
 - `torch.compile` does not work on the Intel GPU here (no Triton backend), so there is no flag for it.
+## 3b. Optional: find wrong training labels first (5 short trainings, about 2 hours)
+`ml/.venv/bin/python ml/src/data/oof.py prepare`, then `oof.py train --run`, then `oof.py collect`. Each training
+photo is scored by a small model that never saw it, and photos confidently seen as another class are listed in
+`ml/results/label_review/train_candidates_oof_<release>.csv` for `review_images.py`. The validation list
+(`validation_candidates_ensemble_v1.csv`, 105 photos) needs no training. Review both, apply with `apply_review.py`,
+rebuild the release (step 2), then train (step 3).
+
 ## 4. Score, calibrate and publish
 ```
 ml/.venv/bin/python ml/evaluate_run.py --run-dir ml/checkpoints/cnn/<id>_convnext_tiny
@@ -69,9 +83,14 @@ This runs, in order: `score.py` on validation and test, `calibrate.py` (threshol
 and `export.py` (fills `ml/results/`, rejecting scores below the threshold chosen on validation). Add `--no-backend`
 for a variant you will not serve. The individual commands are listed in `ml/src/evaluation/README.md`.
 Until the class table is installed for the new run, the API ignores the old table and judges the new model by confidence only.
-## 5. Serve and check
-The app always serves the run named by `DEFAULT_RUN_ID` in `backend/cropwise_api/ml/cnn.py`, currently run 2
-(`d053c9012200c857_convnext_tiny`). Try a new run first with
+## 5. Choose test-time views, serve and check
+`ml/.venv/bin/python ml/tune_serving.py --run <id>_convnext_tiny --name <short name, e.g. run3_tta_v1>` (lemon and
+malabar spinach stay excluded unless you pass `--exclude-crops` with nothing after it) chooses the
+test-time views (flips, sizes) on validation, scores test once, installs the "not sure" table and writes
+`ml/configs/cnn_serving.json`, which the API serves. Add `--with d053c9012200c857_convnext_tiny` to also measure a
+two-model average. No training is involved. The API serves `ml/configs/cnn_serving.json` (currently `run2_tta_23crops_v1`:
+run 2 with flip averaging, 23 crops). `DEFAULT_RUN_ID` in `backend/cropwise_api/ml/cnn.py` is used only when that file is
+missing. Try a new run first with
 `CROPWISE_LEAF_CHECKPOINT=ml/checkpoints/cnn/<id>_convnext_tiny/best.pt backend/start.sh`. Change `DEFAULT_RUN_ID`
 (and the `predict.py` default) only once its `evaluate_run.py` table is installed, because a table applies only to its own run. Then
 `cd backend && ../.venv/bin/python -m pytest tests`. If the class list changed (a class fell below 30 images), the
