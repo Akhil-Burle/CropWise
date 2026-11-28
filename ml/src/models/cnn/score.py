@@ -1,4 +1,4 @@
-"""Score a manifest split with a trained CNN checkpoint, for the shared evaluation.
+"""Score a manifest split with a trained CNN or ViT checkpoint, for the shared evaluation.
 
 Writes next to the checkpoint:
   scored_<split>.csv   image_id,true_label,predicted_label,predicted_score  (softmax probability of the top class)
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import platform
 import statistics
@@ -27,7 +28,8 @@ from torchvision import transforms
 ML = Path(__file__).resolve().parents[3]
 if str(ML) not in sys.path:
     sys.path.insert(0, str(ML))
-from src.models.cnn.arch import arch_from_checkpoint, build_model  # noqa: E402
+from src.models.arch import arch_from_checkpoint, build_model  # noqa: E402
+from src.data.dataset import CropWiseDataset  # noqa: E402
 
 
 def parse_args():
@@ -35,12 +37,16 @@ def parse_args():
     p.add_argument("--run-dir", type=Path, required=True, help="folder holding best.pt and run.json")
     p.add_argument("--split", default="test", choices=["train", "validation", "test"])
     p.add_argument("--manifest", type=Path, help="override manifest CSV (defaults to the release's <split>.csv)")
+    p.add_argument("--dataset-dir", type=Path, help="prepared dataset folder (use after moving a run to another machine)")
     p.add_argument("--device", default="auto", help="auto, cpu, cuda or xpu")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--latency-images", type=int, default=200)
     p.add_argument("--latency-warmup", type=int, default=20)
-    return p.parse_args()
+    args = p.parse_args()
+    if min(args.batch_size, args.latency_images) < 1 or min(args.workers, args.latency_warmup) < 0:
+        p.error("batch-size and latency-images must be positive; workers and latency-warmup nonnegative")
+    return args
 
 
 def pick_device(name: str) -> torch.device:
@@ -61,14 +67,14 @@ def sync(device: torch.device) -> None:
 
 
 class Manifest(torch.utils.data.Dataset):
-    def __init__(self, rows, transform):
-        self.rows, self.transform = rows, transform
+    def __init__(self, rows, transform, root=ML):
+        self.rows, self.transform, self.root = rows, transform, root
 
     def __len__(self):
         return len(self.rows)
 
     def __getitem__(self, i):
-        with Image.open(ML / self.rows[i]["relative_path"]) as im:
+        with Image.open(self.root / self.rows[i]["relative_path"]) as im:
             im = ImageOps.exif_transpose(im).convert("RGB")
         return self.transform(im), i
 
@@ -76,10 +82,24 @@ class Manifest(torch.utils.data.Dataset):
 def main():
     args = parse_args()
     run = json.loads((args.run_dir / "run.json").read_text())
-    manifest = args.manifest or ML / "data/processed/releases" / run["release_id"] / f"{args.split}.csv"
+    manifest = resolve_manifest(args, run)
     with manifest.open(newline="") as f:
         rows = list(csv.DictReader(f))
+    if not rows:
+        raise SystemExit(f"Empty manifest: {manifest}")
     ckpt = torch.load(args.run_dir / "best.pt", map_location="cpu", weights_only=True)
+    class_map = json.loads((manifest.parent / "class_to_idx.json").read_text())
+    if class_map != ckpt["class_to_idx"] or class_map != run["class_to_idx"]:
+        raise SystemExit("Checkpoint, run.json and dataset class maps must match")
+    if ckpt.get("release_id") != run["release_id"]:
+        raise SystemExit("Checkpoint and run.json release IDs differ")
+    if not args.manifest:
+        summary = json.loads((manifest.parent / "summary.json").read_text())
+        if summary.get("release_id") != run["release_id"]:
+            raise SystemExit("Dataset and checkpoint release IDs differ")
+        expected_hash = run.get("manifest_sha256", {}).get(args.split)
+        if expected_hash and hashlib.sha256(manifest.read_bytes()).hexdigest() != expected_hash:
+            raise SystemExit("Manifest changed since training; score the original split")
     idx_to_class = {v: k for k, v in ckpt["class_to_idx"].items()}
     device = pick_device(args.device)
 
@@ -93,7 +113,9 @@ def main():
         transforms.Resize(size + 32), transforms.CenterCrop(size), transforms.ToTensor(),
         transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)),
     ])  # identical to eval_transform in train.py
-    loader = torch.utils.data.DataLoader(Manifest(rows, tf), batch_size=args.batch_size,
+    # CropWiseDataset resolves both standalone imagefolder bundles and original ML-relative manifests.
+    root = CropWiseDataset(manifest).root
+    loader = torch.utils.data.DataLoader(Manifest(rows, tf, root), batch_size=args.batch_size,
                                          num_workers=args.workers, shuffle=False)
     out = []
     with torch.inference_mode():
@@ -116,7 +138,7 @@ def main():
     tensors, pre_ms = [], []
     for r in sample:
         t0 = time.perf_counter()
-        with Image.open(ML / r["relative_path"]) as im:
+        with Image.open(root / r["relative_path"]) as im:
             tensors.append(tf(ImageOps.exif_transpose(im).convert("RGB")).unsqueeze(0).to(device))
         pre_ms.append((time.perf_counter() - t0) * 1000)
     fwd_ms = []
@@ -145,6 +167,20 @@ def main():
     }
     (args.run_dir / f"timing_{args.split}.json").write_text(json.dumps(timing, indent=2))
     print(json.dumps(timing, indent=2))
+
+
+def resolve_manifest(args, run):
+    if args.manifest:
+        return args.manifest
+    if args.dataset_dir:
+        return args.dataset_dir / f"{args.split}.csv"
+    candidates = [Path(run["dataset_dir"])] if run.get("dataset_dir") else []
+    candidates += [ML / "data/processed/releases" / run["release_id"], ML / "data/training" / run["release_id"]]
+    for folder in candidates:
+        path = folder / f"{args.split}.csv"
+        if path.is_file():
+            return path
+    raise SystemExit("Dataset not found; pass --dataset-dir or --manifest for this machine")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
 # Local trained weights
 
 Save CNN and ViT weights here; generated files are ignored by Git. Preserve model source, run ID, split ID, label map, checkpoint checksum and validation metrics in run metadata. The app serves run 2, `cnn/d053c9012200c857_convnext_tiny/best.pt` (ConvNeXt-Tiny), by default. Keep that folder. Run 1 (`cnn/d053c9012200c857/`, and its copy in `cnn/run1_backup/`) is kept for the comparison in `ml/results/CNN_TRAINING_LOG.md` and is not served. `CROPWISE_LEAF_CHECKPOINT` overrides the default for experiments only. `train.py` writes new runs to `cnn/<release>_<arch>/` (for example `cnn/d053c9012200c857_convnext_tiny/`) and refuses to reuse a folder that already holds a run. `best.pt` stores the architecture, image size and score temperature, so the API, `score.py` and `predict.py` need no flags. `last.pt` (optimizer and moving-average state, for `--resume`) can be deleted after a run finishes.
+
+ViT-B/16 runs go under `vit/<release>_vit_b_16/`, separate from the CNN. Set `CROPWISE_LEAF_MODEL=vit` to use the trained ViT adapter. No ViT checkpoint is shipped in Git; see the [handoff guide](../src/models/vit/README.md).

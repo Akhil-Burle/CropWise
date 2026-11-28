@@ -1,5 +1,5 @@
 {
-  "status": "dataset_prepared_training_specification_not_executable",
+  "status": "cnn_results_exported_vit_pipeline_ready_training_pending",
   "task": "crop_leaf_disease_classification",
   "models": {
     "cnn": {
@@ -8,7 +8,9 @@
     },
     "vit": {
       "initial_candidate": "ViT-B/16",
-      "pretrained_weights": null
+      "pretrained_weights": "ViT_B_16_Weights.IMAGENET1K_V1",
+      "entry_point": "ml/run_vit.py",
+      "training_status": "not_run"
     }
   },
   "dataset": {
@@ -58,5 +60,6 @@
     "latency_batch_size": 1,
     "latency_hardware": null,
     "threshold_selection_split": "validation"
-  }
+  },
+  "configuration_note": "Experiment reference; CLI flags configure training. See ml/src/models/vit/README.md."
 }

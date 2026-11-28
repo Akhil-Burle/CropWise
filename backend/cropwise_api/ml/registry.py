@@ -1,4 +1,4 @@
-"""Chooses which model serves requests. Add a ViT here when it exists; nothing else changes."""
+"""Choose the CNN or ViT checkpoint used for leaf requests."""
 
 from __future__ import annotations
 
@@ -21,8 +21,10 @@ def _build_cnn(settings: Settings) -> LeafClassifier:
 
 
 def _build_vit(settings: Settings) -> LeafClassifier:
-    # Implement ml/vit.py with the LeafClassifier protocol (labels + predict) and import it here.
-    raise MlError("NOT_IMPLEMENTED", "The ViT leaf model is not available yet")
+    from .vit import VitLeafClassifier, default_checkpoint
+
+    checkpoint = Path(settings.leaf_checkpoint) if settings.leaf_checkpoint else default_checkpoint(REPO_ROOT)
+    return VitLeafClassifier(checkpoint, settings.device)
 
 
 LEAF_MODELS: dict[str, Callable[[Settings], LeafClassifier]] = {

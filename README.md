@@ -34,6 +34,14 @@ React 18 + Vite (JSX components, TypeScript services/types), Tailwind, React Rou
 screens only), Zustand, Zod, react-i18next, Capacitor for Android. No animation library. Runs fully
 offline on mock data in the demo build; the production build is described under "Production".
 
+## Train the Vision Transformer
+
+ViT-B/16 training, prediction, shared evaluation and optional backend serving are implemented. The first real
+ViT training run is pending. Your teammate can pull the `backend` branch and run `python ml/run_vit.py` from
+the repo root. It reuses the CNN dataset and writes separate checkpoints under `ml/checkpoints/vit/`.
+See the [ViT handoff guide](ml/src/models/vit/README.md) for GPU setup, lower-memory options, resume commands,
+CNN comparison and what results to commit back.
+
 ## Repo layout
 
 ```

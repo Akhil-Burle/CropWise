@@ -86,6 +86,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--run-dir", type=Path, required=True)
     p.add_argument("--model", default="cnn")
+    p.add_argument("--dataset-dir", type=Path, help="prepared bundle folder for --decisions after moving datasets")
     p.add_argument("--backend", action="store_true", help="also install the table for the API")
     p.add_argument("--decisions", action="store_true", help="also write ml/configs/class_decisions.csv")
     args = p.parse_args()
@@ -116,8 +117,13 @@ def main() -> None:
         shutil.copyfile(target, dest)
         print("installed", dest)
     if args.decisions:
+        data_dir = args.dataset_dir
+        if data_dir is None and run.get("dataset_dir"):
+            data_dir = Path(run["dataset_dir"])
+        if data_dir is None:
+            data_dir = ML / "data/processed/releases" / run["release_id"]
         counts = {r["label"]: r for r in csv.DictReader(
-            (ML / "data/processed/releases" / run["release_id"] / "class_counts.csv").open(newline=""))}
+            (data_dir / "class_counts.csv").open(newline=""))}
         dest = ML / "configs/class_decisions.csv"
         with dest.open("w", newline="") as f:
             w = csv.writer(f)

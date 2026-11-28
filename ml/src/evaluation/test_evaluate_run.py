@@ -11,11 +11,11 @@ import evaluate_run  # noqa: E402
 
 
 class EvaluateRunTests(unittest.TestCase):
-    def _run(self, calibration, extra=()):
+    def _run(self, calibration, extra=(), metadata=None):
         with tempfile.TemporaryDirectory() as tmp:
             run_dir = Path(tmp)
             (run_dir / "best.pt").write_bytes(b"x")
-            (run_dir / "run.json").write_text("{}")
+            (run_dir / "run.json").write_text(json.dumps(metadata or {}))
             (run_dir / "calibration_validation.json").write_text(json.dumps(calibration))
             with mock.patch.object(evaluate_run.subprocess, "run") as sub:
                 evaluate_run.main(["--run-dir", str(run_dir), *extra])
@@ -42,6 +42,21 @@ class EvaluateRunTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(SystemExit):
                 evaluate_run.main(["--run-dir", tmp])
+
+    def test_vit_is_scored_and_exported_as_vit_with_no_backend_changes(self):
+        calls = self._run({"lowest_threshold_reaching_target": {"threshold": 0.6}},
+                          ["--no-backend", "--dataset-dir", "/bundle", "--batch-size", "4"],
+                          {"model_family": "vit", "architecture": "torchvision.vit_b_16"})
+        for c in calls[:2]:
+            self.assertEqual(c[c.index("--batch-size") + 1], "4")
+            self.assertEqual(c[c.index("--dataset-dir") + 1], "bundle")
+        for c in calls[3:]:
+            self.assertEqual(c[c.index("--model") + 1], "vit")
+        self.assertNotIn("--backend", calls[3])
+
+    def test_family_override_cannot_mislabel_results(self):
+        with self.assertRaises(SystemExit):
+            self._run({}, ["--model", "cnn"], {"model_family": "vit"})
 
 
 if __name__ == "__main__":

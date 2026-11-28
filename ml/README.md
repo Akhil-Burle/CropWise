@@ -10,7 +10,9 @@ image integrity, groups duplicates and exports versioned shared manifests. Local
 status is described in `data/processed/` and the dataset preparation report in `docs/`.
 See [data setup](data/README.md) for curation commands and [CNN training](src/models/cnn/README.md)
 for the one-command clone setup, CNN training (ConvNeXt-Tiny by default), and optional dataset bundle distribution. [RETRAIN.md](RETRAIN.md) is the checklist for the next run.
-The entry point is `python ml/run_cnn.py`. ViT training remains **not implemented**. Soil-card OCR is implemented in `backend/cropwise_api/ml/soil/` (see [ocr/](src/ocr/README.md)). A trained
+The entry points are `python ml/run_cnn.py` and `python ml/run_vit.py`. ViT training, prediction, evaluation and
+optional backend serving are implemented; the first ViT training run and measured comparison are pending.
+See the [ViT handoff guide](src/models/vit/README.md). Soil-card OCR is implemented in `backend/cropwise_api/ml/soil/` (see [ocr/](src/ocr/README.md)). A trained
 CNN checkpoint can be served to the website through the local API in `backend/` (see
 [backend/README.md](../backend/README.md)); advice for its diagnoses comes from the rule-based engine in `backend/cropwise_api/advisory/`
 (see [ADVICE_ENGINE](../docs/ADVICE_ENGINE.md)). Both CNN runs are exported to `results/` and recorded in [results/CNN_TRAINING_LOG.md](results/CNN_TRAINING_LOG.md).
@@ -24,10 +26,11 @@ ml/
   src/
     data/                    downloader, extraction, mapping, deduplication, splits and PIL loader
     models/cnn/              CNN fine-tuning (arch.py backbones, train.py, score.py, predict.py)
-    models/vit/              ViT training/inference (planned)
+    models/vit/              ViT-B/16 training, scoring, prediction and handoff guide
     evaluation/              shared scoring metrics, calibration, per-class reliability and exports
   run_cnn.py                 one-command setup and training from a fresh clone
-  evaluate_run.py            score, calibrate, rate classes and export one finished CNN run
+  run_vit.py                 the same setup and shared data, with ViT defaults
+  evaluate_run.py            score, calibrate, rate classes and export a finished CNN or ViT run
     ocr/                     notes only; the OCR code is in backend/cropwise_api/ml/soil/
   checkpoints/               local trained weights, ignored by Git
   results/
@@ -68,7 +71,11 @@ Populate `results/` only from real runs. Keep both models' results even if one p
 
 ## Integration and separate tasks
 
-Inference: image upload → FastAPI job → configured model → confidence/input checks → diagnosis → reviewed advisory rules. The first four steps exist today for the CNN (`backend/cropwise_api/`); reviewed advisory rules do not. Each diagnosis records the model and run ID that produced it. A new model plugs in by implementing the `LeafClassifier` protocol (`backend/cropwise_api/ml/base.py`) and registering it in `ml/registry.py`. The current app expects one diagnosis; a dual-model app comparison view requires API/schema/UI changes. An ensemble is outside the initial scope.
+Inference: image upload → FastAPI job → configured model → confidence/input checks → diagnosis → advisory rules.
+CNN and ViT adapters implement `LeafClassifier` and are registered in `backend/cropwise_api/ml/registry.py`.
+The advisory engine exists but its knowledge base still needs agronomist review. Each diagnosis records the model
+and run ID that produced it. The current app expects one diagnosis; a dual-model app comparison view requires
+API/schema/UI changes. An ensemble is outside the initial scope.
 
 Soil Health Card OCR remains separate: extract N, P, K, pH, EC and OC with units, per-field confidence and image-relative bounding boxes for review. Neither disease classifier replaces OCR.
 

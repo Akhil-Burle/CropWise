@@ -5,7 +5,7 @@ ML models and returns the result. Everything runs on this machine: no hosted ser
 `127.0.0.1` only, files are stored under `backend/storage/` (git-ignored).
 
 ```
-Browser ──/api──▶ Vite proxy ──▶ FastAPI (:8000) ──▶ job queue (1 worker) ──▶ LeafClassifier (CNN today, ViT later)
+Browser ──/api──▶ Vite proxy ──▶ FastAPI (:8000) ──▶ job queue (1 worker) ──▶ LeafClassifier (CNN or trained ViT)
                                       │                                    └─▶ SoilCardReader (local OCR)
                                       ├─ storage/uploads, storage/analyses
                                       └─ advisory engine ──▶ knowledge base (data/*.json) ──▶ optional Gemini translation
@@ -327,8 +327,11 @@ The API only knows the protocols in `cropwise_api/ml/base.py`:
 - `LeafClassifier`: `info`, `labels` (`<crop>__leaf__<disease>`) and `predict(image) -> {label: probability}`.
 - `SoilCardReader`: `read(bytes, mime) -> SoilCardResult` (raise `MlError("UNREADABLE_SOIL_CARD", …)` when unreadable). The built-in one is `ml/soil/reader.py` (`LocalSoilCardReader`); another OCR engine only needs to implement `OcrEngine` in `ml/soil/engine.py`.
 
-To add the ViT: implement `LeafClassifier` (e.g. `ml/vit.py`), return it from `_build_vit` in `ml/registry.py`,
-then start with `CROPWISE_LEAF_MODEL=vit` (and `CROPWISE_LEAF_CHECKPOINT=…`). No route, schema or website change.
+The ViT adapter is implemented in `ml/vit.py` and registered in `ml/registry.py`. After training, start with
+`CROPWISE_LEAF_MODEL=vit` (and optionally `CROPWISE_LEAF_CHECKPOINT=…`). The ViT default checkpoint is
+`ml/checkpoints/vit/d053c9012200c857_vit_b_16/best.pt` relative to the repo root. Missing weights produce an error.
+No route, schema or website change is needed. Train, evaluate and install the matching reliability table first;
+see the [ViT handoff guide](../ml/src/models/vit/README.md). CNN remains the default.
 If the OCR packages are missing (or `CROPWISE_SOIL_READER=unavailable`), `UnavailableSoilReader` takes over: cards are
 stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manual entry of N, P, K, pH, EC, OC.
 `/health` shows which reader is active and why.

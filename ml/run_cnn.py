@@ -81,8 +81,8 @@ def prepare_dataset(python: Path) -> tuple[str, Path]:
     return info["release_id"], folder
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(family="cnn", argv=None):
+    parser = argparse.ArgumentParser(description=f"Set up the shared dataset and train the {family.upper()}.")
     parser.add_argument("--skip-install", action="store_true", help="Use ml/.venv or the current Python as-is")
     parser.add_argument("--skip-data-setup", action="store_true", help="Require an already prepared local release")
     parser.add_argument("--dataset-dir", type=Path, help="Use an already extracted standalone dataset bundle")
@@ -91,14 +91,16 @@ def main():
     parser.add_argument("--part-url-template", help="Download split archive assets; URL must contain {part}")
     parser.add_argument("--part-count", type=int, default=3)
     parser.add_argument("--torch-index-url", help="Optional PyTorch wheel index from the official installer (CUDA/ROCm/XPU)")
-    args, training_args = parser.parse_known_args()
+    args, training_args = parser.parse_known_args(argv)
+    if "--" in training_args:
+        training_args.remove("--")
     if sys.version_info < (3, 11):
         raise SystemExit("Python 3.11 or newer is required for the pinned ML dependencies.")
     python = environment_python() if args.skip_install and environment_python().exists() else Path(sys.executable)
     if not args.skip_install:
         python = install_environment(args.torch_index_url)
 
-    train = ML / "src" / "models" / "cnn" / "train.py"
+    train = ML / "src" / "models" / family / "train.py"
     if args.dataset_dir or args.archive or args.dataset_url or args.part_url_template:
         train_command = [python, train]
         for name in ("dataset_dir", "archive", "dataset_url", "part_url_template"):

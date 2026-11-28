@@ -1,9 +1,11 @@
 """Paired comparison of two exported runs on the same test images (standard library only).
 
   python3 ml/src/evaluation/compare_runs.py --a d053c9012200c857 --b d053c9012200c857_convnext_tiny
+  python3 ml/src/evaluation/compare_runs.py --model-a cnn --a d053c9012200c857_convnext_tiny \
+      --model-b vit --b d053c9012200c857_vit_b_16
 
 Reads ml/results/predictions.csv (written by export.py) and joins the two runs image by image. With
---split validation it reads ml/checkpoints/cnn/<run>/scored_validation.csv (written by score.py) instead. Writes
+--split validation it reads ml/checkpoints/<family>/<run>/scored_validation.csv (written by score.py) instead. Writes
 ml/results/comparisons/<model>_<a>__vs__<b>_<dataset>.json with:
   - accuracy, macro precision/recall/F1 of each run, with 95% bootstrap intervals (images resampled
     with replacement, the same resample for both runs, so the interval of the difference is paired),
@@ -80,16 +82,17 @@ def bootstrap(rows: list[tuple[str, str, str]], classes: list[str], rounds: int,
     return out
 
 
-def read_run(path: Path, run_id: str, dataset_id: str) -> dict[str, dict]:
+def read_run(path: Path, run_id: str, dataset_id: str, model: str = "cnn") -> dict[str, dict]:
     with path.open(newline="") as f:
-        rows = {r["image_id"]: r for r in csv.DictReader(f) if r["run_id"] == run_id and r["dataset_id"] == dataset_id}
+        rows = {r["image_id"]: r for r in csv.DictReader(f)
+                if r["run_id"] == run_id and r["dataset_id"] == dataset_id and r["model_id"] == model}
     if not rows:
         raise SystemExit(f"no rows for run {run_id!r} / dataset {dataset_id!r} in {path}")
     return rows
 
 
-def read_scored(run_id: str, split: str) -> dict[str, dict]:
-    run_dir = ML / "checkpoints" / "cnn" / run_id
+def read_scored(run_id: str, split: str, model: str = "cnn") -> dict[str, dict]:
+    run_dir = ML / "checkpoints" / model / run_id
     release = json.loads((run_dir / "run.json").read_text())["release_id"]
     with (run_dir / f"scored_{split}.csv").open(newline="") as f:
         return {r["image_id"]: {**r, "split_id": release} for r in csv.DictReader(f)}
@@ -151,26 +154,35 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--a", required=True, help="baseline run id (as in ml/results/predictions.csv)")
     p.add_argument("--b", required=True, help="new run id")
-    p.add_argument("--model", default="cnn")
+    p.add_argument("--model", default="cnn", choices=["cnn", "vit"], help="family of both runs unless overridden")
+    p.add_argument("--model-a", choices=["cnn", "vit"], help="baseline family (default: --model)")
+    p.add_argument("--model-b", choices=["cnn", "vit"], help="new run family (default: --model)")
+    p.add_argument("--class-map", type=Path, help="class_to_idx.json if the prepared release is not on this machine")
     p.add_argument("--dataset-id", default="internal_test")
     p.add_argument("--split", choices=["test", "validation"], default="test",
                    help="validation: compare scored_validation.csv of the two checkpoints")
     p.add_argument("--bootstrap", type=int, default=1000, help="resampling rounds (0 = skip)")
     p.add_argument("--seed", type=int, default=20261128)
     args = p.parse_args()
+    if args.bootstrap < 0:
+        p.error("bootstrap cannot be negative")
+    family_a, family_b = args.model_a or args.model, args.model_b or args.model
+    family_label = family_a if family_a == family_b else f"{family_a}_vs_{family_b}"
     if args.split == "test":
-        a = read_run(RESULTS / "predictions.csv", args.a, args.dataset_id)
-        b = read_run(RESULTS / "predictions.csv", args.b, args.dataset_id)
+        a = read_run(RESULTS / "predictions.csv", args.a, args.dataset_id, family_a)
+        b = read_run(RESULTS / "predictions.csv", args.b, args.dataset_id, family_b)
     else:
-        a, b = read_scored(args.a, "validation"), read_scored(args.b, "validation")
+        a, b = read_scored(args.a, "validation", family_a), read_scored(args.b, "validation", family_b)
         args.dataset_id = "internal_validation"
     split = next(iter(a.values()))["split_id"]
     # Every class of the release counts in the macro average, as in export.py and train.py.
-    class_map = json.loads((ML / "data/processed/releases" / split / "class_to_idx.json").read_text())
+    map_path = args.class_map or ML / "data/processed/releases" / split / "class_to_idx.json"
+    class_map = json.loads(map_path.read_text())
     classes = [c for c, _ in sorted(class_map.items(), key=lambda kv: kv[1])]
-    report = {"model": args.model, "dataset_id": args.dataset_id, "run_a": args.a, "run_b": args.b,
+    report = {"model": family_label, "model_a": family_a, "model_b": family_b,
+              "dataset_id": args.dataset_id, "run_a": args.a, "run_b": args.b,
               **compare(a, b, classes, args.bootstrap, args.seed)}
-    target = RESULTS / "comparisons" / f"{args.model}_{args.a}__vs__{args.b}_{args.dataset_id}.json"
+    target = RESULTS / "comparisons" / f"{family_label}_{args.a}__vs__{args.b}_{args.dataset_id}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2) + "\n")
     d, m = report["difference_b_minus_a"], report["mcnemar"]

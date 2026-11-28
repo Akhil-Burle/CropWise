@@ -1,4 +1,4 @@
-"""Fine-tune EfficientNet-B0 on the versioned CropWise shared dataset release.
+"""Fine-tune a CNN or ViT on the versioned CropWise shared dataset release.
 
 The data archive is deliberately not checked into Git. It may be supplied locally, fetched
 from a regular URL, or downloaded as multiple release assets (for example GitHub Release
@@ -33,7 +33,8 @@ ML = Path(__file__).resolve().parents[3]
 if str(ML) not in sys.path:
     sys.path.insert(0, str(ML))
 from src.data.dataset import CropWiseDataset
-from src.models.cnn.arch import ARCHS, build_model, classifier_out_features
+from src.models.arch import (ARCHS, CNN_ARCHS, VIT_ARCHS, build_model, classifier_head,
+                             classifier_out_features, pretrained_weight_id)
 from src.models.cnn.sampling import ClassCappedSampler
 from src.models.cnn.temperature import collect_logits, temperature_from_logits
 from src.models.cnn.weights import class_weights
@@ -46,7 +47,7 @@ EPOCHS = 8  # with the cosine schedule the run always ends at the lowest learnin
 PART_BYTES = 1800 * 1024 * 1024
 
 
-def parse_args():
+def parse_args(family="cnn", argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", default=DEFAULT_RELEASE)
     parser.add_argument("--dataset-dir", type=Path, help="Existing extracted bundle directory")
@@ -60,21 +61,24 @@ def parse_args():
     parser.add_argument("--sha256", default=DEFAULT_SHA256, help="Expected SHA-256 of joined archive")
     parser.add_argument("--archive-bytes", type=int, default=DEFAULT_BYTES)
     parser.add_argument("--data-root", type=Path, default=ML / "data" / "training")
-    parser.add_argument("--output-dir", type=Path, help="default: ml/checkpoints/cnn/<release>_<arch>")
+    parser.add_argument("--output-dir", type=Path, help=f"default: ml/checkpoints/{family}/<release>_<arch>")
     parser.add_argument("--epochs", type=int, default=EPOCHS)
-    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--batch-size", type=int, default=16 if family == "vit" else 32)
+    parser.add_argument("--eval-batch-size", type=int, default=None,
+                        help="validation/test batch size (ViT: training batch size; CNN: at least 64)")
     parser.add_argument("--num-workers", type=int, default=None,
                         help="data-loading processes (default: the CPU count, at most 8)")
-    parser.add_argument("--arch", choices=sorted(ARCHS), default="convnext_tiny",
+    parser.add_argument("--arch", choices=sorted(VIT_ARCHS if family == "vit" else CNN_ARCHS),
+                        default="vit_b_16" if family == "vit" else "convnext_tiny",
                         help="backbone; the first run used efficientnet_b0")
     parser.add_argument("--image-size", type=int, default=None,
                         help="training/eval resolution (default: the backbone's recommended size)")
-    parser.add_argument("--ema", type=float, default=0.999,
+    parser.add_argument("--ema", type=float, default=0.0 if family == "vit" else 0.999,
                         help="keep an exponential moving average of the weights (e.g. 0.999) and use it for "
-                             "validation, checkpointing and testing; 0 = off (default 0.999)")
+                             "validation, checkpointing and testing; 0 = off (ViT default 0; CNN default 0.999)")
     parser.add_argument("--mix-prob", type=float, default=0.25,
                         help="chance per training batch of applying CutMix; 0 = off (default 0.25)")
-    parser.add_argument("--learning-rate", type=float, default=1e-4)
+    parser.add_argument("--learning-rate", type=float, default=3e-5 if family == "vit" else 1e-4)
     parser.add_argument("--weight-decay", type=float, default=0.05)
     parser.add_argument("--patience", type=int, default=None,
                         help="stop after this many epochs without a validation macro-F1 gain. Default: 5 with "
@@ -105,11 +109,22 @@ def parse_args():
                         help="bf16 autocast on xpu/cuda. Default: bf16 on Intel XPU, otherwise off (CUDA already "
                              "uses fp16 autocast)")
     parser.add_argument("--channels-last", action=argparse.BooleanOptionalAction, default=None,
-                        help="channels_last memory format. Default: on for GPUs (about 20-30%% faster for "
-                             "EfficientNet), off on CPU")
+                        help="channels_last memory format (CNN GPUs: on; CPU and ViT: off)")
     parser.add_argument("--no-pretrained", action="store_true", help="Do not download ImageNet weights")
     parser.add_argument("--force-extract", action="store_true", help="Replace the extracted release directory")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if family == "vit":
+        if args.image_size not in (None, 224):
+            parser.error("ViT-B/16 currently supports --image-size 224 only (fixed pretrained position embeddings)")
+        if args.channels_last:
+            parser.error("ViT uses contiguous tensors; remove --channels-last")
+        args.channels_last = False
+        if args.eval_batch_size is None:
+            args.eval_batch_size = args.batch_size
+    if args.eval_batch_size is not None and args.eval_batch_size < 1:
+        parser.error("eval-batch-size must be positive")
+    if args.learning_rate <= 0 or args.weight_decay < 0:
+        parser.error("learning-rate must be positive and weight-decay nonnegative")
     if args.max_per_class < 0 or args.head_lr_mult <= 0 or not 0.0 <= args.ema < 1.0 or not 0.0 <= args.mix_prob <= 1.0:
         parser.error("max-per-class >= 0, head-lr-mult > 0, 0 <= ema < 1 and 0 <= mix-prob <= 1 are required")
     if args.patience is None:
@@ -263,7 +278,7 @@ def is_prepared_bundle(path: Path) -> bool:
 
 
 def loaders(data_dir: Path, image_size: int, batch_size: int, workers: int, device, augment: str = "standard",
-            max_per_class: int = 0, seed: int = 0):
+            max_per_class: int = 0, seed: int = 0, eval_batch_size: int | None = None):
     normalization = transforms.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
     if augment == "strong":
         # Geometry, light brightness/contrast/saturation changes, blur and occlusion. Hue and tone-curve operations
@@ -302,7 +317,7 @@ def loaders(data_dir: Path, image_size: int, batch_size: int, workers: int, devi
     result = {}
     for split, dataset in datasets.items():
         n = workers if split == "train" else max(1, workers // 2) if workers else 0
-        kwargs = {"batch_size": batch_size if split == "train" else max(batch_size, 64), "num_workers": n,
+        kwargs = {"batch_size": batch_size if split == "train" else eval_batch_size or max(batch_size, 64), "num_workers": n,
                   "pin_memory": device.type == "cuda"}
         if n:
             kwargs["persistent_workers"] = split != "test"
@@ -407,10 +422,10 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None, scaler=None, amp="
     }
 
 
-def main():
-    args = parse_args()
+def main(family="cnn", argv=None):
+    args = parse_args(family, argv)
     if args.output_dir is None:
-        args.output_dir = ML / "checkpoints" / "cnn" / f"{args.release}_{args.arch}"
+        args.output_dir = ML / "checkpoints" / family / f"{args.release}_{args.arch}"
     if args.device == "auto":
         selected_device = ("cuda" if torch.cuda.is_available() else
                            "xpu" if hasattr(torch, "xpu") and torch.xpu.is_available() else "cpu")
@@ -449,10 +464,14 @@ def main():
     if summary.get("release_id") != args.release:
         raise SystemExit(f"Dataset release {summary.get('release_id')} does not match requested {args.release}")
     loaders_by_split, class_to_idx = loaders(data_dir, args.image_size, args.batch_size, args.num_workers, device,
-                                             args.augment, args.max_per_class, args.seed)
+                                             args.augment, args.max_per_class, args.seed, args.eval_batch_size)
+    if len(loaders_by_split["train"]) == 0:
+        raise SystemExit("No training batches; reduce --batch-size or raise --max-per-class")
+    if any(len(loaders_by_split[s].dataset) == 0 for s in ("validation", "test")):
+        raise SystemExit("Validation and test manifests must both contain images")
     if len(class_to_idx) != 105:
         print(f"NOTE: this release contains {len(class_to_idx)} classes", flush=True)
-    model = build_model(args.arch, len(class_to_idx), pretrained=not args.no_pretrained).to(device)
+    model = build_model(args.arch, len(class_to_idx), pretrained=not (args.no_pretrained or args.resume)).to(device)
     if args.channels_last:
         model = model.to(memory_format=torch.channels_last)
     optimizer = torch.optim.AdamW(param_groups(model, args.learning_rate, args.weight_decay, args.head_lr_mult))
@@ -568,10 +587,17 @@ def main():
     metadata = {
         "model": f"torchvision.{args.arch}", "architecture": f"torchvision.{args.arch}", "ema": args.ema,
         "mix_prob": args.mix_prob, "pretrained": not args.no_pretrained,
-        "weights": None if args.no_pretrained else f"{ARCHS[args.arch][1]}.DEFAULT",
+        "weights": None if args.no_pretrained else pretrained_weight_id(args.arch),
+        "model_family": family, "dataset_dir": str(data_dir),
+        "manifest_sha256": {s: sha256_file(data_dir / f"{s}.csv") for s in ("train", "validation", "test")},
+        "class_map_sha256": sha256_file(data_dir / "class_to_idx.json"),
+        "parameter_count": sum(p.numel() for p in model.parameters()),
         "release_id": args.release, "dataset_summary": summary,
         "seed": args.seed, "epochs_completed": len(history), "best_epoch": checkpoint["epoch"],
         "batch_size": args.batch_size, "image_size": args.image_size,
+        "eval_batch_size": loaders_by_split["validation"].batch_size,
+        "preprocessing": {"resize_short_side": args.image_size + 32, "center_crop": args.image_size,
+                          "interpolation": "bilinear", "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]},
         "learning_rate": args.learning_rate, "weight_decay": args.weight_decay,
         "amp": args.amp, "channels_last": args.channels_last,
         "temperature": calibration["temperature"], "calibration_nll": calibration,
@@ -593,13 +619,13 @@ def main():
 def param_groups(model, lr, weight_decay, head_lr_mult=1.0):
     """AdamW groups: no weight decay on biases, norm scales and ConvNeXt layer scales; optional higher rate for the
     new output layer."""
-    head = {id(p) for p in model.classifier[-1].parameters()}
+    head = {id(p) for p in classifier_head(model).parameters()}
     groups = {}
     for name, p in model.named_parameters():
         if not p.requires_grad:
             continue
         is_head = id(p) in head
-        decay = p.ndim > 1 and "layer_scale" not in name  # layer_scale is (C,1,1) and starts near zero
+        decay = p.ndim > 1 and not any(token in name for token in ("layer_scale", "pos_embedding", "class_token"))
         groups.setdefault((is_head, decay), []).append(p)
     result = []
     for (is_head, decay), params in sorted(groups.items()):

@@ -10,6 +10,7 @@ coverage
 ml/data/raw/
 ml/data/processed/
 ml/data/splits/
+ml/data/training/
 ml/checkpoints/*
 !ml/checkpoints/README.md
 __pycache__/
