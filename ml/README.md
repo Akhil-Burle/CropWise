@@ -9,7 +9,7 @@ verifies publisher checksums where supplied, extracts images, applies explicit l
 image integrity, groups duplicates and exports versioned shared manifests. Local download/preparation
 status is described in `data/processed/` and the dataset preparation report in `docs/`.
 See [data setup](data/README.md) for curation commands and [CNN training](src/models/cnn/README.md)
-for the one-command clone setup, EfficientNet training, and optional dataset bundle distribution.
+for the one-command clone setup, CNN training (ConvNeXt-Tiny by default), and optional dataset bundle distribution. [RETRAIN.md](RETRAIN.md) is the checklist for the next run.
 The entry point is `python ml/run_cnn.py`. ViT training remains **not implemented**. Soil-card OCR is implemented in `backend/cropwise_api/ml/soil/` (see [ocr/](src/ocr/README.md)). A trained
 CNN checkpoint can be served to the website through the local API in `backend/` (see
 [backend/README.md](../backend/README.md)); advice for its diagnoses comes from the rule-based engine in `backend/cropwise_api/advisory/`
@@ -24,9 +24,11 @@ ml/
   data/                      local images and shared split manifests
   src/
     data/                    downloader, extraction, mapping, deduplication, splits and PIL loader
-    models/cnn/              EfficientNet-B0 fine-tuning entry point
+    models/cnn/              CNN fine-tuning (arch.py backbones, train.py, score.py, predict.py)
     models/vit/              ViT training/inference (planned)
-    evaluation/              shared metrics and exports (planned)
+    evaluation/              shared scoring metrics, calibration, per-class reliability and exports
+  run_cnn.py                 one-command setup and training from a fresh clone
+  evaluate_run.py            score, calibrate, rate classes and export one finished CNN run
     ocr/                     notes only; the OCR code is in backend/cropwise_api/ml/soil/
   checkpoints/               local trained weights, ignored by Git
   results/
@@ -38,7 +40,7 @@ ml/
 
 ## Model plan
 
-- **CNN:** fine-tune a pretrained CNN; EfficientNet-B0 is the initial candidate.
+- **CNN:** fine-tune a pretrained CNN. Run 1 used EfficientNet-B0; the current default is ConvNeXt-Tiny (`--arch` also offers `efficientnet_b0`, `efficientnet_b2` and `efficientnet_v2_s`).
 - **ViT:** fine-tune a pretrained transformer; ViT-B/16 is the initial candidate.
 - Final checkpoints depend on hardware and data. Record exact pretrained weight IDs, licenses, library versions, preprocessing and trainable parameters.
 - Both models use identical class labels, split manifests and test images. Document model-specific normalization, input size and augmentation differences.

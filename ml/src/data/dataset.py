@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 
 
 class CropWiseDataset:
-    def __init__(self, manifest, transform=None, ml_root=None):
+    def __init__(self, manifest, transform=None, ml_root=None, draft_size=None):
         self.manifest = Path(manifest)
         with self.manifest.open(newline='') as stream:
             self.rows = list(csv.DictReader(stream))
@@ -19,6 +19,7 @@ class CropWiseDataset:
             self.root = Path(__file__).resolve().parents[2]
         self.class_to_idx = json.loads((self.manifest.parent / 'class_to_idx.json').read_text())
         self.transform = transform
+        self.draft_size = draft_size  # decode huge JPEGs at 1/2, 1/4 or 1/8 scale, never below this short side
 
     def __len__(self):
         return len(self.rows)
@@ -26,6 +27,8 @@ class CropWiseDataset:
     def __getitem__(self, index):
         row = self.rows[index]
         with Image.open(self.root / row['relative_path']) as image:
+            if self.draft_size and image.format == 'JPEG':
+                image.draft('RGB', (self.draft_size, self.draft_size))
             image = ImageOps.exif_transpose(image).convert('RGB')
         if self.transform:
             image = self.transform(image)

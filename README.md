@@ -4,7 +4,7 @@ Frontend prototype for a VTU community/societal project (RV Institute of Technol
 The planned ML study will train and evaluate **both a CNN and a Vision Transformer (ViT)** on the
 same held-out images, retaining both models' results for college review. No winner is assumed.
 See the [project synopsis](docs/SYNOPSIS.md) and [ML experiment plan](ml/README.md).
-The EfficientNet-B0 CNN has been trained once (run `d053c9012200c857`: internal test accuracy 0.970, macro-F1 0.909; these are source-split numbers, not field accuracy). ViT training and the shared CNN/ViT comparison are pending. See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
+The CNN has been trained once (EfficientNet-B0, run `d053c9012200c857`: internal test accuracy 0.970, macro-F1 0.909; these are source-split numbers, not field accuracy). The training code has since been upgraded to a ConvNeXt-Tiny recipe with a single-command retrain; that second run is pending. ViT training and the shared CNN/ViT comparison are also pending. See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
 For the expanded crop scope, see the [fruit and vegetable dataset plan](docs/FRUIT_VEGETABLE_DATASETS.md)
 and [source catalog](ml/data/dataset_catalog.csv), which distinguishes candidates from admitted data.
 The selected sources have been curated into shared CNN/ViT training partitions. The dataset images
@@ -15,7 +15,7 @@ exclusions and validation.
 ## Train the CNN from a fresh clone
 
 The first run downloads the pinned public dataset archives from Mendeley Data and Hugging Face,
-verifies them, prepares the training splits, installs dependencies and starts EfficientNet-B0:
+verifies them, prepares the training splits, installs dependencies and starts the CNN (ConvNeXt-Tiny by default):
 
 ```bash
 git clone https://github.com/Akhil-Burle/CropWise.git

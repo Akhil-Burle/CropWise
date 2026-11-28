@@ -338,7 +338,7 @@ stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manu
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `CROPWISE_LEAF_MODEL` | `cnn` | `cnn` or `vit` |
-| `CROPWISE_LEAF_CHECKPOINT` | `ml/checkpoints/cnn/d053c9012200c857/best.pt` | weights file |
+| `CROPWISE_LEAF_CHECKPOINT` | `ml/checkpoints/cnn/d053c9012200c857/best.pt` | weights file. Any CNN run from `ml/src/models/cnn/train.py` works: the architecture, input size and score temperature are read from the checkpoint |
 | `CROPWISE_DEVICE` | `cpu` | `cpu`, `auto` (cuda > xpu > cpu), or an explicit torch device |
 | `CROPWISE_CONFIDENCE_THRESHOLD` | `0.70` | below this the UI asks the farmer to consult an expert |
 | `CROPWISE_MIN_CROP_MASS` | `0.20` | below this share on the selected crop, diagnose as the crop the model sees |

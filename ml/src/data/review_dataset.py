@@ -16,6 +16,7 @@ ML = Path(__file__).resolve().parents[2]
 if str(ML) not in sys.path:
     sys.path.insert(0, str(ML))
 
+from src.models.cnn.arch import arch_from_checkpoint, build_model
 from src.models.cnn.train import loaders, run_epoch, write_class_metrics, write_predictions
 
 
@@ -67,8 +68,7 @@ def main():
     run_metadata = json.loads(run_metadata_path.read_text()) if run_metadata_path.exists() else {}
     image_size = run_metadata.get("image_size", 224)
     data_loaders, _ = loaders(release_dir, image_size, args.batch_size, args.num_workers, device)
-    model = models.efficientnet_b0(weights=None)
-    model.classifier[1] = nn.Linear(model.classifier[1].in_features, len(class_to_idx))
+    model = build_model(arch_from_checkpoint(checkpoint), len(class_to_idx))
     model.load_state_dict(checkpoint["state_dict"])
     model = model.to(device)
     channels_last = args.channels_last or run_metadata.get("channels_last", False)

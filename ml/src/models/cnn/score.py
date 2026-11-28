@@ -22,11 +22,12 @@ from pathlib import Path
 import torch
 from PIL import Image, ImageOps
 from torch import nn
-from torchvision import models, transforms
+from torchvision import transforms
 
 ML = Path(__file__).resolve().parents[3]
 if str(ML) not in sys.path:
     sys.path.insert(0, str(ML))
+from src.models.cnn.arch import arch_from_checkpoint, build_model  # noqa: E402
 
 
 def parse_args():
@@ -82,10 +83,10 @@ def main():
     idx_to_class = {v: k for k, v in ckpt["class_to_idx"].items()}
     device = pick_device(args.device)
 
-    model = models.efficientnet_b0(weights=None)
-    model.classifier[1] = nn.Linear(model.classifier[1].in_features, len(idx_to_class))
+    model = build_model(arch_from_checkpoint(ckpt), len(idx_to_class))
     model.load_state_dict(ckpt["state_dict"])
     model.to(device).eval()
+    temperature = float(ckpt.get("temperature", 1.0))  # fitted on validation by train.py; 1.0 for older checkpoints
 
     size = run["image_size"]
     tf = transforms.Compose([
@@ -97,7 +98,7 @@ def main():
     out = []
     with torch.inference_mode():
         for n, (x, idx) in enumerate(loader):
-            prob = torch.softmax(model(x.to(device)).float(), dim=1)
+            prob = torch.softmax(model(x.to(device)).float() / temperature, dim=1)
             score, pred = prob.max(dim=1)
             for i, s, p in zip(idx.tolist(), score.cpu().tolist(), pred.cpu().tolist()):
                 out.append((rows[i]["image_id"], rows[i]["label"], idx_to_class[p], s))

@@ -68,13 +68,10 @@ So a retrained model is tested on the same test photos as the first one, and the
 flag a rebuild reshuffles the groups, and old test photos could become training photos. (The two trial releases were
 moved to `/tmp/verify_releases/`; `data/processed/latest.json` still points at `d053c9012200c857`.)
 
-## Options for the next training run (none has been run)
+## Settings for the next training run
 
-Opt-in flags, off by default, recorded in `run.json`:
-
-- `--class-weights sqrt_inverse`: the training loss counts small classes more (weights from 0.23 to 3.4 on this release).
-- `--label-smoothing 0.1`: softer targets, which usually gives better calibrated confidence.
-- `--image-size 288` (an existing flag): lemon lesions are small and a 224 pixel resize of a whole leaf loses detail.
-  It is slower, so try it second.
-
-Change one thing at a time and judge by validation macro-F1, not by the test split. See `ml/RETRAIN.md`.
+The trainer's defaults are now the recipe for the next run (ConvNeXt-Tiny, class weights, label smoothing, strong
+augmentation, cosine schedule, moving-average weights, CutMix; details and measurements in `ml/RETRAIN.md`). It has not
+been run to completion. None of these settings changes labels, so the weak classes still depend on the review above.
+`--image-size 288` remains available for lemon, whose lesions are small. It is slower, and the backend reads the size from
+the checkpoint, so no serving change is needed. Judge any variant by validation macro-F1, not by the test split.
