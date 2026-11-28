@@ -2,6 +2,10 @@
 Run from the repository root. `train.py` defaults are the final recipe, so one short command trains the model, and
 `evaluate_run.py` measures and publishes it. Steps 1 and 2 are optional and need a person.
 ## 1. Optional: review the labels (the one step that can still move the weak classes)
+For the current run, `ml/.venv/bin/python ml/review_labels.py --run-dir ml/checkpoints/cnn/d053c9012200c857_convnext_tiny`
+prepares suggested labels and training examples, then opens the local review server. Add `--csv <your-list.csv>`
+to review a specific list such as the 106 flagged images. See [assisted review](../docs/LABEL_REVIEW.md).
+
 The weakest classes (lemon, malabar spinach, papaya ringspot) are limited by noisy labels and few photos, which no
 training setting fixes. Two lists of suspect images exist for the first run (`ml/checkpoints/cnn/d053c9012200c857/`):
 - `high_confidence_errors_validation.csv`: 98 validation images the model got wrong at 85%+ confidence.

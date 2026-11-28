@@ -42,6 +42,9 @@ the repo root. It reuses the CNN dataset and writes separate checkpoints under `
 See the [ViT handoff guide](ml/src/models/vit/README.md) for GPU setup, lower-memory options, resume commands,
 CNN comparison and what results to commit back.
 
+For flagged images, [assisted label review](docs/LABEL_REVIEW.md) provides one-command scoring, label suggestions,
+training examples and saved reviewer decisions: `ml/.venv/bin/python ml/review_labels.py --run-dir <trained-run-folder>`.
+
 ## Repo layout
 
 ```

@@ -30,6 +30,8 @@ button{cursor:pointer;background:#20623c;color:white}button:disabled{opacity:.5;
 img{width:100%;height:65vh;object-fit:contain;background:#ddd;border-radius:8px}
 label{display:block;margin:12px 0 5px}select,textarea{max-width:100%;box-sizing:border-box}textarea{width:100%}
 .muted{color:#486051}.card{padding:18px;background:white;border-radius:8px}#status{white-space:pre-wrap}
+.references{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.references img{height:140px}
+.references figure{margin:0}.references figcaption{font-size:12px;overflow-wrap:anywhere}
 @media(max-width:760px){.grid{grid-template-columns:1fr}img{height:45vh}}
 </style>
 <h1>Review leaf images and source labels</h1>
@@ -40,7 +42,9 @@ label{display:block;margin:12px 0 5px}select,textarea{max-width:100%;box-sizing:
 <span id="count"></span></div>
 <div class="grid"><div class="card"><img id="photo" alt="Leaf under review"><p id="file" class="muted"></p></div>
 <div class="card"><h2 id="label"></h2><p id="source"></p><p id="prediction" hidden></p>
-<p id="prior"></p><form id="form">
+<p id="prior"></p><p id="assistance" hidden></p>
+<div id="referencePanel" hidden><p>Training examples with source labels (not verified diagnoses):</p><div id="references" class="references"></div></div>
+<form id="form">
 <label for="decision">Decision</label><select id="decision" required>
 <option value="">Choose a decision</option><option value="keep_label">Source label appears correct</option>
 <option value="uncertain">Cannot determine from image</option><option value="needs_expert">Needs expert label review</option>
@@ -49,6 +53,7 @@ label{display:block;margin:12px 0 5px}select,textarea{max-width:100%;box-sizing:
 <label for="reviewer">Reviewer name</label><input id="reviewer" required>
 <label for="notes">Reason / evidence / image-quality issue</label><textarea id="notes" rows="4"></textarea>
 <div class="bar"><button id="save" type="submit">Save &amp; next</button><button id="skip" type="button">Skip</button></div>
+<p class="muted">Shortcuts outside text fields: 1 keep, 2 propose suggested label, 3 uncertain, 4 expert, 5 exclude. Ctrl+Enter saves.</p>
 </form><p id="status" role="status"></p></div></div>
 <p>Decisions save on this computer after each click. Original files and labels are unchanged. Stop the server with Ctrl+C.</p>
 <script>
@@ -59,17 +64,28 @@ function display(){
  const list=filtered();if(index>=list.length)index=0;current=list[index]||null;
  $('count').textContent=`${Object.keys(decisions).length}/${items.length} reviewed; ${list.length} in filter`;
  $('form').hidden=!current;$('photo').hidden=!current;
- if(!current){$('label').textContent='No images in this filter';$('source').textContent='Uncheck “Unreviewed only” to revisit saved decisions.';$('prediction').textContent='';$('file').textContent='';$('prior').textContent='';return;}
+ if(!current){$('label').textContent='No images in this filter';$('source').textContent='Uncheck “Unreviewed only” to revisit saved decisions.';$('prediction').textContent='';$('file').textContent='';$('prior').textContent='';$('assistance').hidden=true;$('referencePanel').hidden=true;return;}
  const d=decisions[current.image_id]||{};
  $('photo').src='/image?id='+encodeURIComponent(current.image_id);
  $('label').textContent='Source label: '+current.label;
  $('source').textContent='Dataset: '+current.dataset_id+' | Source folder: '+current.source_label;
  $('file').textContent=current.image_id+' | '+current.relative_path;
- $('prediction').textContent='Model predicted: '+current.predicted_class+' | Review flags: '+current.review_flags;
+ $('prediction').textContent='Model predicted: '+current.predicted_class+(current.predicted_score?' | Score: '+(Number(current.predicted_score)*100).toFixed(1)+'%':'')+' | Review flags: '+current.review_flags;
  $('prediction').hidden=!$('reveal').checked;
  $('prior').textContent=d.reviewed_at?'Saved: '+d.reviewed_at:'';
  $('decision').value=d.decision||'';$('proposed').value=d.proposed_label||'';$('notes').value=d.review_notes||'';
  if(d.reviewer)$('reviewer').value=d.reviewer;
+ showAssistance();
+}
+function showAssistance(){
+ $('assistance').hidden=!current||!$('reveal').checked||!current.suggestion_status;
+ if(!current)return;
+ $('assistance').textContent='Suggestion: '+(current.suggested_label||current.predicted_class)+' | '+(current.suggestion_status||'')+(current.comparison_prediction?' | Other run: '+current.comparison_prediction+' ('+(Number(current.comparison_score)*100).toFixed(1)+'%)':'');
+ $('references').replaceChildren();let refs=[];try{refs=JSON.parse(current.references||'[]');}catch(error){}
+ refs=refs.filter(r=>$('reveal').checked||r.label===current.label);$('referencePanel').hidden=!refs.length;
+ for(const ref of refs){const fig=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
+ img.src='/reference?image='+encodeURIComponent(current.image_id)+'&id='+encodeURIComponent(ref.image_id);img.alt='Training example: '+ref.label;
+ caption.textContent=ref.label+' | '+ref.image_id;fig.append(img,caption);$('references').append(fig);}
 }
 async function start(){const response=await fetch('/api/items');if(!response.ok)throw Error('Could not load review list');const data=await response.json();items=data.items;decisions=data.decisions;labels=data.labels;
  for(const crop of [...new Set(items.map(x=>x.crop_id))].sort())$('crop').add(new Option(crop,crop));
@@ -86,7 +102,15 @@ $('form').onsubmit=async event=>{event.preventDefault();if(!current)return;const
 $('skip').onclick=()=>{index++;display();};
 $('photo').onerror=()=>{$('status').textContent='Image could not be displayed. Check its path or record the file-quality issue.';};
 for(const id of ['crop','pending'])$(id).onchange=()=>{index=0;display();};
-$('reveal').onchange=()=>{$('prediction').hidden=!$('reveal').checked;};
+$('reveal').onchange=()=>{$('prediction').hidden=!$('reveal').checked;showAssistance();};
+document.addEventListener('keydown',event=>{
+ if(!current)return;
+ if(event.ctrlKey&&event.key==='Enter'){event.preventDefault();$('form').requestSubmit();return;}
+ if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement.tagName)||event.ctrlKey||event.altKey||event.metaKey)return;
+ const actions={'1':'keep_label','2':'propose_relabel','3':'uncertain','4':'needs_expert','5':'exclude_candidate'};
+ if(!actions[event.key])return;event.preventDefault();$('decision').value=actions[event.key];
+ if(event.key==='2'){$('reveal').checked=true;$('prediction').hidden=false;showAssistance();$('proposed').value=current.suggested_label||current.predicted_class;$('notes').focus();}
+});
 start().catch(error=>$('status').textContent=error.message);
 </script></html>'''
 
@@ -101,7 +125,10 @@ class ReviewState:
         required = {"image_id", "relative_path", "label", "predicted_class", "crop_id", "dataset_id", "source_label"}
         if not required.issubset(columns):
             raise ValueError("CSV must be a misclassified_validation.csv from review_dataset.py")
-        self.rows.sort(key=lambda row: (row.get("disease_predicted_healthy") != "True", row["crop_id"], row["image_id"]))
+        if "suggestion_status" in columns:
+            self.rows.sort(key=lambda row: (-float(row["predicted_score"]), row["image_id"]))
+        else:
+            self.rows.sort(key=lambda row: (row.get("disease_predicted_healthy") != "True", row["crop_id"], row["image_id"]))
         self.by_id = {row["image_id"]: row for row in self.rows}
         if len(self.by_id) != len(self.rows):
             raise ValueError("Duplicate image IDs in review input")
@@ -113,7 +140,17 @@ class ReviewState:
         self.token = secrets.token_urlsafe(24)
 
     def image_path(self, image_id):
-        path = (self.ml_root / self.by_id[image_id]["relative_path"]).resolve()
+        return self.resolve_image(self.by_id[image_id]["relative_path"])
+
+    def reference_path(self, image_id, reference_id):
+        refs = json.loads(self.by_id[image_id].get("references") or "[]")
+        for ref in refs:
+            if ref["image_id"] == reference_id:
+                return self.resolve_image(ref["relative_path"])
+        raise ValueError("Unknown reference image")
+
+    def resolve_image(self, relative_path):
+        path = (self.ml_root / relative_path).resolve()
         if not path.is_relative_to(self.ml_root):
             raise ValueError("Image path escapes the ML data directory")
         return path
@@ -135,6 +172,8 @@ class ReviewState:
         if decision in {"propose_relabel", "exclude_candidate"} and not notes:
             raise ValueError("Record a reason/evidence before proposing a correction or exclusion")
         original = self.by_id[image_id]
+        if decision == "propose_relabel" and proposed == original["label"]:
+            raise ValueError("Proposed label matches the source label; choose keep instead")
         row = {key: original[key] for key in ["image_id", "relative_path", "label", "predicted_class"]}
         row.update(decision=decision, proposed_label=proposed, reviewer=reviewer, review_notes=notes,
                    reviewed_at=datetime.now(timezone.utc).isoformat())
@@ -169,10 +208,12 @@ def handler_for(state):
             elif parsed.path == "/api/items":
                 visible = {key: row for key, row in state.decisions.items() if key in state.by_id}
                 self.send(200, {"items": state.rows, "decisions": visible, "labels": sorted(state.labels), "output": str(state.output)})
-            elif parsed.path == "/image":
+            elif parsed.path in {"/image", "/reference"}:
                 try:
-                    image_id = parse_qs(parsed.query).get("id", [""])[0]
-                    with Image.open(state.image_path(image_id)) as image:
+                    query = parse_qs(parsed.query)
+                    image_id = query.get("id", [""])[0]
+                    path = state.reference_path(query.get("image", [""])[0], image_id) if parsed.path == "/reference" else state.image_path(image_id)
+                    with Image.open(path) as image:
                         image = ImageOps.exif_transpose(image).convert("RGB")
                         image.thumbnail((1600, 1600))
                         buffer = io.BytesIO()
