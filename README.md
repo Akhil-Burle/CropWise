@@ -4,7 +4,7 @@ Website and Android app for a VTU community/societal project (RV Institute of Te
 The planned ML study will train and evaluate **both a CNN and a Vision Transformer (ViT)** on the
 same held-out images, retaining both models' results for college review. No winner is assumed.
 See the [project synopsis](docs/SYNOPSIS.md) and [ML experiment plan](ml/README.md).
-The CNN has been trained once (EfficientNet-B0, run `d053c9012200c857`: internal test accuracy 0.970, macro-F1 0.909; these are source-split numbers, not field accuracy). The training code has since been upgraded to a ConvNeXt-Tiny recipe with a single-command retrain; that second run is pending. ViT training and the shared CNN/ViT comparison are also pending. See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
+The CNN has been trained twice on the same split (internal test set of 11,616 images; source-split numbers, not field accuracy): EfficientNet-B0, run `d053c9012200c857` (accuracy 0.970, macro-F1 0.909), and ConvNeXt-Tiny, run `d053c9012200c857_convnext_tiny` (accuracy 0.976, macro-F1 0.928). Settings, every epoch, paired statistics and limits are in the [CNN training log](ml/results/CNN_TRAINING_LOG.md). ViT training and the shared CNN/ViT comparison are pending. See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
 For the expanded crop scope, see the [fruit and vegetable dataset plan](docs/FRUIT_VEGETABLE_DATASETS.md)
 and [source catalog](ml/data/dataset_catalog.csv), which distinguishes candidates from admitted data.
 The selected sources have been curated into shared CNN/ViT training partitions. The dataset images

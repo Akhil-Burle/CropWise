@@ -1,0 +1,271 @@
+# CNN training log
+
+The record of every CNN run on the CropWise dataset, for reports and papers. Each figure below is copied
+from a file in this folder, named next to it. Nothing here was tuned on the test split.
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Run id | `d053c9012200c857` | `d053c9012200c857_convnext_tiny` |
+| Date | 7 Nov 2026 | 28 Nov 2026 |
+| Backbone | EfficientNet-B0 (ImageNet) | ConvNeXt-Tiny (ImageNet) |
+| **Test accuracy** | 0.9696 | **0.9756** |
+| **Test macro-F1** | 0.9090 | **0.9281** |
+| Test errors (of 11,616) | 353 | **284** |
+| Validation accuracy / macro-F1 | 0.9662 / 0.9298 | 0.9666 / 0.9313 |
+| Parameters / checkpoint | 4.14 M / 16.9 MB | 27.9 M / 111.7 MB |
+| Inference, batch 1, Intel Arc (mean / p95) | 7.3 / 7.7 ms | 10.3 / 11.8 ms |
+| Training time | 71.0 min (13 epochs) | 99.4 min (8 epochs) |
+
+Test metrics: `comparison.csv` (scored again in fp32 by `score.py`). Run 2 is better on the test split, and the
+difference is statistically significant. On the validation split the two runs are level. Read section 6 before
+quoting a single number.
+
+## 1. Data (the same for both runs)
+
+- Release `d053c9012200c857` (`ml/data/processed/releases/d053c9012200c857/summary.json`): 65,978 images,
+  105 classes, 25 crops, 11 public sources. PlantVillage supplies 36,127 of them (55%).
+- Split by capture group, so related photos never cross splits: train 45,279, validation 9,083, test 11,616.
+  Both runs use the identical test images: `compare_runs.py` checks the image ids and the true labels.
+- Training images per class range from 17 to 3,617 (median 331).
+- 275 exact pixel duplicates were removed, and 22,022 images were held in quarantine (see the dataset report).
+- Labels are the publishers' labels and were not independently verified. The test split is an internal
+  source split, not a field test.
+
+## 2. Hardware and software
+
+Intel Core Ultra 5 225H (14 threads), Intel Arc integrated GPU (PyTorch XPU), 22 GB RAM, Ubuntu 26.04.1
+(kernel 7.0.0-44). Python 3.14.4, PyTorch 2.15.0+xpu, torchvision 0.29.2+xpu, scikit-learn 1.9.1, Pillow 13.0.0.
+
+## 3. Run 1: EfficientNet-B0 (`d053c9012200c857`)
+
+**Settings** (`runs/cnn_d053c9012200c857_run.json`): ImageNet weights `EfficientNet_B0_Weights.DEFAULT`,
+224 px, batch 64, AdamW (learning rate 1e-4, weight decay 1e-4), plain cross-entropy, standard augmentation
+(random resized crop 0.75–1.0, horizontal flip, rotation ±15°, light colour jitter), and ReduceLROnPlateau
+(×0.5 after 2 epochs without a validation macro-F1 gain). FP32, early-stopping patience 5, seed 42.
+
+**Epochs** (`history/cnn_d053c9012200c857_history.csv`):
+
+| Epoch | LR | Time (s) | Train loss | Train acc | Train mF1 | Val loss | Val acc | Val mF1 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1e-4 | 339 | 1.0524 | 0.7888 | 0.6014 | 0.2790 | 0.9184 | 0.7715 |
+| 2 | 1e-4 | 328 | 0.2040 | 0.9408 | 0.8479 | 0.1736 | 0.9439 | 0.8619 |
+| 3 | 1e-4 | 321 | 0.1373 | 0.9572 | 0.9036 | 0.1274 | 0.9585 | 0.9052 |
+| 4 | 1e-4 | 321 | 0.1086 | 0.9646 | 0.9260 | 0.1339 | 0.9565 | 0.9071 |
+| 5 | 1e-4 | 320 | 0.0922 | 0.9688 | 0.9336 | 0.1261 | 0.9596 | 0.9137 |
+| 6 | 1e-4 | 324 | 0.0811 | 0.9723 | 0.9426 | 0.1186 | 0.9619 | 0.9198 |
+| 7 | 1e-4 | 325 | 0.0711 | 0.9759 | 0.9489 | 0.1117 | 0.9650 | 0.9263 |
+| **8** | 1e-4 | 335 | 0.0606 | 0.9791 | 0.9558 | 0.1184 | 0.9659 | **0.9290** |
+| 9 | 1e-4 | 327 | 0.0556 | 0.9811 | 0.9607 | 0.1159 | 0.9640 | 0.9241 |
+| 10 | 1e-4 | 322 | 0.0492 | 0.9835 | 0.9666 | 0.1234 | 0.9638 | 0.9238 |
+| 11 | 5e-5 | 323 | 0.0451 | 0.9845 | 0.9672 | 0.1306 | 0.9640 | 0.9201 |
+| 12 | 5e-5 | 326 | 0.0287 | 0.9905 | 0.9809 | 0.1261 | 0.9655 | 0.9223 |
+| 13 | 5e-5 | 322 | 0.0253 | 0.9915 | 0.9833 | 0.1219 | 0.9682 | 0.9278 |
+
+The best epoch was 8, and training stopped early after epoch 13 (no gain in 5 epochs). The learning rate was
+halved before epoch 11. Total time 4,259 s. The console output is kept in `history/cnn_d053c9012200c857_console.txt`.
+`ml/checkpoints/cnn/run1_backup/best.pt` is a byte-identical copy (same SHA-256, section 9).
+
+## 4. Run 2: ConvNeXt-Tiny (`d053c9012200c857_convnext_tiny`)
+
+**Why these settings.** Pilot trials on the full train split, all scored on validation macro-F1 (the trial
+checkpoints were temporary and are not kept):
+
+| Trial (same recipe as run 2 unless stated) | Epochs | Val mF1 | Time per epoch |
+|---|---|---|---|
+| EfficientNet-B0 | 3 | 0.9170 | about 5.6 min |
+| ConvNeXt-Tiny | 3 | 0.9285 | about 9.9 min |
+| ConvNeXt-Tiny, at most 400 images per class per epoch | 5 | 0.9284 | about 6.1 min |
+
+ConvNeXt-Tiny matched run 1's best validation score after 3 epochs. Capping images per class saved time per
+epoch but not per unit of accuracy, so run 2 used every image. Measured training throughput on this GPU (bf16):
+EfficientNet-B0 163 images/s, EfficientNet-B2 79, EfficientNet-V2-S 45, ConvNeXt-Tiny 78–92. `torch.compile`
+does not work on this GPU (no Triton backend).
+
+**Settings** (`runs/cnn_d053c9012200c857_convnext_tiny_run.json`): ImageNet weights
+`ConvNeXt_Tiny_Weights.DEFAULT`, 224 px, batch 32, 8 epochs.
+- Optimiser: AdamW, learning rate 1e-4 for the backbone and 1e-3 for the new output layer (×10), weight decay
+  0.05. Biases, norm weights and ConvNeXt layer-scale parameters have no weight decay.
+- Schedule: one linear warm-up epoch (×0.1 → ×1), then cosine decay to 1e-6. No early stop.
+- Loss: cross-entropy with label smoothing 0.1 and class weights ∝ 1/√(training images per class), with a mean
+  of 1. Validation and test loss are unweighted and unsmoothed.
+- Augmentation (training only): random resized crop 0.4–1.0, horizontal and vertical flip, rotation ±30°
+  (p 0.7), perspective (p 0.2), colour jitter (brightness and contrast 0.25, saturation 0.15, hue 0.01), Gaussian
+  blur (p 0.2) and random erasing (p 0.25). Hue and tone-curve operations were left out on purpose, because
+  yellowing and spot colour separate several lemon and malabar spinach classes. CutMix on 25% of batches.
+- Exponential moving average of the weights (decay 0.999). Validation, checkpoint selection and testing use the
+  averaged weights.
+- bf16 autocast, `channels_last`, 8 data workers, seed 42.
+
+**Epochs** (`history/cnn_d053c9012200c857_convnext_tiny_history.csv`):
+
+| Epoch | LR | Time (s) | Train loss | Train acc | Train mF1 | Val loss | Val acc | Val mF1 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1.0e-5 → 1e-4 | 1,297 | 2.2823 | 0.7078 | 0.6220 | 0.5202 | 0.9203 | 0.8458 |
+| 2 | 1.00e-4 | 680 | 1.5015 | 0.8657 | 0.8025 | 0.2644 | 0.9608 | 0.9278 |
+| 3 | 9.51e-5 | 655 | 1.3755 | 0.8852 | 0.8375 | 0.2591 | 0.9632 | 0.9264 |
+| 4 | 8.14e-5 | 655 | 1.3263 | 0.8968 | 0.8581 | 0.2576 | 0.9655 | 0.9281 |
+| 5 | 6.15e-5 | 651 | 1.2906 | 0.9059 | 0.8786 | 0.2588 | 0.9664 | 0.9280 |
+| **6** | 3.95e-5 | 640 | 1.2589 | 0.9117 | 0.8921 | 0.2588 | 0.9665 | **0.9307** |
+| 7 | 1.96e-5 | 627 | 1.2326 | 0.9176 | 0.9003 | 0.2607 | 0.9670 | 0.9253 |
+| 8 | 5.90e-6 | 632 | 1.2223 | 0.9208 | 0.9088 | 0.2640 | 0.9673 | 0.9252 |
+
+Notes for reading this table:
+- The training columns are lower than validation, and lower than run 1's, because they are measured on
+  augmented, CutMix-mixed batches with smoothed targets. They are not comparable to the validation columns.
+- Validation loss is not comparable between runs: label smoothing keeps run 2's cross-entropy near 0.26 even
+  where accuracy is higher.
+- The best epoch was 6 (val mF1 0.9307), and that checkpoint was kept. Epochs 7 and 8 had slightly higher
+  validation accuracy but lower macro-F1, so a few small classes got worse while large ones improved.
+
+**What happened during the run** (28 Nov 2026, started 15:09, training finished 16:47, total 5,967 s):
+- **Epoch 1 took 1,297 s, about twice as long as the others.** From 14:57 to 15:27, an unrelated 5-run experiment
+  sweep (`/tmp/bench/px_all.sh`, ConvNeXt-Tiny on a 31-class subset in `/tmp/px`) trained on the same GPU. It
+  was not part of this work, and its origin is unknown. It was stopped at 15:27, without touching the run's
+  processes. No other run shared the GPU after that. The sweep did not change the data, the code or the
+  settings, so it changes the timing figures only. A clean run would take about 89 minutes.
+- **The laptop power profile was switched from Performance to Balanced before the run.** Clean epochs took
+  627–680 s, against about 595 s in the pilot trial on Performance.
+- After training, `train.py` fitted a softmax temperature on validation: T = 0.645 (validation NLL 0.259 →
+  0.118). It is stored in `best.pt`, and every score below includes it. Temperature scaling never changes the
+  predicted class.
+- Then `ml/evaluate_run.py` ran: `score.py` on validation and test (fp32), `calibrate.py`, `reliability.py
+  --backend --decisions` and `export.py`. The last step also replaced the API's class table and
+  `ml/configs/class_decisions.csv`; see section 8.
+- The console output was only partly saved: `history/cnn_d053c9012200c857_convnext_tiny_console_partial.txt`.
+  The history CSV is the complete record.
+- `run.json` reports test accuracy 0.97564 (scored during training in bf16); the fp32 re-scoring used
+  everywhere else gives 0.97555, a one-image difference. Run 1 had the same kind of difference (0.96952 vs
+  0.96961).
+
+## 5. Test results (11,616 images, both runs on the same images)
+
+From `comparisons/cnn_d053c9012200c857__vs__d053c9012200c857_convnext_tiny_internal_test.json`. The 95%
+intervals come from 1,000 bootstrap resamples of the test images (seed 20261128). Each resample is shared by
+both runs, so the interval of the difference is paired. Macro averages count all 105 classes.
+
+| Metric | Run 1 | Run 2 | Run 2 − Run 1 (95% CI) |
+|---|---|---|---|
+| Accuracy | 0.9696 (0.9664–0.9729) | 0.9756 (0.9728–0.9781) | **+0.0059 (+0.0032 to +0.0087)** |
+| Macro precision | 0.9238 (0.9127–0.9331) | 0.9293 (0.9170–0.9362) | +0.0055 (−0.0075 to +0.0166) |
+| Macro recall | 0.9133 (0.9040–0.9228) | 0.9329 (0.9250–0.9409) | **+0.0196 (+0.0087 to +0.0287)** |
+| Macro-F1 | 0.9090 (0.8971–0.9182) | 0.9281 (0.9184–0.9352) | **+0.0191 (+0.0082 to +0.0302)** |
+
+- **Errors.** Errors fell from 353 to 284 (−19.5%). Run 2 alone got 173 images right, and run 1 alone got 104
+  right. McNemar's exact test gives p = 4.0 × 10⁻⁵. Both runs got 180 images wrong.
+- **Same-crop errors.** Errors within the right crop fell from 326 to 276. In both runs more than 92% of
+  errors name the right crop and the wrong problem.
+- **Per crop** (test accuracy, run 1 → run 2): papaya 0.865 → 0.955 (245 images), lemon 0.711 → 0.749 (470),
+  yardlong bean 0.595 → 0.676 (37), eggplant 0.975 → 0.996, chilli 0.986 → 1.000, snake gourd 0.947 → 1.000
+  (19), bottle gourd 1.000 → 0.983 (237). Other crops changed by less than 0.01.
+- **Largest per-class F1 gains** (test images in brackets): papaya ringspot 0.797 → 0.952 (74), papaya
+  bacterial spot 0.725 → 0.899 (35), lemon black spot 0.421 → 0.769 (14), lemon bacterial blight
+  0.174 → 0.353 (17), malabar spinach anthracnose 0.632 → 0.839 (15), eggplant early blight 0.667 → 0.933 (14),
+  eggplant leaf curl 0.647 → 0.900 (11).
+- **Largest drops:** yardlong bean yellow mosaic 0.545 → 0.000 (8 images), malabar spinach healthy
+  0.876 → 0.837 (209), lemon greening 0.768 → 0.733 (86), bottle gourd anthracnose 1.000 → 0.962 (50).
+- **Most frequent run 2 confusions:** malabar spinach healthy → bacterial spot (20), pest damage → bacterial
+  spot (13), healthy → pest damage (13), bacterial spot → healthy (12); lemon greening → healthy (9).
+- Per-class tables: `per_class_metrics.csv`. Confusion matrices: `confusion/`. Every prediction: `predictions.csv`.
+
+## 6. Validation results (9,083 images): no significant difference
+
+From `comparisons/…_internal_validation.json` (same method as section 5):
+
+| Metric | Run 1 | Run 2 | Run 2 − Run 1 (95% CI) |
+|---|---|---|---|
+| Accuracy | 0.9662 | 0.9666 | +0.0004 (−0.0031 to +0.0039) |
+| Macro-F1 | 0.9298 | 0.9313 | +0.0015 (−0.0078 to +0.0106) |
+
+Errors: 307 vs 303. McNemar: only run 2 right 127, only run 1 right 123, p = 0.85. Per crop, run 2 is better on
+papaya (0.886 → 0.955) and lemon (0.701 → 0.724), and worse on cucumber (0.996 → 0.948, 250 images: healthy and
+downy mildew) and yardlong bean (0.933 → 0.800, 45 images).
+
+**How to report the two splits together.** Both runs chose their checkpoint by validation macro-F1, so both
+validation scores are slightly optimistic. The test split played no part in any choice, which makes it the
+fair comparison. The gain on test is significant, and the absence of a gain on validation shows it is modest
+and not uniform across crops. A paper should report both, and should not call run 2 better on every crop.
+The changes in classes with fewer than 20 test images are within a few photos and should not be quoted as findings.
+
+## 7. Calibration and the app's thresholds (validation)
+
+From `metadata/cnn_<run>_calibration_validation.json`. The app answers "ask an expert" below 0.70 and "sure" from 0.85.
+
+| | Run 1 | Run 2 (T = 0.645) |
+|---|---|---|
+| Expected calibration error (10 bins) | 0.0090 | 0.0099 |
+| Answered at ≥ 0.70 (coverage / accuracy of those) | 96.6% / 98.2% | 97.6% / 98.0% |
+| Called "sure" at ≥ 0.85 (coverage / accuracy) | 94.1% / 98.9% | 96.2% / 98.6% |
+| Wrong answers still accepted at 0.70 | 159 | 176 |
+
+Run 2 answers more photos at both thresholds, at about the same accuracy. In absolute terms it accepts 17
+more wrong answers at 0.70 on validation. The lowest threshold reaching 98% accepted accuracy is 0.70 for both
+runs, which the export used.
+
+## 8. Per-class reliability tiers (validation; what the app shows)
+
+From `metadata/cnn_<run>_class_reliability.json`. A low class makes the advice engine say "not sure"; a moderate
+class is never called "sure".
+
+| | Reliable | Moderate | Low |
+|---|---|---|---|
+| Run 1 | 70 | 25 | 10 |
+| Run 2 | 71 | 27 | 7 |
+
+Changes: 4 classes went low → moderate, 3 moderate → reliable, 2 reliable → moderate and 1 moderate → low.
+Still low in run 2: lemon anthracnose, bacterial blight, black spot, healthy, leafminer and melanose, and
+malabar spinach downy mildew. These are the classes the label review in `docs/CLASS_REVIEW.md` targets.
+
+**Serving state.** `evaluate_run.py` installed run 2's table in
+`backend/cropwise_api/advisory/data/class_reliability.json` and rewrote `ml/configs/class_decisions.csv` with run
+2's numbers. The API still loads run 1's checkpoint by default (`DEFAULT_RUN_ID` in
+`backend/cropwise_api/ml/cnn.py`). The table only applies to the run it was measured on, so until the API
+serves run 2, it judges run 1 by confidence alone. Serve run 2 with
+`CROPWISE_LEAF_CHECKPOINT=ml/checkpoints/cnn/d053c9012200c857_convnext_tiny/best.pt backend/start.sh`, or change
+`DEFAULT_RUN_ID`. Run 1's table is kept in `metadata/cnn_d053c9012200c857_class_reliability.json`.
+
+## 9. Files and checksums
+
+| What | Where |
+|---|---|
+| Summary of both runs (tracked) | `comparison.csv`, `per_class_metrics.csv`, `predictions.csv`, `confusion/` |
+| Settings and test metrics of each run | `runs/cnn_<run>_run.json` (`run.json` without the class map) |
+| Epoch histories | `history/cnn_<run>_history.csv` |
+| Calibration, reliability, export metadata | `metadata/` |
+| Paired test and validation comparison | `comparisons/` |
+| Checkpoints (not in Git) | `ml/checkpoints/cnn/<run>/best.pt`; run 2 also has `last.pt` (optimiser state, 447 MB, for `--resume` only) |
+
+SHA-256 of `best.pt`:
+- run 1 (and `run1_backup`): `d5cdc313a24a6cdb52b9a1a8ba3cfc0d46ba2ef4d47e93bcfcd6a1f082ef5f48`
+- run 2: `f5d1eead41041b97206e799d062416ed7b4de6243d012af20ecd3bb50cef1870` (after the temperature was written in)
+
+## 10. Reproducing
+
+```
+# Run 2 (the trainer's defaults are this recipe)
+ml/.venv/bin/python ml/src/models/cnn/train.py --release d053c9012200c857 --dataset-dir ml/data/processed/releases/d053c9012200c857
+ml/.venv/bin/python ml/evaluate_run.py --run-dir ml/checkpoints/cnn/d053c9012200c857_convnext_tiny
+
+# Run 1 (approximately: the current loader also drops the last incomplete training batch)
+ml/.venv/bin/python ml/src/models/cnn/train.py --release d053c9012200c857 --dataset-dir ml/data/processed/releases/d053c9012200c857 \
+  --arch efficientnet_b0 --scheduler plateau --augment standard --class-weights none --label-smoothing 0 --ema 0 \
+  --mix-prob 0 --head-lr-mult 1 --weight-decay 1e-4 --batch-size 64 --epochs 20 --patience 5 --amp off --no-channels-last \
+  --output-dir ml/checkpoints/cnn/<new folder>
+
+# The paired comparison
+python3 ml/src/evaluation/compare_runs.py --a d053c9012200c857 --b d053c9012200c857_convnext_tiny
+python3 ml/src/evaluation/compare_runs.py --a d053c9012200c857 --b d053c9012200c857_convnext_tiny --split validation
+```
+
+Training on the XPU is not bit-exact: a rerun with the same seed gives slightly different numbers.
+
+## 11. Limits to state in any report
+
+- One seed per run, so the run-to-run spread is unknown. The bootstrap intervals cover the choice of test
+  images, not training randomness.
+- The test split comes from the same 11 public sources as training. No farmer field photos were tested, so
+  these are not field accuracies.
+- Labels are publisher labels. `docs/CLASS_REVIEW.md` documents likely wrong labels in lemon,
+  malabar spinach and papaya.
+- PlantVillage makes up 55% of the images and is close to saturated (run 1's mean test F1 over the crops PlantVillage covers is 0.995). Overall
+  accuracy is therefore dominated by easy, lab-style photos. Macro-F1 and the per-crop figures say more about
+  the hard classes.

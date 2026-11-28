@@ -1,0 +1,160 @@
+{
+  "model": "torchvision.efficientnet_b0",
+  "pretrained": true,
+  "weights": "EfficientNet_B0_Weights.DEFAULT",
+  "release_id": "d053c9012200c857",
+  "dataset_summary": {
+    "release_id": "d053c9012200c857",
+    "images": 65978,
+    "classes": 105,
+    "crops": [
+      "apple",
+      "banana",
+      "bell_pepper",
+      "bitter_gourd",
+      "bottle_gourd",
+      "cauliflower",
+      "cherry",
+      "chilli",
+      "cucumber",
+      "eggplant",
+      "grape",
+      "guava",
+      "lemon",
+      "malabar_spinach",
+      "okra",
+      "papaya",
+      "peach",
+      "potato",
+      "pumpkin",
+      "ridge_gourd",
+      "snake_gourd",
+      "strawberry",
+      "tomato",
+      "watermelon",
+      "yardlong_bean"
+    ],
+    "sources": {
+      "plantvillage": 36127,
+      "banana_lsd_v1": 897,
+      "gourds_okra_v2": 4563,
+      "vegetables_bd_v3": 10332,
+      "vegetables_seven_v1": 978,
+      "krishna_chilli_v3": 1842,
+      "guava_v1": 2495,
+      "lemon_v6": 3123,
+      "malabar_spinach": 2988,
+      "papaya_leaf_v2": 1633,
+      "watermelon_v1": 1000
+    },
+    "splits": {
+      "validation": 9083,
+      "test": 11616,
+      "train": 45279
+    },
+    "quarantine": 22022,
+    "exact_pixel_duplicates_removed": 275,
+    "near_similarity_edges": 2432,
+    "incomplete_crops_held_from_training": [
+      "blueberry",
+      "orange",
+      "raspberry",
+      "squash"
+    ],
+    "healthy_only_crops": [],
+    "crops_without_healthy_examples": [],
+    "settings": {
+      "seed": 42,
+      "near_radius": 2,
+      "minimum_class_images": 30,
+      "allow_incomplete_crops": false,
+      "software_versions": {
+        "Pillow": "13.0.0",
+        "numpy": "2.5.4",
+        "ImageHash": "4.3.2",
+        "scipy": "1.18.1"
+      },
+      "pipeline_sha256": "2042cf2f2485a489e04aaceee2f835da5f6ee8059c5849770ac00d9fc105c74a",
+      "mapping_sha256": "0243551a3978320d5cfb64141b1a16a46e771cd0bbd3b2255840b1f0386e3f1c",
+      "source_metadata": {
+        "banana_lsd_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        },
+        "citrus_v2": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "gourds_okra_v2": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "guava_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        },
+        "krishna_chilli_v3": {
+          "version": "3",
+          "license": "CC BY 4.0"
+        },
+        "lemon_v6": {
+          "version": "6",
+          "license": "CC BY 4.0"
+        },
+        "malabar_spinach": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "mango_leaf_bd_v1": {
+          "version": "1",
+          "license": "CC BY NC 3.0"
+        },
+        "papaya_leaf_v2": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "plantvillage": {
+          "version": "9e97599868962bd0079b8db4b7f1efa9185fa1e7",
+          "license": "CC BY-SA 3.0"
+        },
+        "vegetables_bd_v3": {
+          "version": "3",
+          "license": "CC BY 4.0"
+        },
+        "vegetables_seven_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        },
+        "watermelon_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        }
+      }
+    },
+    "limitations": [
+      "Publisher labels have not been independently verified by an agronomist.",
+      "Near-duplicate hashing and capture-minute heuristics do not establish complete plant identity.",
+      "Internal holdout scores will not establish accuracy on local farmer field photos.",
+      "Source-specific licenses remain in force; no unified redistribution license is granted."
+    ]
+  },
+  "seed": 42,
+  "epochs_completed": 13,
+  "best_epoch": 8,
+  "batch_size": 64,
+  "image_size": 224,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "device": "xpu",
+  "torch_version": "2.15.0+xpu",
+  "torchvision_version": "0.29.2+xpu",
+  "test_metrics": {
+    "loss": 0.10309218303313268,
+    "accuracy": 0.9695247933884298,
+    "macro_precision": 0.9243603989734914,
+    "macro_recall": 0.9140432959749955,
+    "macro_f1": 0.9093759424636981
+  },
+  "training_seconds": 4258.928267002106,
+  "warning": "Publisher labels are experimental; test metrics are internal source-split metrics, not field accuracy."
+}

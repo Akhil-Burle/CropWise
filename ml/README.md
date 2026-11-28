@@ -13,8 +13,7 @@ for the one-command clone setup, CNN training (ConvNeXt-Tiny by default), and op
 The entry point is `python ml/run_cnn.py`. ViT training remains **not implemented**. Soil-card OCR is implemented in `backend/cropwise_api/ml/soil/` (see [ocr/](src/ocr/README.md)). A trained
 CNN checkpoint can be served to the website through the local API in `backend/` (see
 [backend/README.md](../backend/README.md)); advice for its diagnoses comes from the rule-based engine in `backend/cropwise_api/advisory/`
-(see [ADVICE_ENGINE](../docs/ADVICE_ENGINE.md)). The CNN's own test metrics are in its `run.json`; the shared
-result CSVs in `results/` are still empty, which means not exported yet, not zero.
+(see [ADVICE_ENGINE](../docs/ADVICE_ENGINE.md)). Both CNN runs are exported to `results/` and recorded in [results/CNN_TRAINING_LOG.md](results/CNN_TRAINING_LOG.md).
 
 ## Structure
 

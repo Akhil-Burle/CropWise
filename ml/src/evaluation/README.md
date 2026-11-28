@@ -8,4 +8,6 @@ For a finished CNN run, `ml/.venv/bin/python ml/evaluate_run.py --run-dir ml/che
 4. Export test results: `python ml/src/evaluation/export.py --model cnn --run-dir ml/checkpoints/cnn/<run> --split test --dataset-id internal_test --reject-below 0.70`. This fills `ml/results/comparison.csv`, `per_class_metrics.csv`, `predictions.csv`, `confusion/` and `metadata/`. Re-running replaces the same run's rows.
 5. A farmer-photo set goes through the same two steps with `--manifest` and `--dataset-id field_test`.
 
+Compare two exported runs on the same images: `python3 ml/src/evaluation/compare_runs.py --a <run> --b <run>` (add `--split validation` for validation). It writes `ml/results/comparisons/`: both runs' metrics with paired bootstrap 95% intervals, McNemar's exact test, and per-class and per-crop changes. Tests: `python -m unittest ml/src/evaluation/test_compare_runs.py`.
+
 A ViT only needs a scoring script that writes the same `scored_<split>.csv` and `timing_<split>.json`. Tests: `python -m unittest ml/src/evaluation/test_export.py`. Retraining steps: `ml/RETRAIN.md`.

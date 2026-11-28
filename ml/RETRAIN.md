@@ -74,4 +74,7 @@ Until the class table is installed for the new run, the API ignores the old tabl
 `cd backend && ../.venv/bin/python -m pytest tests`. If the class list changed (a class fell below 30 images), the
 knowledge-base coverage test names the classes that need an entry.
 ## 6. Compare
-`ml/results/comparison.csv` keeps both runs on the same test set. The first run: accuracy 0.9696, macro-F1 0.9090.
+`ml/results/comparison.csv` keeps every run on the same test set. For a paired test of two runs, run
+`python3 ml/src/evaluation/compare_runs.py --a <old run> --b <new run>` (and again with `--split validation`), then add
+the run to `ml/results/CNN_TRAINING_LOG.md`. Recorded so far: run 1 (EfficientNet-B0) accuracy 0.9696, macro-F1 0.9090;
+run 2 (ConvNeXt-Tiny) accuracy 0.9756, macro-F1 0.9281.

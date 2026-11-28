@@ -1,2 +1,3 @@
 model_id,run_id,split_id,dataset_id,seed,accuracy,macro_precision,macro_recall,macro_f1,parameter_count,checkpoint_bytes,training_seconds,inference_mean_ms,inference_p95_ms,device,batch_size,test_images
 cnn,d053c9012200c857,d053c9012200c857,internal_test,42,0.969611,0.923844,0.913326,0.909033,4142053,16851685,4258.9,7.257,7.720,Intel(R) Arc(TM) Graphics,1,11616
+cnn,d053c9012200c857_convnext_tiny,d053c9012200c857,internal_test,42,0.975551,0.929331,0.932882,0.928143,27900873,111662431,5966.9,10.280,11.840,Intel(R) Arc(TM) Graphics,1,11616
