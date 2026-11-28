@@ -1,0 +1,1113 @@
+{
+  "model": "cnn",
+  "dataset_id": "internal_test",
+  "run_a": "d053c9012200c857_convnext_tiny",
+  "run_b": "run2_tta_v1",
+  "images": 11616,
+  "classes": 105,
+  "a": {
+    "accuracy": 0.9755509641873278,
+    "macro_precision": 0.9293308729270218,
+    "macro_recall": 0.9328821548096395,
+    "macro_f1": 0.9281428266750231
+  },
+  "b": {
+    "accuracy": 0.9762396694214877,
+    "macro_precision": 0.9287821832883216,
+    "macro_recall": 0.9354285665144236,
+    "macro_f1": 0.9301963496903012
+  },
+  "difference_b_minus_a": {
+    "accuracy": 0.0006887052341598698,
+    "macro_precision": -0.0005486896387001394,
+    "macro_recall": 0.0025464117047840906,
+    "macro_f1": 0.002053523015278058
+  },
+  "bootstrap_95": {
+    "rounds": 1000,
+    "seed": 20261128,
+    "a_accuracy": [
+      0.9727961432506887,
+      0.978133608815427
+    ],
+    "a_macro_precision": [
+      0.9169528859162523,
+      0.936238367271053
+    ],
+    "a_macro_recall": [
+      0.9250077921200496,
+      0.9409074578745018
+    ],
+    "a_macro_f1": [
+      0.9184363933629616,
+      0.9351797044528763
+    ],
+    "b_accuracy": [
+      0.9733987603305785,
+      0.9789084022038568
+    ],
+    "b_macro_precision": [
+      0.9193103649713016,
+      0.936036297343247
+    ],
+    "b_macro_recall": [
+      0.9262633294691961,
+      0.9430637376224007
+    ],
+    "b_macro_f1": [
+      0.9188823245971648,
+      0.9365361842454727
+    ],
+    "diff_accuracy": [
+      -0.00043044077134990477,
+      0.0018939393939393367
+    ],
+    "diff_macro_precision": [
+      -0.0045822709441833975,
+      0.010548595613546818
+    ],
+    "diff_macro_recall": [
+      -0.003389206939958922,
+      0.008001186396508708
+    ],
+    "diff_macro_f1": [
+      -0.0036252313470823694,
+      0.008600165372668278
+    ]
+  },
+  "mcnemar": {
+    "both_right": 11313,
+    "both_wrong": 257,
+    "only_b_right": 27,
+    "only_a_right": 19,
+    "p_value_exact": 0.3019956131896606
+  },
+  "errors": {
+    "a": 284,
+    "b": 276
+  },
+  "same_crop_errors": {
+    "a": 276,
+    "b": 268
+  },
+  "per_crop": {
+    "apple": {
+      "images": 609,
+      "accuracy_a": 0.9967159277504105,
+      "accuracy_b": 0.9967159277504105
+    },
+    "banana": {
+      "images": 136,
+      "accuracy_a": 0.9926470588235294,
+      "accuracy_b": 0.9926470588235294
+    },
+    "bell_pepper": {
+      "images": 449,
+      "accuracy_a": 0.9910913140311804,
+      "accuracy_b": 0.9955456570155902
+    },
+    "bitter_gourd": {
+      "images": 518,
+      "accuracy_a": 0.9922779922779923,
+      "accuracy_b": 0.9922779922779923
+    },
+    "bottle_gourd": {
+      "images": 237,
+      "accuracy_a": 0.9831223628691983,
+      "accuracy_b": 0.9915611814345991
+    },
+    "cauliflower": {
+      "images": 245,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "cherry": {
+      "images": 348,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "chilli": {
+      "images": 277,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "cucumber": {
+      "images": 251,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "eggplant": {
+      "images": 513,
+      "accuracy_a": 0.9961013645224172,
+      "accuracy_b": 0.9902534113060428
+    },
+    "grape": {
+      "images": 756,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "guava": {
+      "images": 375,
+      "accuracy_a": 0.9973333333333333,
+      "accuracy_b": 0.9973333333333333
+    },
+    "lemon": {
+      "images": 470,
+      "accuracy_a": 0.7489361702127659,
+      "accuracy_b": 0.7489361702127659
+    },
+    "malabar_spinach": {
+      "images": 449,
+      "accuracy_a": 0.77728285077951,
+      "accuracy_b": 0.779510022271715
+    },
+    "okra": {
+      "images": 206,
+      "accuracy_a": 0.9805825242718447,
+      "accuracy_b": 0.9902912621359223
+    },
+    "papaya": {
+      "images": 245,
+      "accuracy_a": 0.9551020408163265,
+      "accuracy_b": 0.9591836734693877
+    },
+    "peach": {
+      "images": 620,
+      "accuracy_a": 1.0,
+      "accuracy_b": 0.9983870967741936
+    },
+    "potato": {
+      "images": 408,
+      "accuracy_a": 0.9926470588235294,
+      "accuracy_b": 0.9926470588235294
+    },
+    "pumpkin": {
+      "images": 157,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "ridge_gourd": {
+      "images": 158,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "snake_gourd": {
+      "images": 19,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "strawberry": {
+      "images": 280,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "tomato": {
+      "images": 3703,
+      "accuracy_a": 0.9951390764245207,
+      "accuracy_b": 0.9956791790440184
+    },
+    "watermelon": {
+      "images": 150,
+      "accuracy_a": 1.0,
+      "accuracy_b": 1.0
+    },
+    "yardlong_bean": {
+      "images": 37,
+      "accuracy_a": 0.6756756756756757,
+      "accuracy_b": 0.7297297297297297
+    }
+  },
+  "per_class": [
+    {
+      "class": "eggplant__leaf__early_blight",
+      "support": 14,
+      "f1_a": 0.9333333333333333,
+      "f1_b": 0.8148148148148148,
+      "change": -0.11851851851851858
+    },
+    {
+      "class": "eggplant__leaf__leaf_curl_symptoms",
+      "support": 11,
+      "f1_a": 0.9,
+      "f1_b": 0.7826086956521738,
+      "change": -0.11739130434782619
+    },
+    {
+      "class": "lemon__leaf__canker",
+      "support": 36,
+      "f1_a": 0.7435897435897436,
+      "f1_b": 0.6842105263157895,
+      "change": -0.05937921727395412
+    },
+    {
+      "class": "lemon__leaf__melanose",
+      "support": 26,
+      "f1_a": 0.6545454545454545,
+      "f1_b": 0.64,
+      "change": -0.014545454545454528
+    },
+    {
+      "class": "malabar_spinach__leaf__pest_damage_unspecified",
+      "support": 77,
+      "f1_a": 0.6666666666666666,
+      "f1_b": 0.6527777777777777,
+      "change": -0.01388888888888895
+    },
+    {
+      "class": "lemon__leaf__dry_leaf_symptoms",
+      "support": 25,
+      "f1_a": 0.7307692307692308,
+      "f1_b": 0.7169811320754718,
+      "change": -0.013788098693759077
+    },
+    {
+      "class": "lemon__leaf__healthy",
+      "support": 32,
+      "f1_a": 0.8285714285714286,
+      "f1_b": 0.8169014084507042,
+      "change": -0.011670020120724378
+    },
+    {
+      "class": "lemon__leaf__bacterial_blight",
+      "support": 17,
+      "f1_a": 0.35294117647058826,
+      "f1_b": 0.34285714285714286,
+      "change": -0.010084033613445398
+    },
+    {
+      "class": "lemon__leaf__leafminer",
+      "support": 15,
+      "f1_a": 0.6,
+      "f1_b": 0.5909090909090909,
+      "change": -0.009090909090909038
+    },
+    {
+      "class": "peach__leaf__healthy",
+      "support": 78,
+      "f1_a": 1.0,
+      "f1_b": 0.9935483870967742,
+      "change": -0.006451612903225823
+    },
+    {
+      "class": "lemon__leaf__greening",
+      "support": 86,
+      "f1_a": 0.7333333333333334,
+      "f1_b": 0.728476821192053,
+      "change": -0.004856512141280356
+    },
+    {
+      "class": "tomato__leaf__leaf_mold",
+      "support": 172,
+      "f1_a": 0.9971014492753623,
+      "f1_b": 0.9942196531791908,
+      "change": -0.0028817960961714517
+    },
+    {
+      "class": "peach__leaf__bacterial_spot",
+      "support": 542,
+      "f1_a": 1.0,
+      "f1_b": 0.999078341013825,
+      "change": -0.0009216589861750224
+    },
+    {
+      "class": "tomato__leaf__septoria_leaf_spot",
+      "support": 337,
+      "f1_a": 0.9970326409495549,
+      "f1_b": 0.9970238095238095,
+      "change": -8.831425745370325e-06
+    },
+    {
+      "class": "apple__leaf__apple_scab",
+      "support": 127,
+      "f1_a": 0.9881422924901185,
+      "f1_b": 0.9881422924901185,
+      "change": 0.0
+    },
+    {
+      "class": "apple__leaf__black_rot",
+      "support": 146,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "apple__leaf__cedar_apple_rust",
+      "support": 52,
+      "f1_a": 0.9904761904761905,
+      "f1_b": 0.9904761904761905,
+      "change": 0.0
+    },
+    {
+      "class": "apple__leaf__healthy",
+      "support": 284,
+      "f1_a": 0.9964912280701755,
+      "f1_b": 0.9964912280701755,
+      "change": 0.0
+    },
+    {
+      "class": "banana__leaf__cordana_leaf_spot",
+      "support": 25,
+      "f1_a": 0.9795918367346939,
+      "f1_b": 0.9795918367346939,
+      "change": 0.0
+    },
+    {
+      "class": "banana__leaf__healthy",
+      "support": 14,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "banana__leaf__pestalotiopsis_leaf_spot",
+      "support": 26,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "banana__leaf__sigatoka_unspecified",
+      "support": 71,
+      "f1_a": 0.993006993006993,
+      "f1_b": 0.993006993006993,
+      "change": 0.0
+    },
+    {
+      "class": "bitter_gourd__leaf__anthracnose",
+      "support": 62,
+      "f1_a": 0.96875,
+      "f1_b": 0.96875,
+      "change": 0.0
+    },
+    {
+      "class": "bitter_gourd__leaf__downy_mildew",
+      "support": 174,
+      "f1_a": 0.9883720930232558,
+      "f1_b": 0.9883720930232558,
+      "change": 0.0
+    },
+    {
+      "class": "bitter_gourd__leaf__fusarium_wilt",
+      "support": 50,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "bitter_gourd__leaf__healthy",
+      "support": 163,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "bitter_gourd__leaf__mosaic_virus_unspecified",
+      "support": 69,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "bottle_gourd__leaf__healthy",
+      "support": 80,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cauliflower__leaf__black_rot",
+      "support": 84,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cauliflower__leaf__downy_mildew",
+      "support": 78,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cauliflower__leaf__healthy",
+      "support": 83,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cherry__leaf__healthy",
+      "support": 129,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cherry__leaf__powdery_mildew",
+      "support": 219,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "chilli__leaf__bacterial_spot",
+      "support": 22,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "chilli__leaf__cercospora_leaf_spot",
+      "support": 26,
+      "f1_a": 0.9811320754716981,
+      "f1_b": 0.9811320754716981,
+      "change": 0.0
+    },
+    {
+      "class": "chilli__leaf__healthy",
+      "support": 69,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "chilli__leaf__leaf_curl_virus_unspecified",
+      "support": 64,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "chilli__leaf__nutrient_deficiency_unspecified",
+      "support": 67,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "chilli__leaf__white_spot_symptoms",
+      "support": 29,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cucumber__leaf__anthracnose",
+      "support": 83,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cucumber__leaf__downy_mildew",
+      "support": 84,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "cucumber__leaf__healthy",
+      "support": 84,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "eggplant__leaf__begomovirus_unspecified",
+      "support": 119,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "eggplant__leaf__cercospora_leaf_spot",
+      "support": 125,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "eggplant__leaf__healthy",
+      "support": 138,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "eggplant__leaf__verticillium_wilt",
+      "support": 106,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "grape__leaf__black_rot",
+      "support": 168,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "grape__leaf__esca_black_measles",
+      "support": 284,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "grape__leaf__healthy",
+      "support": 100,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "grape__leaf__leaf_blight_isariopsis_leaf_spot",
+      "support": 204,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "guava__leaf__healthy",
+      "support": 75,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "guava__leaf__powdery_mildew",
+      "support": 75,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "guava__leaf__red_rust",
+      "support": 75,
+      "f1_a": 0.9933774834437086,
+      "f1_b": 0.9933774834437086,
+      "change": 0.0
+    },
+    {
+      "class": "guava__leaf__sooty_mould",
+      "support": 75,
+      "f1_a": 0.9932885906040269,
+      "f1_b": 0.9932885906040269,
+      "change": 0.0
+    },
+    {
+      "class": "guava__leaf__whitefly",
+      "support": 75,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "lemon__leaf__black_spot",
+      "support": 14,
+      "f1_a": 0.7692307692307692,
+      "f1_b": 0.7692307692307692,
+      "change": 0.0
+    },
+    {
+      "class": "malabar_spinach__leaf__anthracnose",
+      "support": 15,
+      "f1_a": 0.8387096774193549,
+      "f1_b": 0.8387096774193549,
+      "change": 0.0
+    },
+    {
+      "class": "malabar_spinach__leaf__downy_mildew",
+      "support": 36,
+      "f1_a": 0.7272727272727273,
+      "f1_b": 0.7272727272727273,
+      "change": 0.0
+    },
+    {
+      "class": "okra__leaf__leaf_curl_symptoms",
+      "support": 12,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "papaya__leaf__anthracnose",
+      "support": 53,
+      "f1_a": 0.9714285714285713,
+      "f1_b": 0.9714285714285713,
+      "change": 0.0
+    },
+    {
+      "class": "papaya__leaf__healthy",
+      "support": 30,
+      "f1_a": 0.9836065573770492,
+      "f1_b": 0.9836065573770492,
+      "change": 0.0
+    },
+    {
+      "class": "papaya__leaf__leaf_curl_symptoms",
+      "support": 53,
+      "f1_a": 0.9636363636363636,
+      "f1_b": 0.9636363636363636,
+      "change": 0.0
+    },
+    {
+      "class": "potato__leaf__early_blight",
+      "support": 164,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "potato__leaf__healthy",
+      "support": 32,
+      "f1_a": 0.9846153846153847,
+      "f1_b": 0.9846153846153847,
+      "change": 0.0
+    },
+    {
+      "class": "potato__leaf__late_blight",
+      "support": 212,
+      "f1_a": 0.9928741092636578,
+      "f1_b": 0.9928741092636578,
+      "change": 0.0
+    },
+    {
+      "class": "pumpkin__leaf__downy_mildew",
+      "support": 77,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "pumpkin__leaf__healthy",
+      "support": 80,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "ridge_gourd__leaf__downy_mildew",
+      "support": 82,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "ridge_gourd__leaf__healthy",
+      "support": 76,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "snake_gourd__leaf__healthy",
+      "support": 6,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "snake_gourd__leaf__leaf_curl_symptoms",
+      "support": 13,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "strawberry__leaf__healthy",
+      "support": 80,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "strawberry__leaf__leaf_scorch",
+      "support": 200,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "tomato__leaf__bacterial_spot",
+      "support": 436,
+      "f1_a": 0.992,
+      "f1_b": 0.992,
+      "change": 0.0
+    },
+    {
+      "class": "tomato__leaf__early_blight",
+      "support": 215,
+      "f1_a": 0.9907407407407408,
+      "f1_b": 0.9907407407407408,
+      "change": 0.0
+    },
+    {
+      "class": "tomato__leaf__healthy",
+      "support": 331,
+      "f1_a": 0.9984917043740573,
+      "f1_b": 0.9984917043740573,
+      "change": 0.0
+    },
+    {
+      "class": "tomato__leaf__spotted_wilt",
+      "support": 62,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "tomato__leaf__target_spot",
+      "support": 288,
+      "f1_a": 0.9878260869565219,
+      "f1_b": 0.9878260869565219,
+      "change": 0.0
+    },
+    {
+      "class": "tomato__leaf__tomato_mosaic_virus",
+      "support": 66,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "watermelon__leaf__downy_mildew",
+      "support": 57,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "watermelon__leaf__healthy",
+      "support": 31,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "watermelon__leaf__mosaic_virus_unspecified",
+      "support": 62,
+      "f1_a": 1.0,
+      "f1_b": 1.0,
+      "change": 0.0
+    },
+    {
+      "class": "yardlong_bean__leaf__cercospora_leaf_spot",
+      "support": 10,
+      "f1_a": 0.9473684210526316,
+      "f1_b": 0.9473684210526316,
+      "change": 0.0
+    },
+    {
+      "class": "yardlong_bean__leaf__yellow_mosaic_virus_unspecified",
+      "support": 8,
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "change": 0.0
+    },
+    {
+      "class": "tomato__leaf__tomato_yellow_leaf_curl_virus",
+      "support": 1101,
+      "f1_a": 0.9972677595628415,
+      "f1_b": 0.9981801637852593,
+      "change": 0.0009124042224177842
+    },
+    {
+      "class": "tomato__leaf__late_blight",
+      "support": 375,
+      "f1_a": 0.9906790945406125,
+      "f1_b": 0.9920212765957447,
+      "change": 0.0013421820551321462
+    },
+    {
+      "class": "malabar_spinach__leaf__bacterial_spot",
+      "support": 112,
+      "f1_a": 0.7563025210084034,
+      "f1_b": 0.7583333333333333,
+      "change": 0.0020308123249298538
+    },
+    {
+      "class": "tomato__leaf__spider_mites_two_spotted_spider_mite",
+      "support": 320,
+      "f1_a": 0.9937694704049845,
+      "f1_b": 0.996875,
+      "change": 0.0031055295950154216
+    },
+    {
+      "class": "bell_pepper__leaf__healthy",
+      "support": 283,
+      "f1_a": 0.9929328621908127,
+      "f1_b": 0.9964539007092198,
+      "change": 0.003521038518407127
+    },
+    {
+      "class": "okra__leaf__healthy",
+      "support": 88,
+      "f1_a": 0.9832402234636871,
+      "f1_b": 0.9887640449438202,
+      "change": 0.005523821480133084
+    },
+    {
+      "class": "bell_pepper__leaf__bacterial_spot",
+      "support": 166,
+      "f1_a": 0.9909365558912386,
+      "f1_b": 0.996996996996997,
+      "change": 0.0060604411057583185
+    },
+    {
+      "class": "lemon__leaf__hindu_mite",
+      "support": 79,
+      "f1_a": 0.9548387096774194,
+      "f1_b": 0.9615384615384615,
+      "change": 0.0066997518610421025
+    },
+    {
+      "class": "papaya__leaf__ringspot",
+      "support": 74,
+      "f1_a": 0.9517241379310345,
+      "f1_b": 0.9589041095890412,
+      "change": 0.007179971658006656
+    },
+    {
+      "class": "malabar_spinach__leaf__healthy",
+      "support": 209,
+      "f1_a": 0.8366336633663366,
+      "f1_b": 0.8444444444444446,
+      "change": 0.007810781078107953
+    },
+    {
+      "class": "lemon__leaf__nutrient_deficiency_unspecified",
+      "support": 53,
+      "f1_a": 0.8440366972477065,
+      "f1_b": 0.8518518518518519,
+      "change": 0.007815154604145391
+    },
+    {
+      "class": "bottle_gourd__leaf__downy_mildew",
+      "support": 107,
+      "f1_a": 0.9809523809523809,
+      "f1_b": 0.9905660377358491,
+      "change": 0.00961365678346815
+    },
+    {
+      "class": "okra__leaf__cercospora_leaf_spot",
+      "support": 87,
+      "f1_a": 0.976470588235294,
+      "f1_b": 0.9883720930232558,
+      "change": 0.011901504787961814
+    },
+    {
+      "class": "papaya__leaf__bacterial_spot",
+      "support": 35,
+      "f1_a": 0.8985507246376812,
+      "f1_b": 0.9117647058823529,
+      "change": 0.013213981244671769
+    },
+    {
+      "class": "bottle_gourd__leaf__anthracnose",
+      "support": 50,
+      "f1_a": 0.9615384615384615,
+      "f1_b": 0.9803921568627451,
+      "change": 0.018853695324283604
+    },
+    {
+      "class": "okra__leaf__yellow_vein_mosaic_virus",
+      "support": 19,
+      "f1_a": 0.9743589743589743,
+      "f1_b": 1.0,
+      "change": 0.02564102564102566
+    },
+    {
+      "class": "lemon__leaf__spider_mites",
+      "support": 18,
+      "f1_a": 0.7499999999999999,
+      "f1_b": 0.7804878048780488,
+      "change": 0.03048780487804892
+    },
+    {
+      "class": "yardlong_bean__leaf__leaf_curl_symptoms",
+      "support": 14,
+      "f1_a": 0.717948717948718,
+      "f1_b": 0.7567567567567568,
+      "change": 0.03880803880803885
+    },
+    {
+      "class": "lemon__leaf__leaf_curl_symptoms",
+      "support": 38,
+      "f1_a": 0.732394366197183,
+      "f1_b": 0.7714285714285714,
+      "change": 0.03903420523138834
+    },
+    {
+      "class": "lemon__leaf__anthracnose",
+      "support": 31,
+      "f1_a": 0.44067796610169496,
+      "f1_b": 0.48275862068965514,
+      "change": 0.042080654587960176
+    },
+    {
+      "class": "yardlong_bean__leaf__healthy",
+      "support": 5,
+      "f1_a": 0.5714285714285715,
+      "f1_b": 0.888888888888889,
+      "change": 0.31746031746031744
+    }
+  ],
+  "top_confusions": {
+    "a": [
+      {
+        "true": "malabar_spinach__leaf__healthy",
+        "predicted": "malabar_spinach__leaf__bacterial_spot",
+        "count": 20
+      },
+      {
+        "true": "malabar_spinach__leaf__pest_damage_unspecified",
+        "predicted": "malabar_spinach__leaf__bacterial_spot",
+        "count": 13
+      },
+      {
+        "true": "malabar_spinach__leaf__healthy",
+        "predicted": "malabar_spinach__leaf__pest_damage_unspecified",
+        "count": 13
+      },
+      {
+        "true": "malabar_spinach__leaf__bacterial_spot",
+        "predicted": "malabar_spinach__leaf__healthy",
+        "count": 12
+      },
+      {
+        "true": "malabar_spinach__leaf__pest_damage_unspecified",
+        "predicted": "malabar_spinach__leaf__healthy",
+        "count": 10
+      },
+      {
+        "true": "lemon__leaf__greening",
+        "predicted": "lemon__leaf__healthy",
+        "count": 9
+      },
+      {
+        "true": "yardlong_bean__leaf__yellow_mosaic_virus_unspecified",
+        "predicted": "yardlong_bean__leaf__leaf_curl_symptoms",
+        "count": 8
+      },
+      {
+        "true": "malabar_spinach__leaf__bacterial_spot",
+        "predicted": "malabar_spinach__leaf__pest_damage_unspecified",
+        "count": 8
+      },
+      {
+        "true": "malabar_spinach__leaf__healthy",
+        "predicted": "malabar_spinach__leaf__downy_mildew",
+        "count": 7
+      },
+      {
+        "true": "lemon__leaf__greening",
+        "predicted": "lemon__leaf__anthracnose",
+        "count": 7
+      },
+      {
+        "true": "lemon__leaf__anthracnose",
+        "predicted": "lemon__leaf__canker",
+        "count": 5
+      },
+      {
+        "true": "tomato__leaf__tomato_yellow_leaf_curl_virus",
+        "predicted": "tomato__leaf__bacterial_spot",
+        "count": 4
+      },
+      {
+        "true": "lemon__leaf__melanose",
+        "predicted": "lemon__leaf__canker",
+        "count": 4
+      },
+      {
+        "true": "bottle_gourd__leaf__downy_mildew",
+        "predicted": "bottle_gourd__leaf__anthracnose",
+        "count": 4
+      },
+      {
+        "true": "malabar_spinach__leaf__pest_damage_unspecified",
+        "predicted": "malabar_spinach__leaf__downy_mildew",
+        "count": 4
+      }
+    ],
+    "b": [
+      {
+        "true": "malabar_spinach__leaf__healthy",
+        "predicted": "malabar_spinach__leaf__bacterial_spot",
+        "count": 20
+      },
+      {
+        "true": "malabar_spinach__leaf__pest_damage_unspecified",
+        "predicted": "malabar_spinach__leaf__bacterial_spot",
+        "count": 14
+      },
+      {
+        "true": "malabar_spinach__leaf__healthy",
+        "predicted": "malabar_spinach__leaf__pest_damage_unspecified",
+        "count": 11
+      },
+      {
+        "true": "malabar_spinach__leaf__pest_damage_unspecified",
+        "predicted": "malabar_spinach__leaf__healthy",
+        "count": 11
+      },
+      {
+        "true": "lemon__leaf__greening",
+        "predicted": "lemon__leaf__healthy",
+        "count": 10
+      },
+      {
+        "true": "malabar_spinach__leaf__bacterial_spot",
+        "predicted": "malabar_spinach__leaf__healthy",
+        "count": 10
+      },
+      {
+        "true": "malabar_spinach__leaf__bacterial_spot",
+        "predicted": "malabar_spinach__leaf__pest_damage_unspecified",
+        "count": 9
+      },
+      {
+        "true": "yardlong_bean__leaf__yellow_mosaic_virus_unspecified",
+        "predicted": "yardlong_bean__leaf__leaf_curl_symptoms",
+        "count": 8
+      },
+      {
+        "true": "malabar_spinach__leaf__healthy",
+        "predicted": "malabar_spinach__leaf__downy_mildew",
+        "count": 7
+      },
+      {
+        "true": "lemon__leaf__anthracnose",
+        "predicted": "lemon__leaf__canker",
+        "count": 6
+      },
+      {
+        "true": "lemon__leaf__greening",
+        "predicted": "lemon__leaf__anthracnose",
+        "count": 6
+      },
+      {
+        "true": "lemon__leaf__melanose",
+        "predicted": "lemon__leaf__canker",
+        "count": 5
+      },
+      {
+        "true": "tomato__leaf__tomato_yellow_leaf_curl_virus",
+        "predicted": "tomato__leaf__bacterial_spot",
+        "count": 4
+      },
+      {
+        "true": "malabar_spinach__leaf__pest_damage_unspecified",
+        "predicted": "malabar_spinach__leaf__downy_mildew",
+        "count": 4
+      },
+      {
+        "true": "bitter_gourd__leaf__downy_mildew",
+        "predicted": "bitter_gourd__leaf__anthracnose",
+        "count": 4
+      }
+    ]
+  }
+}

@@ -1,5 +1,10 @@
 # CNN training log
 
+**Status: CNN development closed on 29 Nov 2026.** The final model is run 2 (ConvNeXt-Tiny,
+`d053c9012200c857_convnext_tiny`). The app serves it with flip averaging for 23 crops (`run2_tta_23crops_v1`,
+`ml/configs/cnn_serving.json`): test accuracy 0.9946 and macro-F1 0.9748 on those crops. On all 25 crops of the
+dataset it scores 0.9762 and 0.9302 (`run2_tta_v1`). Lemon and malabar spinach are not offered (section 13).
+
 The record of every CNN run on the CropWise dataset, for reports and papers. Each figure below is copied
 from a file in this folder, named next to it. Nothing here was tuned on the test split.
 
@@ -16,7 +21,9 @@ from a file in this folder, named next to it. Nothing here was tuned on the test
 | Inference, batch 1, Intel Arc (mean / p95) | 7.3 / 7.7 ms | 10.3 / 11.8 ms |
 | Training time | 71.0 min (13 epochs) | 99.4 min (8 epochs) |
 
-Test metrics: `comparison.csv` (scored again in fp32 by `score.py`). Run 2 is better on the test split, and the
+The app serves run 2 with flip averaging on 23 crops, without lemon and malabar spinach (`run2_tta_23crops_v1`:
+test accuracy 0.9946, macro-F1 0.9748 on those crops; section 13). On all 25 crops the served model scores
+0.9762 / 0.9302 (`run2_tta_v1`, section 12). Test metrics: `comparison.csv` (scored again in fp32 by `score.py`). Run 2 is better on the test split, and the
 difference is statistically significant. On the validation split the two runs are level. Read section 6 before
 quoting a single number.
 
@@ -215,7 +222,8 @@ Changes: 4 classes went low → moderate, 3 moderate → reliable, 2 reliable �
 Still low in run 2: lemon anthracnose, bacterial blight, black spot, healthy, leafminer and melanose, and
 malabar spinach downy mildew. These are the classes the label review in `docs/CLASS_REVIEW.md` targets.
 
-**Serving state.** `evaluate_run.py` installed run 2's table in
+**Serving state (superseded on 29 Nov 2026, see section 12:** the app now serves run 2 with flip averaging,
+`run2_tta_v1`, and its table is installed). `evaluate_run.py` installed run 2's table in
 `backend/cropwise_api/advisory/data/class_reliability.json` and rewrote `ml/configs/class_decisions.csv` with run
 2's numbers. Since 28 Nov 2026 the app serves run 2 by default (`DEFAULT_RUN_ID` in
 `backend/cropwise_api/ml/cnn.py` and the default of `predict.py`), so the table is active. This was checked
@@ -270,3 +278,124 @@ Training on the XPU is not bit-exact: a rerun with the same seed gives slightly 
 - PlantVillage makes up 55% of the images and is close to saturated (run 1's mean test F1 over the crops PlantVillage covers is 0.995). Overall
   accuracy is therefore dominated by easy, lab-style photos. Macro-F1 and the per-crop figures say more about
   the hard classes.
+
+## 12. Test-time improvements without training (29 Nov 2026)
+
+No model was retrained. Both checkpoints were scored again under several test-time views, and the choice was
+made on validation only (`ml/src/evaluation/ensemble.py select`). The frozen choice was then scored once on
+test. Tools: `logits.py` (saves logits for every view), `ensemble.py` (select / apply) and `ml/tune_serving.py`
+(the whole procedure for a future run).
+
+**Candidates** (fixed in `ensemble.py`): per model, views at 224, 256 and 288 px, each with and without
+left-right ("h") and up-down ("v") flips, averaged as probabilities; for the pair, weights 0.5–0.8 on run 2.
+That makes 6 candidates for run 2 alone and 60 with both runs.
+
+**Validation, single models** (9,083 images): flip averaging helps run 2 (errors 303 → 276, macro-F1 0.9313 →
+0.9361) and does not help run 1 (307 → 311). Larger views hurt both models alone, for example run 2 at 288 px
+with flips gets macro-F1 0.9340, but they help in the pair.
+
+**Chosen setups**
+
+| Setup (run id) | Members and views | Temperature |
+|---|---|---|
+| `run2_tta_v1` (**served**) | run 2 at 224 px, plain + left-right flip | 0.988 |
+| `ensemble_v1` (measured, not served) | 0.5 × run 1 at 224 px plain + flip, 0.5 × run 2 at 288 px plain + flip | 0.907 |
+
+Configs: `ml/configs/cnn_serving.json` (served) and `ml/configs/cnn_serving_ensemble.json`.
+
+**Results against run 2 alone** (`comparisons/cnn_d053c9012200c857_convnext_tiny__vs__<setup>_internal_<split>.json`,
+paired bootstrap as in section 5):
+
+| | Split | Accuracy | Macro-F1 | Errors | Δ macro-F1 (95% CI) | McNemar (only new right / only run 2 right, p) |
+|---|---|---|---|---|---|---|
+| Run 2 | validation | 0.9666 | 0.9313 | 303 | | |
+| `run2_tta_v1` | validation | 0.9698 | 0.9375 | 274 | +0.0062 (+0.0031 to +0.0101) | 37 / 8, p = 1.5 × 10⁻⁵ |
+| `ensemble_v1` | validation | 0.9730 | 0.9462 | 245 | +0.0150 (+0.0082 to +0.0225) | 100 / 42, p = 1.2 × 10⁻⁶ |
+| Run 2 | test | 0.9756 | 0.9281 | 284 | | |
+| `run2_tta_v1` | test | 0.9762 | 0.9302 | 276 | +0.0021 (−0.0036 to +0.0086) | 27 / 19, p = 0.30 |
+| `ensemble_v1` | test | 0.9773 | 0.9326 | 264 | +0.0044 (−0.0038 to +0.0128) | 73 / 53, p = 0.09 |
+
+**How to read this.** Both setups were chosen on validation, so their validation gains are partly selection.
+On test, the independent check, both move in the same direction but neither gain is statistically
+significant. Report the test row and the confidence interval, not the validation gain. Flip averaging is a
+symmetry the model was trained with, and it is almost free (two passes instead of one), which is why it is served.
+
+**Crop-given scoring.** The app already picks the answer among the classes of the crop the farmer names
+(`backend/cropwise_api/diagnosis.py`). Scored that way (`dataset_id internal_test_crop_given`), test accuracy is
+0.9763 for `run2_tta_v1` and 0.9776 for `ensemble_v1`, one and four fewer errors. Almost every error is already
+within the right crop, so this rule adds little on this test set. It matters more for real photos.
+
+**Calibration** (validation, `metadata/cnn_<setup>_calibration_validation.json`):
+
+| | ECE | Answered at ≥ 0.70 (coverage / accuracy) | Wrong answers accepted at 0.70 | "Sure" at ≥ 0.85 (coverage / accuracy) |
+|---|---|---|---|---|
+| Run 2 | 0.0099 | 97.6% / 98.0% | 176 | 96.2% / 98.6% |
+| `run2_tta_v1` | 0.0138 | 97.8% / 98.1% | 171 | 96.2% / 98.6% |
+| `ensemble_v1` | 0.0042 | 96.4% / 98.8% | 105 | 94.3% / 99.3% |
+
+**Reliability tiers of the served setup** (`metadata/cnn_run2_tta_v1_class_reliability.json`, now installed in
+the API): 73 reliable, 24 moderate, 8 low (run 2 alone: 71 / 27 / 7). Chilli cercospora leaf spot and cucumber
+downy mildew moved up to reliable. Yardlong bean leaf curl (14 validation photos) moved down to low.
+
+**Cost** (forward passes only, Intel Arc, estimated as member latency × views): run 2 10.3 ms, `run2_tta_v1` about
+21 ms, `ensemble_v1` about 35 ms (two models, 32.0 M parameters). On the API's CPU default, each answer still
+takes well under a second.
+
+**Serving now.** With no settings, the API loads `ml/configs/cnn_serving.json`: `/api/health` reports model
+`convnext_tiny`, run `run2_tta_v1`. The backend computes exactly what `ensemble.py` evaluated: on 40 validation
+photos the largest probability difference was 0.0001, with the same top answer on all 40. `ensemble_v1` uses run 1
+as well, so it is not served, at your request to use the second model only. To serve it, copy
+`cnn_serving_ensemble.json` over `cnn_serving.json` and install its reliability table.
+
+**Label-error candidates.** `label_review/validation_candidates_ensemble_v1.csv` lists 105 validation photos where
+both runs together confidently disagree with the label, by the confident-learning rule. None of the runs trained
+on validation. 59 are lemon and 42 malabar spinach, and 46 overlap with the earlier 98-image list. For the
+training split, `ml/src/data/oof.py` produces the same list from out-of-fold models, which needs 5 short trainings.
+
+## 13. Validation label review and the served scope: 23 crops (29 Nov 2026)
+
+**Manual review.** The 105 validation photos from section 12 were reviewed by hand (reviewer: Akhil) with
+`ml/src/data/review_images.py`: 47 labels kept, 31 corrected, 27 marked uncertain. Decisions:
+`label_review/manual_review_decisions.csv`. The corrections went through `apply_review.py` into release
+`57b84ac26435c2a8`, built with `prepare.py --inherit-splits d053c9012200c857`. It contains the same 65,978 photos
+in the same splits, with only those 31 validation labels changed; the test split is identical. That is 30% of
+the flagged photos, mostly malabar spinach "healthy" leaves showing bacterial spot or downy mildew, and lemon
+"greening" leaves that look healthy. Training labels were not reviewed, so no model was retrained on it.
+
+**Scope decision.** CropWise is a learning project, so the app no longer offers lemon and malabar spinach. The
+model and its training data are unchanged (105 classes). At serving time, those 18 classes are removed and the
+other probabilities renormalised (`excluded_crops` in `ml/configs/cnn_serving.json`). `/api/crops` lists 23 crops.
+The two crops were dropped because they caused most errors, which makes this a change of task, not a
+better model. Report it that way.
+
+Measured on the test split with the served model before the change (crop-given, `run2_tta_v1`):
+
+| Scope | Test photos | Accuracy | Macro-F1 | Errors |
+|---|---|---|---|---|
+| All 25 crops | 11,616 | 0.9763 | 0.9305 | 275 |
+| Lemon and malabar spinach only | 919 | 0.749 / 0.780 | | 217 |
+| The other 23 crops | 10,697 | 0.9946 | 0.9745 | 58 |
+
+No photo of the other 23 crops was ever answered as lemon or malabar spinach, so removing the two crops changes
+no answer for any other crop.
+
+**Served setup `run2_tta_23crops_v1`.** Run 2 only, chosen on validation among the same 6 view sets, with the
+corrected labels and the 23 crops: 224 px plain + left-right + up-down flip, temperature 0.881.
+
+| Split (23 crops) | Photos | Accuracy | Macro-F1 (87 classes) | Errors |
+|---|---|---|---|---|
+| Validation, corrected labels | 8,162 | 0.9926 | 0.9838 | 60 |
+| Test, all 87 classes | 10,697 | 0.9944 | 0.9741 | 60 |
+| Test, crop-given (as the app answers) | 10,697 | **0.9946** | **0.9748** | **58** |
+
+For comparison, run 2 alone (no flips, scored over all 105 classes) gets 0.9938 accuracy and 66 errors on the
+same 10,697 test photos. Calibration (validation):
+ECE 0.0037. Every threshold keeps accepted answers above 98% accurate, so the export uses the app's own 0.70.
+Reliability tiers (installed in the API): 72 reliable, 14 moderate, 1 low (yardlong bean leaf curl, 14 validation
+photos). The API was checked with no settings: `/api/health` reports run `run2_tta_23crops_v1` with 87 classes,
+`/api/crops` lists 23 crops without lemon or malabar spinach, and its probabilities match `ensemble.py` within
+0.0005, with the same top answer on 40 of 40 validation photos.
+
+The previous served setup, all 25 crops, is kept as `ml/configs/cnn_serving_run2_tta_v1.json`. To offer lemon
+and malabar spinach again, run `ml/tune_serving.py --run d053c9012200c857_convnext_tiny --name <name>
+--exclude-crops` (with no crops listed).

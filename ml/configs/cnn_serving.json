@@ -1,0 +1,58 @@
+{
+  "name": "run2_tta_23crops_v1",
+  "release_id": "57b84ac26435c2a8",
+  "weights": {
+    "d053c9012200c857_convnext_tiny": 1.0
+  },
+  "views": {
+    "d053c9012200c857_convnext_tiny": [
+      "224:none",
+      "224:h",
+      "224:v"
+    ]
+  },
+  "temperature": 0.8810569620256415,
+  "min_crop_mass": 0.2,
+  "excluded_crops": [
+    "lemon",
+    "malabar_spinach"
+  ],
+  "labels_release": "57b84ac26435c2a8",
+  "selected_on": "validation",
+  "selection_metric": "crop-given macro-F1, then accuracy",
+  "validation": {
+    "all_classes": {
+      "accuracy": 0.9924038225925018,
+      "macro_precision": 0.9884664456235309,
+      "macro_recall": 0.9820497479211112,
+      "macro_f1": 0.9821772085486498,
+      "errors": 62
+    },
+    "crop_given": {
+      "accuracy": 0.9926488605733889,
+      "macro_precision": 0.9893839693178241,
+      "macro_recall": 0.9843485984958239,
+      "macro_f1": 0.9838088310445238,
+      "errors": 60
+    }
+  },
+  "baseline_validation": {
+    "label": "d053c9012200c857_convnext_tiny [224]",
+    "all_classes": {
+      "accuracy": 0.9906885567262925,
+      "macro_precision": 0.9869310283723856,
+      "macro_recall": 0.9788501027447286,
+      "macro_f1": 0.97966004296489,
+      "errors": 76
+    },
+    "crop_given": {
+      "accuracy": 0.9909335947071796,
+      "macro_precision": 0.9876015264566766,
+      "macro_recall": 0.9811489533194413,
+      "macro_f1": 0.9812085795834554,
+      "errors": 74
+    }
+  },
+  "candidates_tried": 6,
+  "note": "Views are '<size>:<flip>': Resize(size + 32), CenterCrop(size), flip h = left-right, v = up-down. Probabilities are averaged per model (each with its checkpoint temperature), weighted across models, then sharpened or softened by `temperature` on their log."
+}

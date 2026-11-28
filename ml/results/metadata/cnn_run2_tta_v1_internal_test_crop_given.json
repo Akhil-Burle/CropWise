@@ -1,0 +1,57 @@
+{
+  "model_id": "cnn",
+  "run_id": "run2_tta_v1",
+  "split_id": "d053c9012200c857",
+  "dataset_id": "internal_test_crop_given",
+  "training_run": {
+    "model": "ensemble",
+    "architecture": "ensemble",
+    "release_id": "d053c9012200c857",
+    "seed": 42,
+    "members": {
+      "d053c9012200c857_convnext_tiny": {
+        "architecture": "torchvision.convnext_tiny",
+        "weight": 1.0,
+        "views": [
+          "224:none",
+          "224:h"
+        ],
+        "checkpoint_sha256": "f5d1eead41041b97206e799d062416ed7b4de6243d012af20ecd3bb50cef1870"
+      }
+    },
+    "temperature": 0.987723685807112,
+    "crop_given": true,
+    "min_crop_mass": 0.2,
+    "training_seconds": 5966.919343948364,
+    "validation_metrics": {
+      "accuracy": 0.9698337553671694,
+      "macro_precision": 0.9410385434823186,
+      "macro_recall": 0.9401850717604848,
+      "macro_f1": 0.9374750660485889
+    },
+    "selection": {
+      "selected_on": "validation",
+      "selection_metric": "crop-given macro-F1, then accuracy",
+      "candidates_tried": 6
+    },
+    "warning": "Publisher labels are experimental; internal source-split metrics, not field accuracy. Crop-given: the prediction is chosen among the photo's crop's classes, as in the app."
+  },
+  "timing": {
+    "split": "test",
+    "batch_size": 1,
+    "includes_preprocessing": false,
+    "inference_mean_ms": 20.55979960030527,
+    "inference_p95_ms": 23.679798003286123,
+    "estimated_from": "member forward-pass latency \u00d7 number of views (224 px measurement; larger views are slower)",
+    "device_name": "Intel(R) Arc(TM) Graphics",
+    "parameter_count": 27900873,
+    "checkpoint_bytes": 111662431
+  },
+  "checkpoint_sha256": {
+    "d053c9012200c857_convnext_tiny": "f5d1eead41041b97206e799d062416ed7b4de6243d012af20ecd3bb50cef1870"
+  },
+  "scored_file_sha256": "130109f22281ae4b2cff468a063c0b0e063a07a42adf0dcd5645cdca2f29ecef",
+  "rejection_threshold": 0.7,
+  "rejection_threshold_note": "selected on the validation split",
+  "notes": "comparison.csv batch_size is the latency batch size; inference ms excludes image decoding and preprocessing."
+}

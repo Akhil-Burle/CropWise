@@ -1,3 +1,9 @@
 model_id,run_id,split_id,dataset_id,seed,accuracy,macro_precision,macro_recall,macro_f1,parameter_count,checkpoint_bytes,training_seconds,inference_mean_ms,inference_p95_ms,device,batch_size,test_images
 cnn,d053c9012200c857,d053c9012200c857,internal_test,42,0.969611,0.923844,0.913326,0.909033,4142053,16851685,4258.9,7.257,7.720,Intel(R) Arc(TM) Graphics,1,11616
 cnn,d053c9012200c857_convnext_tiny,d053c9012200c857,internal_test,42,0.975551,0.929331,0.932882,0.928143,27900873,111662431,5966.9,10.280,11.840,Intel(R) Arc(TM) Graphics,1,11616
+cnn,run2_tta_v1,d053c9012200c857,internal_test,42,0.976240,0.928782,0.935429,0.930196,27900873,111662431,5966.9,20.560,23.680,Intel(R) Arc(TM) Graphics,1,11616
+cnn,run2_tta_v1,d053c9012200c857,internal_test_crop_given,42,0.976326,0.928460,0.936381,0.930514,27900873,111662431,5966.9,20.560,23.680,Intel(R) Arc(TM) Graphics,1,11616
+cnn,ensemble_v1,d053c9012200c857,internal_test,42,0.977273,0.931406,0.937148,0.932574,32042926,128514116,10225.8,35.073,39.120,Intel(R) Arc(TM) Graphics,1,11616
+cnn,ensemble_v1,d053c9012200c857,internal_test_crop_given,42,0.977617,0.931633,0.937522,0.932879,32042926,128514116,10225.8,35.073,39.120,Intel(R) Arc(TM) Graphics,1,11616
+cnn,run2_tta_23crops_v1,57b84ac26435c2a8,internal_test,42,0.994391,0.972563,0.976720,0.974055,27900873,111662431,5966.9,30.840,35.520,Intel(R) Arc(TM) Graphics,1,10697
+cnn,run2_tta_23crops_v1,57b84ac26435c2a8,internal_test_crop_given,42,0.994578,0.972694,0.978016,0.974800,27900873,111662431,5966.9,30.840,35.520,Intel(R) Arc(TM) Graphics,1,10697

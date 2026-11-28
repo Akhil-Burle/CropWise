@@ -119,8 +119,9 @@ Precision decides "low" because it is the chance that the answer shown to the fa
 rarely names (low recall) is not distrusted on that account, because the photos it misses lower the precision of the
 classes they are assigned to instead. A "healthy" answer has the stricter limit because it tells the farmer to do
 nothing. The check can only make the answer more cautious, never more confident, and it does nothing for a run that
-has no table. For the served CNN run `d053c9012200c857_convnext_tiny` it affects 7 low and 27 moderate classes, mostly lemon, malabar
-spinach, papaya and yardlong bean, plus a few small classes (the first run, `d053c9012200c857`, had 10 and 25). The rationale list on the advice shows the measured
+has no table. For the served setup `run2_tta_23crops_v1` (run 2 with flip averaging, 23 crops; lemon and malabar spinach are
+not offered) it affects 1 low and 14 moderate classes, mostly papaya, yardlong bean and a few small classes
+(on all 25 crops: run 2 with flips had 8 and 24, run 2 alone 7 and 27, the first run 10 and 25). The rationale list on the advice shows the measured
 figure ("right about 40 times in 100"), rounded down to the nearest 5.
 These figures come from the same public datasets as the training photos, and the validation split also chose the best
 epoch, so they are optimistic for photos taken on a farm.

@@ -82,7 +82,10 @@ class WeakClassTests(unittest.TestCase):
 class InstalledTableTests(unittest.TestCase):
     def test_default_table_is_applied_to_the_real_run(self) -> None:
         t = load()
-        a = analysis("lemon", "lemon_melanose", conf=0.97)
+        # any class the installed table rates low (the served setup decides which ones exist)
+        low = next(label for label, c in sorted(t.classes.items()) if c.tier == "low" and not label.endswith("__healthy"))
+        crop, _, disease = low.split("__")
+        a = analysis(crop, f"{crop}_{disease}", conf=0.97)
         a["diagnosis"]["runId"] = t.run_id
         out = advise(a)  # no explicit table: the installed one is used
         self.assertEqual(out.confidence_tier, "unsure")

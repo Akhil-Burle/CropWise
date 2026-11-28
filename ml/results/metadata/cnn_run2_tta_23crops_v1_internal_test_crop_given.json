@@ -1,0 +1,63 @@
+{
+  "model_id": "cnn",
+  "run_id": "run2_tta_23crops_v1",
+  "split_id": "57b84ac26435c2a8",
+  "dataset_id": "internal_test_crop_given",
+  "training_run": {
+    "model": "ensemble",
+    "architecture": "ensemble",
+    "release_id": "57b84ac26435c2a8",
+    "seed": 42,
+    "members": {
+      "d053c9012200c857_convnext_tiny": {
+        "architecture": "torchvision.convnext_tiny",
+        "weight": 1.0,
+        "views": [
+          "224:none",
+          "224:h",
+          "224:v"
+        ],
+        "checkpoint_sha256": "f5d1eead41041b97206e799d062416ed7b4de6243d012af20ecd3bb50cef1870"
+      }
+    },
+    "temperature": 0.8810569620256415,
+    "crop_given": true,
+    "min_crop_mass": 0.2,
+    "excluded_crops": [
+      "lemon",
+      "malabar_spinach"
+    ],
+    "labels_release": "57b84ac26435c2a8",
+    "training_seconds": 5966.919343948364,
+    "validation_metrics": {
+      "accuracy": 0.9926488605733889,
+      "macro_precision": 0.9893839693178241,
+      "macro_recall": 0.9843485984958239,
+      "macro_f1": 0.9838088310445238
+    },
+    "selection": {
+      "selected_on": "validation",
+      "selection_metric": "crop-given macro-F1, then accuracy",
+      "candidates_tried": 6
+    },
+    "warning": "Publisher labels are experimental; internal source-split metrics, not field accuracy. Crop-given: the prediction is chosen among the photo's crop's classes, as in the app."
+  },
+  "timing": {
+    "split": "test",
+    "batch_size": 1,
+    "includes_preprocessing": false,
+    "inference_mean_ms": 30.839699400457903,
+    "inference_p95_ms": 35.519697004929185,
+    "estimated_from": "member forward-pass latency \u00d7 number of views (224 px measurement; larger views are slower)",
+    "device_name": "Intel(R) Arc(TM) Graphics",
+    "parameter_count": 27900873,
+    "checkpoint_bytes": 111662431
+  },
+  "checkpoint_sha256": {
+    "d053c9012200c857_convnext_tiny": "f5d1eead41041b97206e799d062416ed7b4de6243d012af20ecd3bb50cef1870"
+  },
+  "scored_file_sha256": "6bbc50ed943419d22417ba359514298cbeb365c366ba9437e4087ff9bab6ea0f",
+  "rejection_threshold": 0.7,
+  "rejection_threshold_note": "selected on the validation split",
+  "notes": "comparison.csv batch_size is the latency batch size; inference ms excludes image decoding and preprocessing."
+}

@@ -1,0 +1,67 @@
+{
+  "model_id": "cnn",
+  "run_id": "ensemble_v1",
+  "split_id": "d053c9012200c857",
+  "dataset_id": "internal_test",
+  "training_run": {
+    "model": "ensemble",
+    "architecture": "ensemble",
+    "release_id": "d053c9012200c857",
+    "seed": 42,
+    "members": {
+      "d053c9012200c857": {
+        "architecture": "torchvision.efficientnet_b0",
+        "weight": 0.5,
+        "views": [
+          "224:none",
+          "224:h"
+        ],
+        "checkpoint_sha256": "d5cdc313a24a6cdb52b9a1a8ba3cfc0d46ba2ef4d47e93bcfcd6a1f082ef5f48"
+      },
+      "d053c9012200c857_convnext_tiny": {
+        "architecture": "torchvision.convnext_tiny",
+        "weight": 0.5,
+        "views": [
+          "288:none",
+          "288:h"
+        ],
+        "checkpoint_sha256": "f5d1eead41041b97206e799d062416ed7b4de6243d012af20ecd3bb50cef1870"
+      }
+    },
+    "temperature": 0.9071522285244407,
+    "crop_given": false,
+    "min_crop_mass": 0.2,
+    "training_seconds": 10225.84761095047,
+    "validation_metrics": {
+      "accuracy": 0.9730265330837828,
+      "macro_precision": 0.9465863991232272,
+      "macro_recall": 0.9478089132819402,
+      "macro_f1": 0.9462430953115131
+    },
+    "selection": {
+      "selected_on": "validation",
+      "selection_metric": "crop-given macro-F1, then accuracy",
+      "candidates_tried": 60
+    },
+    "warning": "Publisher labels are experimental; internal source-split metrics, not field accuracy. "
+  },
+  "timing": {
+    "split": "test",
+    "batch_size": 1,
+    "includes_preprocessing": false,
+    "inference_mean_ms": 35.07287773030839,
+    "inference_p95_ms": 39.12011800366599,
+    "estimated_from": "member forward-pass latency \u00d7 number of views (224 px measurement; larger views are slower)",
+    "device_name": "Intel(R) Arc(TM) Graphics",
+    "parameter_count": 32042926,
+    "checkpoint_bytes": 128514116
+  },
+  "checkpoint_sha256": {
+    "d053c9012200c857": "d5cdc313a24a6cdb52b9a1a8ba3cfc0d46ba2ef4d47e93bcfcd6a1f082ef5f48",
+    "d053c9012200c857_convnext_tiny": "f5d1eead41041b97206e799d062416ed7b4de6243d012af20ecd3bb50cef1870"
+  },
+  "scored_file_sha256": "2d81b650f7d3fa91c895251012f08e804187bcb0019cb7eb95fd9cbeadb45d3f",
+  "rejection_threshold": 0.55,
+  "rejection_threshold_note": "selected on the validation split",
+  "notes": "comparison.csv batch_size is the latency batch size; inference ms excludes image decoding and preprocessing."
+}

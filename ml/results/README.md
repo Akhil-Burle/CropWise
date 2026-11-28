@@ -21,6 +21,13 @@ calibration, reliability, checksums, limits) is in **[CNN_TRAINING_LOG.md](CNN_T
 - CNN run `d053c9012200c857_convnext_tiny` (ConvNeXt-Tiny, 28 Nov 2026), same images: accuracy 0.9756,
   macro-F1 0.9281, p95 latency 11.8 ms. On test it is better than run 1 (paired bootstrap 95% CI of the macro-F1
   gain +0.008 to +0.030, McNemar p = 4 × 10⁻⁵); on validation the two runs are level (p = 0.85).
+- Served setup `run2_tta_v1` (run 2 with left-right flip averaging, no retraining): accuracy 0.9762, macro-F1 0.9302,
+  276 errors. Measured but not served: `ensemble_v1` (runs 1 and 2 averaged), accuracy 0.9773, macro-F1 0.9326.
+  Neither gain over run 2 is significant on test (section 12 of the log). `internal_test_crop_given` rows score
+  them the way the app answers, among the classes of the crop the farmer names.
+- Served now: `run2_tta_23crops_v1`, the same model without lemon and malabar spinach (23 crops, 10,697 test
+  photos): accuracy 0.9946, macro-F1 0.9748, 58 errors. This is a narrower task, not a better model (section 13).
+- `label_review/`: photos whose labels are likely wrong, and the manual decisions on them (31 of 105 corrected).
 - Rejection threshold 0.70 for both, chosen on validation (`metadata/*_calibration_validation.json`).
 - The scores were recomputed from `best.pt` in fp32, not copied from training, so they can differ from `run.json`
   by one image.

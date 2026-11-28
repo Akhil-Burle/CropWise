@@ -1,0 +1,52 @@
+{
+  "name": "run2_tta_v1",
+  "release_id": "d053c9012200c857",
+  "weights": {
+    "d053c9012200c857_convnext_tiny": 1.0
+  },
+  "views": {
+    "d053c9012200c857_convnext_tiny": [
+      "224:none",
+      "224:h"
+    ]
+  },
+  "temperature": 0.987723685807112,
+  "min_crop_mass": 0.2,
+  "selected_on": "validation",
+  "selection_metric": "crop-given macro-F1, then accuracy",
+  "validation": {
+    "all_classes": {
+      "accuracy": 0.9696135638005065,
+      "macro_precision": 0.9402783095641899,
+      "macro_recall": 0.938280309855723,
+      "macro_f1": 0.9361231502662932,
+      "errors": 276
+    },
+    "crop_given": {
+      "accuracy": 0.9698337553671694,
+      "macro_precision": 0.9410385434823186,
+      "macro_recall": 0.9401850717604848,
+      "macro_f1": 0.9374750660485889,
+      "errors": 274
+    }
+  },
+  "baseline_validation": {
+    "label": "d053c9012200c857_convnext_tiny [224]",
+    "all_classes": {
+      "accuracy": 0.966640977650556,
+      "macro_precision": 0.9361117537235298,
+      "macro_recall": 0.9330722770082535,
+      "macro_f1": 0.9312862675875779,
+      "errors": 303
+    },
+    "crop_given": {
+      "accuracy": 0.966861169217219,
+      "macro_precision": 0.9364646503239115,
+      "macro_recall": 0.9349770389130154,
+      "macro_f1": 0.932437204607576,
+      "errors": 301
+    }
+  },
+  "candidates_tried": 6,
+  "note": "Views are '<size>:<flip>': Resize(size + 32), CenterCrop(size), flip h = left-right, v = up-down. Probabilities are averaged per model (each with its checkpoint temperature), weighted across models, then sharpened or softened by `temperature` on their log."
+}
