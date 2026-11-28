@@ -1,5 +1,6 @@
 # Shared evaluation
 Model-independent (standard library only), so the CNN and the ViT are measured by the same code on the same manifests.
+For a finished CNN run, `ml/.venv/bin/python ml/evaluate_run.py --run-dir ml/checkpoints/cnn/<run>` performs steps 1 to 4 in order and passes the validation threshold to the export for you (`--no-backend` skips the API table). The steps below are the same commands run by hand.
 
 1. Score a split with the model's own script. CNN: `ml/.venv/bin/python ml/src/models/cnn/score.py --run-dir ml/checkpoints/cnn/<run> --split validation|test`. It writes `scored_<split>.csv` (one row per image with the top-class probability) and `timing_<split>.json` (batch-size-1 latency, device, parameter count).
 2. Choose confidence thresholds on **validation** only: `python ml/src/evaluation/calibrate.py --run-dir ml/checkpoints/cnn/<run>`.
