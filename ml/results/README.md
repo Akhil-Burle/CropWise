@@ -31,9 +31,9 @@ calibration, reliability, checksums, limits) is in **[CNN_TRAINING_LOG.md](CNN_T
 - Rejection threshold 0.70 for both, chosen on validation (`metadata/*_calibration_validation.json`).
 - The scores were recomputed from `best.pt` in fp32, not copied from training, so they can differ from `run.json`
   by one image.
-- These are internal source-split results. No field-photo set or ViT run has been exported yet.
+- The numbers above are internal source-split results. The only external real-world test (PlantDoc web photos, `field_test/`) scored 0.133 accuracy with the served setup (log section 15). No ViT run has been exported.
 
-Folders: `confusion/` (one class-by-class CSV per run), `metadata/` (export, calibration and reliability files),
+Folders: `field_test/` (external PlantDoc test, with attribution), `confusion/` (one class-by-class CSV per run), `metadata/` (export, calibration and reliability files),
 `runs/` (each run's settings and test metrics), `history/` (epoch histories and saved console output),
 `comparisons/` (paired run-vs-run reports from `ml/src/evaluation/compare_runs.py`), `figures/` (nine report figures as
 PNG and PDF with captions and sources, drawn by `ml/src/evaluation/figures.py`). Everything is written by

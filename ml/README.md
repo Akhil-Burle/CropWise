@@ -49,7 +49,7 @@ ml/
 
 1. Inventory images, sources, labels and capture groups. Remove duplicates and check near-duplicates before splitting.
 2. Create one versioned, stratified train/validation/test split, targeting 70/15/15 where class/group counts permit. Keep related images in one split and document adjustments. Both models consume the exact same manifests. Augment training data only.
-3. If field photos are available, reserve a separate field test set and report results separately. Do not claim field accuracy before testing it.
+3. Report external real-world photos separately and never train or tune on them. The PlantDoc field test (`results/field_test/`) scored 0.133 with the served CNN against 0.995 internally. Do not claim field accuracy from the internal test set.
 4. Tune using training/validation data only. Use a documented, comparable tuning budget and record seeds, hyperparameters and early stopping. Select checkpoints by validation macro F1, never test scores.
 5. Evaluate both on the same test images. If feasible, repeat training with three seeds while keeping splits fixed and report mean/standard deviation.
 6. Report accuracy, macro precision/recall/F1, per-class scores/support and confusion matrices with the same class order. Macro F1 is the primary comparison metric.

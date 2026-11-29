@@ -4,7 +4,8 @@
 `d053c9012200c857_convnext_tiny`). The app serves it with flip averaging for 23 crops (`run2_tta_23crops_v1`,
 `ml/configs/cnn_serving.json`): test accuracy 0.9946 and macro-F1 0.9748 on those crops. On all 25 crops of the
 dataset it scores 0.9762 and 0.9302 (`run2_tta_v1`). Lemon and malabar spinach are not offered, after a data audit
-and weak results on them (section 13). Both scopes are reported.
+and weak results on them (section 13). Both scopes are reported. **On external real-world photos (PlantDoc, section 15) the served setup scores 13%
+accuracy, against 99.5% on the internal test set.**
 
 The record of every CNN run on the CropWise dataset, for reports and papers. Each figure below is copied
 from a file in this folder, named next to it. Nothing here was tuned on the test split.
@@ -272,8 +273,8 @@ Training on the XPU is not bit-exact: a rerun with the same seed gives slightly 
 
 - One seed per run, so the run-to-run spread is unknown. The bootstrap intervals cover the choice of test
   images, not training randomness.
-- The test split comes from the same 11 public sources as training. No farmer field photos were tested, so
-  these are not field accuracies.
+- The test split comes from the same 11 public sources as training, so these are not field accuracies. The one
+  external check (section 15, PlantDoc web photos) scored 13%.
 - Labels are publisher labels. `docs/CLASS_REVIEW.md` documents likely wrong labels in lemon,
   malabar spinach and papaya.
 - PlantVillage makes up 55% of the images and is close to saturated (run 1's mean test F1 over the crops PlantVillage covers is 0.995). Overall
@@ -421,3 +422,50 @@ and malabar spinach again, run `ml/tune_serving.py --run d053c9012200c857_convne
 the confidence threshold alone catches only a minority of errors (for the served setup, 15 of 60 validation errors
 fall below 0.70 and 28 have confidence of 0.95 or more), and the confusions concentrate in lemon and malabar
 spinach, which the 23-crop scope excludes.
+
+## 15. External field test on PlantDoc (30 Nov 2026)
+**Question.** Does the 99.5% on the internal test set carry over to photos taken outside the training sources?
+**Data.** PlantDoc (Singh et al., CoDS-COMAD 2020, CC BY 4.0): 2,579 internet-scraped photos in 27 folders, many
+with whole plants, soil, hands, collages and watermarks. Folders were mapped to served classes by
+`ml/configs/field_test_mapping.csv` (reason per folder). Kept 1,718 photos in 21 classes of 8 crops (apple, bell
+pepper, cherry, grape, peach, potato, strawberry, tomato). Removed: 677 of crops the app does not serve, 130 squash
+(not pumpkin), 53 repeats inside PlantDoc (its train and test folders overlap), 1 file outside any class folder. No photo was
+a duplicate of a train, validation or test photo of release 57b84ac26435c2a8 (same pixels, or perceptual hash within
+Hamming distance 2 under rotation and flip; the nearest kept photo is at distance 4, and a re-saved, rotated training
+photo is caught at distance 2). Tool: `ml/src/data/field_test.py`.
+**Protocol.** The served setup was applied frozen (three views, serving temperature, 23 crops, crop given as in the
+app) once, by `ml/src/evaluation/field_test.py`. The same code on 1,000 random internal test photos gives 0.995, so the
+result is not a pipeline fault. No threshold, view or rule was changed afterwards.
+| | Internal test (23 crops) | PlantDoc field test |
+|---|---|---|
+| Photos | 10,697 | 1,718 |
+| Accuracy, crop given (as in the app) | 0.9946 | **0.1333** (95% CI 0.117 to 0.150, photo resampling) |
+| Accuracy, no crop given | | 0.1217 |
+| Macro-F1 over classes present | 0.9748 | 0.1612 |
+| Answered at the 0.70 threshold | | 55.9% |
+| Accuracy when answered / when "not sure" | | 0.228 / 0.013 |
+| Healthy vs diseased (right side) | | 0.831 |
+Per crop (accuracy): tomato 0.158 (710 photos), apple 0.155, grape 0.167, strawberry 0.156, potato 0.127, bell pepper
+0.062, peach 0.027, cherry 0.000. Per class: `ml/results/field_test/plantdoc_v1_per_class.csv`. Best class is tomato late blight (recall
+0.50); tomato healthy, bacterial spot and mosaic virus and cherry healthy score 0.
+**What the numbers show.**
+- The model does not recognise the crop on these photos. In 78% of them the crop the farmer gives holds under 20%
+  of the probability, and the app then falls back to all 87 classes. Predictions pile up in a few classes
+  (chilli cercospora leaf spot 243, papaya leaf curl 200, bitter gourd healthy 107). Forced inside the given crop,
+  accuracy is 0.513. That figure was added after the first look and is secondary; the app does not do this, and the
+  serving rule was not changed on this set.
+- The "not sure" threshold does not protect here. 699 photos score 0.90 or more, and 487 of them are wrong.
+  The 0.70 threshold, chosen on validation photos from the training sources, does not transfer.
+- 238 of 548 healthy photos (43%) were called diseased; 52 diseased photos were called healthy.
+- Likely cause (not tested): the training photos are mostly single leaves on plain backgrounds, and the model uses
+  that style as a cue.
+**Limits of this test.** Labels are the publishers' and were not reviewed; two mappings are approximate (bell pepper
+"leaf spot" to bacterial spot, tomato "yellow virus" to yellow leaf curl virus); some photos show a whole plant or
+several leaves, or may be mislabelled, so a perfect model would score below 100%. Eight of the 23 served crops and 21 of 87
+classes are covered; tomato spider mites has 2 photos. The set is small and scraped, not a random sample of farmer
+photos. The result still shows that the internal accuracy must not be quoted as field accuracy.
+**Consequence for the project.** The internal figures describe photos like the training sources. Reports and the app
+should say so. Closing the gap needs training on field-style photos (for example PlantDoc or PlantSeg train
+portions) and a new, untouched field test set. That is a retraining decision for the owner and was not started.
+Files: `ml/results/field_test/`, `ml/configs/field_test_mapping.csv`, `ml/src/data/field_test.py`,
+`ml/src/evaluation/field_test.py`.
