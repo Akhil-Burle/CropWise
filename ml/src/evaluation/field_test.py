@@ -31,13 +31,16 @@ THRESHOLD = 0.70
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--dataset-id", required=True)
+    p.add_argument("--dataset-id", required=True, help="manifest ml/data/processed/field_test/<id>.csv")
+    p.add_argument("--manifest", type=Path, help="manifest CSV (default: ml/data/processed/field_test/<id>.csv)")
+    p.add_argument("--logits", type=Path, help="logits file (default: ml/data/processed/field_test/<id>_logits.npz)")
+    p.add_argument("--out-name", help="prefix of the result files (default: the dataset id)")
     p.add_argument("--config", type=Path, default=ML / "configs/cnn_serving.json")
     p.add_argument("--threshold", type=float, default=THRESHOLD)
     args = p.parse_args()
     cfg = json.loads(args.config.read_text())
     (run,) = cfg["weights"]
-    d = np.load(ML / f"data/processed/field_test/{args.dataset_id}_logits.npz", allow_pickle=False)
+    d = np.load(args.logits or ML / f"data/processed/field_test/{args.dataset_id}_logits.npz", allow_pickle=False)
     data = {"logits": d["logits"], "views": [str(v) for v in d["views"]], "temperature": float(d["temperature"])}
     classes = [str(c) for c in d["classes"]]
     excluded = set(cfg.get("excluded_crops") or [])
@@ -45,11 +48,17 @@ def main() -> None:
     data["logits"] = data["logits"][:, :, keep]
     classes = [c for c, k in zip(classes, keep) if k]
     index = {c: i for i, c in enumerate(classes)}
-    with (ML / f"data/processed/field_test/{args.dataset_id}.csv").open(newline="") as f:
+    with (args.manifest or ML / f"data/processed/field_test/{args.dataset_id}.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
-    ids = [str(i) for i in d["image_ids"]]
-    if ids != [r["image_id"] for r in rows]:
-        raise SystemExit("logits and manifest are not in the same order")
+    column = {str(i): n for n, i in enumerate(d["image_ids"])}  # the logits may cover more photos than the manifest
+    missing = [r["image_id"] for r in rows if r["image_id"] not in column]
+    if missing:
+        raise SystemExit(f"{len(missing)} manifest photos have no logits, for example {missing[:2]}")
+    data["logits"] = data["logits"][:, [column[r["image_id"]] for r in rows]]
+    served = np.array([r["label"] in index for r in rows])  # photos of crops the app does not offer are not scored
+    if not served.all():
+        rows = [r for r, k in zip(rows, served) if k]
+        data["logits"] = data["logits"][:, served]
     labels = np.array([index[r["label"]] for r in rows])
     probs = softmax(np.log(np.clip(model_probs(data, cfg["views"][run]), 1e-12, 1.0)), cfg["temperature"])
     class_crop, _ = crop_index(classes)
@@ -88,7 +97,7 @@ def main() -> None:
     healthy = np.array([classes[i].endswith("__healthy") for i in labels])
     pred_healthy = np.array([classes[i].endswith("__healthy") for i in pred_given])
     summary = {
-        "dataset_id": args.dataset_id, "served_setup": cfg["name"], "photos": len(rows), "classes_present": len(present),
+        "dataset_id": args.dataset_id, "served_setup": cfg["name"], "photos": len(rows), "photos_of_unserved_crops_skipped": int((~served).sum()), "classes_present": len(present),
         "accuracy_crop_given": round(float(correct.mean()), 4),
         "accuracy_crop_given_95ci": [round(float(np.percentile(boots, 2.5)), 4), round(float(np.percentile(boots, 97.5)), 4)],
         "accuracy_all_classes": round(float((pred_free == labels).mean()), 4),
@@ -109,14 +118,15 @@ def main() -> None:
         "note": "External web-scraped photos, never trained or tuned on, scored once with the frozen served setup. "
                 "Labels are the publisher's, mapped by ml/configs/field_test_mapping.csv, and not reviewed by me.",
     }
+    prefix = args.out_name or args.dataset_id
     out = ML / "results/field_test"
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{args.dataset_id}_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    with (out / f"{args.dataset_id}_per_class.csv").open("w", newline="") as f:
+    (out / f"{prefix}_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    with (out / f"{prefix}_per_class.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(per_class[0]))
         w.writeheader()
         w.writerows(per_class)
-    with (out / f"{args.dataset_id}_predictions.csv").open("w", newline="") as f:
+    with (out / f"{prefix}_predictions.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["image_id", "relative_path", "true_label", "predicted_label", "predicted_score", "correct", "answered"])
         for i, r in enumerate(rows):

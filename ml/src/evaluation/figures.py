@@ -402,6 +402,39 @@ def fig_data(formats):
     save(fig, "fig08_data", formats)
 
 
+def fig_field(formats):
+    """Run 2 and run 3 (both with the served flip averaging, crop given) on four test sets, with 95% intervals."""
+    sets = [("internal_old_test", "Original internal\ntest (10,697 photos)"),
+            ("rw_test_plantdoc", "PlantDoc held-out\n(498; same web sources\nas training)"),
+            ("rw_test_plantwild", "PlantWild held-out\n(606; same web sources\nas training)"),
+            ("tricrop_field_v5", "TriCrop-Field\n(2,976; independent,\nIndian fields)")]
+    runs = [("run2", "Run 2 (lab-style photos only)", COLOR[RUN2]), ("run3", "Run 3 (+ real-world photos, background swap)", COLOR[SERVED])]
+    data = {}
+    for key, _ in sets:
+        for run, _, _ in runs:
+            path = RESULTS / "field_test" / f"{run}_{key}_summary.json"
+            if not path.exists():
+                raise Missing(shown(path))
+            data[run, key] = json.loads(path.read_text())
+    fig, ax = plt.subplots(figsize=(8.6, 4.4), constrained_layout=True)
+    width = 0.38
+    for i, (run, label, color) in enumerate(runs):
+        xs = np.arange(len(sets)) + (i - 0.5) * width
+        acc = np.array([data[run, k]["accuracy_crop_given"] for k, _ in sets])
+        ci = np.array([data[run, k]["accuracy_crop_given_95ci"] for k, _ in sets])
+        ax.bar(xs, acc, width, color=color, label=label, zorder=3)
+        ax.errorbar(xs, acc, yerr=[acc - ci[:, 0], ci[:, 1] - acc], fmt="none", ecolor="black", capsize=3, lw=1, zorder=4)
+        for x, a in zip(xs, acc):
+            ax.text(x, a + 0.035, f"{a:.0%}", ha="center", va="bottom", fontsize=8.5)
+    ax.set_xticks(np.arange(len(sets)))
+    ax.set_xticklabels([label for _, label in sets], fontsize=8.5)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("accuracy, crop given (as in the app)")
+    ax.set_title("Accuracy on lab-style and real-world photos")
+    ax.legend(loc="upper right", fontsize=8.5, bbox_to_anchor=(1.0, 1.0))
+    save(fig, "fig09_field_accuracy", formats)
+
+
 FIGURES_TABLE = {
     "training": fig_training,
     "setups": fig_setups,
@@ -412,6 +445,7 @@ FIGURES_TABLE = {
     "confusion25": lambda f: fig_confusion(f, f"cnn_{TTA}_internal_test.csv", "25 crops, run 2 + flip averaging", "fig07a_confusion_25_crops"),
     "confusion23": lambda f: fig_confusion(f, f"cnn_{SERVED}_internal_test_crop_given.csv", "23 served crops, answered within the given crop", "fig07b_confusion_23_crops"),
     "data": fig_data,
+    "field": fig_field,
 }
 
 
