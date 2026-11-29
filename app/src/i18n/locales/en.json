@@ -497,7 +497,7 @@
     "healthyBadge": "Healthy",
     "detected": "Disease detected",
     "confLow": "Low confidence",
-    "confGood": "Confident match",
+    "confGood": "Good match to known photos",
     "confidenceExplain": "Confidence shows how closely your photo matches known examples. It is not a lab test.",
     "severity": "Severity",
     "severityLevel": {
@@ -1269,7 +1269,7 @@
       "problem": "Your {{crop}} has {{disease}}",
       "noLeaf": "Advice for your soil",
       "sure": {
-        "sure": "We are fairly sure",
+        "sure": "Good match to known photos",
         "likely": "This is likely",
         "unsure": "Not sure – get it checked"
       },

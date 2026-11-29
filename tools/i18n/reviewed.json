@@ -1,6 +1,8 @@
 {
   "hi": {
     "machine": [
+      "diagnosis.confGood",
+      "farmer.answer.sure.sure",
       "farmer.home.noFarm",
       "farmer.home.noFarmText",
       "farms.chooseState",
@@ -62,6 +64,8 @@
   },
   "kn": {
     "machine": [
+      "diagnosis.confGood",
+      "farmer.answer.sure.sure",
       "farmer.home.noFarm",
       "farmer.home.noFarmText",
       "farms.chooseState",
