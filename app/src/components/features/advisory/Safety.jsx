@@ -19,17 +19,17 @@ export function ToxicityDiamond({ toxClass, className }) {
 }
 
 /** Strictly semantic toxicity band – the only place toxicity colours appear. */
-export function ToxicityBand({ toxicity }) {
+export function ToxicityBand({ toxicity, compact = false }) {
   const { t } = useTranslation();
   return (
     <div className="flex items-center gap-3 overflow-hidden rounded-lg border-2" style={{ borderColor: TOX_FILL[toxicity.class] }}>
-      <div className={cx('flex items-center gap-3 self-stretch px-3 py-2', TOX_TEXT[toxicity.class])} style={{ background: TOX_FILL[toxicity.class] }}>
-        <ToxicityDiamond toxClass={toxicity.class} className="h-10 w-10" />
+      <div className={cx('flex items-center gap-3 self-stretch', compact ? 'px-2 py-1.5' : 'px-3 py-2', TOX_TEXT[toxicity.class])} style={{ background: TOX_FILL[toxicity.class] }}>
+        <ToxicityDiamond toxClass={toxicity.class} className={compact ? 'h-8 w-8' : 'h-10 w-10'} />
       </div>
-      <div className="min-w-0 py-2 pr-3">
+      <div className={cx('min-w-0 pr-3', compact ? 'py-1.5' : 'py-2')}>
         <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{t('advisory.toxicityClass')}</p>
-        <p className="font-bold">{toxicity.label}</p>
-        <p className="text-sm text-ink-muted">{toxicity.description}</p>
+        <p className="font-bold leading-snug">{toxicity.label}</p>
+        {!compact ? <p className="text-sm text-ink-muted">{toxicity.description}</p> : null}
       </div>
     </div>
   );

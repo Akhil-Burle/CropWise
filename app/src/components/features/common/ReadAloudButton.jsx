@@ -4,6 +4,7 @@ import { config } from '@/config';
 import { useLang } from '@/hooks/useLang';
 import { useSpeech } from '@/hooks/useSpeech';
 import { Button } from '@/components/ui';
+import { cx } from '@/utils/browser';
 
 /** Optional read-aloud using the browser's SpeechSynthesis. Hidden when unsupported. */
 export default function ReadAloudButton({ getText, size = 'md', variant = 'secondary', className }) {
@@ -18,7 +19,7 @@ export default function ReadAloudButton({ getText, size = 'md', variant = 'secon
       icon={speaking ? Square : Volume2}
       onClick={() => (speaking ? stop() : speak(getText()))}
       aria-pressed={speaking}
-      className={className}
+      className={cx('whitespace-nowrap', className)}
     >
       {speaking ? t('common.stopReading') : t('common.readAloud')}
     </Button>

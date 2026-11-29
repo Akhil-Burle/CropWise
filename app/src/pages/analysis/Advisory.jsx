@@ -342,13 +342,17 @@ export default function Advisory() {
       patchWizard({ farmId: a.farmId, cropId: a.cropId, growthStage: a.growthStage, area: a.area, leaf: null, step: 2 });
       navigate('/app/check');
     };
+    const areaControl = (
+      <div className="no-print rounded-xl bg-surface-2 p-3">
+        <label htmlFor="advisory-area" className="text-sm font-semibold">{t('advisory.areaLabel', { unit: t(`units.${areaUnit}`, { count: area ?? 0 }) })}</label>
+        <NumberInput id="advisory-area" value={area} onChange={setArea} step={0.5} min={0.1} max={500} unit={t(`units.${areaUnit}`, { count: area ?? 0 })} className="mt-1" />
+        {!validArea && area !== null ? <p className="mt-1 text-sm text-danger" role="alert">{t('wizard.areaError')}</p> : null}
+      </div>
+    );
     return (
       <>
-        <div className="no-print mx-auto mb-4 max-w-2xl">
-          <label htmlFor="advisory-area" className="text-sm font-semibold">{t('advisory.areaLabel', { unit: t(`units.${areaUnit}`, { count: area ?? 0 }) })}</label>
-          <NumberInput id="advisory-area" value={area} onChange={setArea} step={0.5} min={0.1} max={500} unit={t(`units.${areaUnit}`, { count: area ?? 0 })} className="mt-1" />
-        </div>
         <FarmerAnswer
+          areaControl={areaControl}
           analysis={a}
           advisory={adv}
           acknowledged={acknowledged}

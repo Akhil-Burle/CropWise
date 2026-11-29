@@ -2,9 +2,12 @@
   "hi": {
     "machine": [
       "diagnosis.confGood",
+      "farmer.answer.doseFor",
       "farmer.answer.sure.sure",
       "farmer.home.noFarm",
       "farmer.home.noFarmText",
+      "farmer.tiles.checkShort",
+      "farmer.tiles.spraysShort",
       "farms.chooseState",
       "help.disclaimerLive",
       "help.kvkLink",
@@ -65,9 +68,12 @@
   "kn": {
     "machine": [
       "diagnosis.confGood",
+      "farmer.answer.doseFor",
       "farmer.answer.sure.sure",
       "farmer.home.noFarm",
       "farmer.home.noFarmText",
+      "farmer.tiles.checkShort",
+      "farmer.tiles.spraysShort",
       "farms.chooseState",
       "help.disclaimerLive",
       "help.kvkLink",

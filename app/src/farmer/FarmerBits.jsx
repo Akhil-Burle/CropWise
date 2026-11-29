@@ -48,15 +48,15 @@ export function SimpleSoil({ report }) {
 /** Big picture tile used across the farmer app. */
 export function BigTile({ icon: Icon, title, hint, onClick, to, tone = 'default', as: As, ...rest }) {
   const cls = cx(
-    'flex min-h-[112px] w-full flex-col items-start justify-between gap-2 rounded-xl border-2 p-4 text-left transition-colors',
-    tone === 'primary' ? 'border-forest bg-forest text-on-forest hover:bg-forest/90' : 'border-line bg-surface hover:border-forest/60',
+    'flex h-full min-h-[120px] w-full flex-col items-start justify-between gap-3 rounded-xl border p-4 text-left transition-colors',
+    tone === 'primary' ? 'border-forest bg-forest text-on-forest shadow-card hover:bg-forest/90' : 'border-line bg-surface shadow-card hover:border-forest/60 dark:shadow-none',
   );
   const body = (
     <>
       <Icon className={cx('h-9 w-9', tone === 'primary' ? 'text-ochre' : 'text-forest')} aria-hidden="true" />
       <span>
         <span className="block text-lg font-bold leading-tight">{title}</span>
-        {hint ? <span className={cx('block text-sm', tone === 'primary' ? 'text-on-forest/80' : 'text-ink-muted')}>{hint}</span> : null}
+        {hint ? <span className={cx('mt-0.5 block text-sm leading-snug', tone === 'primary' ? 'text-on-forest/80' : 'text-ink-muted')}>{hint}</span> : null}
       </span>
     </>
   );
@@ -141,10 +141,10 @@ const SPREADS = ['few', 'some', 'most'];
 export function SpreadChooser({ value, onChange, busy }) {
   const { t } = useTranslation();
   return (
-    <section className="rounded-xl border-2 border-line bg-surface p-4" aria-labelledby="spread-h">
-      <h2 id="spread-h" className="text-lg font-bold">{t('farmer.answer.spreadTitle')}</h2>
+    <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="spread-h">
+      <h2 id="spread-h" className="font-sans text-lg font-bold">{t('farmer.answer.spreadTitle')}</h2>
       <p className="text-sm text-ink-muted">{t('farmer.answer.spreadHint')}</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-3" role="radiogroup" aria-labelledby="spread-h" aria-busy={busy}>
+      <div className="mt-3 grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="spread-h" aria-busy={busy}>
         {SPREADS.map((id) => (
           <button
             key={id}
@@ -153,7 +153,7 @@ export function SpreadChooser({ value, onChange, busy }) {
             aria-checked={value === id}
             onClick={() => onChange(value === id ? null : id)}
             className={cx(
-              'min-h-[56px] rounded-lg border-2 px-3 py-2 text-left text-base font-semibold transition-colors',
+              'min-h-[64px] rounded-lg border-2 px-2 py-2 text-center text-sm font-bold leading-tight transition-colors',
               value === id ? 'border-forest bg-forest text-on-forest' : 'border-line bg-surface hover:border-forest/60',
             )}
           >
@@ -170,17 +170,22 @@ export function NextSteps({ steps }) {
   const { t } = useTranslation();
   if (!steps?.length) return null;
   return (
-    <section aria-labelledby="steps-h">
-      <h2 id="steps-h" className="mb-2 text-2xl font-semibold">{t('farmer.answer.nextSteps')}</h2>
-      <ol className="space-y-3">
+    <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="steps-h">
+      <h2 id="steps-h" className="mb-4 font-sans text-xl font-bold">{t('farmer.answer.nextSteps')}</h2>
+      <ol>
         {steps.map((s, i) => (
-          <li key={`${s.dayOffset}-${i}`} className="flex gap-3 rounded-xl border-2 border-line bg-surface p-3">
-            <span className="grid min-h-[56px] w-16 shrink-0 place-items-center rounded-lg bg-forest px-1 text-center text-sm font-bold leading-tight text-on-forest">
-              {s.dayOffset === 0 ? t('farmer.answer.stepToday') : t('farmer.answer.stepDay', { count: s.dayOffset })}
-            </span>
+          <li key={`${s.dayOffset}-${i}`} className="relative flex gap-3 pb-5 last:pb-0">
+            {i < steps.length - 1 ? <span className="absolute bottom-0 left-[11px] top-7 w-0.5 bg-line" aria-hidden="true" /> : null}
+            <span
+              className={cx('relative mt-0.5 h-6 w-6 shrink-0 rounded-full border-[3px]', s.dayOffset === 0 ? 'border-forest bg-forest' : 'border-forest/60 bg-surface')}
+              aria-hidden="true"
+            />
             <div className="min-w-0">
-              <p className="text-lg font-bold leading-snug">{s.title}</p>
-              <p className="mt-0.5 text-base">{s.detail}</p>
+              <p className={cx('inline-block rounded-full px-2.5 py-0.5 text-sm font-bold', s.dayOffset === 0 ? 'bg-forest text-on-forest' : 'bg-forest/10 text-forest')}>
+                {s.dayOffset === 0 ? t('farmer.answer.stepToday') : t('farmer.answer.stepDay', { count: s.dayOffset })}
+              </p>
+              <p className="mt-1 font-bold leading-snug">{s.title}</p>
+              <p className="mt-0.5 text-ink-muted">{s.detail}</p>
             </div>
           </li>
         ))}
@@ -190,26 +195,26 @@ export function NextSteps({ steps }) {
 }
 
 /** "Keep an eye out for" and "Call an expert if", side by side on a wide screen. */
-export function WatchAndCall({ watchFor, callExpertIf }) {
+export function WatchAndCall({ watchFor, callExpertIf, showCall = true }) {
   const { t } = useTranslation();
   if (!watchFor?.length && !callExpertIf?.length) return null;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {watchFor?.length ? (
-        <section className="rounded-xl border-2 border-line bg-surface p-4" aria-labelledby="watch-h">
-          <h2 id="watch-h" className="mb-2 flex items-center gap-2 text-lg font-bold">
+        <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="watch-h">
+          <h2 id="watch-h" className="mb-2 flex items-center gap-2 font-sans text-lg font-bold">
             <Eye className="h-5 w-5 text-forest" aria-hidden="true" /> {t('farmer.answer.watchFor')}
           </h2>
           <ul className="list-disc space-y-1 pl-5">{watchFor.map((w) => <li key={w}>{w}</li>)}</ul>
         </section>
       ) : null}
       {callExpertIf?.length ? (
-        <section className="rounded-xl border-2 border-warn/60 bg-warn/5 p-4" aria-labelledby="call-h">
-          <h2 id="call-h" className="mb-2 flex items-center gap-2 text-lg font-bold">
+        <section className="rounded-xl border border-warn/50 bg-warn/5 p-4" aria-labelledby="call-h">
+          <h2 id="call-h" className="mb-2 flex items-center gap-2 font-sans text-lg font-bold">
             <Phone className="h-5 w-5 text-warn" aria-hidden="true" /> {t('farmer.answer.callIf')}
           </h2>
           <ul className="list-disc space-y-1 pl-5">{callExpertIf.map((w) => <li key={w}>{w}</li>)}</ul>
-          <Button className="mt-3" variant="secondary" icon={Phone} href="tel:18001801551">{t('diagnosis.callKcc')}</Button>
+          {showCall ? <Button className="mt-3" variant="secondary" fullWidth icon={Phone} href="tel:18001801551">{t('diagnosis.callKcc')}</Button> : null}
         </section>
       ) : null}
     </div>

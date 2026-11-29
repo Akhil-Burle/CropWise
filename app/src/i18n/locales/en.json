@@ -1249,7 +1249,9 @@
       "help": "Call for help",
       "helpHint": "Talk to an expert",
       "plan": "Organic plan",
-      "history": "My past checks"
+      "history": "My past checks",
+      "checkShort": "Check",
+      "spraysShort": "My sprays"
     },
     "check": {
       "title": "Check my crop",
@@ -1316,7 +1318,8 @@
       "translatedNote": "Translated by computer. Check every number against the product label.",
       "sources": "Where to check this advice",
       "howItSpreads": "How it spreads",
-      "practices": "More things you can do"
+      "practices": "More things you can do",
+      "doseFor": "for your {{field}}"
     },
     "sprays": {
       "title": "My sprays",
