@@ -9,7 +9,8 @@ needs internet. `DEMO_SCRIPT.md` is the walk-through and the checklist.
   address (`app/android/app/src/main/res/xml/network_security_config.xml`), which `adb reverse` forwards here.
 - `build/cropwise-backup-sample-data.apk`: the same app on sample data (`npm run android:apk`), for when the API
   cannot be used. `build/` is not committed; `run-demo.sh --build` recreates both.
-- `photos/`: demo leaf photos and two demo soil cards. `photos.csv` lists, for every leaf photo, the crop to pick,
+- `photos/`: demo leaf photos, two demo soil cards and two drawn pesticide packs (`pack-mancozeb.jpg`, a product the
+  advice knows, and `pack-endosulfan.jpg`, a banned one; drawn by `make_pack_labels.py`, no real brand). `photos.csv` lists, for every leaf photo, the crop to pick,
   the true label, the source dataset and the answer the served model gave when this folder was made.
 
 The leaf photos come from the **test** split of release `57b84ac26435c2a8` (never trained on) and from TriCrop-Field

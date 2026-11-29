@@ -37,7 +37,7 @@ CropWise API on the laptop through `adb reverse`. No hosting is needed. Only the
 Settings → *Delete my data from this phone*, or `~/Android/Sdk/platform-tools/adb shell pm clear in.rvitm.cropwise`.
 The app then opens on the language choice again.
 
-## Script (about 5 minutes)
+## Script (about 7 minutes)
 
 | Time | Show | Say |
 |---|---|---|
@@ -46,9 +46,13 @@ The app then opens on the language choice again.
 | 1:00 | Home: weather and the spray window (needs internet; skip it if offline) | Live weather for the village tells the farmer when spraying is safe (no rain, low wind). |
 | 1:30 | *Check my crop* → stage → upload `tomato-early-blight.jpg` from **Pictures/CropWise-demo** → Get advice | The photo goes to the CNN on the laptop. ConvNeXt-Tiny, 87 classes, about 0.3 s per photo. |
 | 2:15 | Answer: "Your tomato has early blight", the organic way, the chemical way behind the safety check, *Read aloud* | The advice comes from rules a person can read and correct, never from a language model. Doses are for this field's size, with the waiting time before harvest. |
-| 3:15 | Check again with `field-hard-tomato-healthy.jpg` (crop Tomato) | A real field photo from a dataset the model never saw. It answers "Not sure – get it checked" and sends the farmer to an expert instead of guessing. |
-| 3:45 | Check with a soil card: *Add soil health card* → `soil-card-kolar.png` | The soil card is read on the laptop (OCR), and the farmer confirms the values before they are used. |
-| 4:15 | Open the field-accuracy figure (`ml/results/figures/fig09_field_accuracy.png`) on the laptop | 99.5% on held-out photos like the training photos, 43% on an independent field dataset. Why, and what would close the gap (`docs/FIELD_EVALUATION.md`). |
+| 2:45 | On the same answer: *When will you pick next?* → **Within 3 days**, then **Not for a while** | The chemical option disappears when its waiting period runs past the picking, and comes back. The app never suggests a spray that would leave residue on what the farmer is about to sell. |
+| 3:05 | *Have a pesticide at home?* → *Check my pesticide* → photo `pack-endosulfan.jpg`, then `pack-mancozeb.jpg` → *Use this product* | The pack is read on the laptop with the same OCR as the soil cards, by its active ingredient, not its brand. Endosulfan is banned in India and the app says so; mancozeb fits early blight, so the dose shown becomes the dose for it. (The packs are drawings made for the demo.) |
+| 3:35 | *My sprays* → *Add a spray you already did* → Mancozeb, **7 days ago** → Save; then Home → *Did the spray help?* → **Same** | Sprays from before the app count too. On the next check the app does not suggest mancozeb again, keeps to the season's spray limit, and gives the earliest day for the next chemical spray. A spray that did not help sends the farmer back to check, and to an expert if it keeps failing. |
+| 4:15 | Check again with `field-hard-tomato-healthy.jpg` (crop Tomato) | A real field photo from a dataset the model never saw. It answers "Not sure – get it checked" and sends the farmer to an expert instead of guessing. |
+| 4:45 | Check with a soil card: *Add soil health card* → `soil-card-kolar.png` | The soil card is read on the laptop (OCR), and the farmer confirms the values before they are used. |
+| 5:15 | Optional: a check with two leaf photos (*More leaves (optional)*) | The model's answers are averaged; the answer says "From 2 photos". In a simulation, three photos raised independent field accuracy from 43% to 58% (`docs/FIELD_EVALUATION.md`). |
+| 5:45 | Open the field-accuracy figure (`ml/results/figures/fig09_field_accuracy.png`) on the laptop | 99.5% on held-out photos like the training photos, 43% on an independent field dataset. Why, and what would close the gap (`docs/FIELD_EVALUATION.md`). |
 
 Say plainly that the leaf photos are **test photos the model was never trained on**, picked from the held-out test set.
 The other demo photos (other crops) are in `photos/photos.csv` with the crop to choose for each.

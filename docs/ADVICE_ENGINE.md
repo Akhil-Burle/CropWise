@@ -11,11 +11,13 @@ line in a data file that an agronomist can read and correct. A language model ne
 only to *translate* finished English sentences, and every translated sentence is checked in code (see below).
 
 ```
-CNN       ─▶ crop, disease, confidence, close alternatives
-Farmer    ─▶ crop, stage, area, "how much of the field has this"   ┐
-Soil card ─▶ confirmed N, P, K, pH, EC, OC                          ├─▶ engine.py ─▶ advisory (English)
-Knowledge base (data/*.json) ──────────────────────────────────────┘        │
-                                                                              └─▶ translate.py (optional) ─▶ farmer's language
+CNN       ─▶ crop, disease, confidence, close alternatives (averaged over up to 3 leaf photos)
+Farmer    ─▶ crop, stage, area, "how much of the field has this"                     ┐
+Phone     ─▶ earlier sprays (product, days ago, did it help), next picking,          │
+             sprayer tank size, a pesticide already at home (pack photo or list)      ├─▶ engine.py ─▶ advisory (English)
+Soil card ─▶ confirmed N, P, K, pH, EC, OC                                            │        │
+Knowledge base (data/*.json) ────────────────────────────────────────────────────────┘        │
+                                                                    translate.py (optional) ◀──┘─▶ farmer's language
 ```
 
 ## What the engine decides (`engine.py`)
@@ -30,18 +32,27 @@ Knowledge base (data/*.json) ─────────────────
    confidence (see *Class reliability* below).
 2. **Look up.** `disease → group → organic agents, chemical options, cultural steps, what to watch, when to call`.
    A disease the knowledge base does not know is treated as an unexplained symptom, with no spray.
-3. **Filter by crop.** Sulphur is never offered on gourds, copper never on peach, chlorothalonil only on vegetables and
-   climbers, and no spray on malabar spinach (picked and eaten every few days). A virus gets an insect spray only when
-   an insect (whitefly, aphid) carries it.
+3. **Filter by crop.** Sulphur is never offered on gourds, copper never on peach, mancozeb (alone or in a mix) never on
+   guava, where it is banned (S.O. 4294(E), October 2023), chlorothalonil only on vegetables and climbers, and no spray
+   on malabar spinach (picked and eaten every few days). A virus gets an insect spray only when an insect (whitefly,
+   aphid) carries it.
+   **Then by what the farmer told us** (step 3b, see *What the farmer can add* below): products sprayed the season's
+   maximum number of times, products whose waiting period runs past the next picking, and products that did not work
+   are dropped; a product from the same resistance group as the last spray moves to the back; a product the farmer
+   already has moves to the front when it fits.
 4. **Decide.** One of eight recommendations (`monitor`, `organic_first`, `combined`, `chemical_advised`,
    `remove_and_protect`, `investigate`, `see_expert`, `soil_only`) and an urgency (`none`, `low`, `medium`, `high`).
    Fast-moving diseases (late blight, downy mildew, bacterial spots, mites, whitefly) never wait. For the others the
-   farmer's answer to "how much of your field has this?" moves the advice from organic first to chemical advised.
-5. **Compute.** Spray volume from the crop and growth stage, dose for the field area, tank mixes (16 L knapsack),
-   the first safe harvest date (today plus the waiting period), cost, and soil fixes. Soil advice uses only values the
-   farmer has confirmed.
+   farmer's answer to "how much of your field has this?" moves the advice from organic first to chemical advised, and an
+   organic spray that did not help moves it from organic first to "spray today".
+5. **Compute.** Spray volume from the crop and growth stage, dose for the field area, tank mixes for the farmer's
+   sprayer (16 L knapsack unless set in Settings), the earliest day for the next chemical spray, the first safe harvest
+   date (that day plus the waiting period, and never before an earlier spray's waiting period ends), cost, and soil
+   fixes. Soil advice uses only values the farmer has confirmed.
 6. **Write.** Headline, summary, recommendation, the next-steps timeline (today, day 3, day 7, day 14), what to watch and
-   when to call an expert. All glue sentences are in `text.py`; sentences about a disease or product are in the data files.
+   when to call an expert, and `planNotes`: one plain sentence for each way the farmer's own information changed the
+   advice (also in the rationale, source `history`). All glue sentences are in `text.py`; sentences about a disease or
+   product are in the data files.
 
 The engine is deterministic: the same input always gives the same advice. It makes no network call.
 
@@ -52,7 +63,8 @@ The engine is deterministic: the same input always gives the same advice. It mak
 | `crops.json` | per crop: name, kind, spray litres per acre, whether chemical sprays are offered |
 | `diseases.json` | one record per model class (`<crop>_<disease>`): group, name, symptoms, extra steps, virus vector |
 | `groups.json` | 16 kinds of problem: what it is, how it spreads, cultural steps, organic and chemical options in order of preference, watch-for and call-an-expert lists, soil links |
-| `chemicals.json` | active ingredient, dose per litre, interval, maximum sprays, waiting period (PHI), re-entry, toxicity colour, price, crops to avoid |
+| `chemicals.json` | active ingredient, dose per litre, interval, maximum sprays, waiting period (PHI), re-entry, toxicity colour, FRAC/IRAC resistance group and risk, price, crops to avoid |
+| `products.json` | what the pack-label reader looks for: active-ingredient names (with OCR-tolerant spellings), which combination and strength is which product in `chemicals.json`, and actives that are banned in India or not allowed on a crop |
 | `agents.json` | organic and biological options with dose, method, timing, price |
 | `recipes.json` | farm-made preparations (NSKE, Bordeaux mixture, garlic-chilli extract, starch wash, Jeevamrut) |
 | `amendments.json` | soil fixes by nutrient and status |
@@ -82,6 +94,66 @@ every advice screen shows a draft banner, and the disclaimer says the advice has
 2. If it needs a new product, add it to `chemicals.json` or `agents.json` and list it in the group.
 3. `cd backend && ../ml/.venv/bin/python -m unittest discover -s tests`. A missing record, a bad reference or an
    unsuitable product on a crop fails a test.
+
+## What the farmer can add
+
+Everything here is optional: without it the advice is the same as before. The app sends it with
+`POST /api/analysis/{id}/advisory` (the GET stays for links and the share text). Tests: `backend/tests/test_farmer_inputs.py`
+and `test_farmer_inputs_api.py`.
+
+| Input | Where the farmer gives it | What it changes |
+| --- | --- | --- |
+| Earlier sprays: product, days ago | Every spray marked done in *My sprays*, plus "Add a spray you already did" for sprays from before the app | Sprays older than 120 days do not count. A product already sprayed its maximum number of times this season is not offered. A product sharing a single-site resistance group (FRAC 4, 27, 40, 3; IRAC 4A, 6) with a chemical sprayed in the last 30 days moves behind the alternatives, so metalaxyl is not followed by metalaxyl. Multi-site groups (FRAC M01, M02, M03, M05) may follow each other. The last product's spray interval sets the earliest day for the next chemical spray (`chemical.waitUntil`), and an earlier spray's waiting period that is still running pushes the safe-to-pick date out. |
+| Did it help? (better, same, worse) | A card on Home and a row in *My sprays*, 4 to 21 days after a spray | Only answers from the last 21 days count. An organic spray that did not help turns "organic first" into "spray today". A chemical that did not help is not offered again, nor anything sharing its single-site group, and "the last spray did not help" becomes the first reason to call an expert. |
+| Next picking: within 3 days, about a week, 2 weeks, not for a while | The answer screen, when the crop is flowering or fruiting | A product whose waiting period, plus any wait before the next spray is allowed, runs past the picking is not offered. When none is left, there is no chemical (`harvest_soon`): pick first, or use the organic option. |
+| A pesticide at home | "Have a pesticide at home?" on the answer screen: a photo of the pack, or the list | `ownProduct` says whether it fits: use it (and the dose shown is for it), same group as the last spray, not for this problem, not for this crop, season limit, did not work last time, waiting period too long, not needed (healthy), or not sure what the problem is. A product that fits replaces the engine's first choice; one that does not leaves the advice unchanged and says why. |
+| Sprayer tank size (10, 15, 16, 20 or 200 L) | Settings | The amount per tank and the number of tanks. |
+| Up to 3 leaf photos | *Check my crop*, "More leaves (optional)" | See *Several photos* below. |
+
+The history can only make the advice more careful (fewer products, later dates, an earlier expert) or swap in an
+equally suitable product. It never unlocks a chemical: when the diagnosis is not trusted, the crop takes no sprays, or
+the plant is healthy, the answer stays the same whatever the farmer adds.
+
+### Pack labels (`products.py`, `POST /api/products/identify`)
+
+Indian pesticide packs must print the active ingredient and its strength ("Mancozeb 75% WP"), so the reader matches
+those and never a brand name. The photo is read by the same local OCR engine as the soil cards (RapidOCR, on the
+machine, nothing sent out), trying the photo upright and then turned, because packs are often photographed sideways.
+Typed text goes through the same matcher. The answer is one of:
+
+| Status | Meaning |
+| --- | --- |
+| `matched` | exactly the actives of a product in `chemicals.json`, at the same strength or with no strength shown |
+| `strength_differs` | the same actives at another strength (for example Metalaxyl-M 4% + Mancozeb 64%): it may be used only with the dose on its own pack |
+| `banned` | an active that may not be sold or used in India (for example endosulfan, phorate, triazophos, methyl parathion, dichlorvos) |
+| `restricted` | an active that is not allowed on this crop (mancozeb on guava, dimethoate on fruit and vegetables eaten raw, monocrotophos on vegetables, chlorpyrifos on citrus, malathion on apple and grape, carbofuran except 3% granules) |
+| `not_listed` | a known active the knowledge base has no checked advice for, or a mix in which one active is unknown (carbendazim + mancozeb is not treated as mancozeb) |
+| `unreadable` | no active ingredient found; the farmer can take a sharper photo or use the list |
+
+Banned and restricted actives are checked before any match, so a mix that contains one is never accepted. The lists
+follow the CIB&RC list of pesticides banned, refused registration and restricted in use (ppqs.gov.in, as of 31 March
+2024) and the Insecticides (Prohibition) Order 2023 (S.O. 4294(E)); they cover the actives a farmer is likely to still
+have, not every entry, and must be checked against the current list. Matching allows one or two OCR slips in a long
+name ("Mancozab"). `tools/demo/photos/pack-*.jpg` are two drawn demo packs (one listed, one banned).
+
+### Several photos
+
+The farmer can add up to two more photos of leaves from other plants with the same signs. The backend runs the model
+on each and averages the class probabilities before the crop rule and the confidence threshold, the same way the
+served model already averages two views of one photo. The diagnosis carries `photoCount` and `photosAgree` (whether
+each photo alone gives the same answer); photos that disagree are never "sure", and the advice says so.
+
+No public set has real multi-photo checks, so the effect was simulated (`ml/src/evaluation/multi_photo.py`,
+`ml/results/CNN_TRAINING_LOG.md` section 20): extra photos were drawn from other photos with the same label.
+
+| Set | 1 photo | 2 photos | 3 photos |
+| --- | --- | --- | --- |
+| TriCrop-Field (independent field photos), accuracy with the crop given | 0.429 | 0.512 | 0.577 |
+| TriCrop-Field, accuracy on the answers given (not "not sure") | 0.611 | 0.751 | 0.844 |
+| Web held-out (PlantDoc + PlantWild), accuracy with the crop given | 0.823 | 0.875 | 0.918 |
+
+The simulated extra photos come from other plants and other days, so they disagree with each other more than a
+farmer's leaves from one field would; the size of the gain on real checks is not known.
 
 ## Translation (`translate.py`)
 
@@ -131,7 +203,10 @@ epoch, so they are optimistic for photos taken on a farm.
 ## Known limits
 
 - The leaf model does not measure severity, so the farmer is asked how much of the field is affected.
-- Doses assume a knapsack sprayer and the typical spray volumes in `crops.json`.
+- Doses assume the typical spray volumes in `crops.json`; only the tank size can be changed.
+- The spray history lives on the phone. Sprays done on another phone, or not entered, are unknown to the engine.
+- Product matching knows the 10 products in `chemicals.json` and the banned and restricted actives in `products.json`.
+  Any other product is "not listed": the app does not judge it.
 - Prices are rough, used only to compare the two options.
 - Weather is not used yet (no spraying before rain). It is the most useful next input.
 - The 3-year transition plan is not part of this engine yet.

@@ -143,6 +143,20 @@ The role returned at login decides the view.
   answer screen = what's wrong (sure / likely / not sure), what to do today for *their* field
   (organic and chemical as equal choices, dose only after the safety promise), soil in plain sentences,
   "Remind me to spray". No charts, no animations, large text by default, read-aloud everywhere.
+- **What the farmer can add, and what it changes** (all optional, details in
+  [docs/ADVICE_ENGINE.md](docs/ADVICE_ENGINE.md#what-the-farmer-can-add)):
+  - up to 3 leaf photos per check: the model's answers are averaged (simulated: independent field accuracy
+    43% → 58% with 3 photos);
+  - the spray history (every spray marked done, plus "Add a spray you already did"): no back-to-back sprays of the
+    same resistance group, no more than the season's maximum, the earliest day for the next chemical spray, and
+    an earlier spray's waiting period counted in the safe-to-pick date;
+  - "Did the spray help?" a few days later: an organic spray that did not help means "spray today" next time; a
+    chemical that did not help is not suggested again and an expert comes first;
+  - "When will you pick next?": products whose waiting period runs past it are not offered;
+  - "Have a pesticide at home?": a photo of the pack (read on the server with the same OCR as soil cards) or the list
+    says whether it fits this problem, crop, picking date and history, and warns when the ingredient is banned in
+    India or not allowed on the crop;
+  - the sprayer tank size (Settings), for the amount per tank.
 - **Agronomist / admin**: the full dashboard, wizard, OCR/diagnosis detail, transition charts, soil
   trends, analytics, rules library, farmer lookup (`/app/admin/farmers/:id`) with "send advice", and a
   review queue (`/app/admin/review`) of low-confidence / unconfirmed / partial checks. Advice appears on
@@ -238,9 +252,9 @@ Every method must reject with `AppError` (`src/services/errors.ts`).
 | `UploadService` | Built with `createUploadService(transport)` – supply a multipart or pre-signed-URL transport; resolves `UploadRef`, reports progress, supports abort. **Implemented** (multipart to the local API). Accepts JPG, PNG, WebP, HEIC, TIFF and PDF for soil cards (HEIC/TIFF are recognised by file extension when the browser gives no type); photos are shrunk before sending. |
 | `AnalysisService` | `submit → {jobId}`, `getStatus → AnalysisJobStatus` (queued / processing(stage, progress) / completed(parts) / failed(error) / cancelled), `getResult/get/confirmSoil → AnalysisResult` (partial results via `soilError`/`diagnosisError`), `list → Paginated<AnalysisSummary>`. **Implemented** against the local API; `confirmSoil` takes only the values the farmer typed (a missing parameter means "not on my report"). |
 | `SoilService` | `Paginated<SoilReport>`, `SoilReport \| null`, `SoilTrend`, `SoilComparison` |
-| `AdvisoryService` | `DualAdvisory` with doses already computed for the requested area; `{saved}`; `AdvisoryReport` (`url` or `unavailable` → print fallback); `ShareMessage` |
+| `AdvisoryService` | `DualAdvisory` with doses already computed for the requested area, using the farmer's sprays, next picking, tank size and product at home when given; `{saved}`; `AdvisoryReport` (`url` or `unavailable` → print fallback); `ShareMessage`; `Product[]` (the product list) and `ProductIdentity` (what is on a pack). **Implemented** against the local API. |
 | `TransitionService` | `TransitionPlan` (years, ROI, break-even, yield, SOC, seasons) for a speed; `SeasonTask` |
-| `TreatmentService` | `Paginated<Treatment>` with status and harvest-safe date computed; `HarvestSafeResult`; `PhiAlert[]` |
+| `TreatmentService` | `Paginated<Treatment>` with status and harvest-safe date computed; `HarvestSafeResult`; `PhiAlert[]`; `setOutcome` stores "did it help?" (better / same / worse) on a done spray |
 | `LearnService` | `Paginated<ArticleSummary>`, `Article`, `GlossaryTerm[]`, `MythFact[]`, `QuizQuestion[]`, `QuizAnswerResult` |
 | `ChatService` | `ChatMessage[]`, `ChatMessage`, `Helpline[]`, `ExpertNote[]`; `reportTranslation` |
 | `WeatherService` | `WeatherReport` |
@@ -260,6 +274,9 @@ validation and checks dose scaling with acreage, and renders the farmer home (ha
 `app/src/test/production.test.jsx` covers the production build: spray-timing rules, geocoding, the live
 weather report, the photo check, the on-phone store (empty start, no data loss across versions), each
 phone seeing only its own checks, the setup screen and the blurry-photo warning.
+`app/src/test/advisory.test.jsx` renders the answer screen from decision-engine fixtures, including the spray history,
+the picking date and a product at home; `app/src/test/history.test.jsx` covers stored sprays, "did it help?" and the
+advice request the app posts.
 
 > Demo data – not for real agricultural use. Always consult your local Krishi Vigyan Kendra or
 > agriculture officer.

@@ -1,6 +1,6 @@
 # Field evaluation of the leaf-disease CNN
 
-A summary for the project report. Full record, with every file named: sections 15 to 19 of
+A summary for the project report. Full record, with every file named: sections 15 to 20 of
 [`ml/results/CNN_TRAINING_LOG.md`](../ml/results/CNN_TRAINING_LOG.md). Figure:
 [`ml/results/figures/fig09_field_accuracy.png`](../ml/results/figures/fig09_field_accuracy.png).
 
@@ -76,6 +76,21 @@ which answered another crop when the picked one got under 20%, against 0.823; 26
   sample is smaller and its interval somewhat too narrow.
 - It is not a sample of farmers' own phone photos, which may be harder or easier.
 
+## More photos per check (simulated)
+Without training, the app can also ask for more than one photo: the farmer may add up to two more leaves from other
+plants with the same signs, and the model's answers are averaged (`docs/ADVICE_ENGINE.md`, *Several photos*). Simulated by
+drawing the extra photos from other photos with the same label (log section 20):
+
+| Set | 1 photo | 2 photos | 3 photos |
+|---|---|---|---|
+| TriCrop-Field, accuracy | 0.429 | 0.512 | 0.577 |
+| TriCrop-Field, accuracy of answers given (confidence at least 0.70) | 0.611 | 0.751 | 0.844 |
+| TriCrop-Field, share answered | 0.506 | 0.424 | 0.369 |
+| Web held-out, accuracy | 0.823 | 0.875 | 0.918 |
+
+The extra photos come from other plants, days and cameras, so this estimates the direction of the effect, not its size
+on a farmer's photos from one field.
+
 ## What would close the gap
 
 Field photos of the served crops, from the region where the app is used, labelled by plant pathologists, added to training,
@@ -93,4 +108,6 @@ Suggested sentences, all supported by the numbers above:
 - "Restricting the answer to the crop the farmer names raised real-world validation accuracy from 78% to 82%."
 - "High confidence does not indicate a correct answer on field photos: 31% of the answers given with 90% confidence or
   more were wrong."
+- "In a simulation, averaging three photos per check raised independent field accuracy from 43% to 58%, and the
+  accuracy of the answers the app gives with confidence from 61% to 84%."
 - "The model is not ready for use on farmers' photos without field training data and expert review."
