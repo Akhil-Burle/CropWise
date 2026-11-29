@@ -165,3 +165,173 @@ watermelon_v1,1a97a1571af7/Watermelon/Anthracnose,,,,,no,fruit_or_unknown_organ_
 watermelon_v1,1a97a1571af7/Watermelon/Downy_Mildew,watermelon,watermelon__leaf__downy_mildew,leaf,disease,yes,publisher_label_preserved_organ_spotchecked
 watermelon_v1,1a97a1571af7/Watermelon/Healthy,watermelon,watermelon__leaf__healthy,leaf,healthy,yes,publisher_label_preserved_organ_spotchecked
 watermelon_v1,1a97a1571af7/Watermelon/Mosaic_Virus,watermelon,watermelon__leaf__mosaic_virus_unspecified,leaf,disease,yes,publisher_label_preserved_organ_spotchecked
+plantdoc_v1,train/Apple leaf,apple,apple__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,test/Apple leaf,apple,apple__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,train/Apple rust leaf,apple,apple__leaf__cedar_apple_rust,leaf,disease,yes,apple_rust_is_cedar_apple_rust_in_plantvillage_naming
+plantdoc_v1,test/Apple rust leaf,apple,apple__leaf__cedar_apple_rust,leaf,disease,yes,apple_rust_is_cedar_apple_rust_in_plantvillage_naming
+plantdoc_v1,train/Apple Scab Leaf,apple,apple__leaf__apple_scab,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Apple Scab Leaf,apple,apple__leaf__apple_scab,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Bell_pepper leaf,bell_pepper,bell_pepper__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,test/Bell_pepper leaf,bell_pepper,bell_pepper__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,train/Bell_pepper leaf spot,bell_pepper,bell_pepper__leaf__bacterial_spot,leaf,disease,yes,approximate_publisher_says_leaf_spot_only_bacterial_spot_is_served_for_bell_pepper
+plantdoc_v1,test/Bell_pepper leaf spot,bell_pepper,bell_pepper__leaf__bacterial_spot,leaf,disease,yes,approximate_publisher_says_leaf_spot_only_bacterial_spot_is_served_for_bell_pepper
+plantdoc_v1,train/Cherry leaf,cherry,cherry__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,test/Cherry leaf,cherry,cherry__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,train/grape leaf,grape,grape__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,test/grape leaf,grape,grape__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,train/grape leaf black rot,grape,grape__leaf__black_rot,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/grape leaf black rot,grape,grape__leaf__black_rot,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Peach leaf,peach,peach__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,test/Peach leaf,peach,peach__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,train/Potato leaf early blight,potato,potato__leaf__early_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Potato leaf early blight,potato,potato__leaf__early_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Potato leaf late blight,potato,potato__leaf__late_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Potato leaf late blight,potato,potato__leaf__late_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Strawberry leaf,strawberry,strawberry__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,test/Strawberry leaf,strawberry,strawberry__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,train/Tomato Early blight leaf,tomato,tomato__leaf__early_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Tomato Early blight leaf,tomato,tomato__leaf__early_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Tomato leaf,tomato,tomato__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,test/Tomato leaf,tomato,tomato__leaf__healthy,leaf,healthy,yes,publisher_label_healthy
+plantdoc_v1,train/Tomato leaf bacterial spot,tomato,tomato__leaf__bacterial_spot,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Tomato leaf bacterial spot,tomato,tomato__leaf__bacterial_spot,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Tomato leaf late blight,tomato,tomato__leaf__late_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Tomato leaf late blight,tomato,tomato__leaf__late_blight,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Tomato leaf mosaic virus,tomato,tomato__leaf__tomato_mosaic_virus,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Tomato leaf mosaic virus,tomato,tomato__leaf__tomato_mosaic_virus,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Tomato leaf yellow virus,tomato,tomato__leaf__tomato_yellow_leaf_curl_virus,leaf,disease,yes,approximate_publisher_says_yellow_virus
+plantdoc_v1,test/Tomato leaf yellow virus,tomato,tomato__leaf__tomato_yellow_leaf_curl_virus,leaf,disease,yes,approximate_publisher_says_yellow_virus
+plantdoc_v1,train/Tomato mold leaf,tomato,tomato__leaf__leaf_mold,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Tomato mold leaf,tomato,tomato__leaf__leaf_mold,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Tomato Septoria leaf spot,tomato,tomato__leaf__septoria_leaf_spot,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,test/Tomato Septoria leaf spot,tomato,tomato__leaf__septoria_leaf_spot,leaf,disease,yes,publisher_label_same_disease
+plantdoc_v1,train/Tomato two spotted spider mites leaf,tomato,tomato__leaf__spider_mites_two_spotted_spider_mite,leaf,disease,yes,publisher_label_same_pest
+plantdoc_v1,train/Blueberry leaf,,,,,no,crop_not_served
+plantdoc_v1,test/Blueberry leaf,,,,,no,crop_not_served
+plantdoc_v1,train/Corn Gray leaf spot,,,,,no,crop_not_served
+plantdoc_v1,test/Corn Gray leaf spot,,,,,no,crop_not_served
+plantdoc_v1,train/Corn leaf blight,,,,,no,crop_not_served
+plantdoc_v1,test/Corn leaf blight,,,,,no,crop_not_served
+plantdoc_v1,train/Corn rust leaf,,,,,no,crop_not_served
+plantdoc_v1,test/Corn rust leaf,,,,,no,crop_not_served
+plantdoc_v1,train/Raspberry leaf,,,,,no,crop_not_served
+plantdoc_v1,test/Raspberry leaf,,,,,no,crop_not_served
+plantdoc_v1,train/Soyabean leaf,,,,,no,crop_not_served
+plantdoc_v1,test/Soyabean leaf,,,,,no,crop_not_served
+plantdoc_v1,train/Squash Powdery mildew leaf,,,,,no,crop_not_served_squash_is_not_pumpkin
+plantdoc_v1,test/Squash Powdery mildew leaf,,,,,no,crop_not_served_squash_is_not_pumpkin
+plantwild_v2,apple black rot,apple,apple__leaf__black_rot,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,apple mosaic virus,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,apple rust,apple,apple__leaf__cedar_apple_rust,leaf,disease,yes,apple_rust_is_cedar_apple_rust_in_plantvillage_naming
+plantwild_v2,apple scab,apple,apple__leaf__apple_scab,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,banana anthracnose,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,banana black leaf streak,banana,banana__leaf__sigatoka_unspecified,leaf,disease,yes,approximate_black_leaf_streak_is_black_sigatoka
+plantwild_v2,banana bunchy top,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,banana cigar end rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,banana cordana leaf spot,banana,banana__leaf__cordana_leaf_spot,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,banana panama disease,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,basil downy mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,bean halo blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,bean mosaic virus,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,bean rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,bell pepper bacterial spot,bell_pepper,bell_pepper__leaf__bacterial_spot,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,bell pepper blossom end rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,bell pepper frogeye leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,bell pepper powdery mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,blueberry anthracnose,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,blueberry botrytis blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,blueberry mummy berry,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,blueberry rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,blueberry scorch,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,broccoli alternaria leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,broccoli downy mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,broccoli ring spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cabbage alternaria leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cabbage black rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cabbage downy mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,carrot alternaria leaf blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,carrot cavity spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,carrot cercospora leaf blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cauliflower alternaria leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cauliflower bacterial soft rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,celery anthracnose,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,celery early blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cherry leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cherry powdery mildew,cherry,cherry__leaf__powdery_mildew,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,citrus canker,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,citrus greening disease,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,coffee berry blotch,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,coffee black rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,coffee brown eye spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,coffee leaf rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,corn gray leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,corn northern leaf blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,corn rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,corn smut,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cucumber angular leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cucumber bacterial wilt,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,cucumber powdery mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,eggplant cercospora leaf spot,eggplant,eggplant__leaf__cercospora_leaf_spot,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,eggplant phomopsis fruit rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,eggplant phytophthora blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,garlic leaf blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,garlic rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,ginger leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,ginger sheath blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,grape black rot,grape,grape__leaf__black_rot,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,grape downy mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,grape leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,grapevine leafroll disease,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,lettuce downy mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,lettuce mosaic virus,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,maple tar spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,peach anthracnose,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,peach brown rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,peach leaf curl,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,peach rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,peach scab,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,plum bacterial spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,plum brown rot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,plum pocket disease,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,plum pox virus,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,plum rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,potato early blight,potato,potato__leaf__early_blight,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,potato late blight,potato,potato__leaf__late_blight,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,raspberry fire blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,raspberry gray mold,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,raspberry leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,raspberry yellow rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,rice blast,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,rice sheath blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,soybean bacterial blight,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,soybean brown spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,soybean downy mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,soybean frog eye leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,soybean mosaic,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,soybean rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,squash powdery mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,strawberry anthracnose,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,strawberry leaf scorch,strawberry,strawberry__leaf__leaf_scorch,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,tobacco blue mold,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,tobacco brown spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,tobacco frogeye leaf spot,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,tobacco mosaic virus,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,tomato bacterial leaf spot,tomato,tomato__leaf__bacterial_spot,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,tomato early blight,tomato,tomato__leaf__early_blight,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,tomato late blight,tomato,tomato__leaf__late_blight,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,tomato leaf mold,tomato,tomato__leaf__leaf_mold,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,tomato mosaic virus,tomato,tomato__leaf__tomato_mosaic_virus,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,tomato septoria leaf spot,tomato,tomato__leaf__septoria_leaf_spot,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,tomato yellow leaf curl virus,tomato,tomato__leaf__tomato_yellow_leaf_curl_virus,leaf,disease,yes,publisher_label_same_disease
+plantwild_v2,wheat bacterial leaf streak (black chaff),,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,wheat head scab,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,wheat leaf rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,wheat loose smut,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,wheat powdery mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,wheat septoria blotch,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,wheat stem rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,wheat stripe rust,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,zucchini bacterial wilt,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,zucchini downy mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,zucchini powdery mildew,,,,,no,class_not_served_or_not_an_exact_match
+plantwild_v2,zucchini yellow mosaic virus,,,,,no,class_not_served_or_not_an_exact_match

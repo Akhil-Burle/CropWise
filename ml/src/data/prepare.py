@@ -168,12 +168,16 @@ def load_overrides(path):
     return result
 
 
-def assign_splits(rows, seed=42, radius=2, minimum=30, inherited=None):
+def assign_splits(rows, seed=42, radius=2, minimum=30, inherited=None, field_sources=(), field_targets=(.55, .15, .30)):
     """Exact duplicates collapse; related/perceptually similar images share one partition.
 
     ``inherited`` maps image_id -> split from an earlier release. A group containing any such image keeps that
     split (the safest one if its members disagree), so a rebuilt release has the same test set as before and no
-    image the earlier model was tested on is trained on now. Only genuinely new groups are placed by the rules below."""
+    image the earlier model was tested on is trained on now. Only genuinely new groups are placed by the rules below.
+
+    ``field_sources`` names real-world sources whose new groups are balanced separately (``field_targets`` = train,
+    validation, test shares of each class's real-world photos), so a large untouched real-world test set remains
+    even though those sources are small. Empty by default: the rules are then exactly the original ones."""
     uf, exact, pixels, groups = UnionFind(len(rows)), {}, {}, {}
     tree = BKTree()
     hash_index = {}
@@ -267,14 +271,24 @@ def assign_splits(rows, seed=42, radius=2, minimum=30, inherited=None):
         if earlier:
             assigned[group_id] = next(part for part in SPLIT_PRIORITY if part in earlier)
             counts[assigned[group_id]].update(r['label'] for r in items)
+    field_totals = Counter(r['label'] for r in active if r['dataset_id'] in field_sources)
+    field_counts = {part: Counter() for part in ['train', 'validation', 'test']}
     remaining = [(key, items) for key, items in sorted(global_groups.items()) if key not in assigned]
     random.Random(seed).shuffle(remaining)
     remaining.sort(key=lambda pair: -len(pair[1]))
     for group_id, items in remaining:
         labels = Counter(r['label'] for r in items)
+        is_field = bool(field_sources) and all(r['dataset_id'] in field_sources for r in items)
         # Fill missing partitions first, then minimize normalized deviation from target counts.
         def cost(part):
             score = 0.0
+            if is_field:
+                share = dict(zip(['train', 'validation', 'test'], field_targets))[part]
+                for label, amount in labels.items():
+                    score += amount * (field_counts[part][label] / max(1, field_totals[label] * share))
+                    if field_counts[part][label] == 0:
+                        score -= 10
+                return score
             for label, amount in labels.items():
                 targets = {'train': .70, 'validation': .15, 'test': .15}
                 if any(r['dataset_id'] == 'plantvillage' for r in by_class[label]):
@@ -288,6 +302,8 @@ def assign_splits(rows, seed=42, radius=2, minimum=30, inherited=None):
         selected = min(['train', 'validation', 'test'], key=cost)
         assigned[group_id] = selected
         counts[selected].update(labels)
+        if is_field:
+            field_counts[selected].update(labels)
     for row in active:
         row['split'] = assigned[row['group_id']]
     # Never publish a trainable class without an evaluation sample in every partition.
@@ -318,6 +334,10 @@ def main():
                         help='Manual review outcomes (exclude/relabel single images); see ml/src/data/apply_review.py')
     parser.add_argument('--inherit-splits', metavar='RELEASE_ID',
                         help='Keep every image that was in this earlier release in the same split')
+    parser.add_argument('--field-sources', nargs='*', default=[],
+                        help='Real-world sources whose new photos are split separately by --field-split')
+    parser.add_argument('--field-split', nargs=3, type=float, default=[.55, .15, .30], metavar=('TRAIN', 'VAL', 'TEST'),
+                        help='Train/validation/test share of each class\'s photos from --field-sources')
     parser.add_argument('--allow-incomplete-crops', action='store_true',
                         help='Research-only: retain crops missing healthy or affected examples')
     args = parser.parse_args()
@@ -405,7 +425,8 @@ def main():
         else:
             rows.append({**row, **result})
     rows.sort(key=lambda r: r['image_id'])
-    final, quarantine, duplicates, near = assign_splits(rows, args.seed, args.near_radius, args.minimum_class_images, inherited)
+    final, quarantine, duplicates, near = assign_splits(rows, args.seed, args.near_radius, args.minimum_class_images, inherited,
+                                                               set(args.field_sources), tuple(args.field_split))
     coverage = defaultdict(set)
     for row in final:
         coverage[row['crop_id']].add(row['condition_type'])
@@ -420,6 +441,7 @@ def main():
     settings = {'seed': args.seed, 'near_radius': args.near_radius, 'minimum_class_images': args.minimum_class_images,
                 'allow_incomplete_crops': args.allow_incomplete_crops,
                 'inherit_splits': args.inherit_splits,
+                'field_sources': sorted(args.field_sources), 'field_split': list(args.field_split) if args.field_sources else None,
                 'overrides': {'excluded': sum(o['action'] == 'exclude' for o in overrides.values()),
                               'relabelled': sum(o['action'] == 'relabel' for o in overrides.values()),
                               'sha256': hashlib.sha256(Path(args.overrides).read_bytes()).hexdigest() if overrides else None},

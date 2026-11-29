@@ -87,6 +87,37 @@ class InheritanceTests(unittest.TestCase):
         self.assertEqual(got[rows[1]['image_id']], 'test')
 
 
+class FieldSplitTests(unittest.TestCase):
+    def rows(self):
+        rng = random.Random(7)
+        old = fixtures()
+        field = [{'image_id': f'field-{label}-{i}', 'label': label, 'sha256': f'fs-{label}-{i}',
+                  'pixel_sha256': f'fp-{label}-{i}', 'phash': f'{rng.getrandbits(64):016x}',
+                  'capture_group': '', 'dataset_id': 'wild', 'official_split': ''}
+                 for label in ['tomato__leaf__healthy', 'tomato__leaf__early_blight'] for i in range(100)]
+        return old, field
+
+    def test_field_photos_get_their_own_larger_test_share_and_old_splits_stay(self):
+        old, field = self.rows()
+        first = {r['image_id']: r['split'] for r in assign_splits(copy.deepcopy(old))[0]}
+        final = assign_splits(copy.deepcopy(old + field), inherited=first, field_sources={'wild'},
+                              field_targets=(.55, .15, .30))[0]
+        got = {r['image_id']: r for r in final}
+        self.assertTrue(all(got[i]['split'] == s for i, s in first.items()), 'inherited images must not move')
+        wild = [r for r in final if r['dataset_id'] == 'wild']
+        share = {part: sum(r['split'] == part for r in wild) / len(wild) for part in ('train', 'validation', 'test')}
+        self.assertAlmostEqual(share['test'], .30, delta=.04)
+        self.assertAlmostEqual(share['train'], .55, delta=.05)
+        for label in ('tomato__leaf__healthy', 'tomato__leaf__early_blight'):
+            self.assertAlmostEqual(sum(r['split'] == 'test' for r in wild if r['label'] == label), 30, delta=4)
+
+    def test_without_field_sources_the_original_rules_apply(self):
+        old, field = self.rows()
+        a = {r['image_id']: r['split'] for r in assign_splits(copy.deepcopy(old + field))[0]}
+        b = {r['image_id']: r['split'] for r in assign_splits(copy.deepcopy(old + field), field_sources=())[0]}
+        self.assertEqual(a, b)
+
+
 class OverrideTests(unittest.TestCase):
     def write(self, text):
         path = Path(tempfile.mkdtemp()) / 'o.csv'
