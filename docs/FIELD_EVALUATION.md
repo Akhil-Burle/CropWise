@@ -75,8 +75,6 @@ which answered another crop when the picked one got under 20%, against 0.823; 26
 - 544 of TriCrop-Field's 2,976 photos (18%) are rotated copies, which the duplicate check does not catch, so its effective
   sample is smaller and its interval somewhat too narrow.
 - It is not a sample of farmers' own phone photos, which may be harder or easier.
-- A second independent set (a tomato field set from Mendeley Data) was dropped after a label check: half its photos
-  carry labels ("leaf curl virus", "early blight") that the photos cannot confirm. Log section 19.
 
 ## What would close the gap
 

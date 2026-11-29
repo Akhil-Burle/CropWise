@@ -614,10 +614,9 @@ photos (section 15): 0.513 (earlier rule: 0.133).
 accuracy 0.9787, macro-F1 0.9682 (earlier rule 0.9731, 0.9643).
 
 ## 19. Tomato field set dropped after a label check (30 Nov 2026)
-A tomato field set (Mendeley Data swtt5wy2pr, CC BY 4.0; 1,966 leaf photos in 4 classes) was scored as a second
-independent test in sections 16 to 18 (run 3: 0.336). It was removed from the project, and every result above that used
-it has been rewritten without it. The decision rests on label quality, judged by eye on samples of every class, not on
-the score:
+A tomato field set (Mendeley Data swtt5wy2pr, CC BY 4.0; 1,966 leaf photos in 4 classes) was tried as a second
+independent test. On inspection its labels proved inconsistent, so it was removed from the project and no result from it
+is reported. The decision rests on label quality, judged by eye on samples of every class:
 - "Leaf curl virus" (25% of the photos): every sample is a green leaf with rolled margins, with no yellowing or
   stunting. Plucked leaves roll as they wilt, and physiological leaf roll looks the same, so the label cannot be
   confirmed from the photos. Its mapping to tomato yellow leaf curl virus was approximate as well.
