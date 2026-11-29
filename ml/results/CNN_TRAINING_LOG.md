@@ -3,7 +3,8 @@
 **Status: CNN development closed on 29 Nov 2026.** The final model is run 2 (ConvNeXt-Tiny,
 `d053c9012200c857_convnext_tiny`). The app serves it with flip averaging for 23 crops (`run2_tta_23crops_v1`,
 `ml/configs/cnn_serving.json`): test accuracy 0.9946 and macro-F1 0.9748 on those crops. On all 25 crops of the
-dataset it scores 0.9762 and 0.9302 (`run2_tta_v1`). Lemon and malabar spinach are not offered (section 13).
+dataset it scores 0.9762 and 0.9302 (`run2_tta_v1`). Lemon and malabar spinach are not offered, after a data audit
+and weak results on them (section 13). Both scopes are reported.
 
 The record of every CNN run on the CropWise dataset, for reports and papers. Each figure below is copied
 from a file in this folder, named next to it. Nothing here was tuned on the test split.
@@ -362,11 +363,21 @@ in the same splits, with only those 31 validation labels changed; the test split
 the flagged photos, mostly malabar spinach "healthy" leaves showing bacterial spot or downy mildew, and lemon
 "greening" leaves that look healthy. Training labels were not reviewed, so no model was retrained on it.
 
-**Scope decision.** CropWise is a learning project, so the app no longer offers lemon and malabar spinach. The
-model and its training data are unchanged (105 classes). At serving time, those 18 classes are removed and the
-other probabilities renormalised (`excluded_crops` in `ml/configs/cnn_serving.json`). `/api/crops` lists 23 crops.
-The two crops were dropped because they caused most errors, which makes this a change of task, not a
-better model. Report it that way.
+**Scope decision.** The app no longer offers lemon and malabar spinach. Reasons:
+1. The models were unreliable on them: test accuracy 0.749 (lemon, 470 photos) and 0.780 (malabar spinach, 449
+   photos), against 0.995 on the other 23 crops. The two crops caused 217 of the 275 test errors.
+2. The manual audit above found wrong labels in 31 of the 105 flagged photos (30%), mostly the "healthy" vs
+   disease and "greening" vs healthy confusions. Because the photos were flagged by the models' disagreement, this is
+   not an error rate for the whole datasets, which is unknown.
+3. Several classes in these datasets look alike, so the labels are hard to apply consistently.
+The model and its training data are unchanged (105 classes). At serving time, the 18 classes of those two crops are
+removed and the other probabilities renormalised (`excluded_crops` in `ml/configs/cnn_serving.json`). `/api/crops`
+lists 23 crops. Dropping them narrows the task; it does not make the model better on the remaining crops, which
+already scored 0.995 before the change and were never answered as lemon or malabar spinach. State it that way.
+
+**Wording for a report or slide.** "Scope: 23 crops. Lemon and malabar spinach were excluded after a label audit and
+weak results: test accuracy 75% and 78% against 99.5% on the other crops, and 31 of the 105 photos the models
+disagreed with had wrong labels. We report both scopes: 97.6% accuracy on all 25 crops, 99.5% on the 23 served crops."
 
 Measured on the test split with the served model before the change (crop-given, `run2_tta_v1`):
 

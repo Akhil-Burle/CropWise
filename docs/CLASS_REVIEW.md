@@ -9,8 +9,8 @@ that validation flags.) The per-class record is `ml/configs/class_decisions.csv`
 
 ## Update, 29 Nov 2026: the app no longer offers lemon and malabar spinach
 
-CropWise is a learning project, so the two weakest crops were taken out of the app; the training data and the
-model keep all 105 classes. On test the other 23 crops score 0.995 accuracy, and no photo of them was ever
+The two weakest crops were taken out of the app after a data audit and weak results (test accuracy 75% and 78%;
+31 of 105 flagged labels were wrong); the training data and the model keep all 105 classes. On test the other 23 crops score 0.995 accuracy, and no photo of them was ever
 answered as lemon or malabar spinach. 31 of 105 flagged validation labels were corrected by hand (release
 `57b84ac26435c2a8`). See section 13 of `ml/results/CNN_TRAINING_LOG.md`. The original decision follows.
 

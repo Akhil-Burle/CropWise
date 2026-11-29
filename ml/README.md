@@ -13,7 +13,7 @@ for the one-command clone setup, CNN training (ConvNeXt-Tiny by default), and op
 The entry point is `python ml/run_cnn.py`. ViT training remains **not implemented**. Soil-card OCR is implemented in `backend/cropwise_api/ml/soil/` (see [ocr/](src/ocr/README.md)). A trained
 CNN checkpoint can be served to the website through the local API in `backend/` (see
 [backend/README.md](../backend/README.md)); advice for its diagnoses comes from the rule-based engine in `backend/cropwise_api/advisory/`
-(see [ADVICE_ENGINE](../docs/ADVICE_ENGINE.md)). **The CNN is complete** (development closed 29 Nov 2026). Both runs and every served setup are exported to `results/` and recorded in [results/CNN_TRAINING_LOG.md](results/CNN_TRAINING_LOG.md). The app serves run 2 (ConvNeXt-Tiny) with flip averaging for 23 crops, as set in `configs/cnn_serving.json`.
+(see [ADVICE_ENGINE](../docs/ADVICE_ENGINE.md)). **The CNN is complete** (development closed 29 Nov 2026). It covers 23 crops: lemon and malabar spinach were excluded after a data audit and weak results (see the Scope and exclusions paragraph in the root README and section 13 of the log). Both runs and every served setup are exported to `results/` and recorded in [results/CNN_TRAINING_LOG.md](results/CNN_TRAINING_LOG.md). The app serves run 2 (ConvNeXt-Tiny) with flip averaging for 23 crops, as set in `configs/cnn_serving.json`.
 
 ## Structure
 
