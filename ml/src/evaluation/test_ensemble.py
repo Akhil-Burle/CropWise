@@ -45,9 +45,11 @@ class EnsembleTests(unittest.TestCase):
         probs = np.array([[0.10, 0.20, 0.30, 0.40]])
         out = crop_given(probs, np.array([1]), idx)
         np.testing.assert_allclose(out[0], [1 / 3, 2 / 3, 0, 0])
-        # crop a holds only 10% (< 20%): keep every class, like "this looks like crop b"
-        probs = np.array([[0.05, 0.05, 0.40, 0.50]])
-        np.testing.assert_allclose(crop_given(probs, np.array([0]), idx)[0], probs[0])
+        # crop a holds only 10% (< 20%): still only crop a's classes, not renormalised, so never confident
+        probs = np.array([[0.04, 0.06, 0.40, 0.50]])
+        out = crop_given(probs, np.array([0]), idx)[0]
+        np.testing.assert_allclose(out, [0.04, 0.06, 0, 0])
+        self.assertEqual(out.argmax(), 1)
 
     def test_metrics_count_every_class(self):
         m = metrics(np.array([0, 0, 2]), np.array([0, 1, 2]), 4)

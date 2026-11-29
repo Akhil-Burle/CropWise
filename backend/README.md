@@ -87,10 +87,13 @@ every response against them. The exported spec is `contracts/openapi.json`; rege
    images and averages the probabilities. It drops the classes of crops the app does not offer (lemon, malabar
    spinach) and rescales the rest; the result is exactly what `ml/src/evaluation/ensemble.py` measured.
    It returns a probability for every remaining class. `diagnosis.py` then uses the **crop the farmer selected**:
-   the disease is chosen among that crop's classes and renormalised. If the model puts less than
-   `CROPWISE_MIN_CROP_MASS` (0.20) of its probability on that crop (wrong crop picked, or a crop it has never
-   seen), it diagnoses over all classes instead and the result carries the crop the photo actually looks like,
-   with a plain note saying so. Nothing is rejected: a photo that is not a leaf simply comes back with a low
+   the disease is always chosen among that crop's classes. They are renormalised when the model puts at least
+   `CROPWISE_MIN_CROP_MASS` (0.20) of its probability on that crop. Below that (the photo does not look like that
+   crop to the model, or the wrong crop was picked) they are not, so the confidence stays low, the answer is "not
+   sure" and a plain note says the photo does not look much like that crop. Measured on real-world validation photos,
+   this is more accurate than answering for the crop the photo looks like (ml/results/CNN_TRAINING_LOG.md section 18).
+   Only a crop the model has no classes for is diagnosed over all classes, and the result then carries the crop the
+   photo looks like. Nothing is rejected: a photo that is not a leaf simply comes back with a low
    confidence (under `CROPWISE_CONFIDENCE_THRESHOLD`, 0.70), which the UI shows as "not sure, ask an expert". The advice engine also answers "not sure" for classes the model is often wrong about, even when it is confident (`advisory/data/class_reliability.json`, see [docs/ADVICE_ENGINE.md](../docs/ADVICE_ENGINE.md)).
 4. Each diagnosis carries `modelId` and `runId` so results stay traceable to a checkpoint.
 
@@ -347,7 +350,7 @@ stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manu
 | `CROPWISE_LEAF_CHECKPOINT` | unset | one weights file, for experiments; overrides the serving config. Any CNN run from `ml/src/models/cnn/train.py` works: the architecture, input size and score temperature are read from the checkpoint |
 | `CROPWISE_DEVICE` | `cpu` | `cpu`, `auto` (cuda > xpu > cpu), or an explicit torch device |
 | `CROPWISE_CONFIDENCE_THRESHOLD` | `0.70` | below this the UI asks the farmer to consult an expert |
-| `CROPWISE_MIN_CROP_MASS` | `0.20` | below this share on the selected crop, diagnose as the crop the model sees |
+| `CROPWISE_MIN_CROP_MASS` | `0.20` | below this share on the selected crop, the answer stays within that crop but is not renormalised, so it is "not sure" |
 | `CROPWISE_STORAGE_DIR` | `backend/storage` | uploads + analysis records |
 | `CROPWISE_MAX_UPLOAD_BYTES` | 25 MB | per-file cap (the website shrinks photos before sending) |
 | `CROPWISE_SOIL_READER` | `rapidocr` | `rapidocr` (local OCR) or `unavailable` (type values by hand) |

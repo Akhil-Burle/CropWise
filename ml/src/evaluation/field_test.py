@@ -5,7 +5,7 @@
 Needs the manifest (ml/src/data/field_test.py) and the logits of the served run
 (logits.py --manifest ... --out ml/data/processed/field_test/<id>_logits.npz --sizes 224 --flips none h v).
 Applies ml/configs/cnn_serving.json as frozen: the views, checkpoint and serving temperatures, the excluded crops,
-and the crop the farmer gives (diagnosis.py). Nothing is selected or tuned here.
+and the crop the farmer gives (diagnosis.py: the answer is always one of that crop's classes). Nothing is selected or tuned here.
 Writes ml/results/field_test/<id>_{summary.json,per_class.csv,predictions.csv}.
 
 Reported: accuracy with the crop given (as in the app) and without; macro-F1 over the classes the set contains;
@@ -64,11 +64,9 @@ def main() -> None:
     class_crop, _ = crop_index(classes)
     given = crop_given(probs, labels, class_crop)
     pred_given, pred_free = given.argmax(1), probs.argmax(1)
-    # Secondary, added after the first look at the results: restrict to the given crop even when the model puts
-    # little probability there (the app falls back to every class below MIN_CROP_MASS).
     in_crop = class_crop[None, :] == class_crop[labels][:, None]
-    pred_forced = np.where(in_crop, probs, -1.0).argmax(1)
-    crop_mass = (probs * in_crop).sum(axis=1)
+    crop_mass = (probs * in_crop).sum(axis=1)  # below MIN_CROP_MASS the app answers inside the crop but never confidently
+    pred_free_crop_ok = class_crop[pred_free] == class_crop[labels]
     score = given[np.arange(len(rows)), pred_given]
     correct = pred_given == labels
     answered = score >= args.threshold
@@ -103,8 +101,8 @@ def main() -> None:
         "accuracy_all_classes": round(float((pred_free == labels).mean()), 4),
         "macro_f1_crop_given_present_classes": round(float(np.mean(f1s)), 4),
         "errors_crop_given": int((~correct).sum()),
-        "secondary_accuracy_forced_inside_given_crop": round(float((pred_forced == labels).mean()), 4),
-        "secondary_share_with_crop_mass_below_0.20": round(float((crop_mass < 0.20).mean()), 4),
+        "share_with_crop_mass_below_0.20": round(float((crop_mass < 0.20).mean()), 4),
+        "share_where_model_alone_names_another_crop": round(float((~pred_free_crop_ok).mean()), 4),
         "answered_at_0.90_or_more": int((score >= 0.90).sum()),
         "wrong_among_answered_at_0.90_or_more": int(((score >= 0.90) & ~correct).sum()),
         "not_sure_threshold": args.threshold,

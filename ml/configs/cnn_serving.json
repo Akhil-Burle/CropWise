@@ -28,11 +28,11 @@
       "errors": 195
     },
     "crop_given": {
-      "accuracy": 0.9783455545371219,
-      "macro_precision": 0.9767223639119533,
-      "macro_recall": 0.977942217877037,
-      "macro_f1": 0.9767320680551462,
-      "errors": 189
+      "accuracy": 0.9813244729605867,
+      "macro_precision": 0.979614932734626,
+      "macro_recall": 0.9801078436744857,
+      "macro_f1": 0.9791709518365109,
+      "errors": 163
     }
   },
   "baseline_validation": {
@@ -45,11 +45,11 @@
       "errors": 209
     },
     "crop_given": {
-      "accuracy": 0.977314390467461,
-      "macro_precision": 0.9762444099813069,
-      "macro_recall": 0.9710684161636611,
-      "macro_f1": 0.9705030424348485,
-      "errors": 198
+      "accuracy": 0.9804078826764436,
+      "macro_precision": 0.9778437237305073,
+      "macro_recall": 0.9733873362335069,
+      "macro_f1": 0.972394484265837,
+      "errors": 171
     }
   },
   "candidates_tried": 6,

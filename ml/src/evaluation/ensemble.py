@@ -97,14 +97,15 @@ def crop_index(classes: list[str]) -> tuple[np.ndarray, list[str]]:
 
 
 def crop_given(probs: np.ndarray, labels: np.ndarray, class_crop: np.ndarray) -> np.ndarray:
-    """Exactly backend/cropwise_api/diagnosis.py: renormalise inside the given crop when it holds at least
-    MIN_CROP_MASS of the probability, otherwise keep every class."""
-    out = probs.copy()
+    """Exactly backend/cropwise_api/diagnosis.py: only the given crop's classes can be answered. They are renormalised
+    when the crop holds at least MIN_CROP_MASS of the probability; below that they keep their raw (low) probabilities,
+    so the answer is not confident and the app says "not sure"."""
     given = class_crop[labels]
     mask = class_crop[None, :] == given[:, None]
-    mass = (probs * mask).sum(axis=1)
+    out = np.where(mask, probs, 0.0)
+    mass = out.sum(axis=1)
     ok = mass >= MIN_CROP_MASS
-    out[ok] = np.where(mask[ok], probs[ok] / mass[ok, None], 0.0)
+    out[ok] /= mass[ok, None]
     return out
 
 

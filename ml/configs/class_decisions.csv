@@ -1,14 +1,14 @@
 label,decision,reliability_tier,train_images,validation_images,validation_precision,validation_recall,validation_f1,most_confused_with,note
-apple__leaf__apple_scab,keep,reliable,613,130,0.938,0.9308,0.9344,apple__leaf__cedar_apple_rust,
+apple__leaf__apple_scab,keep,reliable,613,130,0.976,0.9385,0.9569,apple__leaf__cedar_apple_rust,
 apple__leaf__black_rot,keep,reliable,447,85,0.9765,0.9765,0.9765,apple__leaf__cedar_apple_rust,
-apple__leaf__cedar_apple_rust,keep,moderate,309,70,0.8571,0.9429,0.898,apple__leaf__apple_scab,Kept. The app never says 'sure' for this class.
-apple__leaf__healthy,keep,reliable,1199,219,0.991,1.0,0.9955,,
-banana__leaf__cordana_leaf_spot,keep,moderate,139,33,0.9667,0.8788,0.9206,banana__leaf__sigatoka_unspecified,Kept. The app never says 'sure' for this class.
+apple__leaf__cedar_apple_rust,keep,moderate,309,70,0.8933,0.9571,0.9241,apple__leaf__apple_scab,Kept. The app never says 'sure' for this class.
+apple__leaf__healthy,keep,reliable,1199,219,1.0,1.0,1.0,,
+banana__leaf__cordana_leaf_spot,keep,reliable,139,33,1.0,0.8788,0.9355,banana__leaf__sigatoka_unspecified,
 banana__leaf__healthy,keep,moderate,62,14,0.9333,1.0,0.9655,,Kept. The app never says 'sure' for this class.
 banana__leaf__pestalotiopsis_leaf_spot,keep,moderate,120,26,0.9259,0.9615,0.9434,banana__leaf__healthy,Kept. The app never says 'sure' for this class.
 banana__leaf__sigatoka_unspecified,keep,reliable,416,95,0.9691,0.9895,0.9792,banana__leaf__pestalotiopsis_leaf_spot,
-bell_pepper__leaf__bacterial_spot,keep,reliable,780,148,0.9862,0.9662,0.9761,chilli__leaf__white_spot_symptoms,
-bell_pepper__leaf__healthy,keep,reliable,1048,190,0.9947,0.9947,0.9947,bell_pepper__leaf__bacterial_spot,
+bell_pepper__leaf__bacterial_spot,keep,reliable,780,148,0.9932,0.9865,0.9898,bell_pepper__leaf__healthy,
+bell_pepper__leaf__healthy,keep,reliable,1048,190,0.9895,0.9947,0.9921,bell_pepper__leaf__bacterial_spot,
 bitter_gourd__leaf__anthracnose,keep,reliable,286,62,0.9836,0.9677,0.9756,bitter_gourd__leaf__downy_mildew,
 bitter_gourd__leaf__downy_mildew,keep,reliable,812,174,0.9885,0.9885,0.9885,bitter_gourd__leaf__healthy,
 bitter_gourd__leaf__fusarium_wilt,keep,reliable,122,60,1.0,0.9833,0.9916,bitter_gourd__leaf__mosaic_virus_unspecified,
@@ -20,24 +20,24 @@ bottle_gourd__leaf__healthy,keep,reliable,331,105,1.0,1.0,1.0,,
 cauliflower__leaf__black_rot,keep,reliable,392,84,1.0,1.0,1.0,,
 cauliflower__leaf__downy_mildew,keep,reliable,355,79,1.0,1.0,1.0,,
 cauliflower__leaf__healthy,keep,reliable,359,84,1.0,1.0,1.0,,
-cherry__leaf__healthy,keep,reliable,647,118,0.9913,0.9661,0.9785,apple__leaf__healthy,
-cherry__leaf__powdery_mildew,keep,reliable,724,132,1.0,0.9924,0.9962,tomato__leaf__early_blight,
-chilli__leaf__bacterial_spot,keep,moderate,103,22,0.913,0.9545,0.9333,chilli__leaf__cercospora_leaf_spot,Kept. The app never says 'sure' for this class.
+cherry__leaf__healthy,keep,reliable,647,118,1.0,1.0,1.0,,
+cherry__leaf__powdery_mildew,keep,reliable,724,132,1.0,1.0,1.0,,
+chilli__leaf__bacterial_spot,keep,moderate,103,22,0.9545,0.9545,0.9545,chilli__leaf__cercospora_leaf_spot,Kept. The app never says 'sure' for this class.
 chilli__leaf__cercospora_leaf_spot,keep,moderate,122,27,0.963,0.963,0.963,chilli__leaf__bacterial_spot,Kept. The app never says 'sure' for this class.
 chilli__leaf__healthy,keep,reliable,320,69,1.0,1.0,1.0,,
 chilli__leaf__leaf_curl_virus_unspecified,keep,reliable,295,64,1.0,1.0,1.0,,
 chilli__leaf__nutrient_deficiency_unspecified,keep,reliable,310,67,1.0,1.0,1.0,,
-chilli__leaf__white_spot_symptoms,keep,moderate,136,30,0.9677,1.0,0.9836,,Kept. The app never says 'sure' for this class.
+chilli__leaf__white_spot_symptoms,keep,reliable,136,30,1.0,1.0,1.0,,
 cucumber__leaf__anthracnose,keep,reliable,370,82,0.988,1.0,0.9939,,
 cucumber__leaf__downy_mildew,keep,moderate,305,90,0.8812,0.9889,0.9319,cucumber__leaf__anthracnose,Kept. The app never says 'sure' for this class.
 cucumber__leaf__healthy,keep,reliable,365,78,1.0,0.8462,0.9167,cucumber__leaf__downy_mildew,
 eggplant__leaf__begomovirus_unspecified,keep,reliable,481,107,1.0,1.0,1.0,,
-eggplant__leaf__cercospora_leaf_spot,keep,reliable,612,135,1.0,0.9778,0.9888,potato__leaf__early_blight,
+eggplant__leaf__cercospora_leaf_spot,keep,reliable,612,135,1.0,1.0,1.0,,
 eggplant__leaf__early_blight,keep,reliable,43,24,1.0,1.0,1.0,,
 eggplant__leaf__healthy,keep,reliable,555,120,1.0,1.0,1.0,,
 eggplant__leaf__leaf_curl_symptoms,keep,moderate,37,10,1.0,1.0,1.0,,Kept. The app never says 'sure' for this class.
 eggplant__leaf__verticillium_wilt,keep,reliable,488,106,1.0,1.0,1.0,,
-grape__leaf__black_rot,keep,reliable,958,179,0.9888,0.9888,0.9888,grape__leaf__esca_black_measles,
+grape__leaf__black_rot,keep,reliable,958,179,1.0,0.9944,0.9972,grape__leaf__esca_black_measles,
 grape__leaf__esca_black_measles,keep,reliable,932,167,0.994,1.0,0.997,,
 grape__leaf__healthy,keep,reliable,311,60,1.0,1.0,1.0,,
 grape__leaf__leaf_blight_isariopsis_leaf_spot,keep,reliable,740,132,1.0,1.0,1.0,,
@@ -51,15 +51,15 @@ okra__leaf__healthy,keep,reliable,411,89,1.0,1.0,1.0,,
 okra__leaf__leaf_curl_symptoms,keep,moderate,43,13,1.0,1.0,1.0,,Kept. The app never says 'sure' for this class.
 okra__leaf__yellow_vein_mosaic_virus,keep,moderate,63,15,1.0,1.0,1.0,,Kept. The app never says 'sure' for this class.
 papaya__leaf__anthracnose,keep,reliable,248,54,0.9455,0.963,0.9541,papaya__leaf__ringspot,
-papaya__leaf__bacterial_spot,keep,moderate,164,35,0.9394,0.8857,0.9118,papaya__leaf__anthracnose,Kept. The app never says 'sure' for this class.
+papaya__leaf__bacterial_spot,keep,moderate,164,35,0.9688,0.8857,0.9254,papaya__leaf__anthracnose,Kept. The app never says 'sure' for this class.
 papaya__leaf__healthy,keep,moderate,137,30,0.9677,1.0,0.9836,,Kept. The app never says 'sure' for this class.
 papaya__leaf__leaf_curl_symptoms,keep,reliable,247,53,0.9811,0.9811,0.9811,papaya__leaf__ringspot,
-papaya__leaf__ringspot,keep,reliable,346,73,0.9467,0.9726,0.9595,papaya__leaf__anthracnose,
-peach__leaf__bacterial_spot,keep,reliable,1490,266,0.9962,0.9962,0.9962,papaya__leaf__bacterial_spot,
-peach__leaf__healthy,keep,reliable,299,61,0.9833,0.9672,0.9752,peach__leaf__bacterial_spot,
-potato__leaf__early_blight,keep,reliable,817,158,0.9419,0.9241,0.9329,potato__leaf__late_blight,
-potato__leaf__healthy,keep,moderate,100,20,0.8696,1.0,0.9302,,Kept. The app never says 'sure' for this class.
-potato__leaf__late_blight,keep,reliable,779,150,0.9527,0.94,0.9463,potato__leaf__early_blight,
+papaya__leaf__ringspot,keep,reliable,346,73,0.9595,0.9726,0.966,papaya__leaf__anthracnose,
+peach__leaf__bacterial_spot,keep,reliable,1490,266,0.9962,0.9962,0.9962,peach__leaf__healthy,
+peach__leaf__healthy,keep,reliable,299,61,0.9836,0.9836,0.9836,peach__leaf__bacterial_spot,
+potato__leaf__early_blight,keep,reliable,817,158,0.9801,0.9367,0.9579,potato__leaf__late_blight,
+potato__leaf__healthy,keep,low,100,20,0.8,1.0,0.8889,,Kept. The app answers 'not sure' for this class until a retrained model rates it higher.
+potato__leaf__late_blight,keep,reliable,779,150,0.9408,0.9533,0.947,potato__leaf__healthy,
 pumpkin__leaf__downy_mildew,keep,reliable,357,77,1.0,1.0,1.0,,
 pumpkin__leaf__healthy,keep,reliable,374,80,1.0,1.0,1.0,,
 ridge_gourd__leaf__downy_mildew,keep,reliable,383,82,1.0,1.0,1.0,,
@@ -67,20 +67,20 @@ ridge_gourd__leaf__healthy,keep,reliable,354,76,1.0,1.0,1.0,,
 snake_gourd__leaf__healthy,keep,moderate,17,10,1.0,1.0,1.0,,Kept. The app never says 'sure' for this class.
 snake_gourd__leaf__leaf_curl_symptoms,keep,moderate,27,14,1.0,1.0,1.0,,Kept. The app never says 'sure' for this class.
 strawberry__leaf__healthy,keep,reliable,370,73,1.0,0.9863,0.9931,strawberry__leaf__leaf_scorch,
-strawberry__leaf__leaf_scorch,keep,reliable,791,145,0.9931,0.9931,0.9931,apple__leaf__cedar_apple_rust,
-tomato__leaf__bacterial_spot,keep,reliable,1783,329,0.9659,0.9483,0.9571,tomato__leaf__septoria_leaf_spot,
-tomato__leaf__early_blight,keep,moderate,795,155,0.8466,0.8903,0.8679,tomato__leaf__late_blight,Kept. The app never says 'sure' for this class.
-tomato__leaf__healthy,keep,reliable,1604,288,0.993,0.9861,0.9895,tomato__leaf__tomato_mosaic_virus,
-tomato__leaf__late_blight,keep,reliable,1440,269,0.9585,0.9442,0.9513,tomato__leaf__early_blight,
+strawberry__leaf__leaf_scorch,keep,reliable,791,145,0.9932,1.0,0.9966,,
+tomato__leaf__bacterial_spot,keep,reliable,1783,329,0.966,0.9514,0.9587,tomato__leaf__septoria_leaf_spot,
+tomato__leaf__early_blight,keep,moderate,795,155,0.875,0.9032,0.8889,tomato__leaf__late_blight,Kept. The app never says 'sure' for this class.
+tomato__leaf__healthy,keep,reliable,1604,288,0.9895,0.9861,0.9878,tomato__leaf__tomato_mosaic_virus,
+tomato__leaf__late_blight,keep,reliable,1440,269,0.9696,0.948,0.9586,tomato__leaf__early_blight,
 tomato__leaf__leaf_mold,keep,reliable,792,156,0.9441,0.9744,0.959,tomato__leaf__early_blight,
-tomato__leaf__septoria_leaf_spot,keep,reliable,1353,252,0.9283,0.9246,0.9264,tomato__leaf__early_blight,
+tomato__leaf__septoria_leaf_spot,keep,reliable,1353,252,0.9289,0.9325,0.9307,tomato__leaf__early_blight,
 tomato__leaf__spider_mites_two_spotted_spider_mite,keep,reliable,1153,205,0.9714,0.9951,0.9831,tomato__leaf__bacterial_spot,
 tomato__leaf__spotted_wilt,keep,reliable,275,80,1.0,1.0,1.0,,
 tomato__leaf__target_spot,keep,reliable,948,168,0.994,0.9821,0.988,tomato__leaf__spider_mites_two_spotted_spider_mite,
-tomato__leaf__tomato_mosaic_virus,keep,moderate,321,63,0.9062,0.9206,0.9134,tomato__leaf__tomato_yellow_leaf_curl_virus,Kept. The app never says 'sure' for this class.
+tomato__leaf__tomato_mosaic_virus,keep,moderate,321,63,0.8788,0.9206,0.8992,tomato__leaf__leaf_mold,Kept. The app never says 'sure' for this class.
 tomato__leaf__tomato_yellow_leaf_curl_virus,keep,reliable,3703,663,0.9954,0.9879,0.9917,tomato__leaf__spider_mites_two_spotted_spider_mite,
 watermelon__leaf__downy_mildew,keep,reliable,266,57,1.0,1.0,1.0,,
-watermelon__leaf__healthy,keep,moderate,143,31,0.9688,1.0,0.9841,,Kept. The app never says 'sure' for this class.
+watermelon__leaf__healthy,keep,reliable,143,31,1.0,1.0,1.0,,
 watermelon__leaf__mosaic_virus_unspecified,keep,reliable,290,63,1.0,1.0,1.0,,
 yardlong_bean__leaf__cercospora_leaf_spot,keep,moderate,35,10,1.0,1.0,1.0,,Kept. The app never says 'sure' for this class.
 yardlong_bean__leaf__healthy,keep,moderate,18,8,1.0,0.75,0.8571,yardlong_bean__leaf__leaf_curl_symptoms,Kept. The app never says 'sure' for this class.

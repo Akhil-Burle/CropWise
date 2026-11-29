@@ -42,20 +42,22 @@ def build_diagnosis(
     leaf_image_url: str | None,
 ) -> dict[str, Any]:
     """Crop-conditioned diagnosis that never dead-ends.
-
-    The farmer tells us the crop, so the disease is chosen among that crop's classes and the
-    probabilities are renormalised inside it. If the model puts almost no probability on the selected
-    crop (wrong crop picked, or a crop the model has not seen), we classify over every class instead
-    and say plainly which crop the photo looks like. The result then carries that crop.
+    The farmer tells us the crop, so the disease is always chosen among that crop's classes. When the model puts at
+    least ``min_crop_mass`` of its probability on the crop, the probabilities are renormalised inside it. When it puts
+    less (the photo does not look like that crop to the model: often a field photo unlike the training photos, sometimes
+    a wrong crop picked), they are not renormalised, so the confidence stays low and the advice says "not sure".
+    Measured on real-world validation photos (ml/results/CNN_TRAINING_LOG.md section 18), this is more accurate than
+    answering for whichever crop the photo looks like. Only a crop the model has no classes for is classified over
+    every class, and the result then says which crop the photo looks like.
     """
     crop_labels = [label for label in probs if parse_label(label)[0] == crop_id]
     mass = sum(probs[label] for label in crop_labels)
-
     if crop_labels and mass >= min_crop_mass:
         scoped = {label: probs[label] / mass for label in crop_labels}
+    elif crop_labels:
+        scoped = {label: probs[label] for label in crop_labels}
     else:
         scoped = dict(probs)
-
     ranked = sorted(scoped.items(), key=lambda kv: kv[1], reverse=True)
     top_label, confidence = ranked[0]
     top_crop, top_disease = parse_label(top_label)
@@ -71,6 +73,10 @@ def build_diagnosis(
 
     confidence = min(max(confidence, 0.0), 1.0)
     note = ""
+    if crop_labels and mass < min_crop_mass:
+        picked = humanize(crop_id).lower()
+        note = (f"The photo does not look much like a {picked} leaf to the model, so this result is uncertain. "
+                "Take a closer photo of one leaf, or show the plant to an expert. ")
     if top_crop and top_crop != crop_id:
         seen, picked = humanize(top_crop).lower(), humanize(crop_id).lower()
         note = f"This photo looks like a {seen} leaf, not {picked}, so the result below is for {seen}. "
