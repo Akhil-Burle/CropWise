@@ -80,19 +80,23 @@ class WeakClassTests(unittest.TestCase):
 
 
 class InstalledTableTests(unittest.TestCase):
-    def test_default_table_is_applied_to_the_real_run(self) -> None:
-        t = load()
-        # any class the installed table rates low (the served setup decides which ones exist)
-        low = next(label for label, c in sorted(t.classes.items()) if c.tier == "low" and not label.endswith("__healthy"))
-        crop, _, disease = low.split("__")
-        a = analysis(crop, f"{crop}_{disease}", conf=0.97)
-        a["diagnosis"]["runId"] = t.run_id
-        out = advise(a)  # no explicit table: the installed one is used
-        self.assertEqual(out.confidence_tier, "unsure")
-        self.assertIsNone(out.chemical)
-        a["diagnosis"]["runId"] = "retrained_but_not_yet_rated"
-        self.assertNotEqual(advise(a).confidence_tier, "unsure")
+    def test_default_table_is_applied_to_the_run_it_was_measured_on(self) -> None:
+        # The default path (no explicit table) uses the loader's table. A fixed table stands in for the installed one,
+        # because which classes the served setup rates "low" changes with every retrain (the current one rates none).
+        from unittest import mock
+        installed = table(tomato__leaf__early_blight="low")
+        a = analysis("tomato", "tomato_early_blight", conf=0.97)
+        a["diagnosis"]["runId"] = RUN
+        with mock.patch("cropwise_api.advisory.engine.load_reliability", lambda: installed):
+            out = advise(a)  # no explicit table: the installed one is used
+            self.assertEqual(out.confidence_tier, "unsure")
+            self.assertIsNone(out.chemical)
+            a["diagnosis"]["runId"] = "retrained_but_not_yet_rated"
+            self.assertNotEqual(advise(a).confidence_tier, "unsure")
 
+    def test_installed_table_names_the_served_setup(self) -> None:
+        cfg = json.loads((REPO / "ml/configs/cnn_serving.json").read_text())
+        self.assertEqual(load().run_id, cfg["name"])
     def test_installed_table_matches_the_checkpoint_it_was_measured_on(self) -> None:
         raw = json.loads(DEFAULT_PATH.read_text())
         t = parse(raw)

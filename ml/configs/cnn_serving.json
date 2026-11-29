@@ -1,56 +1,55 @@
 {
-  "name": "run2_tta_23crops_v1",
-  "release_id": "57b84ac26435c2a8",
+  "name": "run3_tta_23crops_v1",
+  "release_id": "6c350e9162d24f3a",
   "weights": {
-    "d053c9012200c857_convnext_tiny": 1.0
+    "6c350e9162d24f3a_convnext_tiny": 1.0
   },
   "views": {
-    "d053c9012200c857_convnext_tiny": [
-      "224:none",
-      "224:h",
-      "224:v"
+    "6c350e9162d24f3a_convnext_tiny": [
+      "288:none",
+      "288:h"
     ]
   },
-  "temperature": 0.8810569620256415,
+  "temperature": 0.9549391944654624,
   "min_crop_mass": 0.2,
   "excluded_crops": [
     "lemon",
     "malabar_spinach"
   ],
-  "labels_release": "57b84ac26435c2a8",
+  "labels_release": "6c350e9162d24f3a",
   "selected_on": "validation",
   "selection_metric": "crop-given macro-F1, then accuracy",
   "validation": {
     "all_classes": {
-      "accuracy": 0.9924038225925018,
-      "macro_precision": 0.9884664456235309,
-      "macro_recall": 0.9820497479211112,
-      "macro_f1": 0.9821772085486498,
-      "errors": 62
+      "accuracy": 0.9776581118240146,
+      "macro_precision": 0.9762882019817963,
+      "macro_recall": 0.9775781017467591,
+      "macro_f1": 0.976334019869344,
+      "errors": 195
     },
     "crop_given": {
-      "accuracy": 0.9926488605733889,
-      "macro_precision": 0.9893839693178241,
-      "macro_recall": 0.9843485984958239,
-      "macro_f1": 0.9838088310445238,
-      "errors": 60
+      "accuracy": 0.9783455545371219,
+      "macro_precision": 0.9767223639119533,
+      "macro_recall": 0.977942217877037,
+      "macro_f1": 0.9767320680551462,
+      "errors": 189
     }
   },
   "baseline_validation": {
-    "label": "d053c9012200c857_convnext_tiny [224]",
+    "label": "6c350e9162d24f3a_convnext_tiny [224]",
     "all_classes": {
-      "accuracy": 0.9906885567262925,
-      "macro_precision": 0.9869310283723856,
-      "macro_recall": 0.9788501027447286,
-      "macro_f1": 0.97966004296489,
-      "errors": 76
+      "accuracy": 0.9760540788267644,
+      "macro_precision": 0.9747682137145443,
+      "macro_recall": 0.9701545139164228,
+      "macro_f1": 0.9693613623803512,
+      "errors": 209
     },
     "crop_given": {
-      "accuracy": 0.9909335947071796,
-      "macro_precision": 0.9876015264566766,
-      "macro_recall": 0.9811489533194413,
-      "macro_f1": 0.9812085795834554,
-      "errors": 74
+      "accuracy": 0.977314390467461,
+      "macro_precision": 0.9762444099813069,
+      "macro_recall": 0.9710684161636611,
+      "macro_f1": 0.9705030424348485,
+      "errors": 198
     }
   },
   "candidates_tried": 6,

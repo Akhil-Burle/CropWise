@@ -43,17 +43,17 @@ class LeafModelChoiceTests(unittest.TestCase):
         with self.assertRaises(MlError):
             self.build(leaf_serving="/tmp/does-not-exist.json")
 
-    def test_without_any_config_run_2_alone_is_served(self):
+    def test_without_any_config_the_served_run_alone_is_served(self):
         with mock.patch.object(cnn, "default_serving_config", lambda root: Path("/tmp/no-such-config.json")):
             model = self.build()
         self.assertEqual(type(model).__name__, "Single")
-        self.assertEqual(model.path.parent.name, "d053c9012200c857_convnext_tiny")
+        self.assertEqual(model.path.parent.name, cnn.DEFAULT_RUN_ID)
 
 
 class ServingConfigTests(unittest.TestCase):
-    def test_tracked_config_names_run_2_and_was_chosen_on_validation(self):
+    def test_tracked_config_names_the_served_run_and_was_chosen_on_validation(self):
         cfg = json.loads((REPO_ROOT / "ml/configs/cnn_serving.json").read_text())
-        self.assertEqual(list(cfg["weights"]), ["d053c9012200c857_convnext_tiny"])
+        self.assertEqual(list(cfg["weights"]), [cnn.DEFAULT_RUN_ID])
         self.assertEqual(cfg["selected_on"], "validation")
         for views in cfg["views"].values():
             for view in views:

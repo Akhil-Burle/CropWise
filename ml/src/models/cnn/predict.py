@@ -15,7 +15,7 @@ from src.models.cnn.arch import arch_from_checkpoint, build_model
 parser = argparse.ArgumentParser()
 parser.add_argument("images", nargs="+", type=Path, help="image files or folders")
 parser.add_argument("--checkpoint", type=Path,
-                    default=Path(__file__).resolve().parents[3] / "checkpoints/cnn/d053c9012200c857_convnext_tiny/best.pt",
+                    default=Path(__file__).resolve().parents[3] / "checkpoints/cnn/6c350e9162d24f3a_convnext_tiny/best.pt",
                     help="default: run 2 (ConvNeXt-Tiny), the model the app serves")
 parser.add_argument("--image-size", type=int, default=None, help="default: the size stored in the checkpoint, else 224")
 parser.add_argument("--topk", type=int, default=3)

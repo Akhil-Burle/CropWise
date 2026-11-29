@@ -343,7 +343,7 @@ stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manu
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `CROPWISE_LEAF_MODEL` | `cnn` | `cnn` or `vit` |
-| `CROPWISE_LEAF_SERVING` | `ml/configs/cnn_serving.json` (run 2, ConvNeXt-Tiny, with flip averaging, 23 crops: `run2_tta_23crops_v1`, chosen on validation by `ml/src/evaluation/ensemble.py`) | which checkpoints and test-time views the API averages, and which crops it does not offer (`excluded_crops`: lemon, malabar spinach). Leave it unset for normal use. |
+| `CROPWISE_LEAF_SERVING` | `ml/configs/cnn_serving.json` (run 3, ConvNeXt-Tiny trained with real-world photos, horizontal flip at 288 px, 23 crops: `run3_tta_23crops_v1`, chosen on validation by `ml/src/evaluation/ensemble.py`) | which checkpoints and test-time views the API averages, and which crops it does not offer (`excluded_crops`: lemon, malabar spinach). Leave it unset for normal use. |
 | `CROPWISE_LEAF_CHECKPOINT` | unset | one weights file, for experiments; overrides the serving config. Any CNN run from `ml/src/models/cnn/train.py` works: the architecture, input size and score temperature are read from the checkpoint |
 | `CROPWISE_DEVICE` | `cpu` | `cpu`, `auto` (cuda > xpu > cpu), or an explicit torch device |
 | `CROPWISE_CONFIDENCE_THRESHOLD` | `0.70` | below this the UI asks the farmer to consult an expert |

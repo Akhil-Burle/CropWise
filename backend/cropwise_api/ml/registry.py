@@ -15,7 +15,7 @@ log = logging.getLogger("cropwise.ml")
 
 def _build_cnn(settings: Settings) -> LeafClassifier:
     """CROPWISE_LEAF_CHECKPOINT (one checkpoint, for experiments) wins; otherwise the serving config chosen on
-    validation (ml/configs/cnn_serving.json, or CROPWISE_LEAF_SERVING); without a config, run 2 alone."""
+    validation (ml/configs/cnn_serving.json, or CROPWISE_LEAF_SERVING); without a config, the default run alone."""
     from .cnn import CnnLeafClassifier, EnsembleLeafClassifier, default_checkpoint, default_serving_config
 
     if settings.leaf_checkpoint:

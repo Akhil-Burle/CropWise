@@ -119,7 +119,7 @@ Precision decides "low" because it is the chance that the answer shown to the fa
 rarely names (low recall) is not distrusted on that account, because the photos it misses lower the precision of the
 classes they are assigned to instead. A "healthy" answer has the stricter limit because it tells the farmer to do
 nothing. The check can only make the answer more cautious, never more confident, and it does nothing for a run that
-has no table. For the served setup `run2_tta_23crops_v1` (run 2 with flip averaging, 23 crops; lemon and malabar spinach are
+has no table. For the run 2 setup `run2_tta_23crops_v1` (run 2 with flip averaging, 23 crops; the app now serves `run3_tta_23crops_v1`, rated on validation that includes real-world photos: 64 reliable, 23 moderate, no low class; lemon and malabar spinach are
 not offered) it affects 1 low and 14 moderate classes, mostly papaya, yardlong bean and a few small classes
 (on all 25 crops: run 2 with flips had 8 and 24, run 2 alone 7 and 27, the first run 10 and 25). The rationale list on the advice shows the measured
 figure ("right about 40 times in 100"), rounded down to the nearest 5.
