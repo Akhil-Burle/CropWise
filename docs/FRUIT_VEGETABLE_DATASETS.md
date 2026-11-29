@@ -53,7 +53,7 @@ redistributed under one common license.
   conflicting labels. Keep all derived images with their parent across splitting.
 - Split by plant/session/farm where possible. Existing grouped benchmark test splits take priority
   over a generic ratio. Prevent train/test overlap even when an image comes from different websites.
-- Freeze identical manifests for CNN and ViT. Create augmentation only from training images.
+- Freeze identical manifests for every compared run. Create augmentation only from training images.
 - Measure class imbalance, evaluate per crop and per class, and document whether background or
   dataset identity offers shortcuts. A healthy-only host is not a validated disease detector.
 - Expand the app's crop/disease/advisory catalog only after dataset labels and model outputs are

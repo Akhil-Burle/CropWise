@@ -3,12 +3,11 @@
   "task": "crop_leaf_disease_classification",
   "models": {
     "cnn": {
-      "initial_candidate": "EfficientNet-B0",
-      "pretrained_weights": null
-    },
-    "vit": {
-      "initial_candidate": "ViT-B/16",
-      "pretrained_weights": null
+      "backbones": [
+        "EfficientNet-B0 (run 1)",
+        "ConvNeXt-Tiny (runs 2 and 3)"
+      ],
+      "pretrained_weights": "ImageNet (torchvision DEFAULT)"
     }
   },
   "dataset": {

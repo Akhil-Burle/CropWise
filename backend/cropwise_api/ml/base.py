@@ -1,8 +1,7 @@
 """Model-agnostic interfaces between the API and the ML code.
 
-The API only ever talks to these two protocols. The EfficientNet CNN implements
-``LeafClassifier`` today; a Vision Transformer (or anything else) can replace it by
-implementing the same two members and being registered in ``registry.py``.
+The API only ever talks to these two protocols. The CNN implements ``LeafClassifier``; another
+model can replace it by implementing the same two members and being registered in ``registry.py``.
 Nothing outside ``ml/`` imports torch.
 """
 

@@ -26,7 +26,7 @@ class Settings:
     api_prefix: str = field(default_factory=lambda: _env("API_PREFIX", "/api"))
     #: Uploads and analysis records live here (git-ignored).
     storage_dir: Path = field(default_factory=lambda: Path(_env("STORAGE_DIR", str(REPO_ROOT / "backend" / "storage"))))
-    #: Which leaf model serves requests: "cnn" today, "vit" once it is trained.
+    #: Which leaf model serves requests (registry.py; "cnn" is the only one).
     leaf_model: str = field(default_factory=lambda: _env("LEAF_MODEL", "cnn"))
     #: Checkpoint file for the chosen model. Empty = default for that model.
     leaf_checkpoint: str = field(default_factory=lambda: _env("LEAF_CHECKPOINT", ""))

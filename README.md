@@ -1,15 +1,14 @@
 # CropWise – Pesticide Usage Advisory & Organic Farming Awareness System
 
 Website and Android app for a VTU community/societal project (RV Institute of Technology and Management).
-The planned ML study will train and evaluate **both a CNN and a Vision Transformer (ViT)** on the
-same held-out images, retaining both models' results for college review. No winner is assumed.
-See the [project synopsis](docs/SYNOPSIS.md) and [ML experiment plan](ml/README.md).
-**CNN: complete, with one real-world retrain.** It was trained twice on the same split (internal test set of 11,616 images; source-split numbers, not field accuracy): EfficientNet-B0, run `d053c9012200c857` (accuracy 0.970, macro-F1 0.909), and ConvNeXt-Tiny, run `d053c9012200c857_convnext_tiny` (accuracy 0.976, macro-F1 0.928). A third ConvNeXt-Tiny run (`6c350e9162d24f3a_convnext_tiny`), trained with real-world photos and lab-background replacement, is what the app serves now, with a flip average for 23 crops; lemon and malabar spinach are not offered. The answer is always one of the crop the farmer picks. On the original internal test photos run 3 scores 0.995 (run 2: 0.995). On held-out web photos from its training sources it scores 0.82 (run 2: 0.48), but only 0.43 on an independent set of field photos (TriCrop-Field). The internal figures describe lab-style photos, not field use; see the [field evaluation](docs/FIELD_EVALUATION.md). Settings, every epoch, paired statistics, the label review, the field test and limits are in the [CNN training log](ml/results/CNN_TRAINING_LOG.md). **Next:** ViT training and the shared CNN/ViT comparison. See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
+Leaf disease classification uses a fine-tuned CNN; two backbones (EfficientNet-B0 and ConvNeXt-Tiny) were compared
+on the same held-out images. See the [project synopsis](docs/SYNOPSIS.md) and the [ML folder](ml/README.md).
+**CNN: complete, with one real-world retrain.** It was trained twice on the same split (internal test set of 11,616 images; source-split numbers, not field accuracy): EfficientNet-B0, run `d053c9012200c857` (accuracy 0.970, macro-F1 0.909), and ConvNeXt-Tiny, run `d053c9012200c857_convnext_tiny` (accuracy 0.976, macro-F1 0.928). A third ConvNeXt-Tiny run (`6c350e9162d24f3a_convnext_tiny`), trained with real-world photos and lab-background replacement, is what the app serves now, with a flip average for 23 crops; lemon and malabar spinach are not offered. The answer is always one of the crop the farmer picks. On the original internal test photos run 3 scores 0.995 (run 2: 0.995). On held-out web photos from its training sources it scores 0.82 (run 2: 0.48), but only 0.43 on an independent set of field photos (TriCrop-Field). The internal figures describe lab-style photos, not field use; see the [field evaluation](docs/FIELD_EVALUATION.md). Settings, every epoch, paired statistics, the label review, the field test and limits are in the [CNN training log](ml/results/CNN_TRAINING_LOG.md). See the [class review](docs/CLASS_REVIEW.md) and the [retraining checklist](ml/RETRAIN.md).
 **Scope and exclusions.** The app covers 23 crops. Lemon and malabar spinach are excluded, after a data audit and weak results. The models were unreliable on them: test accuracy 75% (lemon) and 78% (malabar spinach), against 99.5% on the other 23 crops, and these two crops caused 217 of the 275 test errors. A manual audit of the 105 validation photos on which the models confidently disagreed with the label found 31 wrong labels (47 were correct, 27 could not be decided), and several classes in these two datasets look alike (healthy vs greening vs nutrient deficiency in lemon; bacterial spot vs pest damage vs healthy in malabar spinach). The audit covered flagged photos only, so it does not give an overall error rate for these datasets. The model itself was trained on all 105 classes; the exclusion is applied when answering. Results are reported for both scopes: all 25 crops and the 23 served crops.
 
 For the expanded crop scope, see the [fruit and vegetable dataset plan](docs/FRUIT_VEGETABLE_DATASETS.md)
 and [source catalog](ml/data/dataset_catalog.csv), which distinguishes candidates from admitted data.
-The selected sources have been curated into shared CNN/ViT training partitions. The dataset images
+The selected sources have been curated into shared, versioned training partitions. The dataset images
 and prepared archive are **not stored in this GitHub repository**. See the
 [dataset preparation report](docs/DATASET_PREPARATION_REPORT.md) for the release contents, counts,
 exclusions and validation.
@@ -53,10 +52,10 @@ cropwise/
   tools/i18n/   full-sentence translation pipeline + glossary
   contracts/    openapi.json from FastAPI goes here
   backend/      FastAPI local ML API (uploads, analysis jobs, leaf CNN, soil-report OCR) – see backend/README.md
-  ml/           paired CNN and ViT study; soil-card OCR lives in backend/cropwise_api/ml/soil/
+  ml/           CNN training and evaluation; soil-card OCR lives in backend/cropwise_api/ml/soil/
     configs/    shared experiment specification
     data/       local datasets and shared split manifests
-    src/        shared data/evaluation, separate models/cnn/, models/vit/ and ocr/
+    src/        data preparation, evaluation, models/cnn/ and ocr/
     checkpoints/ local trained weights (not committed)
     results/    comparison metrics, matched predictions and review figures
   docs/         project synopsis and design brief

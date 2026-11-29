@@ -1,6 +1,6 @@
 # CropWise dataset preparation report
 
-Release: `d053c9012200c857`. Status: **prepared for CNN and ViT experiments; first CNN run completed (see ml/checkpoints/cnn/d053c9012200c857/run.json); ViT not trained**.
+Release: `d053c9012200c857`. Status: **prepared for CNN experiments; first CNN run completed (see ml/checkpoints/cnn/d053c9012200c857/run.json)**.
 
 - Downloaded **13 selected sources**, totaling **8,473,512,370 archive bytes**.
 - Each downloaded archive passed its publisher-provided SHA-256 check. Source metadata, versions, licenses and receipts remain under `ml/data/raw/`.
@@ -99,7 +99,7 @@ Every retained crop has examples labeled healthy and affected after filtering. T
 - The standalone exporter and loader passed an end-to-end fixture check. Pipeline regression tests cover duplicates, group leakage, conflicting labels, organ/taxonomy exclusions and archive traversal.
 - Labels include diseases, pests, deficiencies and symptoms. Their counts are deficiency: 798, disease: 44,811, healthy: 15,749, pest: 3,428, symptom: 1,192. Publisher labels have not been independently verified by an agronomist; a symptom class does not establish a pathogen.
 - Internal holdout performance will not establish accuracy on local farmer field photos. The separate external field test is still pending.
-- No CNN/ViT accuracy, F1 or inference results have been produced. Model result CSVs remain empty templates.
+- This report was written before training. Results are in `ml/results/` and `ml/results/CNN_TRAINING_LOG.md`.
 
 ## Training artifacts
 

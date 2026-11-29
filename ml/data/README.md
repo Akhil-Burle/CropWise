@@ -62,8 +62,8 @@ are indivisible and publisher test boundaries take precedence.
 Paths in manifests are relative to `ml/`. Copy the original image tree along with manifests when moving
 to a GPU machine; ImageFolder links alone do not contain image bytes. The loader in `src/data/dataset.py`
 corrects EXIF orientation and converts to RGB. Supply the selected pretrained model's transforms;
-apply stochastic augmentation only to training. CNN and ViT share image IDs and class IDs, while their
-normalization can follow their respective pretrained weights. Do not rebalance validation/test or
+apply stochastic augmentation only to training. Every run shares image IDs and class IDs, while
+normalization can follow each backbone's pretrained weights. Do not rebalance validation/test or
 create augmented examples before splitting.
 
 Release IDs include source image hashes, label mappings, split membership, settings and pipeline hash.

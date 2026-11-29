@@ -1,4 +1,4 @@
-# Dataset shortlist for the CNN and ViT study
+# Dataset shortlist for the CNN study
 
 Research date: 2026-11-07. This records the initial source shortlist; its counts are publisher-reported.
 Acquisition and preparation now use the expanded [combination plan](FRUIT_VEGETABLE_DATASETS.md),
@@ -28,7 +28,7 @@ every manifest; report crop/source results separately to expose background and s
   Either obtain appropriate data or explicitly revise supported labels; do not invent a mapping.
 - Audit image corruption, exact/perceptual duplicates, original/augmented lineage, class counts and
   plant/session grouping. Split originals/groups first, then augment training images only.
-- Use identical manifests for CNN and ViT. Keep external evaluation images out of training/tuning,
+- Use identical manifests for every compared run. Keep external evaluation images out of training/tuning,
   deduplicate across sources, and report unsupported external labels separately.
 - For PlantVillage, prefer retaining the author's grouped test split and derive validation from its
   training partition with grouping preserved. This is a justified alternative to the generic 70/15/15

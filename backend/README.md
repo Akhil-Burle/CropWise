@@ -327,15 +327,10 @@ farmer confirms, none of this is left on the values: the confirmed number is the
   (all 153 fields correct, none silently wrong) plus the three demo cards. That is not a measure of accuracy on real
   field photos; the review form exists because real ones will be worse.
 
-## Swapping or adding a model (ViT, OCR)
-
+## Swapping or adding a model
 The API only knows the protocols in `cropwise_api/ml/base.py`:
-
 - `LeafClassifier`: `info`, `labels` (`<crop>__leaf__<disease>`) and `predict(image) -> {label: probability}`.
 - `SoilCardReader`: `read(bytes, mime) -> SoilCardResult` (raise `MlError("UNREADABLE_SOIL_CARD", …)` when unreadable). The built-in one is `ml/soil/reader.py` (`LocalSoilCardReader`); another OCR engine only needs to implement `OcrEngine` in `ml/soil/engine.py`.
-
-To add the ViT: implement `LeafClassifier` (e.g. `ml/vit.py`), return it from `_build_vit` in `ml/registry.py`,
-then start with `CROPWISE_LEAF_MODEL=vit` (and `CROPWISE_LEAF_CHECKPOINT=…`). No route, schema or website change.
 A new CNN run is served by `ml/tune_serving.py`, which rewrites `ml/configs/cnn_serving.json` and the reliability table.
 If the OCR packages are missing (or `CROPWISE_SOIL_READER=unavailable`), `UnavailableSoilReader` takes over: cards are
 stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manual entry of N, P, K, pH, EC, OC.
@@ -345,7 +340,7 @@ stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manu
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `CROPWISE_LEAF_MODEL` | `cnn` | `cnn` or `vit` |
+| `CROPWISE_LEAF_MODEL` | `cnn` | the leaf model (`cnn` is the only one) |
 | `CROPWISE_LEAF_SERVING` | `ml/configs/cnn_serving.json` (run 3, ConvNeXt-Tiny trained with real-world photos, horizontal flip at 288 px, 23 crops: `run3_tta_23crops_v1`, chosen on validation by `ml/src/evaluation/ensemble.py`) | which checkpoints and test-time views the API averages, and which crops it does not offer (`excluded_crops`: lemon, malabar spinach). Leave it unset for normal use. |
 | `CROPWISE_LEAF_CHECKPOINT` | unset | one weights file, for experiments; overrides the serving config. Any CNN run from `ml/src/models/cnn/train.py` works: the architecture, input size and score temperature are read from the checkpoint |
 | `CROPWISE_DEVICE` | `cpu` | `cpu`, `auto` (cuda > xpu > cpu), or an explicit torch device |

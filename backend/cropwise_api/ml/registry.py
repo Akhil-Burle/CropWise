@@ -1,4 +1,4 @@
-"""Chooses which model serves requests. Add a ViT here when it exists; nothing else changes."""
+"""Chooses which model serves requests."""
 
 from __future__ import annotations
 
@@ -28,14 +28,10 @@ def _build_cnn(settings: Settings) -> LeafClassifier:
     return CnnLeafClassifier(default_checkpoint(REPO_ROOT), settings.device)
 
 
-def _build_vit(settings: Settings) -> LeafClassifier:
-    # Implement ml/vit.py with the LeafClassifier protocol (labels + predict) and import it here.
-    raise MlError("NOT_IMPLEMENTED", "The ViT leaf model is not available yet")
 
 
 LEAF_MODELS: dict[str, Callable[[Settings], LeafClassifier]] = {
     "cnn": _build_cnn,
-    "vit": _build_vit,
 }
 
 

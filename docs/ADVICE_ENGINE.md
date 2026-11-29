@@ -5,13 +5,13 @@ Data: `backend/cropwise_api/advisory/data/*.json`. Tests: `backend/tests/`.
 
 ## Principle
 
-The CNN or ViT only says *what the leaf looks like* (crop, disease, confidence). It does not decide what to do.
+The CNN only says *what the leaf looks like* (crop, disease, confidence). It does not decide what to do.
 Decisions come from **rules over a knowledge base**, so every dose, waiting period and sentence can be traced to a
 line in a data file that an agronomist can read and correct. A language model never writes advice. Gemini is used
 only to *translate* finished English sentences, and every translated sentence is checked in code (see below).
 
 ```
-CNN / ViT ─▶ crop, disease, confidence, close alternatives
+CNN       ─▶ crop, disease, confidence, close alternatives
 Farmer    ─▶ crop, stage, area, "how much of the field has this"   ┐
 Soil card ─▶ confirmed N, P, K, pH, EC, OC                          ├─▶ engine.py ─▶ advisory (English)
 Knowledge base (data/*.json) ──────────────────────────────────────┘        │

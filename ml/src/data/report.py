@@ -85,7 +85,7 @@ def main():
         writer.writerows(catalog)
     lines = [
         '# CropWise dataset preparation report', '',
-        f'Release: `{summary["release_id"]}`. Status: **prepared for CNN and ViT experiments; no models trained**.', '',
+        f'Release: `{summary["release_id"]}`. Status: **prepared for CNN experiments; no models trained**.', '',
         f'- Downloaded **{len(source_downloads)} selected sources**, totaling **{prepared["archive_bytes"]:,} archive bytes**.',
         '- Each downloaded archive passed its publisher-provided SHA-256 check. Source metadata, versions, licenses and receipts remain under `ml/data/raw/`.',
         f'- Extracted **{sum(int(row["images"]) for row in inventory):,} candidate image files** after archive-level exclusions. These include files subsequently held from training; this is not a count of independent leaves.',
@@ -125,7 +125,7 @@ def main():
         '- The standalone exporter and loader passed an end-to-end fixture check. Pipeline regression tests cover duplicates, group leakage, conflicting labels, organ/taxonomy exclusions and archive traversal.',
         '- Labels include diseases, pests, deficiencies and symptoms. Their counts are ' + ', '.join(f'{kind}: {count:,}' for kind, count in sorted(conditions.items())) + '. Publisher labels have not been independently verified by an agronomist; a symptom class does not establish a pathogen.',
         '- Internal holdout performance will not establish accuracy on local farmer field photos. The separate external field test is still pending.',
-        '- No CNN/ViT accuracy, F1 or inference results have been produced. Model result CSVs remain empty templates.', '',
+        '- No CNN accuracy, F1 or inference results have been produced. Model result CSVs remain empty templates.', '',
         '## Training artifacts', '',
         f'- Standalone bundle: `ml/{prepared["bundle_path"]}` ({prepared["bundle_bytes"]:,} bytes). Contains actual image bytes, portable CSV paths, shared class IDs, source metadata and a PIL loader.',
         f'- Bundle SHA-256: `{bundle_hash}`.',

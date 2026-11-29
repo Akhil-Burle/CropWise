@@ -1,6 +1,6 @@
 # Retraining checklist (CNN)
 The served model is run 3 (`run3_tta_23crops_v1`): ConvNeXt-Tiny trained with real-world photos (sections 15 and 16 of
-`ml/results/CNN_TRAINING_LOG.md`). Run 2 (`run2_tta_23crops_v1`, lab-style photos only) is kept and reproducible. Use this checklist only for a future retrain, or as the template for the ViT.
+`ml/results/CNN_TRAINING_LOG.md`). Run 2 (`run2_tta_23crops_v1`, lab-style photos only) is kept and reproducible. Use this checklist only for a future retrain.
 
 Run from the repository root. `train.py` defaults are the final recipe, so one short command trains the model, and
 `evaluate_run.py` measures and publishes it. Steps 1 and 2 are optional and need a person.

@@ -66,7 +66,7 @@ def main():
             'CropWise experimental training dataset\n'
             f'Release: {summary["release_id"]}\n'
             'Contains actual image bytes, not symlinks. No model has been trained.\n'
-            'Use the SAME class map and split files for CNN and ViT.\n'
+            'Use the SAME class map and split files for every model.\n'
             'Apply model-specific preprocessing and training-only augmentation.\n'
             'CSV paths are relative to this extracted bundle; source_relative_path records provenance.\n'
             'With dataset.py use CropWiseDataset("train.csv", transform=..., ml_root=".").\n'

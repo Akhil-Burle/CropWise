@@ -2,7 +2,7 @@
 
 Input is the scored predictions written by the model's scoring script (for the CNN,
 ml/src/models/cnn/score.py): scored_<split>.csv with image_id,true_label,predicted_label,predicted_score,
-plus run.json and timing_<split>.json from the same folder. Works the same for the ViT.
+plus run.json and timing_<split>.json from the same folder.
 
   python ml/src/evaluation/export.py --model cnn --run-dir ml/checkpoints/cnn/d053c9012200c857 \\
       --split test --dataset-id internal_test
@@ -88,7 +88,7 @@ def sha256(path: Path) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--model", required=True, choices=["cnn", "vit"])
+    p.add_argument("--model", required=True, choices=["cnn"])
     p.add_argument("--run-dir", type=Path, required=True)
     p.add_argument("--split", default="test", choices=["validation", "test"])
     p.add_argument("--dataset-id", default="internal_test",
