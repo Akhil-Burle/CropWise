@@ -35,7 +35,7 @@ calibration, reliability, checksums, limits) is in **[CNN_TRAINING_LOG.md](CNN_T
 - Rejection threshold 0.70 for both, chosen on validation (`metadata/*_calibration_validation.json`).
 - The scores were recomputed from `best.pt` in fp32, not copied from training, so they can differ from `run.json`
   by one image.
-- The numbers above are internal source-split results. On independent field photos the served setup scores 0.43 (TriCrop-Field); see `field_test/` and log sections 15 to 19. No ViT run has been exported.
+- The numbers above are internal source-split results. On independent field photos the served setup scores 0.43 (TriCrop-Field); see `field_test/` and log sections 15 to 19.
 
 Folders: `field_test/` (external PlantDoc test, with attribution), `confusion/` (one class-by-class CSV per run), `metadata/` (export, calibration and reliability files),
 `runs/` (each run's settings and test metrics), `history/` (epoch histories and saved console output),

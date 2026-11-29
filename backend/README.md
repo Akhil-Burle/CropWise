@@ -5,7 +5,7 @@ ML models and returns the result. Everything runs on this machine: no hosted ser
 `127.0.0.1` only, files are stored under `backend/storage/` (git-ignored).
 
 ```
-Browser ──/api──▶ Vite proxy ──▶ FastAPI (:8000) ──▶ job queue (1 worker) ──▶ LeafClassifier (CNN today, ViT later)
+Browser ──/api──▶ Vite proxy ──▶ FastAPI (:8000) ──▶ job queue (1 worker) ──▶ LeafClassifier (the CNN)
                                       │                                    └─▶ SoilCardReader (local OCR)
                                       ├─ storage/uploads, storage/analyses
                                       └─ advisory engine ──▶ knowledge base (data/*.json) ──▶ optional Gemini translation
