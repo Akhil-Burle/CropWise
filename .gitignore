@@ -18,3 +18,6 @@ __pycache__/
 
 # Local API storage (uploads + analysis records)
 backend/storage/
+
+# Laptop demo: APKs, API log and pid (recreated by tools/demo/run-demo.sh --build)
+tools/demo/build/

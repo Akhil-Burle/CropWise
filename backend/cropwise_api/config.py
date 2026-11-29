@@ -54,10 +54,12 @@ class Settings:
     gemini_model: str = field(default_factory=lambda: _env("GEMINI_MODEL", "gemini-3.5-flash-lite"))
     #: "auto" = translate when a key is set, "off" = never call Gemini.
     translate: str = field(default_factory=lambda: _env("TRANSLATE", "auto"))
-    #: Browser origins allowed to call the API directly (the Vite proxy needs none of this).
+    #: Browser origins allowed to call the API directly (the Vite proxy needs none of this). https://localhost is the
+    #: Android app (Capacitor serves its files from that origin); it reaches this API through `adb reverse`.
     cors_origins: list[str] = field(
         default_factory=lambda: _csv(
-            _env("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173")
+            _env("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173,"
+                 "https://localhost")
         )
     )
     #: Load the model during startup (True) or lazily on first request (False).

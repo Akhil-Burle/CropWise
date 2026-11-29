@@ -351,7 +351,7 @@ stored, the analysis reports `UNREADABLE_SOIL_CARD`, and the website offers manu
 | `CROPWISE_SOIL_READER` | `rapidocr` | `rapidocr` (local OCR) or `unavailable` (type values by hand) |
 | `CROPWISE_OCR_MAX_PAGES` | `4` | pages of a PDF / multi-page scan that are read |
 | `CROPWISE_OCR_FILL_MIN_CONFIDENCE` | `0.50` | below this a read value is left blank for the farmer |
-| `CROPWISE_CORS_ORIGINS` | Vite dev/preview ports | only needed when the browser calls the API directly |
+| `CROPWISE_CORS_ORIGINS` | Vite dev/preview ports and `https://localhost` (the Android app) | only needed when the browser or app calls the API directly |
 | `CROPWISE_PRELOAD_MODEL` | `1` | `0` loads the model on the first analysis instead of at startup |
 | `CROPWISE_PORT` | `8000` | used by `start.sh` |
 | `CROPWISE_GEMINI_API_KEY` (or `GEMINI_API_KEY`) | none | turns on translation of the advice into hi, kn, ta, te, mr, bn, gu, ml, pa, or. Without it the advice is served in English and says so |

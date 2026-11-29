@@ -17,6 +17,7 @@
     "android:open": "cap open android",
     "android:apk": "vite build && cap sync android && cd android && ./gradlew assembleDebug",
     "android:apk:prod": "VITE_DATA_SOURCE=device CROPWISE_TARGET=android vite build && cap sync android && cd android && ./gradlew assembleDebug",
+    "android:apk:demo": "VITE_DATA_SOURCE=device VITE_API_BASE_URL=http://localhost:8000/api CROPWISE_TARGET=android vite build && cap sync android && cd android && ./gradlew assembleDebug",
     "android:release": "VITE_DATA_SOURCE=device CROPWISE_TARGET=android vite build && cap sync android && cd android && ./gradlew bundleRelease",
     "i18n:check": "node ../tools/i18n/translate.mjs check",
     "i18n:translate": "node ../tools/i18n/translate.mjs translate",

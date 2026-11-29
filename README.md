@@ -85,12 +85,17 @@ npm run android:sync     # build web + copy into android/
 npm run android:open     # open in Android Studio → Run on a phone
 npm run android:apk      # demo debug APK (sample data): android/app/build/outputs/apk/debug/app-debug.apk
 npm run android:apk:prod # production debug APK, for testing on real phones
+npm run android:apk:demo # laptop demo APK: the real model, API on this laptop through adb reverse
 npm run android:release  # production .aab for the Play Store (configure signing in Android Studio first)
 ```
 
 The two production commands need `VITE_API_BASE_URL=https://<your-server>/api` (in `app/.env` or the shell).
 The build stops with an error if it is missing, because the app's files are on the phone and a relative
 `/api` would point at the phone itself.
+
+**Laptop demo (real model, no hosting):** start the emulator in Android Studio, then run `tools/demo/run-demo.sh`.
+It starts the API, connects the device with `adb reverse`, installs the app and copies demo photos. Walk-through and
+checklist: [tools/demo/DEMO_SCRIPT.md](tools/demo/DEMO_SCRIPT.md).
 
 Every change in `app/src` appears in both the website and the app after `android:sync`.
 In the app: native camera, login token kept in native storage (log in once), Android text-to-speech,

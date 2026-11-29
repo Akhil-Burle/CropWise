@@ -1,0 +1,14 @@
+file,crop_to_pick,true_label,source,app_answer,app_crop,confidence,low_confidence,seconds
+tomato-early-blight.jpg,tomato,tomato__leaf__early_blight,plantvillage,Early blight,tomato,1.0,False,0.3
+tomato-late-blight.jpg,tomato,tomato__leaf__late_blight,plantvillage,Late blight,tomato,1.0,False,0.3
+tomato-healthy.jpg,tomato,tomato__leaf__healthy,plantvillage,Healthy,tomato,1.0,False,0.3
+potato-late-blight.jpg,potato,potato__leaf__late_blight,plantvillage,Late blight,potato,1.0,False,0.3
+chilli-leaf-curl-virus-unspecified.jpg,chilli,chilli__leaf__leaf_curl_virus_unspecified,krishna_chilli_v3,Leaf curl virus,chilli,1.0,False,0.3
+okra-yellow-vein-mosaic-virus.jpg,okra,okra__leaf__yellow_vein_mosaic_virus,vegetables_seven_v1,Yellow vein mosaic virus,okra,1.0,False,0.3
+bitter-gourd-downy-mildew.jpg,bitter_gourd,bitter_gourd__leaf__downy_mildew,gourds_okra_v2,Downy mildew,bitter_gourd,1.0,False,0.3
+apple-apple-scab.jpg,apple,apple__leaf__apple_scab,plantvillage,Apple scab,apple,1.0,False,0.3
+grape-black-rot.jpg,grape,grape__leaf__black_rot,plantvillage,Black rot,grape,1.0,False,0.3
+cauliflower-black-rot.jpg,cauliflower,cauliflower__leaf__black_rot,vegetables_bd_v3,Black rot,cauliflower,1.0,False,0.3
+banana-sigatoka-unspecified.jpeg,banana,banana__leaf__sigatoka_unspecified,banana_lsd_v1,Sigatoka,banana,1.0,False,0.3
+field-tomato-healthy.jpg,tomato,tomato__leaf__healthy,tricrop_field_v5,Healthy,tomato,0.958,False,0.3
+field-hard-tomato-healthy.jpg,tomato,tomato__leaf__healthy,tricrop_field_v5,Late blight,tomato,0.033,True,0.3

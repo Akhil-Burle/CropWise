@@ -11,10 +11,14 @@ export default defineConfig(({ mode }) => {
   // data, for development), device (production: real ML backend, the farmer's data on the phone) or http.
   const dataSource = ['http', 'local', 'device'].includes(env.VITE_DATA_SOURCE) ? env.VITE_DATA_SOURCE : 'mock';
   const apiBase = env.VITE_API_BASE_URL || '/api';
-  // The Android app serves its files from the phone, so a relative /api would point at the phone itself.
-  if (env.CROPWISE_TARGET === 'android' && dataSource !== 'mock' && !/^https:\/\//.test(apiBase)) {
+  // The Android app serves its files from the phone, so a relative /api would point at the phone itself. A real server
+  // needs https. The one exception is the phone's own loopback address, which `adb reverse` forwards to a laptop
+  // (the demo setup, tools/demo/run-demo.sh); the Android network config allows plain http only there.
+  const loopback = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(apiBase);
+  if (env.CROPWISE_TARGET === 'android' && dataSource !== 'mock' && !/^https:\/\//.test(apiBase) && !loopback) {
     throw new Error(
-      `Android build with VITE_DATA_SOURCE=${dataSource} needs VITE_API_BASE_URL=https://<your-server>/api (got "${apiBase}"). See app/README.md.`,
+      `Android build with VITE_DATA_SOURCE=${dataSource} needs VITE_API_BASE_URL=https://<your-server>/api, or ` +
+        `http://localhost:8000/api for the laptop demo (got "${apiBase}"). See tools/demo/README.md.`,
     );
   }
   return {
