@@ -1,0 +1,14 @@
+class_label,support,correct,recall,precision,f1
+chilli__leaf__bacterial_spot,134,68,0.5075,0.7158,0.5939
+chilli__leaf__cercospora_leaf_spot,4,3,0.7500,0.2143,0.3333
+chilli__leaf__healthy,180,5,0.0278,0.5556,0.0529
+chilli__leaf__leaf_curl_virus_unspecified,214,5,0.0234,0.8333,0.0455
+chilli__leaf__nutrient_deficiency_unspecified,3,3,1.0000,1.0000,1.0000
+chilli__leaf__white_spot_symptoms,3,3,1.0000,1.0000,1.0000
+papaya__leaf__anthracnose,8,8,1.0000,0.7273,0.8421
+papaya__leaf__bacterial_spot,229,89,0.3886,0.9889,0.5580
+papaya__leaf__healthy,76,15,0.1974,0.1111,0.1422
+papaya__leaf__leaf_curl_symptoms,5,4,0.8000,0.0667,0.1231
+papaya__leaf__ringspot,200,18,0.0900,0.3333,0.1417
+tomato__leaf__healthy,874,168,0.1922,0.9825,0.3215
+tomato__leaf__septoria_leaf_spot,1046,564,0.5392,0.9982,0.7002

@@ -1,0 +1,32 @@
+{
+  "internal_old_test": {
+    "photos": 10697,
+    "run3_right_run2_wrong": 19,
+    "run2_right_run3_wrong": 22,
+    "mcnemar_exact_p": 0.755228657504631
+  },
+  "rw_test": {
+    "photos": 1104,
+    "run3_right_run2_wrong": 657,
+    "run2_right_run3_wrong": 15,
+    "mcnemar_exact_p": 1.7561409356445078e-172
+  },
+  "rw_test_plantdoc": {
+    "photos": 498,
+    "run3_right_run2_wrong": 307,
+    "run2_right_run3_wrong": 5,
+    "mcnemar_exact_p": 5.812463902993327e-84
+  },
+  "rw_test_plantwild": {
+    "photos": 606,
+    "run3_right_run2_wrong": 350,
+    "run2_right_run3_wrong": 10,
+    "mcnemar_exact_p": 7.784621300438756e-90
+  },
+  "tricrop_field_v5": {
+    "photos": 2976,
+    "run3_right_run2_wrong": 238,
+    "run2_right_run3_wrong": 142,
+    "mcnemar_exact_p": 9.668026767882937e-07
+  }
+}

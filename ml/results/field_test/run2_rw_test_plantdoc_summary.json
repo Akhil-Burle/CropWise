@@ -1,0 +1,69 @@
+{
+  "dataset_id": "rw_test_plantdoc",
+  "served_setup": "run2_tta_23crops_v1",
+  "photos": 498,
+  "photos_of_unserved_crops_skipped": 0,
+  "classes_present": 20,
+  "accuracy_crop_given": 0.1165,
+  "accuracy_crop_given_95ci": [
+    0.0884,
+    0.1446
+  ],
+  "accuracy_all_classes": 0.1084,
+  "macro_f1_crop_given_present_classes": 0.1484,
+  "errors_crop_given": 440,
+  "secondary_accuracy_forced_inside_given_crop": 0.502,
+  "secondary_share_with_crop_mass_below_0.20": 0.8012,
+  "answered_at_0.90_or_more": 184,
+  "wrong_among_answered_at_0.90_or_more": 132,
+  "not_sure_threshold": 0.7,
+  "answered_share": 0.5221,
+  "accuracy_when_answered": 0.2077,
+  "accuracy_when_not_sure": 0.0168,
+  "healthy_vs_diseased_accuracy": 0.8193,
+  "diseased_photos_called_healthy": 17,
+  "healthy_photos_called_diseased": 73,
+  "per_crop": {
+    "apple": {
+      "photos": 81,
+      "accuracy": 0.1605,
+      "answered_share": 0.5062
+    },
+    "bell_pepper": {
+      "photos": 42,
+      "accuracy": 0.0476,
+      "answered_share": 0.4286
+    },
+    "cherry": {
+      "photos": 17,
+      "accuracy": 0.0,
+      "answered_share": 0.4118
+    },
+    "grape": {
+      "photos": 41,
+      "accuracy": 0.1951,
+      "answered_share": 0.5122
+    },
+    "peach": {
+      "photos": 34,
+      "accuracy": 0.0588,
+      "answered_share": 0.2059
+    },
+    "potato": {
+      "photos": 54,
+      "accuracy": 0.1111,
+      "answered_share": 0.5741
+    },
+    "strawberry": {
+      "photos": 29,
+      "accuracy": 0.1379,
+      "answered_share": 0.5517
+    },
+    "tomato": {
+      "photos": 200,
+      "accuracy": 0.115,
+      "answered_share": 0.595
+    }
+  },
+  "note": "External web-scraped photos, never trained or tuned on, scored once with the frozen served setup. Labels are the publisher's, mapped by ml/configs/field_test_mapping.csv, and not reviewed by me."
+}

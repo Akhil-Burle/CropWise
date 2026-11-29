@@ -1,0 +1,325 @@
+{
+  "model": "torchvision.convnext_tiny",
+  "architecture": "torchvision.convnext_tiny",
+  "ema": 0.999,
+  "mix_prob": 0.25,
+  "pretrained": true,
+  "weights": "ConvNeXt_Tiny_Weights.DEFAULT",
+  "release_id": "6c350e9162d24f3a",
+  "dataset_summary": {
+    "release_id": "6c350e9162d24f3a",
+    "images": 69673,
+    "classes": 105,
+    "crops": [
+      "apple",
+      "banana",
+      "bell_pepper",
+      "bitter_gourd",
+      "bottle_gourd",
+      "cauliflower",
+      "cherry",
+      "chilli",
+      "cucumber",
+      "eggplant",
+      "grape",
+      "guava",
+      "lemon",
+      "malabar_spinach",
+      "okra",
+      "papaya",
+      "peach",
+      "potato",
+      "pumpkin",
+      "ridge_gourd",
+      "snake_gourd",
+      "strawberry",
+      "tomato",
+      "watermelon",
+      "yardlong_bean"
+    ],
+    "sources": {
+      "plantvillage": 36126,
+      "plantdoc_v1": 1672,
+      "plantwild_v2": 2024,
+      "banana_lsd_v1": 897,
+      "gourds_okra_v2": 4563,
+      "vegetables_bd_v3": 10332,
+      "vegetables_seven_v1": 978,
+      "krishna_chilli_v3": 1842,
+      "guava_v1": 2495,
+      "lemon_v6": 3123,
+      "malabar_spinach": 2988,
+      "papaya_leaf_v2": 1633,
+      "watermelon_v1": 1000
+    },
+    "splits": {
+      "validation": 9649,
+      "train": 47304,
+      "test": 12720
+    },
+    "quarantine": 32329,
+    "exact_pixel_duplicates_removed": 339,
+    "near_similarity_edges": 2701,
+    "incomplete_crops_held_from_training": [
+      "blueberry",
+      "orange",
+      "raspberry",
+      "squash"
+    ],
+    "healthy_only_crops": [],
+    "crops_without_healthy_examples": [],
+    "settings": {
+      "seed": 42,
+      "near_radius": 2,
+      "minimum_class_images": 30,
+      "allow_incomplete_crops": false,
+      "inherit_splits": "57b84ac26435c2a8",
+      "field_sources": [
+        "plantdoc_v1",
+        "plantwild_v2"
+      ],
+      "field_split": [
+        0.55,
+        0.15,
+        0.3
+      ],
+      "overrides": {
+        "excluded": 0,
+        "relabelled": 31,
+        "sha256": "ef14fef024ff42c77780597559554405d2ed2d4c65767f1f228ffa1475032df4"
+      },
+      "software_versions": {
+        "Pillow": "13.0.0",
+        "numpy": "2.5.4",
+        "ImageHash": "4.3.2",
+        "scipy": "1.18.1"
+      },
+      "pipeline_sha256": "91cc6aeefc065e634506faacfc1fbb14e84a3931079977cdd3c3bbd6c6aa9207",
+      "mapping_sha256": "2cef785fc84b27ff8a5448fa3f4ddf2d1394d2659ed6097741a95f60c3a446c4",
+      "source_metadata": {
+        "banana_lsd_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        },
+        "citrus_v2": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "gourds_okra_v2": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "guava_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        },
+        "krishna_chilli_v3": {
+          "version": "3",
+          "license": "CC BY 4.0"
+        },
+        "lemon_v6": {
+          "version": "6",
+          "license": "CC BY 4.0"
+        },
+        "malabar_spinach": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "mango_leaf_bd_v1": {
+          "version": "1",
+          "license": "CC BY NC 3.0"
+        },
+        "papaya_leaf_v2": {
+          "version": "2",
+          "license": "CC BY 4.0"
+        },
+        "plantdoc_v1": {
+          "version": "5467f6012d78d1c446145d5f582da6096f852ae8",
+          "license": "CC BY 4.0"
+        },
+        "plantvillage": {
+          "version": "9e97599868962bd0079b8db4b7f1efa9185fa1e7",
+          "license": "CC BY-SA 3.0"
+        },
+        "plantwild_v2": {
+          "version": "hf-527a72eb8f00c95e41698bb09d982c7d4625dce3",
+          "license": "CC BY-NC-ND 4.0"
+        },
+        "vegetables_bd_v3": {
+          "version": "3",
+          "license": "CC BY 4.0"
+        },
+        "vegetables_seven_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        },
+        "watermelon_v1": {
+          "version": "1",
+          "license": "CC BY 4.0"
+        }
+      }
+    },
+    "limitations": [
+      "Publisher labels have not been independently verified by an agronomist.",
+      "Near-duplicate hashing and capture-minute heuristics do not establish complete plant identity.",
+      "Internal holdout scores will not establish accuracy on local farmer field photos.",
+      "Source-specific licenses remain in force; no unified redistribution license is granted."
+    ]
+  },
+  "seed": 42,
+  "epochs_completed": 8,
+  "best_epoch": 8,
+  "batch_size": 32,
+  "image_size": 224,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.05,
+  "amp": "bf16",
+  "channels_last": true,
+  "temperature": 0.6633426547050476,
+  "calibration_nll": {
+    "temperature": 0.6633426547050476,
+    "nll_before": 0.3105986416339874,
+    "nll_after": 0.16702787578105927
+  },
+  "augment": "strong",
+  "scheduler": "cosine",
+  "head_lr_mult": 10.0,
+  "class_weights": "sqrt_inverse",
+  "max_per_class": 0,
+  "label_smoothing": 0.1,
+  "field_sources": [
+    "plantdoc_v1",
+    "plantwild_v2"
+  ],
+  "field_repeat": 3,
+  "lab_sources": [
+    "plantvillage",
+    "vegetables_bd_v3",
+    "vegetables_seven_v1",
+    "gourds_okra_v2",
+    "guava_v1",
+    "watermelon_v1",
+    "lemon_v6",
+    "malabar_spinach"
+  ],
+  "lab_background_p": 0.6,
+  "device": "xpu",
+  "torch_version": "2.15.0+xpu",
+  "torchvision_version": "0.29.2+xpu",
+  "class_to_idx": {
+    "apple__leaf__apple_scab": 0,
+    "apple__leaf__black_rot": 1,
+    "apple__leaf__cedar_apple_rust": 2,
+    "apple__leaf__healthy": 3,
+    "banana__leaf__cordana_leaf_spot": 4,
+    "banana__leaf__healthy": 5,
+    "banana__leaf__pestalotiopsis_leaf_spot": 6,
+    "banana__leaf__sigatoka_unspecified": 7,
+    "bell_pepper__leaf__bacterial_spot": 8,
+    "bell_pepper__leaf__healthy": 9,
+    "bitter_gourd__leaf__anthracnose": 10,
+    "bitter_gourd__leaf__downy_mildew": 11,
+    "bitter_gourd__leaf__fusarium_wilt": 12,
+    "bitter_gourd__leaf__healthy": 13,
+    "bitter_gourd__leaf__mosaic_virus_unspecified": 14,
+    "bottle_gourd__leaf__anthracnose": 15,
+    "bottle_gourd__leaf__downy_mildew": 16,
+    "bottle_gourd__leaf__healthy": 17,
+    "cauliflower__leaf__black_rot": 18,
+    "cauliflower__leaf__downy_mildew": 19,
+    "cauliflower__leaf__healthy": 20,
+    "cherry__leaf__healthy": 21,
+    "cherry__leaf__powdery_mildew": 22,
+    "chilli__leaf__bacterial_spot": 23,
+    "chilli__leaf__cercospora_leaf_spot": 24,
+    "chilli__leaf__healthy": 25,
+    "chilli__leaf__leaf_curl_virus_unspecified": 26,
+    "chilli__leaf__nutrient_deficiency_unspecified": 27,
+    "chilli__leaf__white_spot_symptoms": 28,
+    "cucumber__leaf__anthracnose": 29,
+    "cucumber__leaf__downy_mildew": 30,
+    "cucumber__leaf__healthy": 31,
+    "eggplant__leaf__begomovirus_unspecified": 32,
+    "eggplant__leaf__cercospora_leaf_spot": 33,
+    "eggplant__leaf__early_blight": 34,
+    "eggplant__leaf__healthy": 35,
+    "eggplant__leaf__leaf_curl_symptoms": 36,
+    "eggplant__leaf__verticillium_wilt": 37,
+    "grape__leaf__black_rot": 38,
+    "grape__leaf__esca_black_measles": 39,
+    "grape__leaf__healthy": 40,
+    "grape__leaf__leaf_blight_isariopsis_leaf_spot": 41,
+    "guava__leaf__healthy": 42,
+    "guava__leaf__powdery_mildew": 43,
+    "guava__leaf__red_rust": 44,
+    "guava__leaf__sooty_mould": 45,
+    "guava__leaf__whitefly": 46,
+    "lemon__leaf__anthracnose": 47,
+    "lemon__leaf__bacterial_blight": 48,
+    "lemon__leaf__black_spot": 49,
+    "lemon__leaf__canker": 50,
+    "lemon__leaf__dry_leaf_symptoms": 51,
+    "lemon__leaf__greening": 52,
+    "lemon__leaf__healthy": 53,
+    "lemon__leaf__hindu_mite": 54,
+    "lemon__leaf__leaf_curl_symptoms": 55,
+    "lemon__leaf__leafminer": 56,
+    "lemon__leaf__melanose": 57,
+    "lemon__leaf__nutrient_deficiency_unspecified": 58,
+    "lemon__leaf__spider_mites": 59,
+    "malabar_spinach__leaf__anthracnose": 60,
+    "malabar_spinach__leaf__bacterial_spot": 61,
+    "malabar_spinach__leaf__downy_mildew": 62,
+    "malabar_spinach__leaf__healthy": 63,
+    "malabar_spinach__leaf__pest_damage_unspecified": 64,
+    "okra__leaf__cercospora_leaf_spot": 65,
+    "okra__leaf__healthy": 66,
+    "okra__leaf__leaf_curl_symptoms": 67,
+    "okra__leaf__yellow_vein_mosaic_virus": 68,
+    "papaya__leaf__anthracnose": 69,
+    "papaya__leaf__bacterial_spot": 70,
+    "papaya__leaf__healthy": 71,
+    "papaya__leaf__leaf_curl_symptoms": 72,
+    "papaya__leaf__ringspot": 73,
+    "peach__leaf__bacterial_spot": 74,
+    "peach__leaf__healthy": 75,
+    "potato__leaf__early_blight": 76,
+    "potato__leaf__healthy": 77,
+    "potato__leaf__late_blight": 78,
+    "pumpkin__leaf__downy_mildew": 79,
+    "pumpkin__leaf__healthy": 80,
+    "ridge_gourd__leaf__downy_mildew": 81,
+    "ridge_gourd__leaf__healthy": 82,
+    "snake_gourd__leaf__healthy": 83,
+    "snake_gourd__leaf__leaf_curl_symptoms": 84,
+    "strawberry__leaf__healthy": 85,
+    "strawberry__leaf__leaf_scorch": 86,
+    "tomato__leaf__bacterial_spot": 87,
+    "tomato__leaf__early_blight": 88,
+    "tomato__leaf__healthy": 89,
+    "tomato__leaf__late_blight": 90,
+    "tomato__leaf__leaf_mold": 91,
+    "tomato__leaf__septoria_leaf_spot": 92,
+    "tomato__leaf__spider_mites_two_spotted_spider_mite": 93,
+    "tomato__leaf__spotted_wilt": 94,
+    "tomato__leaf__target_spot": 95,
+    "tomato__leaf__tomato_mosaic_virus": 96,
+    "tomato__leaf__tomato_yellow_leaf_curl_virus": 97,
+    "watermelon__leaf__downy_mildew": 98,
+    "watermelon__leaf__healthy": 99,
+    "watermelon__leaf__mosaic_virus_unspecified": 100,
+    "yardlong_bean__leaf__cercospora_leaf_spot": 101,
+    "yardlong_bean__leaf__healthy": 102,
+    "yardlong_bean__leaf__leaf_curl_symptoms": 103,
+    "yardlong_bean__leaf__yellow_mosaic_virus_unspecified": 104
+  },
+  "test_metrics": {
+    "loss": 0.3446357775034395,
+    "accuracy": 0.9563679245283019,
+    "macro_precision": 0.9203617093591202,
+    "macro_recall": 0.9269155906281753,
+    "macro_f1": 0.9224663198861905
+  },
+  "training_seconds": 5663.297845363617,
+  "warning": "Publisher labels are experimental; test metrics are internal source-split metrics, not field accuracy."
+}

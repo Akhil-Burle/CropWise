@@ -25,8 +25,12 @@ calibration, reliability, checksums, limits) is in **[CNN_TRAINING_LOG.md](CNN_T
   276 errors. Measured but not served: `ensemble_v1` (runs 1 and 2 averaged), accuracy 0.9773, macro-F1 0.9326.
   Neither gain over run 2 is significant on test (section 12 of the log). `internal_test_crop_given` rows score
   them the way the app answers, among the classes of the crop the farmer names.
-- Served now: `run2_tta_23crops_v1`, the same model without lemon and malabar spinach (23 crops, 10,697 test
-  photos): accuracy 0.9946, macro-F1 0.9748, 58 errors. This is a narrower task, not a better model (section 13).
+- Run 2 on 23 crops (`run2_tta_23crops_v1`, lemon and malabar spinach not offered; 10,697 test photos): accuracy 0.9946,
+  macro-F1 0.9748, 58 errors. A narrower task, not a better model (section 13).
+- Served now: `run3_tta_23crops_v1` (run 3, trained with real-world photos; log section 16). Its `internal_test*` rows use the
+  larger test set of release `6c350e9162d24f3a` (11,801 photos of 23 crops, including 1,104 real-world ones), so they are
+  not comparable with run 2's rows. On the original 10,697 photos it scores 0.9943; real-world and independent results are
+  in `field_test/`.
 - `label_review/`: photos whose labels are likely wrong, and the manual decisions on them (31 of 105 corrected).
 - Rejection threshold 0.70 for both, chosen on validation (`metadata/*_calibration_validation.json`).
 - The scores were recomputed from `best.pt` in fp32, not copied from training, so they can differ from `run.json`
@@ -35,7 +39,7 @@ calibration, reliability, checksums, limits) is in **[CNN_TRAINING_LOG.md](CNN_T
 
 Folders: `field_test/` (external PlantDoc test, with attribution), `confusion/` (one class-by-class CSV per run), `metadata/` (export, calibration and reliability files),
 `runs/` (each run's settings and test metrics), `history/` (epoch histories and saved console output),
-`comparisons/` (paired run-vs-run reports from `ml/src/evaluation/compare_runs.py`), `figures/` (nine report figures as
+`comparisons/` (paired run-vs-run reports from `ml/src/evaluation/compare_runs.py`), `figures/` (ten report figures as
 PNG and PDF with captions and sources, drawn by `ml/src/evaluation/figures.py`). Everything is written by
 `ml/src/evaluation/` (see its README).
 The `batch_size` column of `comparison.csv` is the latency batch size.

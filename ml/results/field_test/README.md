@@ -1,26 +1,29 @@
-# External field test: PlantDoc (`plantdoc_v1`)
+# External and real-world tests
 
-Real-world photos from outside the training data, scored once with the served setup (`run2_tta_23crops_v1`).
-Nothing here was trained on or tuned on. Full discussion: section 15 of `../CNN_TRAINING_LOG.md`.
+Real-world photos scored with the frozen served setups, never tuned on. Discussion: sections 15 and 16 of
+`../CNN_TRAINING_LOG.md`; figure `../figures/fig09_field_accuracy`.
 
-| File | Content |
+| Files | What they are |
 |---|---|
-| `plantdoc_v1_summary.json` | Every headline number, per-crop accuracy, notes |
-| `plantdoc_v1_per_class.csv` | Support, correct, recall, precision, F1 for the 21 classes present |
-| `plantdoc_v1_predictions.csv` | One row per photo: true, predicted, score, correct, answered at 0.70 |
+| `plantdoc_v1_*` | Run 2 on all 1,718 PlantDoc photos of served classes, before any real-world training (accuracy 0.133). PlantDoc photos later became training data in release `6c350e9162d24f3a`, so this set is history, not a clean test of run 3. |
+| `run{2,3}_internal_old_test_*` | The original internal test photos of the 23 served crops (10,697), scored by run 2 and run 3 with each one's served setup. |
+| `run{2,3}_rw_test*` | The held-out 30% of PlantDoc and PlantWild photos (1,104; `_plantdoc` 498, `_plantwild` 606). Run 3 trained on the other 70% of those sources, so this measures web photos like its training photos. |
+| `run{2,3}_tricrop_field_v5_*` | TriCrop-Field, 2,976 photos after removing fruit, unserved diseases and near-duplicates of training photos. Never used for training or tuning: the independent test. |
+| `run2_vs_run3_paired.json` | Paired exact McNemar tests, run 2 against run 3, on each set. |
+| `*_summary.json`, `*_per_class.csv`, `*_predictions.csv` | Headline numbers and per-crop accuracy, per-class recall/precision/F1, and one row per photo. |
 
-Source: PlantDoc, Singh, Jain, Jain, Kayal, Kumawat and Batra, "PlantDoc: A Dataset for Visual Plant Disease
-Detection", CoDS-COMAD 2020, https://doi.org/10.1145/3371158.3371196, licence CC BY 4.0
-(https://github.com/pratikkayal/PlantDoc-Dataset). Images are internet-scraped by the PlantDoc authors; the
-original photographers are not individually credited there. The images themselves are not copied into this
-repository (`ml/data/raw/` is git-ignored).
+Sources and licences. PlantDoc: Singh, Jain, Jain, Kayal, Kumawat, Batra, CoDS-COMAD 2020,
+https://doi.org/10.1145/3371158.3371196, CC BY 4.0. PlantWild v2: Wei et al., "Benchmarking In-the-Wild Multimodal Plant
+Disease Recognition and A Versatile Baseline", arXiv:2408.03120, CC BY-NC-ND 4.0 (non-commercial research and
+education only). TriCrop-Field: Jain, Jain and Nain (MNIT Jaipur), Mendeley Data, https://doi.org/10.17632/m4m6j2tjfj.5,
+CC BY 4.0. Images are not copied into this repository (`ml/data/raw/` is git-ignored).
 
-Reproduce:
+Reproduce a field test (TriCrop-Field as the example; its mapping is in `ml/configs/field_test_mapping.csv`):
 ```
-git clone --depth 1 https://github.com/pratikkayal/PlantDoc-Dataset.git ml/data/raw/plantdoc_v1
-ml/.venv/bin/python ml/src/data/field_test.py --dataset-id plantdoc_v1 --root data/raw/plantdoc_v1 --license CC-BY-4.0
-ml/.venv/bin/python ml/src/evaluation/logits.py --runs d053c9012200c857_convnext_tiny --split test \
-    --manifest ml/data/processed/field_test/plantdoc_v1.csv --out ml/data/processed/field_test/plantdoc_v1_logits.npz \
-    --sizes 224 --flips none h v
-ml/.venv/bin/python ml/src/evaluation/field_test.py --dataset-id plantdoc_v1
+ml/.venv/bin/python ml/src/data/field_test.py --dataset-id tricrop_field_v5 --root data/raw/tricrop_field_v5 --license "CC BY 4.0"
+ml/.venv/bin/python ml/src/evaluation/logits.py --runs 6c350e9162d24f3a_convnext_tiny --split test \
+    --manifest ml/data/processed/field_test/tricrop_field_v5.csv --out ml/data/processed/field_test/tricrop_run3_logits.npz --sizes 288 --flips none h
+ml/.venv/bin/python ml/src/evaluation/field_test.py --dataset-id tricrop_field_v5 --config ml/configs/cnn_serving.json \
+    --logits ml/data/processed/field_test/tricrop_run3_logits.npz --out-name run3_tricrop_field_v5
 ```
+`field_test.py` (data) removes photos that duplicate the training release, so run it again after every new release.

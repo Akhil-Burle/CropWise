@@ -1,6 +1,6 @@
 # Retraining checklist (CNN)
-CNN development is closed: the final model is run 2, served as `run2_tta_23crops_v1` (see
-`ml/results/CNN_TRAINING_LOG.md`). Use this checklist only for a future retrain, or as the template for the ViT.
+The served model is run 3 (`run3_tta_23crops_v1`): ConvNeXt-Tiny trained with real-world photos (sections 15 and 16 of
+`ml/results/CNN_TRAINING_LOG.md`). Run 2 (`run2_tta_23crops_v1`, lab-style photos only) is kept and reproducible. Use this checklist only for a future retrain, or as the template for the ViT.
 
 Run from the repository root. `train.py` defaults are the final recipe, so one short command trains the model, and
 `evaluate_run.py` measures and publishes it. Steps 1 and 2 are optional and need a person.
@@ -25,6 +25,14 @@ new model is tested on the same photos as the first one. Then run `ml/.venv/bin/
 to `data/processed/latest.json`. Use that id as `<id>` below. The latest release is `57b84ac26435c2a8` (the reviewed
 validation labels; training labels and all splits are the same as `d053c9012200c857`).
 ## 3. Train
+Run 3 (the served model) was trained with the real-world options below. Add them to the command to reproduce it:
+```
+ml/.venv/bin/python ml/src/models/cnn/train.py --release 6c350e9162d24f3a --dataset-dir ml/data/processed/releases/6c350e9162d24f3a \
+  --field-sources plantdoc_v1 plantwild_v2 --field-repeat 3 --lab-background-p 0.6 \
+  --lab-sources plantvillage vegetables_bd_v3 vegetables_seven_v1 gourds_okra_v2 guava_v1 watermelon_v1 lemon_v6 malabar_spinach
+```
+Without those options the command trains the run 2 recipe. Real-world sets are scored with `ml/src/data/field_test.py` and
+`ml/src/evaluation/field_test.py`; never train on a set you intend to report as a field test.
 ```
 ml/.venv/bin/python ml/src/models/cnn/train.py --release <id> --dataset-dir ml/data/processed/releases/<id>
 ```
@@ -88,8 +96,8 @@ Until the class table is installed for the new run, the API ignores the old tabl
 malabar spinach stay excluded unless you pass `--exclude-crops` with nothing after it) chooses the
 test-time views (flips, sizes) on validation, scores test once, installs the "not sure" table and writes
 `ml/configs/cnn_serving.json`, which the API serves. Add `--with d053c9012200c857_convnext_tiny` to also measure a
-two-model average. No training is involved. The API serves `ml/configs/cnn_serving.json` (currently `run2_tta_23crops_v1`:
-run 2 with flip averaging, 23 crops). `DEFAULT_RUN_ID` in `backend/cropwise_api/ml/cnn.py` is used only when that file is
+two-model average. No training is involved. The API serves `ml/configs/cnn_serving.json` (currently `run3_tta_23crops_v1`:
+run 3 with a horizontal flip at 288 px, 23 crops; the run 2 setup is `ml/configs/cnn_serving_run2_tta_23crops_v1.json`). `DEFAULT_RUN_ID` in `backend/cropwise_api/ml/cnn.py` is used only when that file is
 missing. Try a new run first with
 `CROPWISE_LEAF_CHECKPOINT=ml/checkpoints/cnn/<id>_convnext_tiny/best.pt backend/start.sh`. Change `DEFAULT_RUN_ID`
 (and the `predict.py` default) only once its `evaluate_run.py` table is installed, because a table applies only to its own run. Then

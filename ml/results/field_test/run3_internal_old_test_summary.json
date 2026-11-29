@@ -1,0 +1,144 @@
+{
+  "dataset_id": "internal_old_test",
+  "served_setup": "run3_tta_23crops_v1",
+  "photos": 10697,
+  "photos_of_unserved_crops_skipped": 919,
+  "classes_present": 87,
+  "accuracy_crop_given": 0.9943,
+  "accuracy_crop_given_95ci": [
+    0.9928,
+    0.9957
+  ],
+  "accuracy_all_classes": 0.994,
+  "macro_f1_crop_given_present_classes": 0.9774,
+  "errors_crop_given": 61,
+  "secondary_accuracy_forced_inside_given_crop": 0.9948,
+  "secondary_share_with_crop_mass_below_0.20": 0.0006,
+  "answered_at_0.90_or_more": 10606,
+  "wrong_among_answered_at_0.90_or_more": 31,
+  "not_sure_threshold": 0.7,
+  "answered_share": 0.9963,
+  "accuracy_when_answered": 0.996,
+  "accuracy_when_not_sure": 0.55,
+  "healthy_vs_diseased_accuracy": 0.9995,
+  "diseased_photos_called_healthy": 3,
+  "healthy_photos_called_diseased": 2,
+  "per_crop": {
+    "apple": {
+      "photos": 609,
+      "accuracy": 0.9967,
+      "answered_share": 0.9967
+    },
+    "banana": {
+      "photos": 136,
+      "accuracy": 0.9926,
+      "answered_share": 1.0
+    },
+    "bell_pepper": {
+      "photos": 449,
+      "accuracy": 0.9978,
+      "answered_share": 0.9955
+    },
+    "bitter_gourd": {
+      "photos": 518,
+      "accuracy": 0.9903,
+      "answered_share": 0.9923
+    },
+    "bottle_gourd": {
+      "photos": 237,
+      "accuracy": 0.9958,
+      "answered_share": 0.9958
+    },
+    "cauliflower": {
+      "photos": 245,
+      "accuracy": 1.0,
+      "answered_share": 1.0
+    },
+    "cherry": {
+      "photos": 348,
+      "accuracy": 1.0,
+      "answered_share": 1.0
+    },
+    "chilli": {
+      "photos": 277,
+      "accuracy": 0.9928,
+      "answered_share": 1.0
+    },
+    "cucumber": {
+      "photos": 251,
+      "accuracy": 1.0,
+      "answered_share": 1.0
+    },
+    "eggplant": {
+      "photos": 513,
+      "accuracy": 0.9883,
+      "answered_share": 0.9903
+    },
+    "grape": {
+      "photos": 756,
+      "accuracy": 1.0,
+      "answered_share": 1.0
+    },
+    "guava": {
+      "photos": 375,
+      "accuracy": 0.9973,
+      "answered_share": 1.0
+    },
+    "okra": {
+      "photos": 206,
+      "accuracy": 1.0,
+      "answered_share": 0.9951
+    },
+    "papaya": {
+      "photos": 245,
+      "accuracy": 0.9592,
+      "answered_share": 0.9878
+    },
+    "peach": {
+      "photos": 620,
+      "accuracy": 0.9984,
+      "answered_share": 0.9984
+    },
+    "potato": {
+      "photos": 408,
+      "accuracy": 0.9926,
+      "answered_share": 1.0
+    },
+    "pumpkin": {
+      "photos": 157,
+      "accuracy": 1.0,
+      "answered_share": 0.9936
+    },
+    "ridge_gourd": {
+      "photos": 158,
+      "accuracy": 1.0,
+      "answered_share": 1.0
+    },
+    "snake_gourd": {
+      "photos": 19,
+      "accuracy": 1.0,
+      "answered_share": 1.0
+    },
+    "strawberry": {
+      "photos": 280,
+      "accuracy": 0.9964,
+      "answered_share": 1.0
+    },
+    "tomato": {
+      "photos": 3703,
+      "accuracy": 0.9946,
+      "answered_share": 0.9949
+    },
+    "watermelon": {
+      "photos": 150,
+      "accuracy": 1.0,
+      "answered_share": 1.0
+    },
+    "yardlong_bean": {
+      "photos": 37,
+      "accuracy": 0.8108,
+      "answered_share": 0.973
+    }
+  },
+  "note": "External web-scraped photos, never trained or tuned on, scored once with the frozen served setup. Labels are the publisher's, mapped by ml/configs/field_test_mapping.csv, and not reviewed by me."
+}

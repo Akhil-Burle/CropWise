@@ -1,0 +1,44 @@
+{
+  "dataset_id": "tricrop_field_v5",
+  "served_setup": "run3_tta_23crops_v1",
+  "photos": 2976,
+  "photos_of_unserved_crops_skipped": 0,
+  "classes_present": 13,
+  "accuracy_crop_given": 0.3525,
+  "accuracy_crop_given_95ci": [
+    0.3367,
+    0.3696
+  ],
+  "accuracy_all_classes": 0.3353,
+  "macro_f1_crop_given_present_classes": 0.5465,
+  "errors_crop_given": 1927,
+  "secondary_accuracy_forced_inside_given_crop": 0.4288,
+  "secondary_share_with_crop_mass_below_0.20": 0.3676,
+  "answered_at_0.90_or_more": 1532,
+  "wrong_among_answered_at_0.90_or_more": 764,
+  "not_sure_threshold": 0.7,
+  "answered_share": 0.7305,
+  "accuracy_when_answered": 0.4227,
+  "accuracy_when_not_sure": 0.1621,
+  "healthy_vs_diseased_accuracy": 0.8138,
+  "diseased_photos_called_healthy": 129,
+  "healthy_photos_called_diseased": 425,
+  "per_crop": {
+    "chilli": {
+      "photos": 538,
+      "accuracy": 0.1617,
+      "answered_share": 0.8866
+    },
+    "papaya": {
+      "photos": 518,
+      "accuracy": 0.3494,
+      "answered_share": 0.6429
+    },
+    "tomato": {
+      "photos": 1920,
+      "accuracy": 0.4068,
+      "answered_share": 0.7104
+    }
+  },
+  "note": "External web-scraped photos, never trained or tuned on, scored once with the frozen served setup. Labels are the publisher's, mapped by ml/configs/field_test_mapping.csv, and not reviewed by me."
+}
