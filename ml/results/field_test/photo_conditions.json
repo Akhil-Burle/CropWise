@@ -1,0 +1,165 @@
+{
+  "note": "Accuracy (crop given) of the served setup by photo condition; thresholds fixed in advance, see ml/src/evaluation/photo_conditions.py.",
+  "sets": {
+    "validation, real-world (PlantDoc+PlantWild)": {
+      "all": {
+        "photos": 566,
+        "accuracy": 0.7774
+      },
+      "background: busy": {
+        "photos": 328,
+        "accuracy": 0.7805
+      },
+      "background: plain": {
+        "photos": 238,
+        "accuracy": 0.7731
+      },
+      "check: bright": {
+        "photos": 5,
+        "accuracy": 0.8
+      },
+      "check: dark": {
+        "photos": 4,
+        "accuracy": 0.5
+      },
+      "check: passes": {
+        "photos": 529,
+        "accuracy": 0.7845
+      },
+      "check: small": {
+        "photos": 29,
+        "accuracy": 0.6552
+      },
+      "check: warns": {
+        "photos": 37,
+        "accuracy": 0.6757
+      },
+      "leaf fills at least 25%": {
+        "photos": 224,
+        "accuracy": 0.7768
+      },
+      "leaf fills under 25%": {
+        "photos": 12,
+        "accuracy": 0.6667
+      }
+    },
+    "test, web held-out": {
+      "all": {
+        "photos": 1104,
+        "accuracy": 0.7672
+      },
+      "background: busy": {
+        "photos": 691,
+        "accuracy": 0.7496
+      },
+      "background: plain": {
+        "photos": 413,
+        "accuracy": 0.7966
+      },
+      "check: dark": {
+        "photos": 9,
+        "accuracy": 0.7778
+      },
+      "check: passes": {
+        "photos": 1000,
+        "accuracy": 0.774
+      },
+      "check: small": {
+        "photos": 96,
+        "accuracy": 0.6875
+      },
+      "check: warns": {
+        "photos": 104,
+        "accuracy": 0.7019
+      },
+      "leaf fills at least 25%": {
+        "photos": 393,
+        "accuracy": 0.7913
+      },
+      "leaf fills under 25%": {
+        "photos": 20,
+        "accuracy": 0.9
+      }
+    },
+    "test, TriCrop-Field": {
+      "all": {
+        "photos": 2976,
+        "accuracy": 0.3525
+      },
+      "background: busy": {
+        "photos": 1268,
+        "accuracy": 0.3368
+      },
+      "background: plain": {
+        "photos": 1708,
+        "accuracy": 0.3642
+      },
+      "check: blurry": {
+        "photos": 31,
+        "accuracy": 0.0968
+      },
+      "check: bright": {
+        "photos": 11,
+        "accuracy": 0.4545
+      },
+      "check: dark": {
+        "photos": 5,
+        "accuracy": 0.0
+      },
+      "check: passes": {
+        "photos": 2929,
+        "accuracy": 0.3554
+      },
+      "check: warns": {
+        "photos": 47,
+        "accuracy": 0.1702
+      },
+      "leaf fills at least 25%": {
+        "photos": 1578,
+        "accuracy": 0.384
+      },
+      "leaf fills under 25%": {
+        "photos": 109,
+        "accuracy": 0.1468
+      }
+    },
+    "test, tomato field set": {
+      "all": {
+        "photos": 1966,
+        "accuracy": 0.2711
+      },
+      "background: busy": {
+        "photos": 40,
+        "accuracy": 0.125
+      },
+      "background: plain": {
+        "photos": 1926,
+        "accuracy": 0.2741
+      },
+      "check: blurry": {
+        "photos": 5,
+        "accuracy": 0.0
+      },
+      "check: bright": {
+        "photos": 24,
+        "accuracy": 0.4583
+      },
+      "check: passes": {
+        "photos": 1937,
+        "accuracy": 0.2695
+      },
+      "check: warns": {
+        "photos": 29,
+        "accuracy": 0.3793
+      },
+      "leaf fills at least 25%": {
+        "photos": 723,
+        "accuracy": 0.2918
+      },
+      "leaf fills under 25%": {
+        "photos": 1173,
+        "accuracy": 0.2668
+      }
+    }
+  }
+}

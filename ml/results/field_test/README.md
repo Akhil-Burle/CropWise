@@ -10,6 +10,8 @@ Real-world photos scored with the frozen served setups, never tuned on. Discussi
 | `run{2,3}_rw_test*` | The held-out 30% of PlantDoc and PlantWild photos (1,104; `_plantdoc` 498, `_plantwild` 606). Run 3 trained on the other 70% of those sources, so this measures web photos like its training photos. |
 | `run{2,3}_tricrop_field_v5_*` | TriCrop-Field, 2,976 photos after removing fruit, unserved diseases and near-duplicates of training photos. Never used for training or tuning: the independent test. |
 | `run{2,3}_tomato_field_v1_*` | Tomato leaves photographed in fields (Mendeley Data swtt5wy2pr, CC BY 4.0), 1,966 photos of 4 leaf classes after removing fruit, an unserved disease and duplicates. Independent. The "leaf curl virus" folder is mapped to tomato yellow leaf curl virus approximately. |
+| `run3_rw_validation_*` | Run 3 on the 566 real-world validation photos (validation split, used for decisions such as section 17's). |
+| `photo_conditions.json` | Run 3's accuracy split by the app's photo check, plain or busy background, and leaf size (log section 17). |
 | `run2_vs_run3_paired.json` | Paired exact McNemar tests, run 2 against run 3, on each set. |
 | `*_summary.json`, `*_per_class.csv`, `*_predictions.csv` | Headline numbers and per-crop accuracy, per-class recall/precision/F1, and one row per photo. |
 

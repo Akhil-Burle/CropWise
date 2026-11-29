@@ -1,0 +1,79 @@
+{
+  "dataset_id": "rw_validation",
+  "served_setup": "run3_tta_23crops_v1",
+  "photos": 566,
+  "photos_of_unserved_crops_skipped": 0,
+  "classes_present": 27,
+  "accuracy_crop_given": 0.7774,
+  "accuracy_crop_given_95ci": [
+    0.7438,
+    0.811
+  ],
+  "accuracy_all_classes": 0.7686,
+  "macro_f1_crop_given_present_classes": 0.7695,
+  "errors_crop_given": 126,
+  "secondary_accuracy_forced_inside_given_crop": 0.8233,
+  "secondary_share_with_crop_mass_below_0.20": 0.076,
+  "answered_at_0.90_or_more": 452,
+  "wrong_among_answered_at_0.90_or_more": 66,
+  "not_sure_threshold": 0.7,
+  "answered_share": 0.9011,
+  "accuracy_when_answered": 0.8196,
+  "accuracy_when_not_sure": 0.3929,
+  "healthy_vs_diseased_accuracy": 0.9859,
+  "diseased_photos_called_healthy": 2,
+  "healthy_photos_called_diseased": 6,
+  "per_crop": {
+    "apple": {
+      "photos": 112,
+      "accuracy": 0.8661,
+      "answered_share": 0.9286
+    },
+    "banana": {
+      "photos": 32,
+      "accuracy": 0.8438,
+      "answered_share": 0.9688
+    },
+    "bell_pepper": {
+      "photos": 30,
+      "accuracy": 0.8,
+      "answered_share": 0.9333
+    },
+    "cherry": {
+      "photos": 14,
+      "accuracy": 0.6429,
+      "answered_share": 0.9286
+    },
+    "eggplant": {
+      "photos": 9,
+      "accuracy": 0.6667,
+      "answered_share": 0.8889
+    },
+    "grape": {
+      "photos": 38,
+      "accuracy": 0.9737,
+      "answered_share": 0.9737
+    },
+    "peach": {
+      "photos": 17,
+      "accuracy": 0.9412,
+      "answered_share": 1.0
+    },
+    "potato": {
+      "photos": 60,
+      "accuracy": 0.7,
+      "answered_share": 0.8667
+    },
+    "strawberry": {
+      "photos": 23,
+      "accuracy": 0.913,
+      "answered_share": 0.9565
+    },
+    "tomato": {
+      "photos": 231,
+      "accuracy": 0.697,
+      "answered_share": 0.8571
+    }
+  },
+  "note": "External web-scraped photos, never trained or tuned on, scored once with the frozen served setup. Labels are the publisher's, mapped by ml/configs/field_test_mapping.csv, and not reviewed by me."
+}

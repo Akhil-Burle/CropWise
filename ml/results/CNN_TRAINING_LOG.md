@@ -473,8 +473,8 @@ Files: `ml/results/field_test/`, `ml/configs/field_test_mapping.csv`, `ml/src/da
 `ml/src/evaluation/field_test.py`.
 
 ## 16. Run 3: training with real-world photos (30 Nov 2026)
-**Why.** Section 15: run 2 scored 13% on PlantDoc. About three quarters of the training photos are one leaf on a plain
-surface (grey concrete, black cloth, white sheet), so the network can read the crop from the surface.
+**Why.** Section 15: run 2 scored 13% on PlantDoc. 89% of the training photos (42,225 of 47,304 in release `6c350e9162d24f3a`)
+come from sources that photograph one leaf on a plain surface (grey concrete, black cloth, white sheet), so the network can read the crop from the surface.
 **Data.** Release `6c350e9162d24f3a` (69,673 photos, 105 classes) adds two openly downloadable real-world sources to
 release `57b84ac26435c2a8` with `ml/src/data/prepare.py --inherit-splits 57b84ac26435c2a8 --field-sources plantdoc_v1 plantwild_v2`.
 Every old photo stays in its old split and keeps its label (verified), except one PlantVillage training photo that was
@@ -537,3 +537,38 @@ that kind (the crop-given mode helps little when the model cannot recognise the 
 Files: `ml/src/models/cnn/background.py`, `ml/src/models/cnn/sampling.py` (repeats), `ml/src/models/cnn/train.py`,
 `ml/src/data/prepare.py` (`--field-sources`), `ml/src/data/field_test.py`, `ml/src/evaluation/field_test.py`,
 `ml/results/runs/`, `ml/results/history/`, `ml/results/field_test/`, `ml/configs/cnn_serving.json`.
+
+## 17. Does photo guidance help? (30 Nov 2026)
+**Question.** The app asks for one leaf, close, sharp and in daylight, and warns before sending a photo that looks dark,
+bright, blurry or too small (`app/src/services/upload/quality.ts`). Would stricter guidance (for example "use a plain
+background") recover the accuracy run 3 loses on field photos?
+**Method.** `ml/src/evaluation/photo_conditions.py` applies the app's photo check (same formulas and limits), a
+plain-or-busy background test (the border test of `ml/src/models/cnn/background.py`) and the leaf's share of the photo to
+every scored photo, and splits run 3's accuracy (crop given) by them. All thresholds were fixed before this measurement.
+Decisions rest on the real-world validation photos (566, `run3_rw_validation_predictions.csv`); the test sets are
+reported only. `ml/results/field_test/photo_conditions.json`.
+| Set | Photo check warns | Check passes | Plain background | Busy background |
+|---|---|---|---|---|
+| Validation, real-world | 37 photos, 0.676 | 529, 0.784 | 238, 0.773 | 328, 0.780 |
+| Test, web held-out | 104, 0.702 | 1,000, 0.774 | 413, 0.797 | 691, 0.750 |
+| Test, TriCrop-Field | 47, 0.170 | 2,929, 0.355 | 1,708, 0.364 | 1,268, 0.337 |
+| Test, tomato field set | 29, 0.379 | 1,937, 0.270 | 1,926, 0.274 | 40, 0.125 |
+**Findings.**
+- The existing check points the right way: on validation, photos it warns about are 11 points less accurate. It warns on
+  only 1 to 9% of photos, so even perfect retakes would add at most about 1 point overall. It stays as it is.
+- A plain background no longer matters for run 3 (validation 0.773 plain against 0.780 busy). The background swap in
+  training did what it was meant to do. A "plain background" rule would add work for the farmer with no measured gain,
+  so it was not added.
+- A small leaf in the frame scores lower on TriCrop-Field (109 photos, 0.147 against 0.384), but validation has only 12
+  such photos and the tomato field set shows no difference. The app already says "fill most of the photo with the leaf".
+- The tomato field set is the decisive case: 98% of its photos are single leaves on a plain sheet and almost all pass the
+  check, yet run 3 scores 0.27. Photos that follow every tip still fail when they come from a source the model has not
+  seen. An earlier statement in the conversation, that the model "already scores about 99%" on such photos, was wrong: it
+  scores 99% on photos from its training sources, which happen to be plain-background photos.
+**What the errors are.** With the crop given, run 3 still answers a different crop on 37% of TriCrop-Field photos and 36%
+of tomato field photos (the app falls back to all classes when the given crop gets under 20% of the probability), against
+8% on the web held-out photos and 6 of 10,697 internal test photos. On field photos from new sources the model often does
+not recognise the crop, before the disease question even arises.
+**Consequence.** No app change: the guidance that exists is supported, and none of the measured options would move
+field accuracy by more than a point. The gap comes from the training data, not from how photos are taken. See
+`docs/FIELD_EVALUATION.md` for the report summary.
