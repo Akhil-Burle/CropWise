@@ -65,6 +65,8 @@ export const TreatmentSchema = z.object({
   reminder: z.boolean().nullish(),
   analysisId: z.string().nullish(),
   notes: z.string().nullish(),
+  chemicalId: z.string().nullish(),
+  outcome: z.enum(['better', 'same', 'worse']).nullish(),
 });
 
 export const HarvestSafeSchema = z.object({

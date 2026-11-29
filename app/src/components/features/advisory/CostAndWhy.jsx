@@ -1,4 +1,4 @@
-import { CalendarClock, FlaskConical, IndianRupee, Leaf, Microscope, TestTube, Wheat } from 'lucide-react';
+import { CalendarClock, FlaskConical, History, IndianRupee, Info, Leaf, Microscope, TestTube, Wheat } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardHeader } from '@/components/ui';
 import { useLang } from '@/hooks/useLang';
@@ -50,7 +50,7 @@ export function CostStrip({ cost, areaUnit }) {
   );
 }
 
-const SOURCE_ICON = { soil: TestTube, diagnosis: Microscope, crop: Wheat, stage: CalendarClock };
+const SOURCE_ICON = { soil: TestTube, diagnosis: Microscope, crop: Wheat, stage: CalendarClock, history: History };
 
 export function WhyPanel({ rationale }) {
   const { t } = useTranslation();
@@ -59,7 +59,7 @@ export function WhyPanel({ rationale }) {
       <CardHeader icon={Microscope} title={t('advisory.whyTitle')} subtitle={t('advisory.whySubtitle')} />
       <ol className="relative space-y-4 border-l-2 border-line pl-6">
         {rationale.map((r, i) => {
-          const Icon = SOURCE_ICON[r.source];
+          const Icon = SOURCE_ICON[r.source] ?? Info;
           return (
             <li key={`${r.title}-${i}`} className="relative">
               <span className="absolute -left-[41px] grid h-8 w-8 place-items-center rounded-full border-2 border-line bg-surface text-forest" aria-hidden="true">

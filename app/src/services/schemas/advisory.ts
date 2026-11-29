@@ -4,6 +4,41 @@ import { NutrientKeySchema, NutrientStatusSchema } from './soil';
 
 export const ToxicityClassSchema = z.enum(['red', 'yellow', 'blue', 'green']);
 
+export const OwnProductStatusSchema = z.enum([
+  'use_it',
+  'repeat_group',
+  'not_for_problem',
+  'not_for_crop',
+  'season_limit',
+  'not_working',
+  'harvest_soon',
+  'not_needed',
+  'not_sure',
+  'unknown',
+]);
+
+/** GET /products: the chemical products the advice knows. */
+export const ProductSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  active: z.string(),
+  family: z.string(),
+  resistanceCode: z.string(),
+  phiDays: z.number().int(),
+  toxicity: ToxicityClassSchema,
+});
+
+/** POST /products/identify: which product is on this pack. */
+export const ProductIdentifySchema = z.object({
+  status: z.enum(['matched', 'strength_differs', 'banned', 'restricted', 'not_listed', 'unreadable']),
+  chemicalId: z.string().nullish(),
+  name: z.string().nullish(),
+  actives: z.array(z.string()),
+  strengths: z.array(z.number().nullable()),
+  message: z.string(),
+  text: z.string(),
+});
+
 export const ChemicalAdvisorySchema = z.object({
   productName: z.string().nullish(),
   activeIngredient: z.string(),
@@ -36,6 +71,8 @@ export const ChemicalAdvisorySchema = z.object({
   requiresAcknowledgement: z.boolean().nullish(),
   safeHarvestDate: z.string().nullish(),
   why: z.string().nullish(),
+  resistanceCode: z.string().nullish(),
+  waitUntil: z.string().nullish(),
 });
 
 export const OrganicAdvisorySchema = z.object({
@@ -121,7 +158,7 @@ export const DualAdvisorySchema = z.object({
   areaUnit: AreaUnitSchema,
   chemical: ChemicalAdvisorySchema.nullish(),
   chemicalUnavailableReason: z
-    .enum(['healthy', 'no_diagnosis', 'no_protocol', 'low_confidence', 'no_cure', 'symptom_only'])
+    .enum(['healthy', 'no_diagnosis', 'no_protocol', 'low_confidence', 'no_cure', 'symptom_only', 'harvest_soon', 'season_limit', 'not_working'])
     .nullish(),
   organic: OrganicAdvisorySchema,
   cost: z.object({
@@ -131,7 +168,7 @@ export const DualAdvisorySchema = z.object({
     note: z.string().nullish(),
   }),
   rationale: z
-    .array(z.object({ source: z.enum(['soil', 'diagnosis', 'crop', 'stage']), title: z.string(), detail: z.string() }))
+    .array(z.object({ source: z.enum(['soil', 'diagnosis', 'crop', 'stage', 'history']), title: z.string(), detail: z.string() }))
     .nullish(),
   disclaimer: z.string(),
   saved: z.boolean().nullish(),
@@ -154,6 +191,18 @@ export const DualAdvisorySchema = z.object({
   knowledge: KnowledgeSchema.nullish(),
   chemicalNote: z.string().nullish(),
   machineTranslated: z.boolean().nullish(),
+  // What the farmer added on the phone (earlier sprays, next picking, a product at home)
+  planNotes: z.array(z.string()).nullish(),
+  harvestInDays: z.number().int().nullish(),
+  ownProduct: z
+    .object({
+      chemicalId: z.string().nullish(),
+      name: z.string().nullish(),
+      status: OwnProductStatusSchema,
+      message: z.string(),
+    })
+    .nullish(),
+  spraysUsed: z.number().int().nullish(),
 });
 
 export const AdvisoryReportSchema = z.discriminatedUnion('kind', [
@@ -167,4 +216,6 @@ export const SavedSchema = z.object({ saved: z.boolean() });
 export type ChemicalAdvisoryDto = z.infer<typeof ChemicalAdvisorySchema>;
 export type OrganicAdvisoryDto = z.infer<typeof OrganicAdvisorySchema>;
 export type DualAdvisoryDto = z.infer<typeof DualAdvisorySchema>;
+export type ProductDto = z.infer<typeof ProductSchema>;
+export type ProductIdentifyDto = z.infer<typeof ProductIdentifySchema>;
 export type AdvisoryReportDto = z.infer<typeof AdvisoryReportSchema>;

@@ -12,6 +12,7 @@ import ReadAloudButton from '@/components/features/common/ReadAloudButton';
 import { formatDate } from '@/utils/format';
 import { BigTile, ReportTranslation } from './FarmerBits';
 import SprayWeather from './SprayWeather';
+import { FollowUpCard } from './SprayFollowUp';
 
 /** Farmer home: one alert when it matters, four big buttons, nothing else to learn. */
 export default function FarmerHome() {
@@ -84,6 +85,8 @@ export default function FarmerHome() {
       ) : null}
 
       {farm ? <SprayWeather farmId={farm.id} /> : null}
+
+      <FollowUpCard />
 
       {overdue.length ? (
         <Link to="/app/tracker" className="flex items-center gap-3 rounded-xl border-2 border-warn bg-warn/10 p-4 font-semibold">

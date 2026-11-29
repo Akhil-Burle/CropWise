@@ -326,6 +326,9 @@ export const mockAdvisory: AdvisoryService = {
     return decode(AdvisoryReportSchema, await respond({ kind: 'unavailable' }, 150, 300), toAdvisoryReport);
   },
 
+  // The demo engine has no product catalogue: the "product at home" check needs the real backend.
+  listProducts: () => Promise.resolve([]),
+  identifyProduct: () => Promise.reject(appError('NOT_IMPLEMENTED', 'Pack labels are read by the backend', { retryable: false })),
   async getShareMessage(advisoryId, lang) {
     const a = analysisForAdvisory(advisoryId);
     const adv = buildAdvisory(a, a.area, a.areaUnit, lang);

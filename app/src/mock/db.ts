@@ -20,7 +20,7 @@ import { dayOffset, todayIso } from './engine/dates';
 
 export interface MockUpload {
   id: string;
-  kind: 'soil_card' | 'leaf';
+  kind: 'soil_card' | 'leaf' | 'label';
   fileName: string;
   mimeType: string;
   sizeBytes: number | null;
@@ -75,6 +75,10 @@ export interface MockTreatment {
   reminder: boolean;
   analysisId: string | null;
   notes: string | null;
+  /** Chemical id from the backend's product list, when known. */
+  chemicalId?: string | null;
+  /** The farmer's answer to "did it help?", a few days after the spray. */
+  outcome?: 'better' | 'same' | 'worse' | null;
 }
 
 export interface MockSoilRecord {

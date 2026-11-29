@@ -20,6 +20,8 @@ import type {
   DemoScenario,
   DiseasePrediction,
   DualAdvisory,
+  Product,
+  ProductIdentity,
   ExpertNote,
   FarmerDetail,
   ReviewItem,
@@ -253,6 +255,8 @@ export const toDiagnosis = (d: S.DiseasePredictionDto): DiseasePrediction => {
     severity: d.severity ?? null,
     affectedAreaPct: d.affectedAreaPct ?? null,
     leafImageUrl: d.leafImageUrl ?? null,
+    photoCount: d.photoCount ?? 1,
+    photosAgree: d.photosAgree ?? null,
     contentLang: lang(d.contentLang),
   };
 };
@@ -328,6 +332,8 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
         requiresAcknowledgement: d.chemical.requiresAcknowledgement ?? true,
         safeHarvestDate: d.chemical.safeHarvestDate ?? null,
         why: d.chemical.why ?? null,
+        resistanceCode: d.chemical.resistanceCode ?? null,
+        waitUntil: d.chemical.waitUntil ?? null,
       }
     : null,
   chemicalUnavailableReason: d.chemicalUnavailableReason ?? null,
@@ -366,6 +372,17 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
   knowledge: d.knowledge ? { ...d.knowledge, reviewedBy: d.knowledge.reviewedBy ?? null, reviewedOn: d.knowledge.reviewedOn ?? null } : null,
   chemicalNote: d.chemicalNote ?? null,
   machineTranslated: d.machineTranslated ?? false,
+  planNotes: d.planNotes ?? [],
+  harvestInDays: d.harvestInDays ?? null,
+  ownProduct: d.ownProduct ? { ...d.ownProduct, chemicalId: d.ownProduct.chemicalId ?? null, name: d.ownProduct.name ?? null } : null,
+  spraysUsed: d.spraysUsed ?? 0,
+});
+
+export const toProduct = (d: S.ProductDto): Product => d;
+export const toProductIdentity = (d: S.ProductIdentifyDto): ProductIdentity => ({
+  ...d,
+  chemicalId: d.chemicalId ?? null,
+  name: d.name ?? null,
 });
 
 export const toAdvisoryReport = (d: S.AdvisoryReportDto): AdvisoryReport => d;
@@ -403,6 +420,8 @@ export const toTreatment = (d: S.TreatmentDto): Treatment => ({
   reminder: d.reminder ?? false,
   analysisId: d.analysisId ?? null,
   notes: d.notes ?? null,
+  chemicalId: d.chemicalId ?? null,
+  outcome: d.outcome ?? null,
 });
 
 export const toHarvestSafe = (d: Infer<typeof S.HarvestSafeSchema>): HarvestSafeResult => d;

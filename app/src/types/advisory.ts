@@ -50,6 +50,10 @@ export interface ChemicalAdvisory {
   safeHarvestDate: string | null;
   /** One plain sentence on why this product. */
   why: string | null;
+  /** FRAC or IRAC mode-of-action group, e.g. "FRAC M03". */
+  resistanceCode: string | null;
+  /** Earliest day for this spray, when an earlier chemical spray was recent (ISO date). */
+  waitUntil: string | null;
 }
 
 export interface BioAgent {
@@ -109,7 +113,7 @@ export interface CostComparison {
 }
 
 export interface RationaleItem {
-  source: 'soil' | 'diagnosis' | 'crop' | 'stage';
+  source: 'soil' | 'diagnosis' | 'crop' | 'stage' | 'history';
   title: string;
   detail: string;
 }
@@ -120,7 +124,10 @@ export type ChemicalUnavailableReason =
   | 'no_protocol'
   | 'low_confidence'
   | 'no_cure'
-  | 'symptom_only';
+  | 'symptom_only'
+  | 'harvest_soon'
+  | 'season_limit'
+  | 'not_working';
 
 export type Recommendation =
   | 'monitor'
@@ -182,7 +189,66 @@ export interface DualAdvisory extends Localized {
   knowledge: KnowledgeInfo | null;
   chemicalNote: string | null;
   machineTranslated: boolean;
+  /** How the farmer's own information (earlier sprays, next picking, product at home) changed the advice. */
+  planNotes: string[];
+  harvestInDays: number | null;
+  ownProduct: OwnProductCheck | null;
+  /** How many earlier sprays from this season the engine took into account. */
+  spraysUsed: number;
 }
+
+export type OwnProductStatus =
+  | 'use_it'
+  | 'repeat_group'
+  | 'not_for_problem'
+  | 'not_for_crop'
+  | 'season_limit'
+  | 'not_working'
+  | 'harvest_soon'
+  | 'not_needed'
+  | 'not_sure'
+  | 'unknown';
+
+/** The answer to "can I use the product I already have?". */
+export interface OwnProductCheck {
+  chemicalId: string | null;
+  name: string | null;
+  status: OwnProductStatus;
+  message: string;
+}
+
+/** A chemical product the advice knows (GET /products). */
+export interface Product {
+  id: string;
+  name: string;
+  active: string;
+  family: string;
+  resistanceCode: string;
+  phiDays: number;
+  toxicity: ToxicityClass;
+}
+
+/** What is on a pesticide pack (POST /products/identify). */
+export interface ProductIdentity {
+  status: 'matched' | 'strength_differs' | 'banned' | 'restricted' | 'not_listed' | 'unreadable';
+  chemicalId: string | null;
+  name: string | null;
+  actives: string[];
+  strengths: (number | null)[];
+  message: string;
+  text: string;
+}
+
+/** An earlier spray on the field, sent with the advice request. */
+export interface SprayRecord {
+  product: string;
+  chemicalId?: string | null;
+  type: 'chemical' | 'organic';
+  daysAgo: number;
+  outcome?: SprayOutcome | null;
+}
+
+export type SprayOutcome = 'better' | 'same' | 'worse';
 
 export interface AdvisoryParams {
   analysisId: string;
@@ -191,6 +257,14 @@ export interface AdvisoryParams {
   lang: Lang;
   /** How much of the field is affected. Changes the recommendation. */
   spread?: Spread | null;
+  /** Days to the next picking: products with a longer waiting period are not offered. */
+  harvestInDays?: number | null;
+  /** Earlier sprays on this field (rotation, season limits, whether they worked). */
+  sprays?: SprayRecord[];
+  /** Sprayer tank size in litres. */
+  tankL?: number | null;
+  /** Chemical id of a product the farmer already has. */
+  ownProduct?: string | null;
 }
 
 export type AdvisoryReport =

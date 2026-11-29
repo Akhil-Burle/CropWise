@@ -44,6 +44,8 @@ export const DiseasePredictionSchema = z.object({
   affectedAreaPct: z.number().nullish(),
   leafImageUrl: z.string().nullish(),
   contentLang: LangSchema.nullish(),
+  photoCount: z.number().int().positive().nullish(),
+  photosAgree: z.boolean().nullish(),
 });
 
 export const AnalysisResultSchema = z.object({
@@ -80,7 +82,7 @@ export const AnalysisSummarySchema = z.object({
 
 export const UploadRefSchema = z.object({
   id: z.string(),
-  kind: z.enum(['soil_card', 'leaf']),
+  kind: z.enum(['soil_card', 'leaf', 'label']),
   fileName: z.string(),
   mimeType: z.string(),
   sizeBytes: z.number().nullish(),

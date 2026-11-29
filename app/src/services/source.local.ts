@@ -25,6 +25,8 @@ export function createServices(): Services {
     getAdvisoryReport: (id, lang) => mock.advisory.getAdvisoryReport(id, lang),
     getShareMessage: (id, lang) =>
       httpAdvisory.getShareMessage(id, lang).catch((e) => (isNotFound(e) ? mock.advisory.getShareMessage(id, lang) : Promise.reject(e))),
+    listProducts: () => httpAdvisory.listProducts(),
+    identifyProduct: (input) => httpAdvisory.identifyProduct(input),
   };
 
   // Offer every crop the model can read. The three mock crops keep their Hindi/Kannada names.

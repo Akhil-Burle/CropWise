@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, ArrowRightCircle, Camera, CalendarPlus, CheckCircle2, Clock, FlaskConical, Info, Leaf, Phone, Repeat, Share2, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ArrowRightCircle, CalendarClock, Camera, CalendarPlus, Images, CheckCircle2, Clock, FlaskConical, Info, Leaf, Phone, Repeat, Share2, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button, Checkbox, ContentLangNotice, Disclosure } from '@/components/ui';
 import { PPE_ICONS, ToxicityBand } from '@/components/features/advisory/Safety';
@@ -9,6 +9,7 @@ import { useLang } from '@/hooks/useLang';
 import { formatCurrency, formatDate, formatNumber, formatQuantity } from '@/utils/format';
 import { cx } from '@/utils/browser';
 import { KnowledgeBanner, KnowledgeSources, NextSteps, ReportTranslation, SimpleSoil, SpreadChooser, UrgencyChip, WatchAndCall } from './FarmerBits';
+import { HarvestChooser, OwnProductCheck, PlanNotes } from './FarmerInputs';
 
 /** Used only for advice that the demo engine produced (it has no confidenceTier). */
 function sureness(d) {
@@ -41,7 +42,7 @@ function WayHeader({ id, icon: Icon, title, cost, tone }) {
  * The words, doses and dates come from the decision engine (backend/cropwise_api/advisory). The
  * mock engine fills only the older fields, so every new field falls back to the older wording.
  */
-export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, onAcknowledge, onSchedule, onShare, scheduling, retake, details, spread, onSpread, spreadBusy, areaControl }) {
+export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, onAcknowledge, onSchedule, onShare, scheduling, retake, details, spread, onSpread, spreadBusy, areaControl, inputs }) {
   const { t } = useTranslation();
   const lang = useLang();
   const [readSafety, setReadSafety] = useState(false);
@@ -67,11 +68,19 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
       })
     : null;
   const tankLine = c?.tank ? t('farmer.answer.tankLine', { dose: formatQuantity(c.tank.dosePerTank, lang), size: c.tank.tankSizeL, count: c.tank.tankCount }) : null;
-  const safeFrom = c?.safeHarvestDate ? t('farmer.answer.safeFrom', { date: formatDate(c.safeHarvestDate, lang, { day: 'numeric', month: 'long', year: 'numeric' }) }) : null;
+  const longDate = (iso) => formatDate(iso, lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  const safeFrom = !c?.safeHarvestDate
+    ? null
+    : c.waitUntil
+      ? t('farmer.inputs.safeFromWait', { when: longDate(c.waitUntil), date: longDate(c.safeHarvestDate) })
+      : t('farmer.answer.safeFrom', { date: longDate(c.safeHarvestDate) });
   const noChemicalText = adv.chemicalNote ?? t(`advisory.noChemical.${adv.chemicalUnavailableReason ?? 'no_diagnosis'}.title`);
   /** Healthy and unsure answers have nothing to buy or mix, so the two treatment cards are left out. */
   const treat = agents.length > 0 || Boolean(c);
   const unsure = sure === 'unsure';
+  const historyBlocked = ['harvest_soon', 'season_limit', 'not_working'].includes(adv.chemicalUnavailableReason);
+  const askHarvest = Boolean(inputs) && analysis.growthStage !== 'vegetative' && (Boolean(c) || adv.chemicalUnavailableReason === 'harvest_soon');
+  const askProduct = Boolean(inputs) && !unsure && treat && (Boolean(c) || historyBlocked || Boolean(adv.ownProduct));
 
   const spoken = () =>
     [
@@ -116,6 +125,12 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
               </p>
             ) : null}
             <UrgencyChip urgency={adv.urgency} />
+            {d?.photoCount > 1 ? (
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-sm font-bold">
+                <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {t('farmer.answer.photos', { count: d.photoCount })}
+              </p>
+            ) : null}
           </div>
           <h1 className="text-[1.75rem] font-bold leading-tight">{problem}</h1>
           {adv.summary ? <p className="text-ink-muted">{adv.summary}</p> : null}
@@ -152,6 +167,8 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
       ) : null}
 
       {showSpread && onSpread ? <SpreadChooser value={spread} onChange={onSpread} busy={spreadBusy} /> : null}
+
+      <PlanNotes notes={adv.planNotes} spraysUsed={adv.spraysUsed} />
 
       {treat ? (
         <>
@@ -195,6 +212,8 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
             </div>
           </section>
 
+          {askHarvest ? <HarvestChooser value={inputs.harvest} onChange={inputs.onHarvest} busy={spreadBusy} /> : null}
+
           {/* 3b. Chemical way – amount only after the safety check */}
           {c ? (
             <section className={CARD} aria-labelledby="chem-way">
@@ -211,6 +230,12 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
                     {safeFrom ? <span className="mt-0.5 block text-sm font-semibold">{safeFrom}</span> : null}
                   </span>
                 </p>
+                {c.waitUntil ? (
+                  <p className="flex items-start gap-3 rounded-lg bg-warn/10 p-3 font-semibold text-warn">
+                    <CalendarClock className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
+                    <span>{t('farmer.inputs.waitUntil', { date: formatDate(c.waitUntil, lang, { day: 'numeric', month: 'long' }) })}</span>
+                  </p>
+                ) : null}
                 <ToxicityBand toxicity={c.toxicity} compact />
                 <div>
                   <p className="mb-2 text-sm font-semibold">{t('farmer.answer.wear')}</p>
@@ -246,6 +271,8 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
           ) : (
             <p className="flex gap-3 rounded-xl bg-surface-2 p-4 font-semibold"><FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />{noChemicalText}</p>
           )}
+
+          {askProduct ? <OwnProductCheck cropId={analysis.cropId} check={adv.ownProduct} onUse={inputs.onOwnProduct} onClear={() => inputs.onOwnProduct(null)} busy={spreadBusy} /> : null}
         </>
       ) : (
         practices

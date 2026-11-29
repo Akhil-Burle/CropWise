@@ -34,6 +34,12 @@ export const DEFAULT_CONSTRAINTS: Record<UploadKind, UploadConstraints> = {
     maxBytes: 25 * MB,
     maxDimension: 1600,
   },
+  // a pesticide pack: kept sharp enough for the small print of the ingredient line
+  label: {
+    acceptedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic'],
+    maxBytes: 25 * MB,
+    maxDimension: 2200,
+  },
 };
 
 const EXTENSION_TYPES: Record<string, string> = {

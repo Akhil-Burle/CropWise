@@ -42,5 +42,7 @@ export function renderTreatment(tr: MockTreatment, lang: Lang): TreatmentDto {
     reminder: tr.reminder,
     analysisId: tr.analysisId,
     notes: tr.notes,
+    chemicalId: tr.chemicalId ?? null,
+    outcome: tr.outcome ?? null,
   };
 }

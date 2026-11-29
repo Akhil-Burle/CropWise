@@ -25,7 +25,9 @@ import { useErrorMessage } from '@/hooks/useErrorMessage';
 import { useDemo } from '@/store/demoStore';
 import { useIsFarmer } from '@/store/authStore';
 import { useWizard } from '@/store/wizardStore';
+import { usePrefs } from '@/store/prefsStore';
 import FarmerAnswer from '@/farmer/FarmerAnswer';
+import { HARVEST_CHOICES } from '@/farmer/FarmerInputs';
 import { KnowledgeBanner, KnowledgeSources, NextSteps, SpreadChooser, UrgencyChip, WatchAndCall } from '@/farmer/FarmerBits';
 import { toast } from '@/store/toastStore';
 import { Button, Card, ContentLangNotice, ErrorState, NumberInput, PageHeader, SkeletonCards, Spinner, Tabs } from '@/components/ui';
@@ -34,6 +36,22 @@ import OrganicCard from '@/components/features/advisory/OrganicCard';
 import { CostStrip, WhyPanel } from '@/components/features/advisory/CostAndWhy';
 import ReadAloudButton from '@/components/features/common/ReadAloudButton';
 import { dayKey, formatCurrency, formatDate, formatQuantity } from '@/utils/format';
+
+const DAY_MS = 86_400_000;
+
+/** The farm's done sprays, as the decision engine wants them: product, kind, days ago and whether it helped. */
+function toSprayRecords(treatments, today = dayKey(new Date())) {
+  return (treatments ?? [])
+    .filter((tr) => tr.status === 'done' && tr.doneDate)
+    .map((tr) => ({
+      product: tr.product,
+      chemicalId: tr.chemicalId,
+      type: tr.type,
+      daysAgo: Math.max(0, Math.round((Date.parse(today) - Date.parse(tr.doneDate)) / DAY_MS)),
+      outcome: tr.outcome,
+    }))
+    .filter((r) => r.daysAgo <= 365);
+}
 import { cx, whatsappShareUrl } from '@/utils/browser';
 
 function CompareSummary({ advisory }) {
@@ -111,8 +129,13 @@ export default function Advisory() {
   const patchWizard = useWizard((s) => s.patch);
 
   const analysis = useServiceQuery((s) => s.analysis.get(id, lang), [id, lang]);
+  const farmId = analysis.data?.farmId;
+  const history = useServiceQuery((s) => s.treatments.list({ lang, farmId, status: 'done', pageSize: 50, sort: 'date_desc' }), [farmId, lang], { enabled: Boolean(farmId) });
+  const tankL = usePrefs((s) => s.tankL);
   const [area, setArea] = useState(null);
   const [spread, setSpread] = useState(null);
+  const [harvest, setHarvest] = useState(null);
+  const [ownProduct, setOwnProduct] = useState(null);
   const [view, setView] = useState('chemical');
   const [acknowledged, setAcknowledged] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -126,10 +149,14 @@ export default function Advisory() {
   const debouncedArea = useDebouncedValue(area, config.inputDebounceMs);
   const areaUnit = analysis.data?.areaUnit ?? 'acre';
   const validArea = typeof debouncedArea === 'number' && debouncedArea > 0 && debouncedArea <= 500;
+  const sprays = toSprayRecords(history.data?.items);
+  const sprayKey = JSON.stringify(sprays);
+  const harvestInDays = HARVEST_CHOICES.find((h) => h.id === harvest)?.days ?? null;
   const advisory = useServiceQuery(
-    (s) => s.advisory.getAdvisory({ analysisId: id, area: debouncedArea, areaUnit, lang, spread }),
-    [id, debouncedArea, areaUnit, lang, spread],
-    { enabled: Boolean(analysis.data) && validArea },
+    (s) => s.advisory.getAdvisory({ analysisId: id, area: debouncedArea, areaUnit, lang, spread, harvestInDays, sprays, tankL, ownProduct }),
+    [id, debouncedArea, areaUnit, lang, spread, harvestInDays, sprayKey, tankL, ownProduct],
+    // wait for the spray history, so the advice does not change a second after it first shows
+    { enabled: Boolean(analysis.data) && validArea && Boolean(history.data || history.error) },
   );
   const adv = advisory.data;
 
@@ -207,7 +234,8 @@ export default function Advisory() {
               title: adv.diseaseName ?? adv.cropName,
               product: adv.chemical.formulation,
               dose: `${formatQuantity(adv.chemical.dose.perArea, lang)}${t(`units.per_${areaUnit}`)}`,
-              scheduledDate: today,
+              // not before the earliest day the engine allows after the last chemical spray
+              scheduledDate: adv.chemical.waitUntil ?? today,
               phiDays: adv.chemical.phiDays,
               reminder: true,
               analysisId: adv.analysisId,
@@ -353,6 +381,7 @@ export default function Advisory() {
       <>
         <FarmerAnswer
           areaControl={areaControl}
+          inputs={{ harvest, onHarvest: setHarvest, onOwnProduct: setOwnProduct }}
           analysis={a}
           advisory={adv}
           acknowledged={acknowledged}

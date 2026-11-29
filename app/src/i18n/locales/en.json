@@ -562,6 +562,18 @@
       "symptom_only": {
         "title": "Find the cause before you spray",
         "text": "This sign has more than one possible cause, so we do not suggest a spray for it."
+      },
+      "harvest_soon": {
+        "title": "No chemical before your next picking",
+        "text": "Every chemical option needs a longer wait before picking than you have. Pick first and then spray, or use the organic option, which needs no wait."
+      },
+      "season_limit": {
+        "title": "Season limit reached",
+        "text": "The chemical options for this have already been sprayed the most times allowed this season. Use the organic option and ask your agriculture officer."
+      },
+      "not_working": {
+        "title": "The last chemical did not work",
+        "text": "Do not repeat it. Ask your agriculture officer which product to try, or whether it is a different problem."
       }
     },
     "product": "Product",
@@ -639,7 +651,8 @@
       "soil": "From your soil card",
       "diagnosis": "From your leaf photo",
       "crop": "Crop",
-      "stage": "Growth stage"
+      "stage": "Growth stage",
+      "history": "From what you told us"
     },
     "cmp": {
       "aspect": "Aspect",
@@ -978,7 +991,11 @@
     "deleteLocalTitle": "Delete everything on this phone?",
     "deleteLocalText": "Your name, fields, sprays, reminders and soil history will be removed from this phone. This cannot be undone. Save a copy first if you want to keep it.",
     "deleteLocalCheck": "I understand that this cannot be undone",
-    "deleteLocalConfirm": "Delete"
+    "deleteLocalConfirm": "Delete",
+    "tank": "Sprayer tank size",
+    "tankHint": "Used for the amount to mix in each tank.",
+    "tankLitres_one": "{{count}} litre",
+    "tankLitres_other": "{{count}} litres"
   },
   "admin": {
     "eyebrow": "Agronomist",
@@ -1264,7 +1281,11 @@
       "soilHint": "A clear photo of the card. We read it for you.",
       "needStage": "Choose how the crop is now.",
       "needPhoto": "Add a leaf photo to continue.",
-      "go": "Get advice"
+      "go": "Get advice",
+      "moreTitle": "More leaves (optional)",
+      "moreHint": "Add 1 or 2 leaves from other plants with the same signs. More photos give a surer answer.",
+      "moreAdd": "Leaf {{n}}",
+      "moreAddHint": "One leaf, close up, in daylight."
     },
     "answer": {
       "healthy": "Your {{crop}} looks healthy",
@@ -1319,7 +1340,9 @@
       "sources": "Where to check this advice",
       "howItSpreads": "How it spreads",
       "practices": "More things you can do",
-      "doseFor": "for your {{field}}"
+      "doseFor": "for your {{field}}",
+      "photos_one": "{{count}} photo",
+      "photos_other": "From {{count}} photos"
     },
     "sprays": {
       "title": "My sprays",
@@ -1341,6 +1364,70 @@
       "dip": "The first year, yield may drop a little (about {{pct}}%). It comes back.",
       "now": "This season",
       "share": "{{chem}}% chemical, {{org}}% organic"
+    },
+    "inputs": {
+      "harvestTitle": "When will you pick next?",
+      "harvestHint": "A chemical spray must be safe before you pick.",
+      "harvest": {
+        "3": "Within 3 days",
+        "7": "In about a week",
+        "14": "In 2 weeks",
+        "later": "Not for a while"
+      },
+      "notesTitle": "We used what you told us",
+      "spraysUsed_one": "{{count}} earlier spray counted",
+      "spraysUsed_other": "{{count}} earlier sprays counted",
+      "found": "Found on the pack: {{what}}",
+      "useThis": "Use this product",
+      "ownTitle": "Have a pesticide at home?",
+      "ownHint": "Check if it is right for this problem before you buy another one.",
+      "ownCheck": "Check my pesticide",
+      "ownAnother": "Check another",
+      "ownClear": "Remove",
+      "ownModalText": "Take a photo of the side of the pack that shows the ingredient and its % (for example \"Mancozeb 75% WP\"), or choose it from the list.",
+      "labelTitle": "Photo of the pack",
+      "labelHint": "Close up, in daylight, with the ingredient line sharp.",
+      "reading": "Reading the pack…",
+      "orPick": "Or choose it from the list",
+      "pickPlaceholder": "Choose a product",
+      "waitUntil": "Not before {{date}}: your last chemical spray was recent.",
+      "safeFromWait": "If you spray on {{when}}, safe to harvest from {{date}}"
+    },
+    "followUp": {
+      "question": "Did the spray help?",
+      "what": "{{product}} on your {{crop}}, sprayed on {{date}}.",
+      "better": "Better",
+      "same": "Same",
+      "worse": "Worse",
+      "said": {
+        "better": "you said it got better",
+        "same": "you said it stayed the same",
+        "worse": "you said it got worse"
+      },
+      "thanksBetter": "Good. Keep watching the new leaves.",
+      "notBetterTitle": "Check the plant again",
+      "notBetterOrganic": "Take a new photo. Because the organic spray did not stop it, the new advice will not wait: it will suggest spraying today.",
+      "notBetterChemical": "Take a new photo. The new advice will not repeat the same product. If it still does not help, it may be a different problem: call an expert.",
+      "checkAgain": "Check again"
+    },
+    "addSpray": {
+      "button": "Add a spray you already did",
+      "why": "Sprays you add here are used in the next advice: we do not suggest the same group again and again, and we keep to the safe number of sprays.",
+      "title": "A spray you already did",
+      "text": "Add sprays from this season, even ones from before you used CropWise.",
+      "what": "What did you spray?",
+      "organic": "An organic spray (neem, Trichoderma…)",
+      "organicDefault": "Organic spray",
+      "other": "Another chemical (type its name)",
+      "typeName": "Ingredient and % from the pack",
+      "typeHint": "For example: Mancozeb 75% WP",
+      "typeOrganic": "Name (optional)",
+      "when": "When?",
+      "today": "Today",
+      "daysAgo_one": "{{count}} day ago",
+      "daysAgo_other": "{{count}} days ago",
+      "save": "Save",
+      "saved": "Spray added. The next advice will count it."
     }
   },
   "expert": {

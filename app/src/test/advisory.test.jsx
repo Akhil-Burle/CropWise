@@ -7,6 +7,7 @@ import { decode } from '@/services/decode';
 import { DualAdvisorySchema } from '@/services/schemas';
 import { toAdvisory } from '@/services/mappers';
 import FarmerAnswer from '@/farmer/FarmerAnswer';
+import { WhyPanel } from '@/components/features/advisory/CostAndWhy';
 import fixtures from './fixtures/advisories.json';
 
 /** Advisories written by the decision engine (backend/tests/dump_fixtures.py), decoded like a real response. */
@@ -89,6 +90,51 @@ describe('decision-engine advisory on the farmer answer screen', () => {
     expect(screen.queryByText('Chemical way')).not.toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent(/Do not spray yet/);
     expect(screen.getByText(/not sure enough about the problem to suggest a pesticide/)).toBeInTheDocument();
+  });
+
+  it('shows how the spray history, the picking date and a product at home changed the advice', () => {
+    const a = load('with_history');
+    expect(a.ownProduct?.status).toBe('use_it');
+    expect(a.chemical?.waitUntil).toBe('2026-06-07');
+    const services = createMockServices();
+    services.advisory.listProducts = async () => [{ id: 'chlorothalonil', name: 'Chlorothalonil 75% WP (wettable powder)', active: 'Chlorothalonil 75% WP', family: 'x', resistanceCode: 'FRAC M05', phiDays: 7, toxicity: 'green' }];
+    render(
+      <ServicesProvider services={services}>
+        <MemoryRouter>
+          <FarmerAnswer
+            analysis={{ ...ANALYSIS, growthStage: 'fruiting', cropId: 'tomato' }}
+            advisory={a}
+            acknowledged={false}
+            onAcknowledge={() => undefined}
+            onSchedule={() => undefined}
+            onShare={() => undefined}
+            retake={() => undefined}
+            details={null}
+            inputs={{ harvest: '14', onHarvest: () => undefined, onOwnProduct: () => undefined }}
+          />
+        </MemoryRouter>
+      </ServicesProvider>,
+    );
+    expect(screen.getByText('We used what you told us')).toBeInTheDocument();
+    expect(screen.getByText('1 earlier spray counted')).toBeInTheDocument();
+    expect(screen.getByText(/Do not spray a chemical again before 7 June 2026/)).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'In 2 weeks' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText(/Not before 7 June 2026: your last chemical spray was recent/)).toBeInTheDocument();
+    expect(screen.getByText(/If you spray on 7 June 2026, safe to harvest from/)).toBeInTheDocument();
+  });
+
+  it('lists the reasons from the spray history in "why this advice"', () => {
+    render(<WhyPanel rationale={load('with_history').rationale} />);
+    expect(screen.getAllByText('From what you told us').length).toBeGreaterThan(0);
+  });
+
+  it('withholds the chemical when every option needs a longer wait than the next picking', () => {
+    const onHarvest = vi.fn();
+    renderAnswer(load('harvest_soon'), { analysis: { ...ANALYSIS, growthStage: 'fruiting', cropId: 'tomato' }, inputs: { harvest: '3', onHarvest, onOwnProduct: () => undefined } });
+    expect(screen.queryByText('Chemical way')).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Pick first/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('radio', { name: 'Not for a while' }));
+    expect(onHarvest).toHaveBeenCalledWith('later');
   });
 
   it('still renders advice from the demo engine, which has none of the new fields', async () => {

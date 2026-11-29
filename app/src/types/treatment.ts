@@ -22,6 +22,10 @@ export interface Treatment {
   reminder: boolean;
   analysisId: string | null;
   notes: string | null;
+  /** Chemical id from the backend's product list, when known. */
+  chemicalId: string | null;
+  /** The farmer's answer to "did it help?". Sent with the next advice request. */
+  outcome: 'better' | 'same' | 'worse' | null;
 }
 
 export interface TreatmentListParams extends PageParams {
@@ -45,6 +49,9 @@ export interface TreatmentInput {
   phiDays: number | null;
   reminder: boolean;
   analysisId: string | null;
+  /** Set for a spray the farmer already did: it is stored as done on that day. */
+  doneDate?: ISODate | null;
+  chemicalId?: string | null;
 }
 
 export interface HarvestSafeResult {

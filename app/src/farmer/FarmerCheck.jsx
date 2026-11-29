@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Apple, Flower2, Pencil, Send, Sprout, TestTube, WifiOff } from 'lucide-react';
+import { Apple, Flower2, Images, Pencil, Send, Sprout, TestTube, WifiOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useServiceAction, useServiceQuery } from '@/hooks/useServiceQuery';
 import { useLang } from '@/hooks/useLang';
@@ -41,6 +41,8 @@ export default function FarmerCheck() {
   const [stage, setStage] = useState(lastCheck?.growthStage ?? null);
   const [area, setArea] = useState(null);
   const [leaf, setLeaf] = useState(null);
+  /** Up to two more leaves with the same signs; the backend averages the model's answers over all photos. */
+  const [extras, setExtras] = useState([]);
   const [soil, setSoil] = useState(null);
   const [editing, setEditing] = useState(false);
   const [showSoil, setShowSoil] = useState(false);
@@ -76,7 +78,8 @@ export default function FarmerCheck() {
       return;
     }
     try {
-      const { jobId } = await submit.run({ ...base, soilUploadId: soil?.id ?? null, leafUploadId: leaf?.id ?? null });
+      const extraLeafUploadIds = leaf ? extras.filter((r) => r && !local(r)).map((r) => r.id) : [];
+      const { jobId } = await submit.run({ ...base, soilUploadId: soil?.id ?? null, leafUploadId: leaf?.id ?? null, extraLeafUploadIds });
       navigate(`/app/analysis/job/${jobId}`);
     } catch {
       /* shown below */
@@ -144,7 +147,26 @@ export default function FarmerCheck() {
         <h2 id="leaf-q" className="mb-1 text-xl font-semibold">{t('farmer.check.leafQ')}</h2>
         <p className="mb-3 text-ink-muted">{t('farmer.check.leafHint')}</p>
         {!leaf ? <div className="mb-3"><PhotoTips /></div> : null}
-        <UploadPanel kind="leaf" value={leaf} onChange={setLeaf} allowOffline />
+        <UploadPanel kind="leaf" value={leaf} onChange={(v) => { setLeaf(v); if (!v) setExtras([]); }} allowOffline />
+        {leaf ? (
+          <div className="mt-4 space-y-3 rounded-xl border border-dashed border-forest/40 bg-forest/5 p-3">
+            <div>
+              <p className="flex items-center gap-2 font-bold"><Images className="h-5 w-5 shrink-0 text-forest" aria-hidden="true" />{t('farmer.check.moreTitle')}</p>
+              <p className="text-sm text-ink-muted">{t('farmer.check.moreHint')}</p>
+            </div>
+            {[0, 1].filter((i) => i === 0 || extras[0]).map((i) => (
+              <UploadPanel
+                key={i}
+                kind="leaf"
+                compact
+                value={extras[i] ?? null}
+                title={t('farmer.check.moreAdd', { n: i + 2 })}
+                hint={t('farmer.check.moreAddHint')}
+                onChange={(v) => setExtras((xs) => (v ? Object.assign([...xs], { [i]: v }) : xs.filter((_, j) => j !== i)))}
+              />
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <section>

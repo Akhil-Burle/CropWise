@@ -10,6 +10,7 @@ import { toast } from '@/store/toastStore';
 import { Button, EmptyState, ErrorState, SkeletonCards } from '@/components/ui';
 import { dayKey, formatDate } from '@/utils/format';
 import { cx } from '@/utils/browser';
+import { AddPastSpray, OutcomeButtons, needsFollowUp } from './SprayFollowUp';
 
 /** "My sprays": what to do, a big Done button, and the harvest countdown. */
 export default function FarmerSprays() {
@@ -18,7 +19,7 @@ export default function FarmerSprays() {
   const services = useServices();
   const toMessage = useErrorMessage();
   const todo = useServiceQuery((s) => s.treatments.list({ lang, openOnly: true, pageSize: 20, sort: 'date_asc' }), [lang]);
-  const done = useServiceQuery((s) => s.treatments.list({ lang, status: 'done', pageSize: 6, sort: 'date_desc' }), [lang]);
+  const done = useServiceQuery((s) => s.treatments.list({ lang, status: 'done', pageSize: 8, sort: 'date_desc' }), [lang]);
   const [busy, setBusy] = useState(null);
 
   const markDone = async (tr) => {
@@ -83,23 +84,34 @@ export default function FarmerSprays() {
         )}
       </section>
 
-      <section aria-labelledby="done-h">
-        <h2 id="done-h" className="mb-3 text-xl font-semibold">{t('farmer.sprays.recent')}</h2>
+      <section aria-labelledby="done-h" className="space-y-3">
+        <h2 id="done-h" className="text-xl font-semibold">{t('farmer.sprays.recent')}</h2>
         {done.data?.items.length ? (
           <ul className="space-y-2">
             {done.data.items.map((tr) => (
-              <li key={tr.id} className="flex items-center gap-3 rounded-lg border border-line bg-surface p-3">
-                {tr.daysToSafe ? <Clock className="h-6 w-6 shrink-0 text-danger" aria-hidden="true" /> : <ShieldCheck className="h-6 w-6 shrink-0 text-success" aria-hidden="true" />}
-                <div className="min-w-0">
-                  <p className="font-semibold">{tr.title}</p>
-                  <p className={cx('text-sm font-semibold', tr.daysToSafe ? 'text-danger' : 'text-success')}>
-                    {tr.daysToSafe ? t('tracker.safeIn', { count: tr.daysToSafe, date: formatDate(tr.harvestSafeDate, lang, { year: undefined }) }) : t('farmer.sprays.safe')}
-                  </p>
+              <li key={tr.id} className="rounded-lg border border-line bg-surface p-3">
+                <div className="flex items-center gap-3">
+                  {tr.daysToSafe ? <Clock className="h-6 w-6 shrink-0 text-danger" aria-hidden="true" /> : <ShieldCheck className="h-6 w-6 shrink-0 text-success" aria-hidden="true" />}
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold">{tr.title}</p>
+                    <p className="text-sm text-ink-muted">{formatDate(tr.doneDate, lang, { day: 'numeric', month: 'short', year: undefined })}{tr.outcome ? ` · ${t(`farmer.followUp.said.${tr.outcome}`)}` : ''}</p>
+                    <p className={cx('text-sm font-semibold', tr.daysToSafe ? 'text-danger' : 'text-success')}>
+                      {tr.daysToSafe ? t('tracker.safeIn', { count: tr.daysToSafe, date: formatDate(tr.harvestSafeDate, lang, { year: undefined }) }) : t('farmer.sprays.safe')}
+                    </p>
+                  </div>
                 </div>
+                {needsFollowUp(tr) ? (
+                  <div className="mt-3 border-t border-line pt-3">
+                    <p className="mb-2 text-sm font-semibold">{t('farmer.followUp.question')}</p>
+                    <OutcomeButtons treatment={tr} size="sm" onSaved={() => done.reload()} />
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
         ) : done.loading ? <SkeletonCards count={2} cardClassName="h-16" /> : <p className="text-ink-muted">{t('tracker.emptyHistoryText')}</p>}
+        <AddPastSpray onAdded={() => done.reload()} />
+        <p className="text-sm text-ink-muted">{t('farmer.addSpray.why')}</p>
       </section>
     </div>
   );

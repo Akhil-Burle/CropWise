@@ -144,13 +144,16 @@ function DeleteLocalData() {
   );
 }
 
+/** Common Indian sprayers: hand compression (10 L), knapsack (15, 16, 20 L), and a drum for a power sprayer (200 L). */
+const TANK_SIZES = [10, 15, 16, 20, 200];
+
 export default function Settings() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const services = useServices();
   const toMessage = useErrorMessage();
   const { logout } = useAuthActions();
-  const { lang, setLang, theme, setTheme, textSize, stepTextSize, areaUnit, setAreaUnit, setTourDone } = usePrefs();
+  const { lang, setLang, theme, setTheme, textSize, stepTextSize, areaUnit, setAreaUnit, setTourDone, tankL, setTankL } = usePrefs();
   const [exporting, setExporting] = useState(false);
   const [resetting, setResetting] = useState(false);
 
@@ -225,6 +228,11 @@ export default function Settings() {
                 <SegmentedControl label={t('settings.units')} value={areaUnit} onChange={setAreaUnit} options={[{ value: 'acre', label: t('units.acre_other') }, { value: 'hectare', label: t('units.hectare_other') }]} />
                 <p className="mt-1 text-sm text-ink-muted">{t('settings.unitsHint')}</p>
               </div>
+              <Field label={t('settings.tank')} hint={t('settings.tankHint')}>
+                <Select value={String(tankL)} onChange={(e) => setTankL(Number(e.target.value))}>
+                  {TANK_SIZES.map((l) => <option key={l} value={l}>{t('settings.tankLitres', { count: l })}</option>)}
+                </Select>
+              </Field>
             </div>
           </Card>
           {/* Device mode sends nothing by SMS or WhatsApp: reminders are set from each spray instead. */}

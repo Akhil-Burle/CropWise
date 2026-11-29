@@ -36,6 +36,8 @@ import {
   DualAdvisorySchema,
   JobRefSchema,
   JobStatusSchema,
+  ProductIdentifySchema,
+  ProductSchema,
   SavedSchema,
   ShareMessageSchema,
 } from '../schemas';
@@ -46,6 +48,8 @@ import {
   toCrop,
   toJobRef,
   toJobStatus,
+  toProduct,
+  toProductIdentity,
   toSaved,
   toShareMessage,
 } from '../mappers';
@@ -184,11 +188,29 @@ const soil: SoilService = {
  * advice worked out from the diagnosis and the farmer's field. The server computes every number.
  */
 export const httpAdvisory: AdvisoryService = {
-  async getAdvisory({ analysisId, area, areaUnit, lang, spread }) {
+  async getAdvisory({ analysisId, area, areaUnit, lang, spread, harvestInDays, sprays, tankL, ownProduct }) {
+    // POST so the farmer's spray history fits; the GET with query parameters stays for links and the share text.
     const raw = await request(`/analysis/${seg(analysisId)}/advisory`, {
-      query: { area, areaUnit, lang, spread: spread ?? undefined },
+      method: 'POST',
+      query: { lang },
+      body: {
+        area,
+        areaUnit,
+        spread: spread ?? null,
+        harvestInDays: harvestInDays ?? null,
+        sprays: sprays ?? [],
+        tankL: tankL ?? null,
+        ownProduct: ownProduct ?? null,
+      },
     });
     return decode(DualAdvisorySchema, raw, toAdvisory);
+  },
+  async listProducts() {
+    return decodeList(ProductSchema, await request('/products'), toProduct);
+  },
+  async identifyProduct({ uploadId, text, cropId }) {
+    const raw = await request('/products/identify', { method: 'POST', body: { uploadId: uploadId ?? null, text: text ?? null, cropId: cropId ?? null } });
+    return decode(ProductIdentifySchema, raw, toProductIdentity);
   },
   async save(advisoryId) {
     return decode(SavedSchema, await request(`/advisory/${seg(advisoryId)}/save`, { method: 'POST' }), toSaved);
@@ -215,6 +237,7 @@ const treatments: TreatmentService = {
   markDone: todo('treatments.markDone'),
   skip: todo('treatments.skip'),
   setReminder: todo('treatments.setReminder'),
+  setOutcome: todo('treatments.setOutcome'),
   // TODO: HarvestSafeSchema → toHarvestSafe.
   calculateHarvestSafe: todo('treatments.calculateHarvestSafe'),
   // TODO: decodeList(PhiAlertSchema, raw, toPhiAlert).

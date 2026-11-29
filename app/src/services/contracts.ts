@@ -48,6 +48,8 @@ import type {
   PageParams,
   Paginated,
   PhiAlert,
+  Product,
+  ProductIdentity,
   Profile,
   ProfileUpdate,
   QuizAnswerResult,
@@ -65,6 +67,7 @@ import type {
   SoilReport,
   SoilTrend,
   SoilValueInput,
+  SprayOutcome,
   TransitionPlan,
   TransitionSpeed,
   Treatment,
@@ -177,6 +180,10 @@ export interface AdvisoryService {
   /** Server-generated PDF when available; `unavailable` means the UI should use its print fallback. */
   getAdvisoryReport(advisoryId: string, lang: Lang): Promise<AdvisoryReport>;
   getShareMessage(advisoryId: string, lang: Lang): Promise<ShareMessage>;
+  /** Chemical products the advice knows (for "choose your product"). Empty when the source has none. */
+  listProducts(): Promise<Product[]>;
+  /** Which product is on a pack: a label photo (upload kind `label`) or typed text, for a crop. */
+  identifyProduct(input: { uploadId?: string; text?: string; cropId?: string | null }): Promise<ProductIdentity>;
 }
 
 export interface TransitionService {
@@ -190,6 +197,8 @@ export interface TreatmentService {
   /** The service recomputes status and the harvest-safe date from PHI. */
   markDone(id: string, doneDate: ISODate, lang: Lang): Promise<Treatment>;
   skip(id: string, lang: Lang): Promise<Treatment>;
+  /** "Did it help?" a few days after a spray. The answer is sent with the next advice request for the farm. */
+  setOutcome(id: string, outcome: SprayOutcome | null, lang: Lang): Promise<Treatment>;
   setReminder(id: string, enabled: boolean, lang: Lang): Promise<Treatment>;
   calculateHarvestSafe(params: { applicationDate: ISODate; phiDays: number }): Promise<HarvestSafeResult>;
   getPhiAlerts(lang: Lang): Promise<PhiAlert[]>;

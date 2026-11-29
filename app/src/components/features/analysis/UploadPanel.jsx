@@ -49,13 +49,14 @@ function QualityWarning({ pending, onRetake, onUseAnyway }) {
 const ACCEPT = {
   soil_card: 'image/jpeg,image/png,image/webp,image/heic,image/heif,image/tiff,application/pdf,.heic,.heif,.tif,.tiff,.pdf',
   leaf: 'image/jpeg,image/png,image/webp',
+  label: 'image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif',
 };
 
 /**
  * Upload step body: dropzone/camera, real progress from the UploadService callback, cancel,
  * preview with rotate/crop affordances, and one-click sample data (mock data source only).
  */
-export default function UploadPanel({ kind, value, onChange, hint, allowOffline = false }) {
+export default function UploadPanel({ kind, value, onChange, hint, title, allowOffline = false, compact = false }) {
   const { t } = useTranslation();
   const lang = useLang();
   const services = useServices();
@@ -160,7 +161,7 @@ export default function UploadPanel({ kind, value, onChange, hint, allowOffline 
             <p className="min-w-0 flex-1 truncate text-sm font-semibold">{value.fileName}</p>
             {value.isSample ? <Badge tone="ochre" size="sm">{t('upload.sampleBadge')}</Badge> : null}
           </div>
-          <div className="relative grid min-h-[240px] place-items-center bg-surface-2 p-4">
+          <div className={cx('relative grid place-items-center bg-surface-2', compact ? 'min-h-[120px] p-2' : 'min-h-[240px] p-4')}>
             {!showImage ? (
               <div className="flex flex-col items-center gap-2 text-ink-muted">
                 <FileText className="h-12 w-12" aria-hidden="true" />
@@ -172,7 +173,7 @@ export default function UploadPanel({ kind, value, onChange, hint, allowOffline 
                   src={value.previewUrl}
                   alt={kind === 'leaf' ? t('upload.leafPreviewAlt') : t('upload.cardPreviewAlt')}
                   onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                  className="max-h-[360px] w-auto rounded-md object-contain transition-transform duration-300"
+                  className={cx('w-auto rounded-md object-contain transition-transform duration-300', compact ? 'max-h-[140px]' : 'max-h-[360px]')}
                   style={{ transform: `rotate(${rotation}deg)` }}
                 />
                 {cropping ? (
@@ -229,7 +230,7 @@ export default function UploadPanel({ kind, value, onChange, hint, allowOffline 
           accept={ACCEPT[kind]}
           onFile={startUpload}
           capture
-          title={kind === 'leaf' ? t('upload.leafTitle') : t('upload.cardTitle')}
+          title={title ?? (kind === 'leaf' ? t('upload.leafTitle') : t('upload.cardTitle'))}
           hint={hint ?? t(kind === 'leaf' ? 'upload.leafHint' : 'upload.cardHint', { mb: maxMb })}
         />
       )}

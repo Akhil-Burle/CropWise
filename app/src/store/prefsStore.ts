@@ -19,6 +19,9 @@ interface PrefsState {
   /** Remembered so a farmer does not re-enter farm, crop and stage every time. */
   lastCheck: { farmId: string; cropId: string; growthStage: 'vegetative' | 'flowering' | 'fruiting' } | null;
   activeFarmId: string | null;
+  /** Sprayer tank size in litres, for "per tank" amounts. */
+  tankL: number;
+  setTankL: (litres: number) => void;
   /** null = decide from role (farmers get the simple view, experts the full one). */
   simpleMode: boolean | null;
   setSimpleMode: (v: boolean | null) => void;
@@ -53,6 +56,8 @@ export const usePrefs = create<PrefsState>()(
       langChosen: false,
       lastCheck: null,
       activeFarmId: null,
+      tankL: 16,
+      setTankL: (tankL) => set({ tankL }),
       simpleMode: null,
       setSimpleMode: (simpleMode) => set({ simpleMode }),
       setLang: (lang) => set({ lang }),

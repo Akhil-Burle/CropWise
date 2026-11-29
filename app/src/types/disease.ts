@@ -28,4 +28,8 @@ export interface DiseasePrediction extends Localized {
   severity: Severity | null;
   affectedAreaPct: number | null;
   leafImageUrl: string | null;
+  /** How many leaf photos were averaged (1 unless the farmer added more). */
+  photoCount: number;
+  /** With several photos: whether each one alone gave the same answer. */
+  photosAgree: boolean | null;
 }

@@ -5,7 +5,8 @@ import type { DiseasePrediction } from './disease';
 export type GrowthStage = 'vegetative' | 'flowering' | 'fruiting';
 export const GROWTH_STAGES: readonly GrowthStage[] = ['vegetative', 'flowering', 'fruiting'] as const;
 
-export type UploadKind = 'soil_card' | 'leaf';
+/** `label` is a photo of a pesticide pack, read to find its active ingredient. */
+export type UploadKind = 'soil_card' | 'leaf' | 'label';
 
 export interface UploadRef {
   id: string;
@@ -25,6 +26,8 @@ export interface AnalysisInput {
   areaUnit: AreaUnit;
   soilUploadId: string | null;
   leafUploadId: string | null;
+  /** Up to two more photos of leaves with the same signs; the model's answers are averaged. */
+  extraLeafUploadIds?: string[];
 }
 
 export type AnalysisStage = 'cleaning' | 'reading_soil' | 'analysing_leaf' | 'matching_protocols';

@@ -91,12 +91,14 @@ export const mockTreatments: TreatmentService = {
       product: input.product.trim(),
       dose: input.dose,
       scheduledDate: input.scheduledDate,
-      doneDate: null,
+      doneDate: input.doneDate ?? null,
       phiDays: input.phiDays,
       skipped: false,
       reminder: input.reminder,
       analysisId: input.analysisId,
       notes: null,
+      chemicalId: input.chemicalId ?? null,
+      outcome: null,
     };
     db.treatments.push(t);
     commit();
@@ -112,6 +114,13 @@ export const mockTreatments: TreatmentService = {
     return render(t, lang);
   },
 
+  async setOutcome(id, outcome, lang) {
+    const t = findTreatment(id);
+    t.outcome = outcome;
+    commit();
+    await respond(null, 150, 300);
+    return render(t, lang);
+  },
   async skip(id, lang) {
     const t = findTreatment(id);
     t.skipped = true;
