@@ -47,3 +47,10 @@ tricrop_field_v5,Health chilli,,no,fruit_per_publisher_description
 tricrop_field_v5,Healthy Tomato,,no,fruit_per_publisher_description
 tricrop_field_v5,Papaya Fruit Disease,,no,fruit
 tricrop_field_v5,Papaya Fruit Healthy,,no,fruit
+tomato_field_v1,Early Blight Leaf,tomato__leaf__early_blight,yes,publisher_label_same_disease
+tomato_field_v1,Healthy Leaf,tomato__leaf__healthy,yes,publisher_label_healthy
+tomato_field_v1,Late Blight leaf,tomato__leaf__late_blight,yes,publisher_label_same_disease
+tomato_field_v1,Leaf Curl Virus,tomato__leaf__tomato_yellow_leaf_curl_virus,yes,approximate_publisher_says_leaf_curl_virus
+tomato_field_v1,Bushy Stunt Virus,,no,disease_not_served
+tomato_field_v1,Healthy Fruits,,no,fruit
+tomato_field_v1,Target Spot Fruits,,no,fruit

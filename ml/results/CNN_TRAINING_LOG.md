@@ -4,8 +4,9 @@
 run 3, ConvNeXt-Tiny trained on the same recipe plus real-world photos (`6c350e9162d24f3a_convnext_tiny`), with flip
 averaging at 288 px for 23 crops (`run3_tta_23crops_v1`, `ml/configs/cnn_serving.json`). On the original internal test
 photos it matches run 2 (0.9943 against 0.9946, 10,697 photos, p = 0.76). On web photos from the sources it trained on it
-gains 12 to 72% (PlantDoc) and 24 to 80% (PlantWild). On an independent set of Indian field photos (TriCrop-Field) it gains
-only 32 to 35%, so real-world accuracy is still low on photos unlike its training data. Run 2 (`run2_tta_23crops_v1`,
+gains 12 to 72% (PlantDoc) and 24 to 80% (PlantWild). On two independent sets of field photos it gains much less: 32 to 35% on TriCrop-Field (Indian field photos of
+chilli, papaya and tomato) and 3 to 27% on a tomato field set. Real-world accuracy is still low on photos unlike its
+training data. Run 2 (`run2_tta_23crops_v1`,
 `ml/configs/cnn_serving_run2_tta_23crops_v1.json`) remains reproducible. Lemon and malabar spinach are still not offered
 (section 13).
 The record of every CNN run on the CropWise dataset, for reports and papers. Each figure below is copied
@@ -503,6 +504,7 @@ entirely PlantWild's photos (338 of 364 mapped photos are pixel-identical).
 | PlantWild held-out | 606 | 0.243 (0.210 to 0.276) | **0.804** (0.771 to 0.835) | p < 1e-80 |
 | Both, held-out | 1,104 | 0.186 | **0.767** (0.742 to 0.791) | 657 fixed, 15 broken |
 | TriCrop-Field, independent | 2,976 | 0.320 (0.305 to 0.336) | **0.353** (0.337 to 0.370) | 238 fixed, 142 broken, p = 1e-6 |
+| Tomato field set, independent | 1,966 | 0.028 (0.020 to 0.035) | **0.271** (0.251 to 0.291) 492 fixed, 13 broken, p < 1e-100 |
 `ml/results/field_test/run{2,3}_<set>_summary.json`, `run2_vs_run3_paired.json`, figure `fig09_field_accuracy`.
 Validation: macro-F1 0.9767 on 8,728 photos of 23 crops. Real-world validation accuracy over epochs: 0.58, 0.76, 0.75, 0.75,
 0.76, 0.76, 0.76, 0.76 (all 105 classes, no crop given). `comparison.csv` rows for run 3 use the larger test set (11,801 photos
@@ -514,6 +516,11 @@ of 23 crops, including the 1,104 real-world ones), so they are not comparable wi
 - TriCrop-Field is the fair independent test. It was collected differently (real-field photos from India, published by researchers at MNIT Jaipur), and 6,565 of
   its 9,541 photos were removed (fruit, unserved diseases, and 4,164 near-duplicates of training photos, mostly the
   Krishna chilli and papaya sources). The 2,976 that remain give 0.353, a gain of 3 points.
+- A second independent set, tomato leaves photographed in fields (Mendeley Data swtt5wy2pr, CC BY 4.0; 4 leaf classes, 1,966
+  photos after removing fruit, an unserved disease and duplicates), gives 0.028 for run 2 and 0.271 for run 3. One of its
+  classes, "leaf curl virus", is mapped approximately to tomato yellow leaf curl virus and scores 0 of 494; without it the
+  other three classes score 0.19 to 0.60 recall (healthy 0.60, late blight 0.29, early blight 0.19). Run 3 is better than run 2
+  everywhere, and still wrong more often than right on field photos of tomato.
 - Errors on TriCrop-Field: chilli healthy and chilli leaf curl are almost never right (3% and 2%, recall), because the
   model calls them bell pepper healthy and tomato yellow leaf curl; tomato healthy is called mosaic virus, bitter gourd
   healthy or snake gourd leaf curl; tomato septoria is called bacterial spot. Precision on these classes is 0.96 to 1.0 (chilli, tomato healthy and septoria), so the model

@@ -28,5 +28,11 @@
     "run3_right_run2_wrong": 238,
     "run2_right_run3_wrong": 142,
     "mcnemar_exact_p": 9.668026767882937e-07
+  },
+  "tomato_field_v1": {
+    "photos": 1966,
+    "run3_right_run2_wrong": 492,
+    "run2_right_run3_wrong": 13,
+    "mcnemar_exact_p": 3.743957682847009e-127
   }
 }

@@ -1,0 +1,5 @@
+class_label,support,correct,recall,precision,f1
+tomato__leaf__early_blight,489,92,0.1881,0.5476,0.2801
+tomato__leaf__healthy,494,298,0.6032,1.0000,0.7525
+tomato__leaf__late_blight,489,143,0.2924,0.7487,0.4206
+tomato__leaf__tomato_yellow_leaf_curl_virus,494,0,0.0000,0.0000,0.0000
