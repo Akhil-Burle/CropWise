@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, BookOpen, CalendarCheck, Clock, CloudUpload, Leaf, Phone, Plus, ScanLine, Sprout, UserRound } from 'lucide-react';
+import { AlertTriangle, BookOpen, CalendarCheck, ChevronRight, CloudUpload, History, Phone, Plus, ScanLine, Sprout, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/services';
 import { useServiceQuery } from '@/hooks/useServiceQuery';
@@ -43,12 +43,12 @@ export default function FarmerHome() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <header className="flex items-start justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-semibold">{t('farmer.home.hello', { name })}</h1>
-          <p className="mt-1 text-lg text-ink-muted">{t('farmer.home.ask')}</p>
+      <header>
+        <h1 className="text-[1.9rem] font-semibold leading-tight">{t('farmer.home.hello', { name })}</h1>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <p className="text-lg text-ink-muted">{t('farmer.home.ask')}</p>
+          <ReadAloudButton getText={spoken} size="sm" />
         </div>
-        <ReadAloudButton getText={spoken} />
       </header>
 
       {outbox.items.length ? (
@@ -110,13 +110,23 @@ export default function FarmerHome() {
         <BigTile as={Link} to="/app/help" icon={Phone} title={t('farmer.tiles.help')} hint={t('farmer.tiles.helpHint')} />
       </nav>
 
-      <div className="grid grid-cols-2 gap-3">
-        <Button variant="secondary" size="lg" icon={Sprout} to="/app/transition">{t('farmer.tiles.plan')}</Button>
-        <Button variant="secondary" size="lg" icon={Leaf} to="/app/reports">{t('farmer.tiles.history')}</Button>
-      </div>
+      <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface shadow-card dark:shadow-none">
+        {[
+          { to: '/app/transition', icon: Sprout, label: t('farmer.tiles.plan') },
+          { to: '/app/reports', icon: History, label: t('farmer.tiles.history') },
+        ].map(({ to, icon: Icon, label }) => (
+          <li key={to}>
+            <Link to={to} className="flex min-h-[60px] items-center gap-3 px-4 py-2 font-semibold hover:bg-surface-2">
+              <Icon className="h-6 w-6 shrink-0 text-forest" aria-hidden="true" />
+              <span className="min-w-0 flex-1">{label}</span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
 
-      <p className="flex items-center gap-2 text-sm text-ink-muted">
-        <Clock className="h-4 w-4" aria-hidden="true" />
+      <p className="flex items-start gap-2 text-sm text-ink-muted">
+        <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         {t('farmer.home.kvk')}
       </p>
       <ReportTranslation screen="home" />

@@ -122,8 +122,8 @@ export default function OcrReview() {
       ) : null}
 
       {showForm ? (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="lg:sticky lg:top-20 lg:self-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
             <SoilCardViewer imageUrl={soil?.cardImageUrl ?? null} values={soil?.values ?? []} activeKey={activeKey} onSelect={(k) => document.getElementById(`soil-input-${k}`)?.focus()} />
             {soil ? (
               <p className="mt-2 text-sm text-ink-muted">
@@ -163,7 +163,7 @@ export default function OcrReview() {
                         {edited ? <Badge tone="info" size="sm" icon={PencilLine}>{t('ocr.edited')}</Badge> : null}
                       </div>
                     </div>
-                    <div className="mt-2 flex items-center gap-3">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                       <div className="relative w-36 shrink-0">
                         <TextInput
                           id={`soil-input-${v.key}`}
@@ -178,7 +178,7 @@ export default function OcrReview() {
                         />
                         <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-ink-muted">{v.unit}</span>
                       </div>
-                      <div className="min-w-0 flex-1 text-sm">
+                      <div className="max-w-full text-sm">
                         {raw.trim() === '' ? (
                           <span className="text-ink-muted">{t('ocr.leaveBlank')}</span>
                         ) : edited || !soil ? (

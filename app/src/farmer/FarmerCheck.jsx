@@ -96,10 +96,10 @@ export default function FarmerCheck() {
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-sm text-ink-muted">{t('farmer.check.for')}</p>
-              <p className="text-lg font-bold">{cropName} · {farm?.name}</p>
-              <p className="text-ink-muted">{formatNumber(area ?? 0, lang)} {unitWord}</p>
+              <p className="text-xl font-bold leading-snug">{cropName}</p>
+              <p className="text-ink-muted">{farm?.name} · {formatNumber(area ?? 0, lang)} {unitWord}</p>
             </div>
-            <Button variant="secondary" icon={Pencil} onClick={() => setEditing(true)}>{t('common.change')}</Button>
+            <Button variant="secondary" size="sm" icon={Pencil} onClick={() => setEditing(true)}>{t('common.change')}</Button>
           </div>
         ) : (
           <div className="space-y-4">
@@ -131,10 +131,10 @@ export default function FarmerCheck() {
               role="radio"
               aria-checked={stage === id}
               onClick={() => setStage(id)}
-              className={cx('flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2 font-bold', stage === id ? 'border-forest bg-forest/10 text-forest' : 'border-line bg-surface')}
+              className={cx('flex min-h-[96px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl border-2 px-1 py-2 text-[0.9rem] font-bold leading-tight', stage === id ? 'border-forest bg-forest/10 text-forest' : 'border-line bg-surface')}
             >
               <Icon className="h-9 w-9" aria-hidden="true" />
-              {t(`stage.${id}`)}
+              <span className="max-w-full break-words text-center">{t(`stage.${id}`)}</span>
             </button>
           ))}
         </div>
@@ -161,7 +161,7 @@ export default function FarmerCheck() {
 
       {submit.error ? <p className="font-semibold text-danger" role="alert">{toMessage(submit.error)?.title}</p> : null}
       {!stage ? <p className="text-ink-muted">{t('farmer.check.needStage')}</p> : !leaf && !soil ? <p className="text-ink-muted">{t('farmer.check.needPhoto')}</p> : null}
-      <div className="sticky bottom-[76px] z-10 lg:bottom-4">
+      <div className="sticky bottom-[72px] z-20 -mx-4 bg-bg px-4 py-2 sm:mx-0 sm:rounded-xl sm:px-0 lg:bottom-4">
         <Button size="lg" fullWidth icon={Send} onClick={go} disabled={!ready} loading={submit.loading} className="shadow-pop">
           {t('farmer.check.go')}
         </Button>

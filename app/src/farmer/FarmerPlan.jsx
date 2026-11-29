@@ -34,9 +34,9 @@ export default function FarmerPlan() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="text-3xl font-semibold">{t('farmer.plan.title')}</h1>
-        <ReadAloudButton getText={() => [money, soil, dip, ...p.thisSeason.changes].join('. ')} />
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <h1 className="text-[1.9rem] font-semibold leading-tight">{t('farmer.plan.title')}</h1>
+        <ReadAloudButton getText={() => [money, soil, dip, ...p.thisSeason.changes].join('. ')} size="sm" />
       </div>
       {farms.data.items.length > 1 ? <FarmerPicker farms={farms.data.items} value={farm.id} onChange={setFarmId} /> : null}
 
@@ -49,11 +49,11 @@ export default function FarmerPlan() {
       </Card>
 
       <section aria-labelledby="now-h">
-        <h2 id="now-h" className="mb-2 text-2xl font-semibold">{t('farmer.plan.now')}</h2>
+        <h2 id="now-h" className="mb-2 font-sans text-xl font-bold">{t('farmer.plan.now')}</h2>
         <ul className="space-y-2">
           {p.thisSeason.changes.map((c) => (
-            <li key={c} className="flex gap-3 rounded-lg border border-line bg-surface p-3 text-lg">
-              <CalendarCheck className="mt-1 h-5 w-5 shrink-0 text-forest" aria-hidden="true" />{c}
+            <li key={c} className="flex gap-3 rounded-lg border border-line bg-surface p-3 shadow-card dark:shadow-none">
+              <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-forest" aria-hidden="true" />{c}
             </li>
           ))}
         </ul>
@@ -61,7 +61,7 @@ export default function FarmerPlan() {
 
       <ol className="space-y-3">
         {p.years.map((y) => (
-          <li key={y.year} className="rounded-xl border-2 border-line bg-surface p-4">
+          <li key={y.year} className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none">
             <p className="text-sm font-bold uppercase tracking-wider text-clay">{t('transition.year', { n: y.year })} · {y.title}</p>
             <p className="mt-1 text-lg font-semibold">{t('farmer.plan.share', { chem: y.chemicalPct, org: y.organicPct })}</p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-muted">

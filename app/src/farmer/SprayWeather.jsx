@@ -22,21 +22,21 @@ export default function SprayWeather({ farmId }) {
   return (
     <section
       aria-labelledby="spray-weather-h"
-      className={cx('rounded-xl border-2 p-4', w.sprayWindow.ok ? 'border-success/60 bg-success/5' : 'border-warn bg-warn/10')}
+      className={cx('rounded-xl border p-4', w.sprayWindow.ok ? 'border-success/40 bg-success/5' : 'border-warn/60 bg-warn/10')}
     >
-      <div className="flex items-start gap-3">
-        <Icon className="h-10 w-10 shrink-0 text-clay" aria-hidden="true" />
-        <div className="min-w-0 flex-1">
-          <h2 id="spray-weather-h" className="text-lg font-bold">{w.sprayWindow.ok ? t('weather.sprayOk') : t('weather.sprayWait')}</h2>
-          <p className="text-lg">{w.sprayWindow.message}</p>
-        </div>
+      <div className="flex items-center gap-3">
+        <span className={cx('grid h-12 w-12 shrink-0 place-items-center rounded-full', w.sprayWindow.ok ? 'bg-success/10' : 'bg-warn/15')}>
+          <Icon className="h-7 w-7 text-clay" aria-hidden="true" />
+        </span>
+        <h2 id="spray-weather-h" className="min-w-0 flex-1 font-sans text-lg font-bold leading-snug">{w.sprayWindow.ok ? t('weather.sprayOk') : t('weather.sprayWait')}</h2>
         <p className="font-display text-3xl font-semibold tabular">{w.tempC}°</p>
       </div>
+      <p className="mt-2">{w.sprayWindow.message}</p>
       <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
         <div className="flex items-center gap-1"><dt><CloudRain className="h-4 w-4" aria-label={t('weather.rain')} /></dt><dd className="tabular">{w.rainChancePct}%</dd></div>
         <div className="flex items-center gap-1"><dt><Wind className="h-4 w-4" aria-label={t('weather.wind')} /></dt><dd className="tabular">{w.windKph} km/h</dd></div>
         <div className="flex items-center gap-1"><dt><Droplets className="h-4 w-4" aria-label={t('weather.humidity')} /></dt><dd className="tabular">{w.humidityPct}%</dd></div>
-        <div className="ml-auto text-xs">{w.location}{w.isDemo ? ` · ${t('demo.badge')}` : ` · ${t('weather.source')}`}</div>
+        <div className="w-full text-xs">{w.location}{w.isDemo ? ` · ${t('demo.badge')}` : ` · ${t('weather.source')}`}</div>
       </dl>
     </section>
   );

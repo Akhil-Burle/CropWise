@@ -68,8 +68,8 @@ export const BOTTOM_ITEMS = [
 /** The farmer app: few, large, plain items. */
 export const FARMER_NAV = [
   { to: '/app', end: true, icon: LayoutDashboard, labelKey: 'nav.home', tour: 'nav-dashboard' },
-  { to: '/app/check', icon: ScanLine, labelKey: 'farmer.tiles.check', tour: 'nav-analysis' },
-  { to: '/app/tracker', icon: CalendarCheck, labelKey: 'farmer.tiles.sprays' },
+  { to: '/app/check', icon: ScanLine, labelKey: 'farmer.tiles.check', shortKey: 'farmer.tiles.checkShort', tour: 'nav-analysis' },
+  { to: '/app/tracker', icon: CalendarCheck, labelKey: 'farmer.tiles.sprays', shortKey: 'farmer.tiles.spraysShort' },
   { to: '/app/learn', icon: BookOpen, labelKey: 'nav.learn' },
   { to: '/app/help', icon: Phone, labelKey: 'farmer.tiles.help' },
 ];

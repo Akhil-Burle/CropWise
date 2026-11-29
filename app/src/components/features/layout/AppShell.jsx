@@ -198,7 +198,7 @@ function BottomNav({ onMore }) {
                 end={item.end}
                 data-tour={item.tour}
                 className={({ isActive }) =>
-                  cx('flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[0.72rem] font-semibold', isActive ? 'text-forest' : 'text-ink-muted')
+                  cx('flex min-h-[64px] flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-[0.75rem] font-semibold leading-tight', isActive ? 'text-forest' : 'text-ink-muted')
                 }
               >
                 {({ isActive }) => (
@@ -206,7 +206,7 @@ function BottomNav({ onMore }) {
                     <span className={cx('grid h-8 w-12 place-items-center rounded-full', isActive && 'bg-forest/10')}>
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="max-w-full truncate px-1">{t(item.labelKey)}</span>
+                    <span className="line-clamp-2 max-w-full break-words text-center">{t(item.shortKey ?? item.labelKey)}</span>
                   </>
                 )}
               </NavLink>
@@ -214,7 +214,7 @@ function BottomNav({ onMore }) {
           );
         })}
         <li>
-          <button type="button" onClick={onMore} className="flex min-h-[60px] w-full flex-col items-center justify-center gap-0.5 text-[0.72rem] font-semibold text-ink-muted">
+          <button type="button" onClick={onMore} className="flex min-h-[64px] w-full flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-[0.75rem] font-semibold leading-tight text-ink-muted">
             <span className="grid h-8 w-12 place-items-center rounded-full">
               <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
             </span>
