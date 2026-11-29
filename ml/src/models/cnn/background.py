@@ -1,6 +1,6 @@
 """Replace the plain background of a lab-style leaf photo with natural clutter (training augmentation only).
 
-About three quarters of the training photos show one leaf on a uniform surface (grey concrete, black cloth, a white
+Nearly 90% of the training photos come from sources that show one leaf on a uniform surface (grey concrete, black cloth, a white
 sheet). A network can then read the crop and the source from the surface, and fails on photos with soil, hands and
 other leaves (PlantDoc field test, ml/results/CNN_TRAINING_LOG.md section 15). `LabBackgroundSwap` finds the leaf by
 its colour difference from the photo's own border, keeps it, and puts a random background behind it.
