@@ -3,3 +3,5 @@
 scikit-learn>=1.5,<2
 Pillow>=10,<14
 requests>=2.32,<3
+# Report figures (ml/src/evaluation/figures.py); not needed for training
+matplotlib>=3.8,<4

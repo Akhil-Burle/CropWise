@@ -12,4 +12,6 @@ Compare two exported runs on the same images: `python3 ml/src/evaluation/compare
 
 Test-time setups without training: `logits.py` saves logits for several views (sizes, flips), and `ensemble.py select` chooses views and model weights on validation and writes `ml/configs/cnn_serving.json` (what the API serves). `ensemble.py apply` scores the frozen choice for calibrate/reliability/export. `ml/tune_serving.py` runs the whole sequence. Tests: `ml/.venv/bin/python -m unittest ml/src/evaluation/test_ensemble.py`.
 
+Report figures: `ml/.venv/bin/python ml/src/evaluation/figures.py` draws training curves, the setup comparison with paired-test p-values, calibration, weakest classes, per-crop accuracy, error analysis, both confusion matrices and the data overview into `ml/results/figures/` (PNG and PDF; captions in that folder's README). It reads only saved results, so it needs no GPU and no model. Tests: `ml/.venv/bin/python -m unittest ml/src/evaluation/test_figures.py`.
+
 A ViT only needs a scoring script that writes the same `scored_<split>.csv` and `timing_<split>.json`. Tests: `python -m unittest ml/src/evaluation/test_export.py`. Retraining steps: `ml/RETRAIN.md`.

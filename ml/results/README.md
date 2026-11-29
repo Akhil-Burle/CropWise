@@ -35,6 +35,7 @@ calibration, reliability, checksums, limits) is in **[CNN_TRAINING_LOG.md](CNN_T
 
 Folders: `confusion/` (one class-by-class CSV per run), `metadata/` (export, calibration and reliability files),
 `runs/` (each run's settings and test metrics), `history/` (epoch histories and saved console output),
-`comparisons/` (paired run-vs-run reports from `ml/src/evaluation/compare_runs.py`). `figures/` is empty: no
-plotting library is in the ML environment. Everything is written by `ml/src/evaluation/` (see its README).
+`comparisons/` (paired run-vs-run reports from `ml/src/evaluation/compare_runs.py`), `figures/` (nine report figures as
+PNG and PDF with captions and sources, drawn by `ml/src/evaluation/figures.py`). Everything is written by
+`ml/src/evaluation/` (see its README).
 The `batch_size` column of `comparison.csv` is the latency batch size.

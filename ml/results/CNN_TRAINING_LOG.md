@@ -410,3 +410,14 @@ photos). The API was checked with no settings: `/api/health` reports run `run2_t
 The previous served setup, all 25 crops, is kept as `ml/configs/cnn_serving_run2_tta_v1.json`. To offer lemon
 and malabar spinach again, run `ml/tune_serving.py --run d053c9012200c857_convnext_tiny --name <name>
 --exclude-crops` (with no crops listed).
+
+## 14. Figures (29 Nov 2026)
+
+`ml/results/figures/` holds nine report figures (PNG and PDF) drawn from the files cited in this log by
+`ml/src/evaluation/figures.py`, with a caption and source for each in `figures/README.md`: training curves
+(`fig01`), the four setups with paired-test p-values (`fig02`), calibration and the app's thresholds (`fig03`), the
+35 weakest classes (`fig04`), accuracy per crop (`fig05`), error analysis (`fig06`), the two confusion matrices
+(`fig07a`, `fig07b`) and the data overview (`fig08`). Two points the figures make that are easy to overstate:
+the confidence threshold alone catches only a minority of errors (for the served setup, 15 of 60 validation errors
+fall below 0.70 and 28 have confidence of 0.95 or more), and the confusions concentrate in lemon and malabar
+spinach, which the 23-crop scope excludes.
