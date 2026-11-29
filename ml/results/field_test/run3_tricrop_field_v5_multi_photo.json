@@ -1,0 +1,34 @@
+{
+  "dataset_id": "tricrop_field_v5",
+  "served_setup": "run3_tta_23crops_v1",
+  "photos": 2976,
+  "draws": 20,
+  "threshold": 0.7,
+  "by_photo_count": {
+    "1": {
+      "photos_scored": 2976,
+      "accuracy_crop_given": 0.4288,
+      "answered_share": 0.5057,
+      "accuracy_when_answered": 0.6106
+    },
+    "2": {
+      "photos_scored": 2976,
+      "accuracy_crop_given": 0.5123,
+      "answered_share": 0.4235,
+      "accuracy_when_answered": 0.7505,
+      "photos_agree_share": 0.388,
+      "accuracy_when_photos_agree": 0.5771,
+      "accuracy_when_photos_disagree": 0.4712
+    },
+    "3": {
+      "photos_scored": 2976,
+      "accuracy_crop_given": 0.5769,
+      "answered_share": 0.3686,
+      "accuracy_when_answered": 0.8438,
+      "photos_agree_share": 0.1906,
+      "accuracy_when_photos_agree": 0.6529,
+      "accuracy_when_photos_disagree": 0.559
+    }
+  },
+  "note": "Simulation: extra photos are other photos with the same true label from the same set (different capture group where recorded). Not a measurement on real multi-photo checks."
+}

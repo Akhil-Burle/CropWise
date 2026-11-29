@@ -633,3 +633,42 @@ duplicate check (90-degree rotations and flips only) does not catch, so its effe
 its interval somewhat too narrow. Accuracy on those photos (0.404) is close to the rest (0.434).
 These checks are by eye and not by a plant pathologist.
 
+## 20. Two or three photos per check: a simulation (1 Dec 2026)
+The app now lets the farmer add up to two more photos of leaves from other plants with the same signs. The backend runs
+the served model on each and averages the class probabilities before the crop rule (`backend/cropwise_api/jobs.py`).
+No retraining and no new model: only how the served model's answers are combined.
+No public set holds real multi-photo checks, so the effect was simulated on the saved logits of the served setup
+(`run3_tta_23crops_v1`) with `ml/src/evaluation/multi_photo.py`: every photo of a set is the first photo, and the extra
+photos are drawn at random from other photos with the same true label (from another capture group where the set records
+one), 20 draws per photo count. Accuracy is with the crop given, as in the app; "answered" means confidence of at least
+0.70, below which the app says "not sure".
+
+| Set | Photos | Accuracy | Answered | Accuracy when answered | Photos agree | Accuracy when they agree / disagree |
+| --- | --- | --- | --- | --- | --- | --- |
+| TriCrop-Field, 1 photo | 2,976 | 0.429 | 0.506 | 0.611 | | |
+| TriCrop-Field, 2 photos | | 0.512 | 0.424 | 0.751 | 0.388 | 0.577 / 0.471 |
+| TriCrop-Field, 3 photos | | 0.577 | 0.369 | 0.844 | 0.191 | 0.653 / 0.559 |
+| Web held-out (PlantDoc + PlantWild), 1 photo | 1,104 | 0.823 | 0.868 | 0.860 | | |
+| Web held-out, 2 photos | | 0.875 | 0.781 | 0.950 | 0.716 | 0.971 / 0.632 |
+| Web held-out, 3 photos | | 0.918 | 0.739 | 0.981 | 0.604 | 0.994 / 0.802 |
+
+What it shows. Averaging three photos raises accuracy by 15 points on TriCrop-Field and 9 on the web set, and the answers
+given above the threshold become much more reliable (TriCrop-Field: 0.61 to 0.84). The share answered falls, because
+photos that point different ways lower the averaged confidence and the app then says "not sure"; that is the intended
+behaviour. Photos that agree are right more often than photos that disagree, which is why the engine never says "sure"
+when they disagree.
+
+Why it is only an estimate. The extra photos are other people's photos of the same disease, taken on other days and in
+other light, which makes them less alike than a farmer's leaves from one field (they agree less, so the real share
+answered may be higher) but also more independent (errors from the same light or the same camera do not repeat, so the
+real gain may be smaller). Some TriCrop-Field photos are rotated copies of each other (section 19) and can be drawn
+together; with 2,976 photos in 20 classes that is rare. The numbers are not a field measurement.
+
+**Files.** `ml/results/field_test/run3_tricrop_field_v5_multi_photo.json`, `run3_rw_test_multi_photo.json`.
+Reproduce:
+```
+ml/.venv/bin/python ml/src/evaluation/multi_photo.py --dataset-id tricrop_field_v5 \
+    --logits ml/data/processed/field_test/tricrop_run3_logits.npz --out-name run3_tricrop_field_v5
+ml/.venv/bin/python ml/src/evaluation/multi_photo.py --dataset-id rw_test \
+    --logits ml/checkpoints/cnn/6c350e9162d24f3a_convnext_tiny/logits_test.npz --out-name run3_rw_test
+```

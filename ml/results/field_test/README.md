@@ -12,6 +12,7 @@ answer is always one of the picked crop's classes (log section 18). Discussion: 
 | `run{2,3}_tricrop_field_v5_*` | TriCrop-Field, 2,976 photos after removing fruit, unserved diseases and near-duplicates of training photos. Never used for training or tuning: the independent test. |
 | `run3_rw_validation_*` | Run 3 on the 566 real-world validation photos (validation split, used for decisions such as section 17's). |
 | `photo_conditions.json` | Run 3's accuracy split by the app's photo check, plain or busy background, and leaf size (log section 17). |
+| `run3_*_multi_photo.json` | Two or three photos per check, simulated by averaging the served probabilities over photos with the same label (log section 20, `ml/src/evaluation/multi_photo.py`). |
 | `run2_vs_run3_paired.json` | Paired exact McNemar tests on each set: run 2 against run 3, and run 3 with the earlier crop rule against the current one. |
 | `*_summary.json`, `*_per_class.csv`, `*_predictions.csv` | Headline numbers and per-crop accuracy, per-class recall/precision/F1, and one row per photo. |
 
