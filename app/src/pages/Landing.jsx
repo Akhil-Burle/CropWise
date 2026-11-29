@@ -127,15 +127,15 @@ export default function Landing() {
           <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
             <p className="text-sm font-semibold uppercase tracking-wider text-clay">{t('landing.howEyebrow')}</p>
             <h2 className="mt-1 text-3xl font-semibold sm:text-4xl">{t('landing.howTitle')}</h2>
-            <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            <ol className="mt-6 grid gap-3 sm:mt-8 sm:gap-6 md:grid-cols-3">
               {steps.map((s, i) => {
                 const Icon = s.icon;
                 return (
-                  <li key={s.title} className="relative rounded-xl border border-line bg-surface p-6">
-                    <span className="font-display text-5xl font-semibold text-ochre/60">{i + 1}</span>
-                    <Icon className="absolute right-6 top-6 h-8 w-8 text-forest" aria-hidden="true" />
-                    <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
-                    <p className="mt-2 text-ink-muted">{s.text}</p>
+                  <li key={s.title} className="relative rounded-xl border border-line bg-surface p-4 sm:p-6">
+                    <span className="font-display text-3xl font-semibold text-ochre/60 sm:text-5xl">{i + 1}</span>
+                    <Icon className="absolute right-4 top-4 h-7 w-7 text-forest sm:right-6 sm:top-6 sm:h-8 sm:w-8" aria-hidden="true" />
+                    <h3 className="mt-1 text-xl font-semibold sm:mt-2">{s.title}</h3>
+                    <p className="mt-1 text-ink-muted sm:mt-2">{s.text}</p>
                   </li>
                 );
               })}
@@ -143,23 +143,25 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-content px-4 py-16 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-content px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="text-3xl font-semibold sm:text-4xl">{t('landing.featuresTitle')}</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {features.map((f) => {
               const Icon = f.icon;
               return (
-                <li key={f.title} className="rounded-xl border border-line bg-surface p-6">
-                  <span className="grid h-12 w-12 place-items-center rounded-lg bg-forest/10 text-forest" aria-hidden="true"><Icon className="h-6 w-6" /></span>
-                  <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-1 text-ink-muted">{f.text}</p>
+                <li key={f.title} className="flex gap-4 rounded-xl border border-line bg-surface p-4 sm:block sm:p-6">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-forest/10 text-forest sm:h-12 sm:w-12" aria-hidden="true"><Icon className="h-6 w-6" /></span>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-semibold sm:mt-4">{f.title}</h3>
+                    <p className="mt-1 text-ink-muted">{f.text}</p>
+                  </div>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        <section className="bg-forest-deep py-16 text-on-forest field-lines dark:bg-surface-2 dark:text-ink">
+        <section className="bg-forest-deep py-12 sm:py-16 text-on-forest field-lines dark:bg-surface-2 dark:text-ink">
           <div className="mx-auto grid max-w-content gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wider text-ochre">{t('landing.whyEyebrow')}</p>
@@ -184,16 +186,16 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-content px-4 py-16 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-content px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="text-3xl font-semibold sm:text-4xl">{t('landing.impactTitle')}</h2>
             <Badge tone="ochre">{t('landing.illustrative')}</Badge>
           </div>
-          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.l} className="rounded-xl border border-line bg-surface p-6">
+              <div key={s.l} className="flex flex-col justify-between rounded-xl border border-line bg-surface p-4 sm:p-6">
                 <dt className="text-sm text-ink-muted">{s.l}</dt>
-                <dd className="mt-1 font-display text-3xl font-semibold tabular text-forest">{s.v}</dd>
+                <dd className="mt-1 font-display text-2xl font-semibold tabular text-forest sm:text-3xl">{s.v}</dd>
               </div>
             ))}
           </dl>
