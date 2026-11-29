@@ -4,22 +4,22 @@
   "photos": 10697,
   "photos_of_unserved_crops_skipped": 919,
   "classes_present": 87,
-  "accuracy_crop_given": 0.9943,
+  "accuracy_crop_given": 0.9948,
   "accuracy_crop_given_95ci": [
-    0.9928,
-    0.9957
+    0.9934,
+    0.9961
   ],
   "accuracy_all_classes": 0.994,
-  "macro_f1_crop_given_present_classes": 0.9774,
-  "errors_crop_given": 61,
-  "secondary_accuracy_forced_inside_given_crop": 0.9948,
-  "secondary_share_with_crop_mass_below_0.20": 0.0006,
-  "answered_at_0.90_or_more": 10606,
-  "wrong_among_answered_at_0.90_or_more": 31,
+  "macro_f1_crop_given_present_classes": 0.9778,
+  "errors_crop_given": 56,
+  "share_with_crop_mass_below_0.20": 0.0006,
+  "share_where_model_alone_names_another_crop": 0.0008,
+  "answered_at_0.90_or_more": 10603,
+  "wrong_among_answered_at_0.90_or_more": 28,
   "not_sure_threshold": 0.7,
-  "answered_share": 0.9963,
-  "accuracy_when_answered": 0.996,
-  "accuracy_when_not_sure": 0.55,
+  "answered_share": 0.9958,
+  "accuracy_when_answered": 0.9964,
+  "accuracy_when_not_sure": 0.6,
   "healthy_vs_diseased_accuracy": 0.9995,
   "diseased_photos_called_healthy": 3,
   "healthy_photos_called_diseased": 2,
@@ -96,13 +96,13 @@
     },
     "peach": {
       "photos": 620,
-      "accuracy": 0.9984,
-      "answered_share": 0.9984
+      "accuracy": 1.0,
+      "answered_share": 0.9968
     },
     "potato": {
       "photos": 408,
-      "accuracy": 0.9926,
-      "answered_share": 1.0
+      "accuracy": 1.0,
+      "answered_share": 0.9926
     },
     "pumpkin": {
       "photos": 157,
@@ -121,8 +121,8 @@
     },
     "strawberry": {
       "photos": 280,
-      "accuracy": 0.9964,
-      "answered_share": 1.0
+      "accuracy": 1.0,
+      "answered_share": 0.9964
     },
     "tomato": {
       "photos": 3703,

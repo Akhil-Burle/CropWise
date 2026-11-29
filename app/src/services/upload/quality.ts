@@ -11,8 +11,8 @@
  *   - brightness: real photos p1 = 78, photos darkened to 25 % p99 = 53           → dark below 55
  *   - real photos p99 = 216 (leaves on white paper are the brightest)            → too bright above 235
  *   - the model reads 224 px; a shorter side than that is a screenshot or a forwarded thumbnail.
- * Effect on the served model (ml/results/CNN_TRAINING_LOG.md section 17): photos this check warns about are 11 points
- * less accurate on real-world validation photos (0.68 against 0.78), but it warns on few photos.
+ * Effect on the served model (ml/results/CNN_TRAINING_LOG.md sections 17 and 18): photos this check warns about are
+ * 7 points less accurate on real-world validation photos (0.76 against 0.83), but it warns on few photos.
  */
 export interface PhotoStats {
   mean: number;

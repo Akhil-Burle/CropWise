@@ -20,13 +20,13 @@ b1d7561b2c629d387b23f96c,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/apple
 ba58833c2f3f9c9726a5e007,data/raw/plantdoc_v1/images/test/Apple Scab Leaf/apple-scab-5366820.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.999952,True,True
 bceeb883d0ee4c7a52cd0d1e,data/raw/plantdoc_v1/images/test/Apple Scab Leaf/apple%20scabnew.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.999513,True,True
 be58ac0134211155edc52754,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/scab_on_leaf.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.999211,True,True
-c6e2ff9612d47b1b8ac42d1f,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/applescab2.jpg,apple__leaf__apple_scab,bell_pepper__leaf__bacterial_spot,0.643050,False,False
+c6e2ff9612d47b1b8ac42d1f,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/applescab2.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.001712,True,False
 c8892971f07eba1083ee83ce,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/AppleScab03.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.640851,True,False
 c8b26c9d0278019742f55c41,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/applescabmalus1.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.999618,True,True
 ca3dd7a074a863c4005010e2,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/s-l300.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.999844,True,True
 daddfdfdb1b1d38c5d90f2ec,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/apple-scab-disease-tree-fungus-906x391.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.995839,True,True
 e8a52f352898333c8f517207,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/IMG_3166_1500x1500%253E.JPG?1473520197.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.997893,True,True
-e9cbc24b03658c1e0ebdb6e8,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/Apple_Scab163.jpg,apple__leaf__apple_scab,bell_pepper__leaf__bacterial_spot,0.949188,False,True
+e9cbc24b03658c1e0ebdb6e8,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/Apple_Scab163.jpg,apple__leaf__apple_scab,apple__leaf__cedar_apple_rust,0.003710,False,False
 f7ca2eb0b7f5e99f9c525809,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/Apple%20scab%20-%20early%20infection%20on%20leaves.JPG.jpg,apple__leaf__apple_scab,apple__leaf__cedar_apple_rust,0.533012,False,False
 fcf8efb2211c75915b390702,data/raw/plantdoc_v1/images/train/Apple Scab Leaf/img_1916.jpg,apple__leaf__apple_scab,apple__leaf__apple_scab,0.999854,True,True
 09b0ee1ed3e961c868b0f6d0,data/raw/plantdoc_v1/images/train/Apple rust leaf/Cedar_apple_rust_on_crab_apple_leaf_upper_surface.JPG.jpg,apple__leaf__cedar_apple_rust,apple__leaf__cedar_apple_rust,0.999870,True,True
@@ -71,10 +71,10 @@ e136663924c4f09ccd8617a8,data/raw/plantdoc_v1/images/train/Apple rust leaf/3-Rus
 a075d421ad889eb9c83663fe,data/raw/plantdoc_v1/images/train/Apple leaf/bright-red-crab-apple-fruit-malus-john-downie-on-the-tree-in-late-KH3WRX.jpg,apple__leaf__healthy,apple__leaf__apple_scab,0.884638,False,True
 ab9514e85264371f1e9171cc,data/raw/plantdoc_v1/images/train/Apple leaf/red-apple-one-leaf-13226302.jpg,apple__leaf__healthy,apple__leaf__healthy,0.999751,True,True
 ce675bbb1edd792b8ca2174a,data/raw/plantdoc_v1/images/test/Apple leaf/Apple-Leaf-Wallpaper-17.jpg,apple__leaf__healthy,apple__leaf__healthy,0.987946,True,True
-cefacdf4351cf69e9610a6a1,data/raw/plantdoc_v1/images/train/Apple leaf/CRABAPPLE2_leaves.jpg,apple__leaf__healthy,cherry__leaf__healthy,0.589069,False,False
+cefacdf4351cf69e9610a6a1,data/raw/plantdoc_v1/images/train/Apple leaf/CRABAPPLE2_leaves.jpg,apple__leaf__healthy,apple__leaf__healthy,0.084278,True,False
 d1a52f121a7f3636614e5d04,data/raw/plantdoc_v1/images/train/Apple leaf/depositphotos_6657863-stock-photo-single-red-apple-with-leaf.jpg,apple__leaf__healthy,apple__leaf__healthy,0.997918,True,True
 d1c5236b01f75f542393b791,data/raw/plantdoc_v1/images/train/Apple leaf/fruit_apple_apple-tree_wallpaper_EA60026.jpg,apple__leaf__healthy,apple__leaf__healthy,0.998983,True,True
-d63559fab2810023be75d831,data/raw/plantdoc_v1/images/train/Apple leaf/autumn-red-apple-leaves.jpg,apple__leaf__healthy,strawberry__leaf__leaf_scorch,0.964961,False,True
+d63559fab2810023be75d831,data/raw/plantdoc_v1/images/train/Apple leaf/autumn-red-apple-leaves.jpg,apple__leaf__healthy,apple__leaf__black_rot,0.013834,False,False
 e1a642cf2f217b5306e07664,data/raw/plantdoc_v1/images/train/Apple leaf/apple-tree-branch-blossom-plant-fruit-berry-leaf-flower-food-green-produce-evergreen-flora-sad-shrub-apples-branch-with-apples-flowering-plant-rose-family-acerola-malpighia-woody-plant-land-plant-928225.jpg,apple__leaf__healthy,apple__leaf__healthy,0.950276,True,True
 e74e432f9d9cbaf5a5440366,data/raw/plantdoc_v1/images/test/Apple leaf/20180511_090912-14gtw8a-e1526047952754.jpg,apple__leaf__healthy,apple__leaf__healthy,0.941123,True,True
 e998e3a3943b1a4e28f59fe0,data/raw/plantdoc_v1/images/train/Apple leaf/stock-photo-apple-leaf-set-isolated-on-white-background-300957002.jpg,apple__leaf__healthy,apple__leaf__healthy,0.999954,True,True
@@ -88,11 +88,11 @@ feaaac20fb133fa30676f262,data/raw/plantdoc_v1/images/train/Apple leaf/green-leaf
 51c3558fadd0fa13e0888b6a,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/0000.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__healthy,0.522674,False,False
 5714901aec16736fb91e9891,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/534a.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.999015,True,True
 69ac67ca38e4ecf6cc6a0db4,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/ed8e20.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__healthy,0.999716,False,True
-7163b528bcbadf3ca38dcfdb,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/TCSV_Pepper%20%284%29.jpg,bell_pepper__leaf__bacterial_spot,tomato__leaf__early_blight,0.236897,False,False
+7163b528bcbadf3ca38dcfdb,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/TCSV_Pepper%20%284%29.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.085978,True,False
 7263abb9f77b633b499a4aa3,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/figure1.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.999917,True,True
 809b87c5504247fa6672aa89,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/pepperplantwithbacterialspotimg3206.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.991766,True,True
 9002c64994be97f8ca0f6ad5,data/raw/plantdoc_v1/images/test/Bell_pepper leaf spot/Bacterial-spot-pepper2.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.999940,True,True
-a043666a3673930bae32b22e,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/thrips001.jpg,bell_pepper__leaf__bacterial_spot,papaya__leaf__ringspot,0.638745,False,False
+a043666a3673930bae32b22e,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/thrips001.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.010434,True,False
 a4cb039bc83e83398ae42024,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/BacterialSpot08.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__healthy,0.793575,False,True
 a7a3cd659cfe346b641aecc8,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/green-pepper-plant-diseases-bacterial-spot-on-pepper-plant-green-pepper-plant-diseases-photos.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.999939,True,True
 b8f2709f93949e7bb03e7e1d,data/raw/plantdoc_v1/images/train/Bell_pepper leaf spot/e4d0e5.jpg,bell_pepper__leaf__bacterial_spot,bell_pepper__leaf__healthy,0.975972,False,True
@@ -117,35 +117,35 @@ a269d5ca6c51b404a6764397,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/shut
 a49db7a80294c3448a58af7f,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/fotolia_4311376_XS.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__bacterial_spot,0.677453,False,False
 a51f47e118e5f211e8dc6219,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/pepper-plant-leaves-green-bell-pepper-seedlings-growing-in-dark-brown-soil-in-the-sunshine-with-a-white-my-pepper-plant-leaves-are-being-eaten.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__healthy,0.995530,True,True
 a96d8ccfb9d5d052d95386bf,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/IMG_2855-1.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__healthy,0.999787,True,True
-abdac184d29a81525bd69c8d,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/5493139683d035a18fd0dfa12893f38b--outdoor-decor-worms.jpg,bell_pepper__leaf__healthy,tomato__leaf__late_blight,0.786242,False,True
+abdac184d29a81525bd69c8d,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/5493139683d035a18fd0dfa12893f38b--outdoor-decor-worms.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__healthy,0.005891,True,False
 abf3925f661383179ac29938,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/DSCN3768.JPG.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__healthy,0.979917,True,True
 aeb934501da5f3c1611ebed5,data/raw/plantdoc_v1/images/test/Bell_pepper leaf/4825902504_5fa80b65b8_z.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__healthy,0.999121,True,True
-b645ba86616eac1f8c816b67,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/green-pepper-leaves-11364990.jpg,bell_pepper__leaf__healthy,peach__leaf__healthy,0.765982,False,True
+b645ba86616eac1f8c816b67,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/green-pepper-leaves-11364990.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__healthy,0.167658,True,False
 c5a615496c5003552ae1dcbe,data/raw/plantdoc_v1/images/train/Bell_pepper leaf/ac9201ad84e0987e6fdd2589258d72fd.jpg,bell_pepper__leaf__healthy,bell_pepper__leaf__healthy,0.999642,True,True
 16b5096de1ed7a5da7a6bfe0,data/raw/plantdoc_v1/images/train/Cherry leaf/cherry-tree-leaves.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.962613,True,True
 1e3a1787833452718b90e4d5,data/raw/plantdoc_v1/images/test/Cherry leaf/ed12ff77ce021883de241830dee55e2e53d2c93231699_1260x1260.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999923,True,True
 384f46c3a7db4e8bea3f57b5,data/raw/plantdoc_v1/images/train/Cherry leaf/cherrytree-leaf.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999951,True,True
 3a23e9ef6ac468e302181f3f,data/raw/plantdoc_v1/images/train/Cherry leaf/sunburst_cherry.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.998961,True,True
-57d44a903268cc87d65f896b,data/raw/plantdoc_v1/images/train/Cherry leaf/black-brazilian-cherry-4988.jpeg.jpg,cherry__leaf__healthy,bell_pepper__leaf__healthy,0.316388,False,False
-62be265169441ec1ae6f6bc9,data/raw/plantdoc_v1/images/train/Cherry leaf/canada-red-cherry-leaves.jpg,cherry__leaf__healthy,apple__leaf__healthy,0.431419,False,False
-740cbe8cf1aa4777e6df1071,data/raw/plantdoc_v1/images/test/Cherry leaf/e52bbb9a08ede2948ba0c006f02fe7b053ad7831d1df6_1260x1260.jpg,cherry__leaf__healthy,guava__leaf__healthy,0.885817,False,True
+57d44a903268cc87d65f896b,data/raw/plantdoc_v1/images/train/Cherry leaf/black-brazilian-cherry-4988.jpeg.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.016827,True,False
+62be265169441ec1ae6f6bc9,data/raw/plantdoc_v1/images/train/Cherry leaf/canada-red-cherry-leaves.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.031998,True,False
+740cbe8cf1aa4777e6df1071,data/raw/plantdoc_v1/images/test/Cherry leaf/e52bbb9a08ede2948ba0c006f02fe7b053ad7831d1df6_1260x1260.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.055491,True,False
 7a38ec6a4ce0fb2ac63f5cd5,data/raw/plantdoc_v1/images/train/Cherry leaf/RAx1iE.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999923,True,True
 7baa73bf867546c9db97f720,data/raw/plantdoc_v1/images/train/Cherry leaf/IMG_4280.JPG.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999296,True,True
 b3657a0c8d1afdf59f30e510,data/raw/plantdoc_v1/images/train/Cherry leaf/prunsero_twig3.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999404,True,True
 b627f5a7b922c5f3e97fdf15,data/raw/plantdoc_v1/images/train/Cherry leaf/Cherry%20Sweet%20N%20deficiency%20closeup%20Brubaker%202004.JPG.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.992184,True,True
 c1f85f3cf8b097ce529b1ed6,data/raw/plantdoc_v1/images/train/Cherry leaf/prunus-pensylvanica-007.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999917,True,True
 d1308e8ac4fe6eb9cf078991,data/raw/plantdoc_v1/images/train/Cherry leaf/cherry-tree-leaves-and-fruits.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999812,True,True
-db79b031f2a1f7f55bbd760f,data/raw/plantdoc_v1/images/test/Cherry leaf/three-vibrant-leaves-bird-cherry-tree-13905898.jpg,cherry__leaf__healthy,apple__leaf__healthy,0.879310,False,True
-dc935ebb669479df6ac10ac9,data/raw/plantdoc_v1/images/train/Cherry leaf/canada_red_chokecherry_11_medium_.jpg,cherry__leaf__healthy,grape__leaf__black_rot,0.896061,False,True
+db79b031f2a1f7f55bbd760f,data/raw/plantdoc_v1/images/test/Cherry leaf/three-vibrant-leaves-bird-cherry-tree-13905898.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.011962,True,False
+dc935ebb669479df6ac10ac9,data/raw/plantdoc_v1/images/train/Cherry leaf/canada_red_chokecherry_11_medium_.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.057491,True,False
 e1c991aff91bdbc34f250b75,data/raw/plantdoc_v1/images/train/Cherry leaf/yoshino-weeping-cherry-tree2.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.999951,True,True
-fcc1e8c4e9944fef9531b3cc,data/raw/plantdoc_v1/images/train/Cherry leaf/6.-Choke-cherry-fall-leaf-colour.jpg,cherry__leaf__healthy,apple__leaf__cedar_apple_rust,0.872988,False,True
+fcc1e8c4e9944fef9531b3cc,data/raw/plantdoc_v1/images/train/Cherry leaf/6.-Choke-cherry-fall-leaf-colour.jpg,cherry__leaf__healthy,cherry__leaf__healthy,0.013821,True,False
 0356cdf693f523401913948b,data/raw/plantdoc_v1/images/train/grape leaf black rot/black-rot-leaves.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999924,True,True
 0f2bd8ab2b0fe623b3bcf3fb,data/raw/plantdoc_v1/images/test/grape leaf black rot/Black%20rot%20on%20foliage2.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999924,True,True
 1dbe16438d0409b23d6005a1,data/raw/plantdoc_v1/images/train/grape leaf black rot/00gb.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999065,True,True
-42f1221efefeec9f3abf5404,data/raw/plantdoc_v1/images/train/grape leaf black rot/black_rot-grape_leaf.jpeg.jpg,grape__leaf__black_rot,apple__leaf__black_rot,0.992402,False,True
+42f1221efefeec9f3abf5404,data/raw/plantdoc_v1/images/train/grape leaf black rot/black_rot-grape_leaf.jpeg.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.000960,True,False
 4c6e2ff820d33d0d2c1d0eff,data/raw/plantdoc_v1/images/train/grape leaf black rot/Black_Rot_of_Grapes1154.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999387,True,True
 5e83e1aa5fb9053f19f48575,data/raw/plantdoc_v1/images/train/grape leaf black rot/brshoot2_zoom.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.998082,True,True
-6ba5a9814ceea0987365bc8c,data/raw/plantdoc_v1/images/train/grape leaf black rot/8-21-Anthracnose-shotholing-ANNEMIEK.jpg,grape__leaf__black_rot,apple__leaf__apple_scab,0.844177,False,True
+6ba5a9814ceea0987365bc8c,data/raw/plantdoc_v1/images/train/grape leaf black rot/8-21-Anthracnose-shotholing-ANNEMIEK.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.022446,True,False
 76930a44365852f86ece2fee,data/raw/plantdoc_v1/images/train/grape leaf black rot/image_original.jpeg?1495058317.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.997170,True,True
 797e989eb079aa6a5747be8e,data/raw/plantdoc_v1/images/test/grape leaf black rot/piano%20gully%20spray%20seed%20damage%2006%20%289%29.JPG.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.993054,True,True
 80a0bb27125f136b7ef87d07,data/raw/plantdoc_v1/images/train/grape leaf black rot/0gb.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999315,True,True
@@ -155,7 +155,7 @@ fcc1e8c4e9944fef9531b3cc,data/raw/plantdoc_v1/images/train/Cherry leaf/6.-Choke-
 a9b260e1cac0061ffb577e2c,data/raw/plantdoc_v1/images/train/grape leaf black rot/3_21_14-Caption-Black-Rot-leaf-infection..jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999921,True,True
 b1c085220c91752a1b3d7098,data/raw/plantdoc_v1/images/train/grape leaf black rot/Black_Rot_of_Grapes1153.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999841,True,True
 ce261d998e15978673dd4413,data/raw/plantdoc_v1/images/train/grape leaf black rot/6-14-11%20ANNEMIEK%20blkRotSp.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999909,True,True
-d743812c7fc320b0a436af57,data/raw/plantdoc_v1/images/train/grape leaf black rot/01gb.jpg,grape__leaf__black_rot,apple__leaf__cedar_apple_rust,0.302956,False,False
+d743812c7fc320b0a436af57,data/raw/plantdoc_v1/images/train/grape leaf black rot/01gb.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.065463,True,False
 dca84ce9cf9f79b6b8415d64,data/raw/plantdoc_v1/images/train/grape leaf black rot/Concord-Grapes.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.998859,True,True
 ee1c03672bb7aada7502679a,data/raw/plantdoc_v1/images/train/grape leaf black rot/black_rot_1.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999368,True,True
 f7a1b04c94860f8b642c94c4,data/raw/plantdoc_v1/images/train/grape leaf black rot/220px-Guignardia_bidwellii_08.jpg,grape__leaf__black_rot,grape__leaf__black_rot,0.999459,True,True
@@ -175,13 +175,13 @@ b5042f2427896d76ce4463bc,data/raw/plantdoc_v1/images/train/grape leaf/000g.jpg,g
 b862e32d3208719c3e003933,data/raw/plantdoc_v1/images/test/grape leaf/730-grape-leaf-2560x1600-nature-wallpaper.jpg,grape__leaf__healthy,grape__leaf__healthy,0.999964,True,True
 bd9650afa29a6d2d6d0af9ee,data/raw/plantdoc_v1/images/train/grape leaf/grape-leaves2.jpg,grape__leaf__healthy,grape__leaf__healthy,0.999752,True,True
 c3169fa28fd00c212a9682f8,data/raw/plantdoc_v1/images/train/grape leaf/img_0389.jpg,grape__leaf__healthy,grape__leaf__healthy,0.985253,True,True
-c721a11a83a6c7492dc2708c,data/raw/plantdoc_v1/images/train/grape leaf/grape-leaf-blossoming-buds-spring-macro-31132897.jpg,grape__leaf__healthy,strawberry__leaf__healthy,0.425613,False,False
+c721a11a83a6c7492dc2708c,data/raw/plantdoc_v1/images/train/grape leaf/grape-leaf-blossoming-buds-spring-macro-31132897.jpg,grape__leaf__healthy,grape__leaf__healthy,0.168062,True,False
 d2ce486ff5cc753ea15661de,data/raw/plantdoc_v1/images/train/grape leaf/P1130239.jpg,grape__leaf__healthy,grape__leaf__healthy,0.999972,True,True
 f3a7d8b6dfb5cb1cb030469c,data/raw/plantdoc_v1/images/train/grape leaf/GrapeLeaf.jpg,grape__leaf__healthy,grape__leaf__healthy,0.999589,True,True
 f99badb32976dfde4241dfe2,data/raw/plantdoc_v1/images/train/grape leaf/grape-leaves-up-close.jpg,grape__leaf__healthy,grape__leaf__healthy,0.999968,True,True
 fd0364f13c8a5fe6a6541ce8,data/raw/plantdoc_v1/images/train/grape leaf/mourvedre3.jpg,grape__leaf__healthy,grape__leaf__healthy,0.999585,True,True
 0094475e7ad2310086af6a86,data/raw/plantdoc_v1/images/train/Peach leaf/peach-leaf-isolated-white-background-42295151.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999997,True,True
-14fde4da17279ec048e24bc7,data/raw/plantdoc_v1/images/train/Peach leaf/image_original.jpeg?1473123508.jpg,peach__leaf__healthy,cherry__leaf__healthy,0.856416,False,True
+14fde4da17279ec048e24bc7,data/raw/plantdoc_v1/images/train/Peach leaf/image_original.jpeg?1473123508.jpg,peach__leaf__healthy,peach__leaf__healthy,0.061126,True,False
 1b64b8714c87212dfda1a7ef,data/raw/plantdoc_v1/images/train/Peach leaf/peach-leaf-isolated-white-background-43668230.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999997,True,True
 1e24bd6f302642bca997e0ee,data/raw/plantdoc_v1/images/train/Peach leaf/peach-tree-trunk-new-leaf-18757494.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999950,True,True
 24ba385634f25f158091257d,data/raw/plantdoc_v1/images/test/Peach leaf/stock-photo-peach-leaf-isolated-on-white-background-281097503.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999746,True,True
@@ -190,7 +190,7 @@ fd0364f13c8a5fe6a6541ce8,data/raw/plantdoc_v1/images/train/grape leaf/mourvedre3
 384a4a865f257d23f09c3438,data/raw/plantdoc_v1/images/train/Peach leaf/dsc06413.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999928,True,True
 48d4ca391a81f63a0bae2df8,data/raw/plantdoc_v1/images/train/Peach leaf/1921.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999995,True,True
 4d99042145cb5d2b498544b1,data/raw/plantdoc_v1/images/test/Peach leaf/peach-leaf-isolated-white-background-42295220.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999964,True,True
-57ad8550750d87cbf0739d1c,data/raw/plantdoc_v1/images/test/Peach leaf/00pe.jpg,peach__leaf__healthy,apple__leaf__healthy,0.902190,False,True
+57ad8550750d87cbf0739d1c,data/raw/plantdoc_v1/images/test/Peach leaf/00pe.jpg,peach__leaf__healthy,peach__leaf__healthy,0.000771,True,False
 5c70c336a708e9d00946f05d,data/raw/plantdoc_v1/images/train/Peach leaf/depositphotos_140609182-stock-photo-beauty-peach-with-leaf.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999973,True,True
 611a1cf142c53c19539e15de,data/raw/plantdoc_v1/images/train/Peach leaf/peach-with-leaf-isolated-on-white-picture-id466696757.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999989,True,True
 68bbf12b8753224fd35b544b,data/raw/plantdoc_v1/images/train/Peach leaf/peach-tree-leaf-3-1024x681.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999994,True,True
@@ -216,43 +216,43 @@ f2e92a61bb7d65ce3bfc151a,data/raw/plantdoc_v1/images/test/Peach leaf/stock-photo
 f583555fbedc0b9d30e5a588,data/raw/plantdoc_v1/images/train/Peach leaf/peach-with-leaves-stock-image-1765504.jpg,peach__leaf__healthy,peach__leaf__healthy,0.999994,True,True
 14c79bf28b984b42e79ca5cf,data/raw/plantdoc_v1/images/train/Potato leaf early blight/early-blight-potatoes.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999769,True,True
 212b3624511f29e37c02c1ea,data/raw/plantdoc_v1/images/train/Potato leaf early blight/PHYTIN23.img.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.958733,True,True
-21be39985db3e3ebe1eb6474,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potatoaltkc.jpg,potato__leaf__early_blight,tomato__leaf__leaf_mold,0.300763,False,False
+21be39985db3e3ebe1eb6474,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potatoaltkc.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.113072,True,False
 24cf14540e93f3abc7bc91e8,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesions-on-a-potato-leaf-by650f.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999983,True,True
 32b4df8e4acd006585f96719,data/raw/plantdoc_v1/images/train/Potato leaf early blight/Potato-Blight-on-Leaves.jpg,potato__leaf__early_blight,potato__leaf__late_blight,0.998214,False,True
 42520e5c9f7f0f91bf0ff0f2,data/raw/plantdoc_v1/images/train/Potato leaf early blight/15hrt15a1f1.jpg,potato__leaf__early_blight,potato__leaf__late_blight,0.991134,False,True
 4a2405924a29579de5c2bac5,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato-blight-showing-on-potato-plant-leaves-KJ70DB.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.913957,True,True
 4cb44cb1a905024a75d80f88,data/raw/plantdoc_v1/images/train/Potato leaf early blight/80109626.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.996791,True,True
-4dd4a8eb5fda210fa7dd280a,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato-blight-leaf.jpg,potato__leaf__early_blight,apple__leaf__apple_scab,0.182664,False,False
-5a19fa9f61ade0c8fe304768,data/raw/plantdoc_v1/images/train/Potato leaf early blight/Early_blight_on_tomato_leaves_7871930010-Fairfax.jpg,potato__leaf__early_blight,tomato__leaf__early_blight,0.998351,False,True
-5d19707079a8175d1720568a,data/raw/plantdoc_v1/images/train/Potato leaf early blight/eb2.jpg,potato__leaf__early_blight,tomato__leaf__bacterial_spot,0.469792,False,False
-65968b242263f84b7642f6af,data/raw/plantdoc_v1/images/train/Potato leaf early blight/2OBH_29_Gardening_early_blight.jpg,potato__leaf__early_blight,tomato__leaf__early_blight,0.975521,False,True
+4dd4a8eb5fda210fa7dd280a,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato-blight-leaf.jpg,potato__leaf__early_blight,potato__leaf__late_blight,0.094554,False,False
+5a19fa9f61ade0c8fe304768,data/raw/plantdoc_v1/images/train/Potato leaf early blight/Early_blight_on_tomato_leaves_7871930010-Fairfax.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.000064,True,False
+5d19707079a8175d1720568a,data/raw/plantdoc_v1/images/train/Potato leaf early blight/eb2.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.007931,True,False
+65968b242263f84b7642f6af,data/raw/plantdoc_v1/images/train/Potato leaf early blight/2OBH_29_Gardening_early_blight.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.001387,True,False
 6ca686e897018e7d0ef47877,data/raw/plantdoc_v1/images/train/Potato leaf early blight/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-by9j8r.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999370,True,True
-70fb72548f87323fa5d6e666,data/raw/plantdoc_v1/images/train/Potato leaf early blight/a_solani.jpg,potato__leaf__early_blight,tomato__leaf__early_blight,0.802253,False,True
-7bee7a05324d33ae1f07985d,data/raw/plantdoc_v1/images/train/Potato leaf early blight/IMG_0020.jpg,potato__leaf__early_blight,tomato__leaf__late_blight,0.978199,False,True
+70fb72548f87323fa5d6e666,data/raw/plantdoc_v1/images/train/Potato leaf early blight/a_solani.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.003455,True,False
+7bee7a05324d33ae1f07985d,data/raw/plantdoc_v1/images/train/Potato leaf early blight/IMG_0020.jpg,potato__leaf__early_blight,potato__leaf__healthy,0.000239,False,False
 8ce090717f4dfbaaa41f2154,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato_alternaria_04_zoom.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999211,True,True
 942c50232c57217a03e9f38d,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potatolb_full_leafx1200.jpg,potato__leaf__early_blight,potato__leaf__late_blight,0.837733,False,True
-9471cdb6010c5528c36f02f8,data/raw/plantdoc_v1/images/train/Potato leaf early blight/Leaves-with-early-blight-need-to-be-removed-225x300.jpg,potato__leaf__early_blight,tomato__leaf__tomato_yellow_leaf_curl_virus,0.764094,False,True
+9471cdb6010c5528c36f02f8,data/raw/plantdoc_v1/images/train/Potato leaf early blight/Leaves-with-early-blight-need-to-be-removed-225x300.jpg,potato__leaf__early_blight,potato__leaf__healthy,0.000841,False,False
 aa168352e660de56ac9fb239,data/raw/plantdoc_v1/images/train/Potato leaf early blight/early-blight-2.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999701,True,True
-b50aaa518dd7494c9710f6fa,data/raw/plantdoc_v1/images/train/Potato leaf early blight/0061.jpg,potato__leaf__early_blight,tomato__leaf__early_blight,0.765744,False,True
+b50aaa518dd7494c9710f6fa,data/raw/plantdoc_v1/images/train/Potato leaf early blight/0061.jpg,potato__leaf__early_blight,potato__leaf__healthy,0.001287,False,False
 c9966879ff504763f1f9a908,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato_early-blight_02_zoom.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999956,True,True
 e3e88a71fcb0ff568f679d7d,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato-early-blight-lesion-on-a-potato-leaf-picture-id81781211.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999877,True,True
 e61c7ac48722202d82c75866,data/raw/plantdoc_v1/images/train/Potato leaf early blight/potato_early-blight_03_zoom.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.999693,True,True
 eacc62b33fcf9dce208ce300,data/raw/plantdoc_v1/images/train/Potato leaf early blight/Potato-blight-leaves-B.jpg,potato__leaf__early_blight,potato__leaf__early_blight,0.995313,True,True
 ee524fec6076618710cc9d04,data/raw/plantdoc_v1/images/train/Potato leaf early blight/Blight-leaf-.jpg,potato__leaf__early_blight,potato__leaf__late_blight,0.999808,False,True
-f86ed43c2bc75859a297dfd6,data/raw/plantdoc_v1/images/train/Potato leaf early blight/blight-leaf-top.jpg,potato__leaf__early_blight,tomato__leaf__late_blight,0.971301,False,True
+f86ed43c2bc75859a297dfd6,data/raw/plantdoc_v1/images/train/Potato leaf early blight/blight-leaf-top.jpg,potato__leaf__early_blight,potato__leaf__late_blight,0.002887,False,False
 0fc97fd8d88bc8bb53a94a0e,data/raw/plantdoc_v1/images/train/Potato leaf late blight/potatolb_branchx500.jpg,potato__leaf__late_blight,potato__leaf__early_blight,0.795077,False,True
 17d4c39303daa1b20c47a7e4,data/raw/plantdoc_v1/images/train/Potato leaf late blight/potato_late-blight_05_zoom.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.994744,True,True
 1cf47331b6f0d683fd9b0659,data/raw/plantdoc_v1/images/train/Potato leaf late blight/late-blight-lesions-potato-leaf-miller-research-809.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.992972,True,True
 3053fe110fcd6f4eced7e552,data/raw/plantdoc_v1/images/train/Potato leaf late blight/6a00d8341c4fe353ef011571354632970c-800wi.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.980327,True,True
-33fdfb4034a12005e0aeca8b,data/raw/plantdoc_v1/images/train/Potato leaf late blight/b3a52d4eda0deedc34260c4dee847a5b.jpg,potato__leaf__late_blight,tomato__leaf__early_blight,0.996155,False,True
+33fdfb4034a12005e0aeca8b,data/raw/plantdoc_v1/images/train/Potato leaf late blight/b3a52d4eda0deedc34260c4dee847a5b.jpg,potato__leaf__late_blight,potato__leaf__early_blight,0.000423,False,False
 340383e0936b512ba2a2849a,data/raw/plantdoc_v1/images/train/Potato leaf late blight/Late-Blight-336x437.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.970949,True,True
 3ad1ece703c184d2d94d4a2e,data/raw/plantdoc_v1/images/train/Potato leaf late blight/Potato-late-blight-in-field-trial-1.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.999914,True,True
-3efd8dfc875f19c7df61d90e,data/raw/plantdoc_v1/images/train/Potato leaf late blight/early_blight.jpg,potato__leaf__late_blight,tomato__leaf__early_blight,0.964105,False,True
+3efd8dfc875f19c7df61d90e,data/raw/plantdoc_v1/images/train/Potato leaf late blight/early_blight.jpg,potato__leaf__late_blight,potato__leaf__early_blight,0.021741,False,False
 4647b330947aff785cccb1c0,data/raw/plantdoc_v1/images/train/Potato leaf late blight/LateBlightFig3new.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.999663,True,True
 4c75d3e32b169b4cf5aa742d,data/raw/plantdoc_v1/images/train/Potato leaf late blight/460_1600.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.856635,True,True
-4fcbba61dace00a9cfb1024c,data/raw/plantdoc_v1/images/train/Potato leaf late blight/6-13lateblightleavesMARY.jpg,potato__leaf__late_blight,tomato__leaf__early_blight,0.597882,False,False
+4fcbba61dace00a9cfb1024c,data/raw/plantdoc_v1/images/train/Potato leaf late blight/6-13lateblightleavesMARY.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.006153,True,False
 537e36ffa1546a3e6bfbf9e8,data/raw/plantdoc_v1/images/train/Potato leaf late blight/blight-on-potato-leaves.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.999226,True,True
-5ae78127d8c186724e704785,data/raw/plantdoc_v1/images/train/Potato leaf late blight/lateblightlesions_1.jpg,potato__leaf__late_blight,tomato__leaf__healthy,0.446396,False,False
+5ae78127d8c186724e704785,data/raw/plantdoc_v1/images/train/Potato leaf late blight/lateblightlesions_1.jpg,potato__leaf__late_blight,potato__leaf__early_blight,0.017798,False,False
 77b702cec304c7a3cc456d71,data/raw/plantdoc_v1/images/train/Potato leaf late blight/potato-late-blight-symptom-on-leaves-PGB5NJ.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.999640,True,True
 8005536a131cc2b02c8524f7,data/raw/plantdoc_v1/images/train/Potato leaf late blight/lb7_l.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.998377,True,True
 879302b29f41877bb78efec8,data/raw/plantdoc_v1/images/train/Potato leaf late blight/Late+Blight+of+Potato+and+Tomato.jpg,potato__leaf__late_blight,potato__leaf__early_blight,0.999534,False,True
@@ -261,7 +261,7 @@ f86ed43c2bc75859a297dfd6,data/raw/plantdoc_v1/images/train/Potato leaf early bli
 947337f10b4a56ce574bdc2c,data/raw/plantdoc_v1/images/train/Potato leaf late blight/CzFxqKtWEAA4U3g.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.999875,True,True
 a04936ec9fc0bf725ddd495e,data/raw/plantdoc_v1/images/train/Potato leaf late blight/Potato-late-blight-caused-by-Phytophthora-infestans_Q320.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.999741,True,True
 a0f2fbd743c79cf7305445be,data/raw/plantdoc_v1/images/train/Potato leaf late blight/late-blight-on-potato-leaf-550.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.946616,True,True
-a89ea41852e73d8ef90aa2b5,data/raw/plantdoc_v1/images/train/Potato leaf late blight/potatolb_upper_leafcux1200.jpg,potato__leaf__late_blight,tomato__leaf__late_blight,0.987149,False,True
+a89ea41852e73d8ef90aa2b5,data/raw/plantdoc_v1/images/train/Potato leaf late blight/potatolb_upper_leafcux1200.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.002774,True,False
 aa496d0d952c3e1faba0e605,data/raw/plantdoc_v1/images/train/Potato leaf late blight/figure-7-gudmestad-opt.jpeg.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.878417,True,True
 b173b5339a1f6271fe007e86,data/raw/plantdoc_v1/images/train/Potato leaf late blight/potato-late-blight-phytophthora-infestans-necrotic-disease-lesions-B7G2EC.jpg,potato__leaf__late_blight,potato__leaf__early_blight,0.803706,False,True
 c557325cb39ddf69bc5da070,data/raw/plantdoc_v1/images/train/Potato leaf late blight/Late_blight_on_potato_leaf.jpg,potato__leaf__late_blight,potato__leaf__late_blight,0.570575,True,False
@@ -300,7 +300,7 @@ f46419a56c7e159bf6976a87,data/raw/plantdoc_v1/images/train/Strawberry leaf/green
 10ac979206b0c0e888f02f16,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Leafspotx450xBugwood.jpg,tomato__leaf__bacterial_spot,tomato__leaf__septoria_leaf_spot,0.997854,False,True
 15a1aee242f9f94ca19bd67c,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/droppedImage_3.jpg,tomato__leaf__bacterial_spot,tomato__leaf__bacterial_spot,0.940271,True,True
 196adfa04b381abf5a66e29a,data/raw/plantdoc_v1/images/test/Tomato leaf bacterial spot/Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg,tomato__leaf__bacterial_spot,tomato__leaf__septoria_leaf_spot,0.998551,False,True
-2943f1dc9162aa02f785e7a9,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Bacterial_spots586.jpg,tomato__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.289905,False,False
+2943f1dc9162aa02f785e7a9,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Bacterial_spots586.jpg,tomato__leaf__bacterial_spot,tomato__leaf__early_blight,0.099214,False,False
 2deac3efd331514194c8d4f9,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Leaf-spots-on-tomato-leaves-Credits-Hank-Dankers_Q320.jpg,tomato__leaf__bacterial_spot,tomato__leaf__bacterial_spot,0.930112,True,True
 2ec63005a68b75360466f882,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/bacterialLeafSpot07-2jqdlmz.jpg,tomato__leaf__bacterial_spot,tomato__leaf__septoria_leaf_spot,0.990226,False,True
 4e76c3fbfa15b03609cb850e,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Tomato%20bacterial%20canker.JPG.jpg,tomato__leaf__bacterial_spot,tomato__leaf__late_blight,0.999191,False,True
@@ -312,11 +312,11 @@ f46419a56c7e159bf6976a87,data/raw/plantdoc_v1/images/train/Strawberry leaf/green
 82a4dae593128bd5399897a3,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/tomato_bacterial-speck_03_zoom.jpg,tomato__leaf__bacterial_spot,tomato__leaf__bacterial_spot,0.962576,True,True
 8ac96203b92fc2f85286d2a3,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/pp1244-05.jpeg.jpg,tomato__leaf__bacterial_spot,tomato__leaf__bacterial_spot,0.923315,True,True
 97af983483dd37b7d735222f,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/bacterial-canker3x2400-2ia1kgd.jpg,tomato__leaf__bacterial_spot,tomato__leaf__bacterial_spot,0.625652,True,False
-a012149b151fd34fdb21915b,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Bacterial_spots2276.jpg,tomato__leaf__bacterial_spot,potato__leaf__late_blight,0.868727,False,True
+a012149b151fd34fdb21915b,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Bacterial_spots2276.jpg,tomato__leaf__bacterial_spot,tomato__leaf__early_blight,0.047982,False,False
 af1d07ea20cd73eb3be35534,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/bac_spot_tomato_leaf_l.jpg,tomato__leaf__bacterial_spot,tomato__leaf__early_blight,0.667848,False,False
 b8688761c9ce4761405e8633,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Tomato%20greenhouse%20phythotoxicity03F.JPG.jpg,tomato__leaf__bacterial_spot,tomato__leaf__leaf_mold,0.612104,False,False
 c0017d95d1d312eb02019e93,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/Bacterial+Spot+-+Tomatoes.jpg,tomato__leaf__bacterial_spot,tomato__leaf__leaf_mold,0.992430,False,True
-c4735b06b94f37f25bba580f,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/TC3.jpg,tomato__leaf__bacterial_spot,bell_pepper__leaf__bacterial_spot,0.892672,False,True
+c4735b06b94f37f25bba580f,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/TC3.jpg,tomato__leaf__bacterial_spot,tomato__leaf__bacterial_spot,0.055652,True,False
 c91af96503c49371cff8a145,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/TomatoBacterialSpot2.jpg,tomato__leaf__bacterial_spot,tomato__leaf__bacterial_spot,0.971272,True,True
 de7765e02d71f6140f636df0,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/leaf-spot3-big.jpg,tomato__leaf__bacterial_spot,tomato__leaf__early_blight,0.997399,False,True
 df36380306bd366977a10c0e,data/raw/plantdoc_v1/images/train/Tomato leaf bacterial spot/stock-photo-bacterial-spot-on-tomato-559799107.jpg,tomato__leaf__bacterial_spot,tomato__leaf__septoria_leaf_spot,0.997261,False,True
@@ -344,22 +344,22 @@ aefaddef8e8e192a24f657af,data/raw/plantdoc_v1/images/train/Tomato Early blight l
 b61d7c2930c9ace5697930a6,data/raw/plantdoc_v1/images/test/Tomato Early blight leaf/dscn3175.jpg,tomato__leaf__early_blight,tomato__leaf__early_blight,0.926622,True,True
 db11cbf8e569ccb5e0dabb98,data/raw/plantdoc_v1/images/train/Tomato Early blight leaf/early-tomato-blight.jpg,tomato__leaf__early_blight,tomato__leaf__septoria_leaf_spot,0.518419,False,False
 e4dc4e26d8ca1d3ad05bfadd,data/raw/plantdoc_v1/images/train/Tomato Early blight leaf/early-blight-in-high-tunnel-tomatoes-19tm74h.jpg,tomato__leaf__early_blight,tomato__leaf__early_blight,0.990190,True,True
-edfe089b2d93a5192bac5fe6,data/raw/plantdoc_v1/images/train/Tomato Early blight leaf/early%20blight%20%283%29.jpg?itok=UMYWI0xr.jpg,tomato__leaf__early_blight,potato__leaf__early_blight,0.867063,False,True
-eec8a553563dec56fa64f68b,data/raw/plantdoc_v1/images/train/Tomato Early blight leaf/Tomato%20early%20blight%20target%20like%20leaf%20spot.jpg,tomato__leaf__early_blight,potato__leaf__early_blight,0.945397,False,True
+edfe089b2d93a5192bac5fe6,data/raw/plantdoc_v1/images/train/Tomato Early blight leaf/early%20blight%20%283%29.jpg?itok=UMYWI0xr.jpg,tomato__leaf__early_blight,tomato__leaf__early_blight,0.048191,True,False
+eec8a553563dec56fa64f68b,data/raw/plantdoc_v1/images/train/Tomato Early blight leaf/Tomato%20early%20blight%20target%20like%20leaf%20spot.jpg,tomato__leaf__early_blight,tomato__leaf__early_blight,0.020469,True,False
 f433716c746db5b8af3300f0,data/raw/plantdoc_v1/images/train/Tomato Early blight leaf/FS547-2-big.jpg,tomato__leaf__early_blight,tomato__leaf__early_blight,0.999210,True,True
 072a65b2cf0bd975140da274,data/raw/plantdoc_v1/images/train/Tomato leaf/depositphotos_120361722-stock-photo-tomato-leaf-closeup.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.998927,True,True
 081e888f84179ef9096afe80,data/raw/plantdoc_v1/images/train/Tomato leaf/img_1028.jpg,tomato__leaf__healthy,tomato__leaf__late_blight,0.846877,False,True
 0df931422f1df5818d1a2661,data/raw/plantdoc_v1/images/train/Tomato leaf/20140818-tomato-sauce-vicky-wasik-1.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.978347,True,True
 17f8ba7f795be7df66cce179,data/raw/plantdoc_v1/images/train/Tomato leaf/tomato-leaves-9025906.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.999381,True,True
 26731dd764b92d8fec2f7226,data/raw/plantdoc_v1/images/train/Tomato leaf/003.JPG.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.666189,True,False
-2bbae15c40760874ea343226,data/raw/plantdoc_v1/images/train/Tomato leaf/mortgage-lifter-yellow-leaves-2.jpg,tomato__leaf__healthy,cherry__leaf__healthy,0.163356,False,False
+2bbae15c40760874ea343226,data/raw/plantdoc_v1/images/train/Tomato leaf/mortgage-lifter-yellow-leaves-2.jpg,tomato__leaf__healthy,tomato__leaf__septoria_leaf_spot,0.106026,False,False
 4a27e7bcfbc2750a12cf2abb,data/raw/plantdoc_v1/images/train/Tomato leaf/1688.jpg,tomato__leaf__healthy,tomato__leaf__tomato_mosaic_virus,0.519211,False,False
-54c20b3b50d715d8f7bda5f6,data/raw/plantdoc_v1/images/train/Tomato leaf/happier-inside.jpg,tomato__leaf__healthy,bell_pepper__leaf__healthy,0.938496,False,True
+54c20b3b50d715d8f7bda5f6,data/raw/plantdoc_v1/images/train/Tomato leaf/happier-inside.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.000982,True,False
 5ed6220f88e442234857690c,data/raw/plantdoc_v1/images/train/Tomato leaf/single-a-green-leaf-of-tomato-picture-id496662675?k=6&m=496662675&s=612x612&w=0&h=6zKfv022H_9cLQSIR_kpcOAlTeg1eIVtLBbc80PQA7Y=.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.999222,True,True
-69f620e28d01d6a18df69df5,data/raw/plantdoc_v1/images/train/Tomato leaf/p1011399.jpg,tomato__leaf__healthy,bell_pepper__leaf__healthy,0.745160,False,True
-6adb5684366f9ea1155c5e1c,data/raw/plantdoc_v1/images/train/Tomato leaf/Basil%2Binfected%2Bby%2BTomato%2BSpotted%2BWilt%2BVirus.jpg,tomato__leaf__healthy,bell_pepper__leaf__healthy,0.548018,False,False
+69f620e28d01d6a18df69df5,data/raw/plantdoc_v1/images/train/Tomato leaf/p1011399.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.153544,True,False
+6adb5684366f9ea1155c5e1c,data/raw/plantdoc_v1/images/train/Tomato leaf/Basil%2Binfected%2Bby%2BTomato%2BSpotted%2BWilt%2BVirus.jpg,tomato__leaf__healthy,tomato__leaf__tomato_mosaic_virus,0.006299,False,False
 713949ce10b002729c21bc76,data/raw/plantdoc_v1/images/train/Tomato leaf/tomato-leaf.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.589388,True,False
-967e870c26467d64ca4c7e48,data/raw/plantdoc_v1/images/train/Tomato leaf/DSCN1016.JPG.jpg,tomato__leaf__healthy,bell_pepper__leaf__healthy,0.970831,False,True
+967e870c26467d64ca4c7e48,data/raw/plantdoc_v1/images/train/Tomato leaf/DSCN1016.JPG.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.000478,True,False
 b203d9b9adea86fb19535a4e,data/raw/plantdoc_v1/images/train/Tomato leaf/100_8283.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.649566,True,False
 bd6396d8a7a3b683b2f25638,data/raw/plantdoc_v1/images/train/Tomato leaf/2013-08-20-03.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.978476,True,True
 bf2d1c6c9b2942431bfb84f4,data/raw/plantdoc_v1/images/train/Tomato leaf/PxWBE.jpg,tomato__leaf__healthy,tomato__leaf__healthy,0.998031,True,True
@@ -370,7 +370,7 @@ f87af87ce5d427f8ab66ddd0,data/raw/plantdoc_v1/images/train/Tomato leaf/tomato-le
 1683b7ccad4ec0d8b23a4c72,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/dsc_4624s.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.976443,True,True
 37e023df31d18c2b8d1220f6,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/tomato_D33a-Late-blight-015-OMAFHRT_zoom.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.987646,True,True
 456ab80e9e7662ca4da9059d,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/Late%20blight%20tomato1.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.999586,True,True
-55036a2c0ba294356e2d6a9c,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/late_blight_tomato_leaf.jpg,tomato__leaf__late_blight,potato__leaf__late_blight,0.997347,False,True
+55036a2c0ba294356e2d6a9c,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/late_blight_tomato_leaf.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.000227,True,False
 5a34dd367906907161f4de56,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/118A_Tom_Late.jpg,tomato__leaf__late_blight,tomato__leaf__early_blight,0.980983,False,True
 5dcbb908046defe647b1a531,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/600.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.981838,True,True
 63c868124546830a27059f56,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/LateBlt09_05.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.777028,True,True
@@ -382,7 +382,7 @@ a38fcb7decc8f00587ad429f,data/raw/plantdoc_v1/images/train/Tomato leaf late blig
 a465990140d1572cff5eb614,data/raw/plantdoc_v1/images/test/Tomato leaf late blight/late_blight_tomato_leaf_spore1x1200.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.999122,True,True
 a6887b4a2f1d42225f5b1513,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/late_blight_tomato_leaf1x1200.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.760624,True,True
 a768b623dbe58f3ab732a49e,data/raw/plantdoc_v1/images/test/Tomato leaf late blight/LateBlt09_06.jpg,tomato__leaf__late_blight,tomato__leaf__early_blight,0.997191,False,True
-a77eae59b53b2dd3b69a78be,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/TOMATO%20LATE%20BLIGHT%20ON%20LEAF.jpg,tomato__leaf__late_blight,potato__leaf__late_blight,0.995325,False,True
+a77eae59b53b2dd3b69a78be,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/TOMATO%20LATE%20BLIGHT%20ON%20LEAF.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.000859,True,False
 ad8190d77e29f38a456aee5b,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/IMG_4182.JPG.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.999851,True,True
 adf2a652a226a31c4167ded4,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/LateBlight-Leaflet-Large-Spot_9005-ROTATED-sbzntn.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.941492,True,True
 adf916d4249a337376994a40,data/raw/plantdoc_v1/images/train/Tomato leaf late blight/late_blight_tomato_leaf5x12001-650x305.jpg,tomato__leaf__late_blight,tomato__leaf__late_blight,0.998615,True,True
@@ -400,9 +400,9 @@ fbc95c9d0552acf32ef5752a,data/raw/plantdoc_v1/images/test/Tomato leaf late bligh
 127b2e0185f6381ef5392100,data/raw/plantdoc_v1/images/train/Tomato mold leaf/BlackLeafMold2.jpg,tomato__leaf__leaf_mold,tomato__leaf__leaf_mold,0.997368,True,True
 183ecda0a9d832a43f8c625a,data/raw/plantdoc_v1/images/train/Tomato mold leaf/gray-mold-on-tomato-leaf.jpg,tomato__leaf__leaf_mold,tomato__leaf__late_blight,0.999374,False,True
 2fdaf9660694119d1a80ed18,data/raw/plantdoc_v1/images/train/Tomato mold leaf/leafmoldtomato1.jpg,tomato__leaf__leaf_mold,tomato__leaf__leaf_mold,0.999699,True,True
-38b95aecd393d55d56cc6085,data/raw/plantdoc_v1/images/train/Tomato mold leaf/P1020365.jpg,tomato__leaf__leaf_mold,cherry__leaf__powdery_mildew,0.182392,False,False
+38b95aecd393d55d56cc6085,data/raw/plantdoc_v1/images/train/Tomato mold leaf/P1020365.jpg,tomato__leaf__leaf_mold,tomato__leaf__tomato_mosaic_virus,0.046532,False,False
 4b20d2b7646c7d72d1c525a3,data/raw/plantdoc_v1/images/train/Tomato mold leaf/leaf%2Binf%2B800%2B1.jpg,tomato__leaf__leaf_mold,tomato__leaf__late_blight,0.995172,False,True
-511e9185d21f9551d9c33e05,data/raw/plantdoc_v1/images/test/Tomato mold leaf/BIGSD.jpg,tomato__leaf__leaf_mold,banana__leaf__healthy,0.140618,False,False
+511e9185d21f9551d9c33e05,data/raw/plantdoc_v1/images/test/Tomato mold leaf/BIGSD.jpg,tomato__leaf__leaf_mold,tomato__leaf__late_blight,0.021768,False,False
 6cb6674bd422aaf1866f2ea5,data/raw/plantdoc_v1/images/train/Tomato mold leaf/tomato-leaf-mold-2.jpg,tomato__leaf__leaf_mold,tomato__leaf__leaf_mold,0.998711,True,True
 74025607a12738e3338580d3,data/raw/plantdoc_v1/images/train/Tomato mold leaf/Tomato%20greenhouse%20leaf%20edema%20and%20distortion2F.JPG.jpg,tomato__leaf__leaf_mold,tomato__leaf__bacterial_spot,0.921151,False,True
 9d45774d9092b9ceae4a0fb8,data/raw/plantdoc_v1/images/train/Tomato mold leaf/latest?cb=20100723105221.jpg,tomato__leaf__leaf_mold,tomato__leaf__leaf_mold,0.826271,True,True
@@ -421,8 +421,8 @@ f3b185da942711233c38fe0a,data/raw/plantdoc_v1/images/train/Tomato mold leaf/Leaf
 237ad00366cd79beb62ac944,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/septoria_tomato.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.997972,True,True
 272e6b4282ba615442d4f273,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/6336392950972416.jpeg.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.995858,True,True
 2a91d8e19728238dd206ef9b,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/Septoria-461x346.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__early_blight,0.495800,False,False
-323aa85c80d93f6e61e98583,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/slide21-n.jpg,tomato__leaf__septoria_leaf_spot,apple__leaf__apple_scab,0.935557,False,True
-35965820722949564d1da4ae,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/5008922249_880e15c21f.jpg,tomato__leaf__septoria_leaf_spot,apple__leaf__apple_scab,0.986483,False,True
+323aa85c80d93f6e61e98583,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/slide21-n.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.006024,True,False
+35965820722949564d1da4ae,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/5008922249_880e15c21f.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.000287,True,False
 41bcbe8ae1c90bc3735f8e84,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/tomato-septoria-3-500x384.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.839849,True,True
 447ae133a7a25df2de4bc71f,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/Septoria-leaf-spot-hc.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.999059,True,True
 4792f1bbf710c061d78d9d6c,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/5c77186a4ea326e5495c9d03cd89ce16.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__bacterial_spot,0.728105,False,True
@@ -454,8 +454,8 @@ ed98093077e8e8ab66087e23,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf 
 f3e6d373c7260654edac394a,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/septoria_tom_seedlings5x1200.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.803923,True,True
 f4b4caaae2ad71ae8bb05aa5,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/tomato-septoria-5-500x384.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.991714,True,True
 f8d62dfaf94cef39dad96052,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/tomato-early-blight-e1437503226856.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__septoria_leaf_spot,0.988330,True,True
-fcb346708c3a4a2763a920e9,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/septoria-tomato-leaf.jpg,tomato__leaf__septoria_leaf_spot,apple__leaf__black_rot,0.971514,False,True
-1fe28a6aec93fba596b124cf,data/raw/plantdoc_v1/images/train/Tomato leaf mosaic virus/mosiac-virus3.jpg,tomato__leaf__tomato_mosaic_virus,okra__leaf__leaf_curl_symptoms,0.788368,False,True
+fcb346708c3a4a2763a920e9,data/raw/plantdoc_v1/images/train/Tomato Septoria leaf spot/septoria-tomato-leaf.jpg,tomato__leaf__septoria_leaf_spot,tomato__leaf__tomato_mosaic_virus,0.011717,False,False
+1fe28a6aec93fba596b124cf,data/raw/plantdoc_v1/images/train/Tomato leaf mosaic virus/mosiac-virus3.jpg,tomato__leaf__tomato_mosaic_virus,tomato__leaf__tomato_mosaic_virus,0.057862,True,False
 29a8c2520f183e4bb3ea3fc9,data/raw/plantdoc_v1/images/train/Tomato leaf mosaic virus/tomato-mosaic-virus-disease-on-260nw-625499777.jpg,tomato__leaf__tomato_mosaic_virus,tomato__leaf__tomato_mosaic_virus,0.999393,True,True
 2a52d8a050d72b51db93752a,data/raw/plantdoc_v1/images/train/Tomato leaf mosaic virus/dummen-tmv.jpg,tomato__leaf__tomato_mosaic_virus,tomato__leaf__tomato_mosaic_virus,0.984776,True,True
 3fd3d91b93b17485319d108d,data/raw/plantdoc_v1/images/train/Tomato leaf mosaic virus/mosaic_virus_tomato_small.jpg,tomato__leaf__tomato_mosaic_virus,tomato__leaf__late_blight,0.942571,False,True

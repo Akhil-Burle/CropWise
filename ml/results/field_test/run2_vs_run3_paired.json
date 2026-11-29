@@ -1,38 +1,83 @@
 {
-  "internal_old_test": {
-    "photos": 10697,
-    "run3_right_run2_wrong": 19,
-    "run2_right_run3_wrong": 22,
-    "mcnemar_exact_p": 0.755228657504631
+  "note": "Exact McNemar tests on the same photos. run2_vs_run3: both with the current crop rule. run3_old_rule_vs_new_rule: run 3 scored with the earlier rule (all classes below 20% on the given crop) and with the current rule (always the given crop's classes).",
+  "run2_vs_run3": {
+    "internal_old_test": {
+      "photos": 10697,
+      "second_right_first_wrong": 18,
+      "first_right_second_wrong": 21,
+      "mcnemar_exact_p": 0.7492586247608415
+    },
+    "rw_test": {
+      "photos": 1104,
+      "second_right_first_wrong": 410,
+      "first_right_second_wrong": 35,
+      "mcnemar_exact_p": 2.9059327104227097e-82
+    },
+    "rw_test_plantdoc": {
+      "photos": 498,
+      "second_right_first_wrong": 160,
+      "first_right_second_wrong": 14,
+      "mcnemar_exact_p": 1.4290842513014402e-32
+    },
+    "rw_test_plantwild": {
+      "photos": 606,
+      "second_right_first_wrong": 250,
+      "first_right_second_wrong": 21,
+      "mcnemar_exact_p": 6.285126978359999e-51
+    },
+    "tricrop_field_v5": {
+      "photos": 2976,
+      "second_right_first_wrong": 336,
+      "first_right_second_wrong": 224,
+      "mcnemar_exact_p": 2.5327204338003032e-06
+    },
+    "tomato_field_v1": {
+      "photos": 1966,
+      "second_right_first_wrong": 494,
+      "first_right_second_wrong": 61,
+      "mcnemar_exact_p": 3.130696676186128e-85
+    }
   },
-  "rw_test": {
-    "photos": 1104,
-    "run3_right_run2_wrong": 657,
-    "run2_right_run3_wrong": 15,
-    "mcnemar_exact_p": 1.7561409356445078e-172
-  },
-  "rw_test_plantdoc": {
-    "photos": 498,
-    "run3_right_run2_wrong": 307,
-    "run2_right_run3_wrong": 5,
-    "mcnemar_exact_p": 5.812463902993327e-84
-  },
-  "rw_test_plantwild": {
-    "photos": 606,
-    "run3_right_run2_wrong": 350,
-    "run2_right_run3_wrong": 10,
-    "mcnemar_exact_p": 7.784621300438756e-90
-  },
-  "tricrop_field_v5": {
-    "photos": 2976,
-    "run3_right_run2_wrong": 238,
-    "run2_right_run3_wrong": 142,
-    "mcnemar_exact_p": 9.668026767882937e-07
-  },
-  "tomato_field_v1": {
-    "photos": 1966,
-    "run3_right_run2_wrong": 492,
-    "run2_right_run3_wrong": 13,
-    "mcnemar_exact_p": 3.743957682847009e-127
+  "run3_old_rule_vs_new_rule": {
+    "validation_real_world": {
+      "photos": 566,
+      "second_right_first_wrong": 26,
+      "first_right_second_wrong": 0,
+      "mcnemar_exact_p": 2.9802322387695312e-08,
+      "old_rule_accuracy": 0.7774,
+      "new_rule_accuracy": 0.8233
+    },
+    "rw_test": {
+      "photos": 1104,
+      "second_right_first_wrong": 62,
+      "first_right_second_wrong": 0,
+      "mcnemar_exact_p": 4.336808689942018e-19,
+      "old_rule_accuracy": 0.7672,
+      "new_rule_accuracy": 0.8234
+    },
+    "tricrop_field_v5": {
+      "photos": 2976,
+      "second_right_first_wrong": 227,
+      "first_right_second_wrong": 0,
+      "mcnemar_exact_p": 9.273015376718553e-69,
+      "old_rule_accuracy": 0.3525,
+      "new_rule_accuracy": 0.4288
+    },
+    "tomato_field_v1": {
+      "photos": 1966,
+      "second_right_first_wrong": 128,
+      "first_right_second_wrong": 0,
+      "mcnemar_exact_p": 5.877471754111438e-39,
+      "old_rule_accuracy": 0.2711,
+      "new_rule_accuracy": 0.3362
+    },
+    "internal_old_test": {
+      "photos": 10697,
+      "second_right_first_wrong": 5,
+      "first_right_second_wrong": 0,
+      "mcnemar_exact_p": 0.0625,
+      "old_rule_accuracy": 0.9943,
+      "new_rule_accuracy": 0.9948
+    }
   }
 }

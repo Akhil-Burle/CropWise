@@ -426,7 +426,7 @@ def fig_field(formats):
         ax.bar(xs, acc, width, color=color, label=label, zorder=3)
         ax.errorbar(xs, acc, yerr=[acc - ci[:, 0], ci[:, 1] - acc], fmt="none", ecolor="black", capsize=3, lw=1, zorder=4)
         for x, a in zip(xs, acc):
-            ax.text(x, a + 0.035, f"{a:.0%}", ha="center", va="bottom", fontsize=8.5)
+            ax.text(x, a + 0.035, f"{a:.1%}" if a >= 0.95 else f"{a:.0%}", ha="center", va="bottom", fontsize=8.5)
     ax.set_xticks(np.arange(len(sets)))
     ax.set_xticklabels([label for _, label in sets], fontsize=8.5)
     ax.set_ylim(0, 1.12)

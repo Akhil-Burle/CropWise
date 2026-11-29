@@ -1,14 +1,13 @@
 # CNN training log
 
-**Status (30 Nov 2026): development reopened once, for real-world photos (sections 15 and 16).** The app now serves
-run 3, ConvNeXt-Tiny trained on the same recipe plus real-world photos (`6c350e9162d24f3a_convnext_tiny`), with flip
-averaging at 288 px for 23 crops (`run3_tta_23crops_v1`, `ml/configs/cnn_serving.json`). On the original internal test
-photos it matches run 2 (0.9943 against 0.9946, 10,697 photos, p = 0.76). On web photos from the sources it trained on it
-gains 12 to 72% (PlantDoc) and 24 to 80% (PlantWild). On two independent sets of field photos it gains much less: 32 to 35% on TriCrop-Field (Indian field photos of
-chilli, papaya and tomato) and 3 to 27% on a tomato field set. Real-world accuracy is still low on photos unlike its
-training data. Run 2 (`run2_tta_23crops_v1`,
-`ml/configs/cnn_serving_run2_tta_23crops_v1.json`) remains reproducible. Lemon and malabar spinach are still not offered
-(section 13).
+**Status (30 Nov 2026): development reopened once, for real-world photos (sections 15 to 18).** The app serves run 3,
+ConvNeXt-Tiny trained on the same recipe plus real-world photos (`6c350e9162d24f3a_convnext_tiny`), with flip averaging at
+288 px for 23 crops (`run3_tta_23crops_v1`, `ml/configs/cnn_serving.json`). Since section 18 the answer is always one of
+the crop the farmer picked. Accuracy, crop given: 0.9948 on the original internal test photos (run 2: 0.9950), 0.823 on
+held-out web photos from the sources run 3 trained on (run 2: 0.484), and 0.429 and 0.336 on two independent field sets
+(run 2: 0.391 and 0.116). Real-world accuracy is still low on photos unlike the training data. Run 2
+(`run2_tta_23crops_v1`, `ml/configs/cnn_serving_run2_tta_23crops_v1.json`) remains reproducible. Lemon and malabar spinach
+are still not offered (section 13).
 The record of every CNN run on the CropWise dataset, for reports and papers. Each figure below is copied
 from a file in this folder, named next to it. Nothing here was tuned on the test split.
 
@@ -426,6 +425,8 @@ fall below 0.70 and 28 have confidence of 0.95 or more), and the confusions conc
 spinach, which the 23-crop scope excludes.
 
 ## 15. External field test on PlantDoc (30 Nov 2026)
+*Numbers in this section use the earlier crop rule (all classes when the given crop gets under 20%); section 18 has
+them under the current rule.*
 **Question.** Does the 99.5% on the internal test set carry over to photos taken outside the training sources?
 **Data.** PlantDoc (Singh et al., CoDS-COMAD 2020, CC BY 4.0): 2,579 internet-scraped photos in 27 folders, many
 with whole plants, soil, hands, collages and watermarks. Folders were mapped to served classes by
@@ -473,6 +474,8 @@ Files: `ml/results/field_test/`, `ml/configs/field_test_mapping.csv`, `ml/src/da
 `ml/src/evaluation/field_test.py`.
 
 ## 16. Run 3: training with real-world photos (30 Nov 2026)
+*Numbers in this section use the earlier crop rule (all classes when the given crop gets under 20%); section 18 has
+them under the current rule.*
 **Why.** Section 15: run 2 scored 13% on PlantDoc. 89% of the training photos (42,225 of 47,304 in release `6c350e9162d24f3a`)
 come from sources that photograph one leaf on a plain surface (grey concrete, black cloth, white sheet), so the network can read the crop from the surface.
 **Data.** Release `6c350e9162d24f3a` (69,673 photos, 105 classes) adds two openly downloadable real-world sources to
@@ -528,7 +531,7 @@ of 23 crops, including the 1,104 real-world ones), so they are not comparable wi
   0.90 confidence or more, 764 are wrong (run 2: 1,016 of 1,809).
 - Changes not isolated: field oversampling and background swap were used together, so their separate contributions are
   unknown (no ablation was run). Run 3 uses one seed.
-- The reliability table is rebuilt for run 3 (64 reliable, 23 moderate, 0 low, on validation that now includes
+- The reliability table is rebuilt for run 3 (64 reliable, 23 moderate, 0 low; 67, 19 and 1 under the section 18 rule, on validation that now includes
   real-world photos). It does not know about the TriCrop-style failures above.
 **Caveats to state in any report.** Labels are publishers' and unreviewed. The mapping is documented per folder. The
 original 23-crop internal accuracy stays at 99.4%, which does not predict field accuracy. A farmer's phone photo is
@@ -539,6 +542,8 @@ Files: `ml/src/models/cnn/background.py`, `ml/src/models/cnn/sampling.py` (repea
 `ml/results/runs/`, `ml/results/history/`, `ml/results/field_test/`, `ml/configs/cnn_serving.json`.
 
 ## 17. Does photo guidance help? (30 Nov 2026)
+*Numbers in this section use the earlier crop rule (all classes when the given crop gets under 20%); section 18 has
+them under the current rule.*
 **Question.** The app asks for one leaf, close, sharp and in daylight, and warns before sending a photo that looks dark,
 bright, blurry or too small (`app/src/services/upload/quality.ts`). Would stricter guidance (for example "use a plain
 background") recover the accuracy run 3 loses on field photos?
@@ -572,3 +577,49 @@ not recognise the crop, before the disease question even arises.
 **Consequence.** No app change: the guidance that exists is supported, and none of the measured options would move
 field accuracy by more than a point. The gap comes from the training data, not from how photos are taken. See
 `docs/FIELD_EVALUATION.md` for the report summary.
+
+## 18. Answer only within the farmer's crop (30 Nov 2026)
+**Change.** The farmer picks the crop, and the model scores all 87 classes. Before, when the picked crop got under 20%
+of the probability, the app classified over every crop and could answer, for example, "bitter gourd healthy" for a
+tomato photo. On field photos that happened often (37% of TriCrop-Field photos). Now the answer is always one of the
+picked crop's classes (`backend/cropwise_api/diagnosis.py`). Below 20% the probabilities are not renormalised inside the
+crop, so the confidence stays below the 0.70 threshold and the app answers "not sure", with a note that the photo does
+not look much like the picked crop. A crop the model has no classes for is still classified over every class.
+`ml/src/evaluation/ensemble.py` (`crop_given`) and `ml/src/evaluation/field_test.py` score exactly this rule. Tests:
+`backend/tests/test_diagnosis.py`, `ml/src/evaluation/test_ensemble.py`.
+**Decision on validation.** On the 566 real-world validation photos the new rule is right on 26 photos the old rule got
+wrong and wrong on none (0.777 to 0.823, exact McNemar p = 3e-8). On the 8,728 validation photos of the 23 crops,
+crop-given accuracy rises from 0.9783 to 0.9813 (189 to 163 errors). The view selection was rerun under the new rule and
+chose the same views (288 px with a horizontal flip, temperature 0.955). The "not sure" table was rebuilt: 67 reliable,
+19 moderate, 1 low (potato healthy). The rule was then applied once to every test set; the test sets confirm it (old rule
+right where the new one is wrong: 0 photos on every set). `ml/results/field_test/run2_vs_run3_paired.json`.
+**Results, current rule** (accuracy, crop given; 95% intervals; earlier rule in brackets):
+| Test set | Photos | Run 2 | Run 3 (served) |
+|---|---|---|---|
+| Original internal test, 23 crops | 10,697 | 0.9950 (0.9946) | 0.9948 (0.9943) |
+| PlantDoc held-out | 498 | 0.502 (0.117) | **0.795** (0.761 to 0.829) (0.723) |
+| PlantWild held-out | 606 | 0.469 (0.243) | **0.847** (0.817 to 0.876) (0.804) |
+| Both, held-out | 1,104 | 0.484 (0.186) | **0.823** (0.801 to 0.846) (0.767) |
+| TriCrop-Field, independent | 2,976 | 0.391 (0.320) | **0.429** (0.412 to 0.447) (0.353) |
+| Tomato field set, independent | 1,966 | 0.116 (0.028) | **0.336** (0.315 to 0.358) (0.271) |
+Run 3 against run 2, same photos, current rule: internal test 18 better and 21 worse (p = 0.75); held-out web 410 and 35
+(p < 1e-80); TriCrop-Field 336 and 224 (p = 3e-6); tomato field set 494 and 61 (p < 1e-80). Run 2 on all 1,718 PlantDoc
+photos (section 15): 0.513 (earlier rule: 0.133).
+**How to read it.**
+- Much of run 2's collapse on web photos (section 15) came from the old rule: run 2 did not recognise the crop and the app
+  then answered another crop. With the crop kept, run 2 scores 0.50 on PlantDoc held-out, not 0.12. Run 3's training
+  still adds 29 to 38 points on web photos and 22 points on the tomato field set, but only 4 points on TriCrop-Field.
+- The gain comes from photos the model does not recognise as the picked crop. Those answers are now "not sure" in the
+  app, because their confidence stays under 0.20. The farmer is not given a confident wrong crop any more, but these
+  answers are still guesses: of run 3's answers on TriCrop-Field, 51% reach the 0.70 threshold and 61% of those are right.
+- Confident errors remain: at 0.90 or more, run 3 is wrong on 339 of 1,107 TriCrop-Field answers and 357 of 619 tomato
+  field answers.
+- Macro-F1 over the classes present falls on TriCrop-Field (0.547 to 0.319) while accuracy rises, because photos that
+  went to other crops now land on small chilli and papaya classes (3 to 8 photos each), whose precision drops. Accuracy is
+  the headline number for these sets; per-class figures are in `run3_tricrop_field_v5_per_class.csv`.
+- Photo conditions (section 17) under the current rule, real-world validation: photos the app's photo check warns about
+  0.757 against 0.828; plain background 0.815 against busy 0.829. The conclusions of section 17 stand.
+**Files.** `ml/results/field_test/` (all summaries rescored), `photo_conditions.json`, `run2_vs_run3_paired.json`,
+`ml/configs/cnn_serving.json`, `backend/cropwise_api/advisory/data/class_reliability.json`, figure `fig09_field_accuracy`.
+`comparison.csv` row `run3_tta_23crops_v1 / internal_test_crop_given` (11,801 photos including the 1,104 real-world ones):
+accuracy 0.9787, macro-F1 0.9682 (earlier rule 0.9731, 0.9643).

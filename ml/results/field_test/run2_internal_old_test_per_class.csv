@@ -8,7 +8,7 @@ banana__leaf__healthy,14,14,1.0000,1.0000,1.0000
 banana__leaf__pestalotiopsis_leaf_spot,26,26,1.0000,1.0000,1.0000
 banana__leaf__sigatoka_unspecified,71,71,1.0000,0.9861,0.9930
 bell_pepper__leaf__bacterial_spot,166,166,1.0000,1.0000,1.0000
-bell_pepper__leaf__healthy,283,281,0.9929,1.0000,0.9965
+bell_pepper__leaf__healthy,283,283,1.0000,1.0000,1.0000
 bitter_gourd__leaf__anthracnose,62,62,1.0000,0.9394,0.9688
 bitter_gourd__leaf__downy_mildew,174,170,0.9770,1.0000,0.9884
 bitter_gourd__leaf__fusarium_wilt,50,50,1.0000,1.0000,1.0000
@@ -23,7 +23,7 @@ cauliflower__leaf__healthy,83,83,1.0000,1.0000,1.0000
 cherry__leaf__healthy,129,129,1.0000,1.0000,1.0000
 cherry__leaf__powdery_mildew,219,219,1.0000,1.0000,1.0000
 chilli__leaf__bacterial_spot,22,22,1.0000,1.0000,1.0000
-chilli__leaf__cercospora_leaf_spot,26,26,1.0000,0.9630,0.9811
+chilli__leaf__cercospora_leaf_spot,26,26,1.0000,1.0000,1.0000
 chilli__leaf__healthy,69,69,1.0000,1.0000,1.0000
 chilli__leaf__leaf_curl_virus_unspecified,64,64,1.0000,1.0000,1.0000
 chilli__leaf__nutrient_deficiency_unspecified,67,67,1.0000,1.0000,1.0000
@@ -58,8 +58,8 @@ papaya__leaf__ringspot,74,71,0.9595,0.9726,0.9660
 peach__leaf__bacterial_spot,542,542,1.0000,0.9982,0.9991
 peach__leaf__healthy,78,77,0.9872,1.0000,0.9935
 potato__leaf__early_blight,164,164,1.0000,1.0000,1.0000
-potato__leaf__healthy,32,32,1.0000,0.9697,0.9846
-potato__leaf__late_blight,212,209,0.9858,1.0000,0.9929
+potato__leaf__healthy,32,32,1.0000,1.0000,1.0000
+potato__leaf__late_blight,212,212,1.0000,1.0000,1.0000
 pumpkin__leaf__downy_mildew,77,77,1.0000,1.0000,1.0000
 pumpkin__leaf__healthy,80,80,1.0000,1.0000,1.0000
 ridge_gourd__leaf__downy_mildew,82,82,1.0000,1.0000,1.0000
@@ -71,7 +71,7 @@ strawberry__leaf__leaf_scorch,200,200,1.0000,1.0000,1.0000
 tomato__leaf__bacterial_spot,436,434,0.9954,0.9909,0.9931
 tomato__leaf__early_blight,215,213,0.9907,0.9861,0.9884
 tomato__leaf__healthy,331,331,1.0000,0.9970,0.9985
-tomato__leaf__late_blight,375,374,0.9973,0.9894,0.9934
+tomato__leaf__late_blight,375,374,0.9973,0.9973,0.9973
 tomato__leaf__leaf_mold,172,172,1.0000,0.9942,0.9971
 tomato__leaf__septoria_leaf_spot,337,335,0.9941,1.0000,0.9970
 tomato__leaf__spider_mites_two_spotted_spider_mite,320,319,0.9969,0.9969,0.9969

@@ -29,13 +29,13 @@ calibration, reliability, checksums, limits) is in **[CNN_TRAINING_LOG.md](CNN_T
   macro-F1 0.9748, 58 errors. A narrower task, not a better model (section 13).
 - Served now: `run3_tta_23crops_v1` (run 3, trained with real-world photos; log section 16). Its `internal_test*` rows use the
   larger test set of release `6c350e9162d24f3a` (11,801 photos of 23 crops, including 1,104 real-world ones), so they are
-  not comparable with run 2's rows. On the original 10,697 photos it scores 0.9943; real-world and independent results are
-  in `field_test/`.
+  not comparable with run 2's rows. On the original 10,697 photos it scores 0.9948; real-world and independent results are
+  in `field_test/` (log sections 16 to 18).
 - `label_review/`: photos whose labels are likely wrong, and the manual decisions on them (31 of 105 corrected).
 - Rejection threshold 0.70 for both, chosen on validation (`metadata/*_calibration_validation.json`).
 - The scores were recomputed from `best.pt` in fp32, not copied from training, so they can differ from `run.json`
   by one image.
-- The numbers above are internal source-split results. The only external real-world test (PlantDoc web photos, `field_test/`) scored 0.133 accuracy with the served setup (log section 15). No ViT run has been exported.
+- The numbers above are internal source-split results. On independent field photos the served setup scores 0.43 (TriCrop-Field) and 0.34 (tomato field set); see `field_test/` and log sections 15 to 18. No ViT run has been exported.
 
 Folders: `field_test/` (external PlantDoc test, with attribution), `confusion/` (one class-by-class CSV per run), `metadata/` (export, calibration and reliability files),
 `runs/` (each run's settings and test metrics), `history/` (epoch histories and saved console output),

@@ -4,25 +4,25 @@
   "photos": 10697,
   "photos_of_unserved_crops_skipped": 919,
   "classes_present": 87,
-  "accuracy_crop_given": 0.9946,
+  "accuracy_crop_given": 0.995,
   "accuracy_crop_given_95ci": [
-    0.9931,
-    0.9959
+    0.9936,
+    0.9964
   ],
   "accuracy_all_classes": 0.9944,
-  "macro_f1_crop_given_present_classes": 0.9748,
-  "errors_crop_given": 58,
-  "secondary_accuracy_forced_inside_given_crop": 0.995,
-  "secondary_share_with_crop_mass_below_0.20": 0.0005,
-  "answered_at_0.90_or_more": 10591,
-  "wrong_among_answered_at_0.90_or_more": 25,
+  "macro_f1_crop_given_present_classes": 0.9754,
+  "errors_crop_given": 53,
+  "share_with_crop_mass_below_0.20": 0.0005,
+  "share_where_model_alone_names_another_crop": 0.0007,
+  "answered_at_0.90_or_more": 10587,
+  "wrong_among_answered_at_0.90_or_more": 21,
   "not_sure_threshold": 0.7,
-  "answered_share": 0.9953,
-  "accuracy_when_answered": 0.9963,
-  "accuracy_when_not_sure": 0.62,
-  "healthy_vs_diseased_accuracy": 0.9992,
+  "answered_share": 0.9949,
+  "accuracy_when_answered": 0.9968,
+  "accuracy_when_not_sure": 0.6545,
+  "healthy_vs_diseased_accuracy": 0.9993,
   "diseased_photos_called_healthy": 7,
-  "healthy_photos_called_diseased": 2,
+  "healthy_photos_called_diseased": 1,
   "per_crop": {
     "apple": {
       "photos": 609,
@@ -36,8 +36,8 @@
     },
     "bell_pepper": {
       "photos": 449,
-      "accuracy": 0.9955,
-      "answered_share": 0.9955
+      "accuracy": 1.0,
+      "answered_share": 0.9911
     },
     "bitter_gourd": {
       "photos": 518,
@@ -101,8 +101,8 @@
     },
     "potato": {
       "photos": 408,
-      "accuracy": 0.9926,
-      "answered_share": 1.0
+      "accuracy": 1.0,
+      "answered_share": 0.9926
     },
     "pumpkin": {
       "photos": 157,

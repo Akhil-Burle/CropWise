@@ -2,66 +2,67 @@
   "dataset_id": "plantdoc_v1",
   "served_setup": "run2_tta_23crops_v1",
   "photos": 1718,
+  "photos_of_unserved_crops_skipped": 0,
   "classes_present": 21,
-  "accuracy_crop_given": 0.1333,
+  "accuracy_crop_given": 0.5128,
   "accuracy_crop_given_95ci": [
-    0.117,
-    0.1496
+    0.4895,
+    0.5361
   ],
   "accuracy_all_classes": 0.1217,
-  "macro_f1_crop_given_present_classes": 0.1612,
-  "errors_crop_given": 1489,
-  "secondary_accuracy_forced_inside_given_crop": 0.5128,
-  "secondary_share_with_crop_mass_below_0.20": 0.7846,
-  "answered_at_0.90_or_more": 699,
-  "wrong_among_answered_at_0.90_or_more": 487,
+  "macro_f1_crop_given_present_classes": 0.4916,
+  "errors_crop_given": 837,
+  "share_with_crop_mass_below_0.20": 0.7846,
+  "share_where_model_alone_names_another_crop": 0.8038,
+  "answered_at_0.90_or_more": 320,
+  "wrong_among_answered_at_0.90_or_more": 108,
   "not_sure_threshold": 0.7,
-  "answered_share": 0.5588,
-  "accuracy_when_answered": 0.2281,
-  "accuracy_when_not_sure": 0.0132,
-  "healthy_vs_diseased_accuracy": 0.8312,
-  "diseased_photos_called_healthy": 52,
-  "healthy_photos_called_diseased": 238,
+  "answered_share": 0.2026,
+  "accuracy_when_answered": 0.6293,
+  "accuracy_when_not_sure": 0.4832,
+  "healthy_vs_diseased_accuracy": 0.8137,
+  "diseased_photos_called_healthy": 128,
+  "healthy_photos_called_diseased": 192,
   "per_crop": {
     "apple": {
       "photos": 271,
-      "accuracy": 0.155,
-      "answered_share": 0.4391
+      "accuracy": 0.6089,
+      "answered_share": 0.1513
     },
     "bell_pepper": {
       "photos": 129,
-      "accuracy": 0.062,
-      "answered_share": 0.5116
+      "accuracy": 0.7054,
+      "answered_share": 0.062
     },
     "cherry": {
       "photos": 56,
-      "accuracy": 0.0,
-      "answered_share": 0.375
+      "accuracy": 0.6786,
+      "answered_share": 0.0
     },
     "grape": {
       "photos": 132,
-      "accuracy": 0.1667,
-      "answered_share": 0.5758
+      "accuracy": 0.5682,
+      "answered_share": 0.2197
     },
     "peach": {
       "photos": 112,
-      "accuracy": 0.0268,
-      "answered_share": 0.2589
+      "accuracy": 0.9018,
+      "answered_share": 0.0179
     },
     "potato": {
       "photos": 212,
-      "accuracy": 0.1274,
-      "answered_share": 0.5472
+      "accuracy": 0.4387,
+      "answered_share": 0.1981
     },
     "strawberry": {
       "photos": 96,
-      "accuracy": 0.1562,
-      "answered_share": 0.6771
+      "accuracy": 0.7604,
+      "answered_share": 0.2292
     },
     "tomato": {
       "photos": 710,
-      "accuracy": 0.1577,
-      "answered_share": 0.6592
+      "accuracy": 0.3451,
+      "answered_share": 0.2873
     }
   },
   "note": "External web-scraped photos, never trained or tuned on, scored once with the frozen served setup. Labels are the publisher's, mapped by ml/configs/field_test_mapping.csv, and not reviewed by me."

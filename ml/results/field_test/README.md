@@ -1,18 +1,19 @@
 # External and real-world tests
 
-Real-world photos scored with the frozen served setups, never tuned on. Discussion: sections 15 and 16 of
+Real-world photos scored with the frozen served setups, never tuned on. Every file uses the current crop rule: the
+answer is always one of the picked crop's classes (log section 18). Discussion: sections 15 and 16 of
 `../CNN_TRAINING_LOG.md`; figure `../figures/fig09_field_accuracy`.
 
 | Files | What they are |
 |---|---|
-| `plantdoc_v1_*` | Run 2 on all 1,718 PlantDoc photos of served classes, before any real-world training (accuracy 0.133). PlantDoc photos later became training data in release `6c350e9162d24f3a`, so this set is history, not a clean test of run 3. |
+| `plantdoc_v1_*` | Run 2 on all 1,718 PlantDoc photos of served classes, before any real-world training (accuracy 0.513 with the current crop rule; 0.133 with the earlier one, log section 15). PlantDoc photos later became training data in release `6c350e9162d24f3a`, so this set is history, not a clean test of run 3. |
 | `run{2,3}_internal_old_test_*` | The original internal test photos of the 23 served crops (10,697), scored by run 2 and run 3 with each one's served setup. |
 | `run{2,3}_rw_test*` | The held-out 30% of PlantDoc and PlantWild photos (1,104; `_plantdoc` 498, `_plantwild` 606). Run 3 trained on the other 70% of those sources, so this measures web photos like its training photos. |
 | `run{2,3}_tricrop_field_v5_*` | TriCrop-Field, 2,976 photos after removing fruit, unserved diseases and near-duplicates of training photos. Never used for training or tuning: the independent test. |
 | `run{2,3}_tomato_field_v1_*` | Tomato leaves photographed in fields (Mendeley Data swtt5wy2pr, CC BY 4.0), 1,966 photos of 4 leaf classes after removing fruit, an unserved disease and duplicates. Independent. The "leaf curl virus" folder is mapped to tomato yellow leaf curl virus approximately. |
 | `run3_rw_validation_*` | Run 3 on the 566 real-world validation photos (validation split, used for decisions such as section 17's). |
 | `photo_conditions.json` | Run 3's accuracy split by the app's photo check, plain or busy background, and leaf size (log section 17). |
-| `run2_vs_run3_paired.json` | Paired exact McNemar tests, run 2 against run 3, on each set. |
+| `run2_vs_run3_paired.json` | Paired exact McNemar tests on each set: run 2 against run 3, and run 3 with the earlier crop rule against the current one. |
 | `*_summary.json`, `*_per_class.csv`, `*_predictions.csv` | Headline numbers and per-crop accuracy, per-class recall/precision/F1, and one row per photo. |
 
 Sources and licences. PlantDoc: Singh, Jain, Jain, Kayal, Kumawat, Batra, CoDS-COMAD 2020,

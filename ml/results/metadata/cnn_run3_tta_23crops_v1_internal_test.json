@@ -29,10 +29,10 @@
     "labels_release": "6c350e9162d24f3a",
     "training_seconds": 5663.297845363617,
     "validation_metrics": {
-      "accuracy": 0.9783455545371219,
-      "macro_precision": 0.9767223639119533,
-      "macro_recall": 0.977942217877037,
-      "macro_f1": 0.9767320680551462
+      "accuracy": 0.9813244729605867,
+      "macro_precision": 0.979614932734626,
+      "macro_recall": 0.9801078436744857,
+      "macro_f1": 0.9791709518365109
     },
     "selection": {
       "selected_on": "validation",
