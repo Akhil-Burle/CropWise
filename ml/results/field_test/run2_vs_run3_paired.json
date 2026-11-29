@@ -30,12 +30,6 @@
       "second_right_first_wrong": 336,
       "first_right_second_wrong": 224,
       "mcnemar_exact_p": 2.5327204338003032e-06
-    },
-    "tomato_field_v1": {
-      "photos": 1966,
-      "second_right_first_wrong": 494,
-      "first_right_second_wrong": 61,
-      "mcnemar_exact_p": 3.130696676186128e-85
     }
   },
   "run3_old_rule_vs_new_rule": {
@@ -62,14 +56,6 @@
       "mcnemar_exact_p": 9.273015376718553e-69,
       "old_rule_accuracy": 0.3525,
       "new_rule_accuracy": 0.4288
-    },
-    "tomato_field_v1": {
-      "photos": 1966,
-      "second_right_first_wrong": 128,
-      "first_right_second_wrong": 0,
-      "mcnemar_exact_p": 5.877471754111438e-39,
-      "old_rule_accuracy": 0.2711,
-      "new_rule_accuracy": 0.3362
     },
     "internal_old_test": {
       "photos": 10697,

@@ -122,44 +122,6 @@
         "photos": 109,
         "accuracy": 0.1743
       }
-    },
-    "test, tomato field set": {
-      "all": {
-        "photos": 1966,
-        "accuracy": 0.3362
-      },
-      "background: busy": {
-        "photos": 40,
-        "accuracy": 0.125
-      },
-      "background: plain": {
-        "photos": 1926,
-        "accuracy": 0.3406
-      },
-      "check: blurry": {
-        "photos": 5,
-        "accuracy": 0.0
-      },
-      "check: bright": {
-        "photos": 24,
-        "accuracy": 0.625
-      },
-      "check: passes": {
-        "photos": 1937,
-        "accuracy": 0.3335
-      },
-      "check: warns": {
-        "photos": 29,
-        "accuracy": 0.5172
-      },
-      "leaf fills at least 25%": {
-        "photos": 723,
-        "accuracy": 0.3043
-      },
-      "leaf fills under 25%": {
-        "photos": 1173,
-        "accuracy": 0.3623
-      }
     }
   }
 }

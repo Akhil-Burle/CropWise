@@ -1,15 +1,15 @@
 # Field evaluation of the leaf-disease CNN
 
-A summary for the project report. Full record, with every file named: sections 15 to 18 of
+A summary for the project report. Full record, with every file named: sections 15 to 19 of
 [`ml/results/CNN_TRAINING_LOG.md`](../ml/results/CNN_TRAINING_LOG.md). Figure:
 [`ml/results/figures/fig09_field_accuracy.png`](../ml/results/figures/fig09_field_accuracy.png).
 
 ## Summary
 
 The served CNN (ConvNeXt-Tiny, 23 crops, 87 classes) is 99.5% accurate on held-out photos from the datasets it was trained
-on. On photos from sources it never saw it is far less accurate: 43% on TriCrop-Field and 34% on a tomato field set.
+on. On photos from a source it never saw it is far less accurate: 43% on TriCrop-Field.
 Adding about 2,000 real-world web photos to training (run 3) raised accuracy on held-out web photos from the same
-sources from 48% to 82%, and on the independent field sets from 39% to 43% and from 12% to 34%. The internal accuracy
+sources from 48% to 82%, and on the independent TriCrop-Field set from 39% to 43%. The internal accuracy
 therefore describes photos like the training photos and must not be quoted as field accuracy.
 
 ## Test sets
@@ -20,13 +20,12 @@ therefore describes photos like the training photos and must not be quoted as fi
 | PlantDoc held-out | 498 | 30% of PlantDoc; run 3 trained on the other 70% (duplicate groups kept apart) | Singh et al., CoDS-COMAD 2020, CC BY 4.0 |
 | PlantWild held-out | 606 | 30% of PlantWild v2, as above | Wei et al., arXiv:2408.03120, CC BY-NC-ND 4.0 |
 | TriCrop-Field | 2,976 | Never trained or tuned on | Jain, Jain and Nain (MNIT Jaipur), Mendeley Data, doi:10.17632/m4m6j2tjfj.5, CC BY 4.0 |
-| Tomato field set | 1,966 | Never trained or tuned on | Mendeley Data, doi:10.17632/swtt5wy2pr.1, CC BY 4.0 |
 
 Only leaf photos of classes the app serves were kept. Photos that duplicate any training, validation or test photo (same
 pixels, or perceptual hash within distance 2 under rotation and flip) were removed: for example 4,164 of TriCrop-Field's
 photos, mostly near-copies of photos in two training sources (Krishna chilli, BD papaya). Publisher folders were mapped to our class names one by one
-(`ml/configs/field_test_mapping.csv`), and two mappings are approximate ("leaf curl virus" to tomato yellow leaf curl
-virus, "black leaf streak" to banana sigatoka).
+(`ml/configs/field_test_mapping.csv`), and three mappings are approximate (PlantDoc's bell pepper "leaf spot" to bacterial spot and tomato "yellow virus" to
+yellow leaf curl virus, PlantWild's "black leaf streak" to banana sigatoka).
 
 ## Method
 
@@ -43,10 +42,9 @@ on the same photos. Nothing was tuned on a test set.
 | PlantDoc held-out | 0.502 (0.458 to 0.546) | 0.795 (0.761 to 0.829) | p < 1e-30 |
 | PlantWild held-out | 0.469 (0.427 to 0.507) | 0.847 (0.817 to 0.876) | p < 1e-50 |
 | TriCrop-Field | 0.391 (0.375 to 0.409) | 0.429 (0.412 to 0.447) | p = 3e-6 |
-| Tomato field set | 0.116 (0.102 to 0.130) | 0.336 (0.315 to 0.358) | p < 1e-80 |
 
 Confidence does not protect on field photos: of run 3's answers at 90% confidence or more, 339 of 1,107 on TriCrop-Field
-and 357 of 619 on the tomato field set are wrong.
+are wrong.
 
 Answering only within the picked crop was decided on real-world validation photos (accuracy 0.777 with the earlier rule,
 which answered another crop when the picked one got under 20%, against 0.823; 26 photos better, none worse). On the test sets it raised run 3 by
@@ -54,7 +52,7 @@ which answered another crop when the picked one got under 20%, against 0.823; 26
 
 ## Why field accuracy is low
 
-- **The model often does not recognise the crop.** On 37% of the photos in both field sets run 3 gives the picked crop
+- **The model often does not recognise the crop.** On 37% of TriCrop-Field photos run 3 gives the picked crop
   under 20% of its probability; on its own it would name another crop. On the internal test this happens on 6 of 10,697
   photos. The app now keeps the picked crop and says "not sure" on these photos, which helps accuracy, but the answers
   are guesses.
@@ -63,8 +61,8 @@ which answered another crop when the picked one got under 20%, against 0.823; 26
   variety of real fields: phones, light, leaf age and variety, disease stage.
 - **How the photo is taken matters little now.** Run 3 is as accurate on busy backgrounds as on plain ones (real-world
   validation: 0.829 against 0.815). Photos the app's photo check warns about are less accurate (0.76 against 0.83), but it
-  warns on only 1 to 9% of photos. The tomato field set shows the limit: 98% of its photos are single leaves on a plain
-  sheet, and run 3 still scores 0.34.
+  warns on only 1 to 9% of photos. On TriCrop-Field, photos with a plain background score 0.44 (busy: 0.41)
+  and photos that pass the check 0.43.
 - **Labels are imperfect.** Publisher labels were not reviewed, and some classes look alike across crops (chilli and bell
   pepper leaves). A perfect model would still score below 100% on these sets.
 
@@ -73,8 +71,12 @@ which answered another crop when the picked one got under 20%, against 0.823; 26
 - The PlantDoc and PlantWild held-out photos come from the same web sources as run 3's real-world training photos, so
   their 80% and 85% partly reflect familiarity with those sources.
 - One training seed per run. The two run-3 changes (real-world oversampling, background swap) were not tested separately.
-- The field sets cover 3 crops (TriCrop-Field: chilli, papaya, tomato) and 1 crop (tomato), not all 23.
-- Neither field set is a sample of farmers' own phone photos, which may be harder or easier.
+- The independent set covers 3 crops (chilli, papaya, tomato), not all 23.
+- 544 of TriCrop-Field's 2,976 photos (18%) are rotated copies, which the duplicate check does not catch, so its effective
+  sample is smaller and its interval somewhat too narrow.
+- It is not a sample of farmers' own phone photos, which may be harder or easier.
+- A second independent set (a tomato field set from Mendeley Data) was dropped after a label check: half its photos
+  carry labels ("leaf curl virus", "early blight") that the photos cannot confirm. Log section 19.
 
 ## What would close the gap
 
@@ -86,11 +88,11 @@ architecture and recipe; its gains came from the added photos and the augmentati
 
 Suggested sentences, all supported by the numbers above:
 
-- "On held-out photos from its training sources the CNN is 99.5% accurate; on two independent field datasets it is 43%
-  and 34% accurate."
+- "On held-out photos from its training sources the CNN is 99.5% accurate; on an independent field dataset it is 43%
+  accurate."
 - "Adding real-world web photos to training improved accuracy on similar web photos from 48% to 82%, but improved
-  independent field accuracy by only 4 and 22 points."
+  independent field accuracy by only 4 points."
 - "Restricting the answer to the crop the farmer names raised real-world validation accuracy from 78% to 82%."
-- "High confidence does not indicate a correct answer on field photos: 31% and 58% of the answers given with 90%
-  confidence or more were wrong."
+- "High confidence does not indicate a correct answer on field photos: 31% of the answers given with 90% confidence or
+  more were wrong."
 - "The model is not ready for use on farmers' photos without field training data and expert review."

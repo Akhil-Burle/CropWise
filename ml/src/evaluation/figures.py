@@ -403,12 +403,11 @@ def fig_data(formats):
 
 
 def fig_field(formats):
-    """Run 2 and run 3 (both with the served flip averaging, crop given) on five test sets, with 95% intervals."""
+    """Run 2 and run 3 (both with the served flip averaging, crop given) on four test sets, with 95% intervals."""
     sets = [("internal_old_test", "Original internal\ntest (10,697 photos)"),
             ("rw_test_plantdoc", "PlantDoc held-out\n(498; same web sources\nas training)"),
             ("rw_test_plantwild", "PlantWild held-out\n(606; same web sources\nas training)"),
-            ("tricrop_field_v5", "TriCrop-Field\n(2,976; independent,\nIndian fields)"),
-            ("tomato_field_v1", "Tomato field set\n(1,966; independent,\ntomato only)")]
+            ("tricrop_field_v5", "TriCrop-Field\n(2,976; independent,\nIndian fields)")]
     runs = [("run2", "Run 2 (lab-style photos only)", COLOR[RUN2]), ("run3", "Run 3 (+ real-world photos, background swap)", COLOR[SERVED])]
     data = {}
     for key, _ in sets:
@@ -417,7 +416,7 @@ def fig_field(formats):
             if not path.exists():
                 raise Missing(shown(path))
             data[run, key] = json.loads(path.read_text())
-    fig, ax = plt.subplots(figsize=(10.4, 4.5), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(8.6, 4.4), constrained_layout=True)
     width = 0.38
     for i, (run, label, color) in enumerate(runs):
         xs = np.arange(len(sets)) + (i - 0.5) * width

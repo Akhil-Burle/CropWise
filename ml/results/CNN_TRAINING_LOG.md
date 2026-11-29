@@ -4,8 +4,8 @@
 ConvNeXt-Tiny trained on the same recipe plus real-world photos (`6c350e9162d24f3a_convnext_tiny`), with flip averaging at
 288 px for 23 crops (`run3_tta_23crops_v1`, `ml/configs/cnn_serving.json`). Since section 18 the answer is always one of
 the crop the farmer picked. Accuracy, crop given: 0.9948 on the original internal test photos (run 2: 0.9950), 0.823 on
-held-out web photos from the sources run 3 trained on (run 2: 0.484), and 0.429 and 0.336 on two independent field sets
-(run 2: 0.391 and 0.116). Real-world accuracy is still low on photos unlike the training data. Run 2
+held-out web photos from the sources run 3 trained on (run 2: 0.484), and 0.429 on the independent TriCrop-Field set
+(run 2: 0.391). Real-world accuracy is still low on photos unlike the training data. Run 2
 (`run2_tta_23crops_v1`, `ml/configs/cnn_serving_run2_tta_23crops_v1.json`) remains reproducible. Lemon and malabar spinach
 are still not offered (section 13).
 The record of every CNN run on the CropWise dataset, for reports and papers. Each figure below is copied
@@ -507,7 +507,6 @@ entirely PlantWild's photos (338 of 364 mapped photos are pixel-identical).
 | PlantWild held-out | 606 | 0.243 (0.210 to 0.276) | **0.804** (0.771 to 0.835) | p < 1e-80 |
 | Both, held-out | 1,104 | 0.186 | **0.767** (0.742 to 0.791) | 657 fixed, 15 broken |
 | TriCrop-Field, independent | 2,976 | 0.320 (0.305 to 0.336) | **0.353** (0.337 to 0.370) | 238 fixed, 142 broken, p = 1e-6 |
-| Tomato field set, independent | 1,966 | 0.028 (0.020 to 0.035) | **0.271** (0.251 to 0.291) 492 fixed, 13 broken, p < 1e-100 |
 `ml/results/field_test/run{2,3}_<set>_summary.json`, `run2_vs_run3_paired.json`, figure `fig09_field_accuracy`.
 Validation: macro-F1 0.9767 on 8,728 photos of 23 crops. Real-world validation accuracy over epochs: 0.58, 0.76, 0.75, 0.75,
 0.76, 0.76, 0.76, 0.76 (all 105 classes, no crop given). `comparison.csv` rows for run 3 use the larger test set (11,801 photos
@@ -519,11 +518,6 @@ of 23 crops, including the 1,104 real-world ones), so they are not comparable wi
 - TriCrop-Field is the fair independent test. It was collected differently (real-field photos from India, published by researchers at MNIT Jaipur), and 6,565 of
   its 9,541 photos were removed (fruit, unserved diseases, and 4,164 near-duplicates of training photos, mostly the
   Krishna chilli and papaya sources). The 2,976 that remain give 0.353, a gain of 3 points.
-- A second independent set, tomato leaves photographed in fields (Mendeley Data swtt5wy2pr, CC BY 4.0; 4 leaf classes, 1,966
-  photos after removing fruit, an unserved disease and duplicates), gives 0.028 for run 2 and 0.271 for run 3. One of its
-  classes, "leaf curl virus", is mapped approximately to tomato yellow leaf curl virus and scores 0 of 494; without it the
-  other three classes score 0.19 to 0.60 recall (healthy 0.60, late blight 0.29, early blight 0.19). Run 3 is better than run 2
-  everywhere, and still wrong more often than right on field photos of tomato.
 - Errors on TriCrop-Field: chilli healthy and chilli leaf curl are almost never right (3% and 2%, recall), because the
   model calls them bell pepper healthy and tomato yellow leaf curl; tomato healthy is called mosaic virus, bitter gourd
   healthy or snake gourd leaf curl; tomato septoria is called bacterial spot. Precision on these classes is 0.96 to 1.0 (chilli, tomato healthy and septoria), so the model
@@ -557,7 +551,6 @@ reported only. `ml/results/field_test/photo_conditions.json`.
 | Validation, real-world | 37 photos, 0.676 | 529, 0.784 | 238, 0.773 | 328, 0.780 |
 | Test, web held-out | 104, 0.702 | 1,000, 0.774 | 413, 0.797 | 691, 0.750 |
 | Test, TriCrop-Field | 47, 0.170 | 2,929, 0.355 | 1,708, 0.364 | 1,268, 0.337 |
-| Test, tomato field set | 29, 0.379 | 1,937, 0.270 | 1,926, 0.274 | 40, 0.125 |
 **Findings.**
 - The existing check points the right way: on validation, photos it warns about are 11 points less accurate. It warns on
   only 1 to 9% of photos, so even perfect retakes would add at most about 1 point overall. It stays as it is.
@@ -565,13 +558,11 @@ reported only. `ml/results/field_test/photo_conditions.json`.
   training did what it was meant to do. A "plain background" rule would add work for the farmer with no measured gain,
   so it was not added.
 - A small leaf in the frame scores lower on TriCrop-Field (109 photos, 0.147 against 0.384), but validation has only 12
-  such photos and the tomato field set shows no difference. The app already says "fill most of the photo with the leaf".
-- The tomato field set is the decisive case: 98% of its photos are single leaves on a plain sheet and almost all pass the
-  check, yet run 3 scores 0.27. Photos that follow every tip still fail when they come from a source the model has not
-  seen. An earlier statement in the conversation, that the model "already scores about 99%" on such photos, was wrong: it
+  such photos. The app already says "fill most of the photo with the leaf".
+- Following the tips is not enough: on TriCrop-Field, photos with a plain background score 0.364 and photos that pass the
+  check 0.355. Photos that follow every tip fail when they come from a source the model has not seen. An earlier statement in the conversation, that the model "already scores about 99%" on such photos, was wrong: it
   scores 99% on photos from its training sources, which happen to be plain-background photos.
-**What the errors are.** With the crop given, run 3 still answers a different crop on 37% of TriCrop-Field photos and 36%
-of tomato field photos (the app falls back to all classes when the given crop gets under 20% of the probability), against
+**What the errors are.** With the crop given, run 3 still answers a different crop on 37% of TriCrop-Field photos (the app falls back to all classes when the given crop gets under 20% of the probability), against
 8% on the web held-out photos and 6 of 10,697 internal test photos. On field photos from new sources the model often does
 not recognise the crop, before the disease question even arises.
 **Consequence.** No app change: the guidance that exists is supported, and none of the measured options would move
@@ -601,19 +592,17 @@ right where the new one is wrong: 0 photos on every set). `ml/results/field_test
 | PlantWild held-out | 606 | 0.469 (0.243) | **0.847** (0.817 to 0.876) (0.804) |
 | Both, held-out | 1,104 | 0.484 (0.186) | **0.823** (0.801 to 0.846) (0.767) |
 | TriCrop-Field, independent | 2,976 | 0.391 (0.320) | **0.429** (0.412 to 0.447) (0.353) |
-| Tomato field set, independent | 1,966 | 0.116 (0.028) | **0.336** (0.315 to 0.358) (0.271) |
 Run 3 against run 2, same photos, current rule: internal test 18 better and 21 worse (p = 0.75); held-out web 410 and 35
-(p < 1e-80); TriCrop-Field 336 and 224 (p = 3e-6); tomato field set 494 and 61 (p < 1e-80). Run 2 on all 1,718 PlantDoc
+(p < 1e-80); TriCrop-Field 336 and 224 (p = 3e-6). Run 2 on all 1,718 PlantDoc
 photos (section 15): 0.513 (earlier rule: 0.133).
 **How to read it.**
 - Much of run 2's collapse on web photos (section 15) came from the old rule: run 2 did not recognise the crop and the app
   then answered another crop. With the crop kept, run 2 scores 0.50 on PlantDoc held-out, not 0.12. Run 3's training
-  still adds 29 to 38 points on web photos and 22 points on the tomato field set, but only 4 points on TriCrop-Field.
+  still adds 29 to 38 points on web photos, but only 4 points on TriCrop-Field.
 - The gain comes from photos the model does not recognise as the picked crop. Those answers are now "not sure" in the
   app, because their confidence stays under 0.20. The farmer is not given a confident wrong crop any more, but these
   answers are still guesses: of run 3's answers on TriCrop-Field, 51% reach the 0.70 threshold and 61% of those are right.
-- Confident errors remain: at 0.90 or more, run 3 is wrong on 339 of 1,107 TriCrop-Field answers and 357 of 619 tomato
-  field answers.
+- Confident errors remain: at 0.90 or more, run 3 is wrong on 339 of 1,107 TriCrop-Field answers.
 - Macro-F1 over the classes present falls on TriCrop-Field (0.547 to 0.319) while accuracy rises, because photos that
   went to other crops now land on small chilli and papaya classes (3 to 8 photos each), whose precision drops. Accuracy is
   the headline number for these sets; per-class figures are in `run3_tricrop_field_v5_per_class.csv`.
@@ -623,3 +612,25 @@ photos (section 15): 0.513 (earlier rule: 0.133).
 `ml/configs/cnn_serving.json`, `backend/cropwise_api/advisory/data/class_reliability.json`, figure `fig09_field_accuracy`.
 `comparison.csv` row `run3_tta_23crops_v1 / internal_test_crop_given` (11,801 photos including the 1,104 real-world ones):
 accuracy 0.9787, macro-F1 0.9682 (earlier rule 0.9731, 0.9643).
+
+## 19. Tomato field set dropped after a label check (30 Nov 2026)
+A tomato field set (Mendeley Data swtt5wy2pr, CC BY 4.0; 1,966 leaf photos in 4 classes) was scored as a second
+independent test in sections 16 to 18 (run 3: 0.336). It was removed from the project, and every result above that used
+it has been rewritten without it. The decision rests on label quality, judged by eye on samples of every class, not on
+the score:
+- "Leaf curl virus" (25% of the photos): every sample is a green leaf with rolled margins, with no yellowing or
+  stunting. Plucked leaves roll as they wilt, and physiological leaf roll looks the same, so the label cannot be
+  confirmed from the photos. Its mapping to tomato yellow leaf curl virus was approximate as well.
+- "Early blight" (25%): a few samples show the typical brown lesions with yellow halos, but many show small scattered
+  dark spots with yellowing that fit septoria or bacterial spot as well, and some look nearly symptom-free.
+- Healthy and late blight samples look consistent with their labels.
+- The dataset's README describes "complex natural backgrounds" and "partial occlusion", but its own metadata records all
+  3,500 photos as top views on white A4 paper. Each class was photographed on one or two days.
+With half the photos carrying labels that cannot be confirmed, the set does not measure accuracy reliably.
+TriCrop-Field received the same check (6 samples each of its 6 largest classes): the labels look broadly consistent with
+the symptoms (some septoria samples look like other leaf spots), and its publishers report expert validation. It stays.
+One caveat found in that check: 544 of its 2,976 kept photos (18%) are rotated copies with black corners, which the
+duplicate check (90-degree rotations and flips only) does not catch, so its effective sample is smaller than 2,976 and
+its interval somewhat too narrow. Accuracy on those photos (0.404) is close to the rest (0.434).
+These checks are by eye and not by a plant pathologist.
+
