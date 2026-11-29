@@ -85,6 +85,7 @@ npm run android:sync     # build web + copy into android/
 npm run android:open     # open in Android Studio → Run on a phone
 npm run android:apk      # demo debug APK (sample data): android/app/build/outputs/apk/debug/app-debug.apk
 npm run android:apk:prod # production debug APK, for testing on real phones
+npm run android:sync:demo # laptop demo build into android/, then Run ▶ in Android Studio (see tools/demo/DEMO_SCRIPT.md)
 npm run android:apk:demo # laptop demo APK: the real model, API on this laptop through adb reverse
 npm run android:release  # production .aab for the Play Store (configure signing in Android Studio first)
 ```

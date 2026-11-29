@@ -4,6 +4,18 @@ Everything runs on this laptop. The Android app runs in the emulator (or on a ph
 CropWise API on the laptop through `adb reverse`. No hosting is needed. Only the weather card needs internet
 (Open-Meteo); everything else works offline.
 
+## Run from Android Studio with your phone on a cable (instead of run-demo.sh)
+
+1. Phone: Settings → About phone → tap *Build number* 7 times; then Developer options → turn on *USB debugging*.
+   Plug it in and tap *Allow* on the phone.
+2. Laptop, in the project folder: `backend/start.sh` (leave this terminal open; it is the model).
+3. Second terminal: `cd app && npm run android:sync:demo` (puts the demo build into the Android project; only needed
+   again after you change the app).
+4. `~/Android/Sdk/platform-tools/adb reverse tcp:8000 tcp:8000` (lets the phone reach the laptop's API; redo it after
+   every replug).
+5. Android Studio → open `app/android` → pick your phone at the top → Run ▶.
+6. The demo photos: `tools/demo/run-demo.sh` copies them, or copy `tools/demo/photos/` to the phone by hand.
+
 ## The day before
 
 - [ ] Charge the laptop and bring the charger.
