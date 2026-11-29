@@ -166,9 +166,11 @@ class ResumeSignatureTests(unittest.TestCase):
     def test_changing_a_training_argument_changes_the_signature(self):
         base = dict(arch="convnext_tiny", image_size=224, batch_size=32, learning_rate=1e-4, weight_decay=0.05,
                     head_lr_mult=10.0, epochs=12, scheduler="cosine", augment="strong", class_weights="sqrt_inverse", max_per_class=0,
-                    label_smoothing=0.1, ema=0.999, mix_prob=0.25, seed=42, release="x")
+                    label_smoothing=0.1, ema=0.999, mix_prob=0.25, seed=42, release="x",
+                    field_sources=[], field_repeat=1, lab_sources=[], lab_background_p=0.0)
         self.assertEqual(resume_signature(Namespace(**base)), resume_signature(Namespace(**base)))
-        for key, value in (("epochs", 20), ("learning_rate", 3e-4), ("arch", "efficientnet_b0"), ("max_per_class", 400)):
+        for key, value in (("epochs", 20), ("learning_rate", 3e-4), ("arch", "efficientnet_b0"), ("max_per_class", 400),
+                           ("field_repeat", 3), ("lab_background_p", 0.5), ("field_sources", ["plantdoc_v1"])):
             self.assertNotEqual(resume_signature(Namespace(**base)), resume_signature(Namespace(**{**base, key: value})))
 
 

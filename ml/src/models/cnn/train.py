@@ -107,11 +107,24 @@ def parse_args():
     parser.add_argument("--channels-last", action=argparse.BooleanOptionalAction, default=None,
                         help="channels_last memory format. Default: on for GPUs (about 20-30%% faster for "
                              "EfficientNet), off on CPU")
+    parser.add_argument("--field-sources", nargs="*", default=[],
+                        help="dataset_ids of real-world sources (e.g. plantdoc_v1 plantwild_v2). Their validation accuracy is "
+                             "logged every epoch and, with --field-repeat, their training photos are oversampled")
+    parser.add_argument("--field-repeat", type=int, default=1,
+                        help="each training photo of --field-sources appears this many times per epoch, each time with its own "
+                             "random augmentation (the real-world sets are small next to the lab-style ones)")
+    parser.add_argument("--lab-sources", nargs="*", default=[],
+                        help="dataset_ids photographed on a plain surface; with --lab-background-p their background is swapped")
+    parser.add_argument("--lab-background-p", type=float, default=0.0,
+                        help="probability that a training photo from --lab-sources gets a random natural background behind "
+                             "the leaf (ml/src/models/cnn/background.py); backgrounds come from non-lab training photos only")
     parser.add_argument("--no-pretrained", action="store_true", help="Do not download ImageNet weights")
     parser.add_argument("--force-extract", action="store_true", help="Replace the extracted release directory")
     args = parser.parse_args()
     if args.max_per_class < 0 or args.head_lr_mult <= 0 or not 0.0 <= args.ema < 1.0 or not 0.0 <= args.mix_prob <= 1.0:
         parser.error("max-per-class >= 0, head-lr-mult > 0, 0 <= ema < 1 and 0 <= mix-prob <= 1 are required")
+    if args.field_repeat < 1 or not 0.0 <= args.lab_background_p <= 1.0:
+        parser.error("field-repeat >= 1 and 0 <= lab-background-p <= 1 are required")
     if args.patience is None:
         args.patience = args.epochs + 1 if args.scheduler == "cosine" else 5
     if args.num_workers is None:
@@ -262,8 +275,19 @@ def is_prepared_bundle(path: Path) -> bool:
     return all((path / name).exists() for name in expected)
 
 
+class SwapLabBackground:
+    """Dataset pre-transform: lab-style photos (by dataset_id) get a random natural background behind the leaf."""
+
+    def __init__(self, swap, lab_sources):
+        self.swap, self.lab_sources = swap, set(lab_sources)
+
+    def __call__(self, image, row):
+        return self.swap(image) if row["dataset_id"] in self.lab_sources else image
+
+
 def loaders(data_dir: Path, image_size: int, batch_size: int, workers: int, device, augment: str = "standard",
-            max_per_class: int = 0, seed: int = 0):
+            max_per_class: int = 0, seed: int = 0, field_sources=(), field_repeat: int = 1, lab_sources=(),
+            lab_background_p: float = 0.0):
     normalization = transforms.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
     if augment == "strong":
         # Geometry, light brightness/contrast/saturation changes, blur and occlusion. Hue and tone-curve operations
@@ -292,10 +316,20 @@ def loaders(data_dir: Path, image_size: int, batch_size: int, workers: int, devi
         transforms.Resize(image_size + 32), transforms.CenterCrop(image_size),
         transforms.ToTensor(), normalization,
     ])
+    pre_transform = None
+    if lab_background_p > 0:
+        from src.models.cnn.background import BackgroundBank, LabBackgroundSwap
+        with (data_dir / "train.csv").open(newline="") as stream:
+            train_rows = list(csv.DictReader(stream))
+        root = data_dir if train_rows and train_rows[0]["relative_path"].startswith("imagefolder/") else ML
+        pool = [str(root / r["relative_path"]) for r in train_rows if r["dataset_id"] not in set(lab_sources)]
+        pre_transform = SwapLabBackground(LabBackgroundSwap(BackgroundBank(pool, seed=seed), lab_background_p), lab_sources)
+        print(f"BACKGROUNDS {len(pool)} non-lab training photos feed the swap for {sorted(set(lab_sources))}", flush=True)
     datasets = {
         # Only training images may be decoded at reduced scale (huge phone photos): evaluation reads full images so
         # validation/test numbers match what the API sees.
-        "train": CropWiseDataset(data_dir / "train.csv", transform=train_transform, draft_size=int(image_size * 1.8)),
+        "train": CropWiseDataset(data_dir / "train.csv", transform=train_transform, draft_size=int(image_size * 1.8),
+                                 pre_transform=pre_transform),
         "validation": CropWiseDataset(data_dir / "validation.csv", transform=eval_transform),
         "test": CropWiseDataset(data_dir / "test.csv", transform=eval_transform),
     }
@@ -308,7 +342,8 @@ def loaders(data_dir: Path, image_size: int, batch_size: int, workers: int, devi
             kwargs["persistent_workers"] = split != "test"
             kwargs["prefetch_factor"] = 4
         if split == "train":
-            sampler = ClassCappedSampler([r["label"] for r in dataset.rows], max_per_class, seed)
+            repeats = [field_repeat if r["dataset_id"] in set(field_sources) else 1 for r in dataset.rows] if field_repeat > 1 else None
+            sampler = ClassCappedSampler([r["label"] for r in dataset.rows], max_per_class, seed, repeats)
             result[split] = DataLoader(dataset, sampler=sampler, drop_last=True, **kwargs)
         else:
             result[split] = DataLoader(dataset, shuffle=False, **kwargs)
@@ -449,7 +484,8 @@ def main():
     if summary.get("release_id") != args.release:
         raise SystemExit(f"Dataset release {summary.get('release_id')} does not match requested {args.release}")
     loaders_by_split, class_to_idx = loaders(data_dir, args.image_size, args.batch_size, args.num_workers, device,
-                                             args.augment, args.max_per_class, args.seed)
+                                             args.augment, args.max_per_class, args.seed, args.field_sources,
+                                             args.field_repeat, args.lab_sources, args.lab_background_p)
     if len(class_to_idx) != 105:
         print(f"NOTE: this release contains {len(class_to_idx)} classes", flush=True)
     model = build_model(args.arch, len(class_to_idx), pretrained=not args.no_pretrained).to(device)
@@ -473,7 +509,9 @@ def main():
     scaler = torch.amp.GradScaler("cuda") if device.type == "cuda" else None
     loss_fn = nn.CrossEntropyLoss()  # validation and test: always plain, so runs stay comparable
     class_names_in_order = [name for name, _ in sorted(class_to_idx.items(), key=lambda item: item[1])]
-    weight_list = class_weights([row["label"] for row in loaders_by_split["train"].dataset.rows],
+    shown = [row["label"] for row in loaders_by_split["train"].dataset.rows
+             for _ in range(args.field_repeat if row["dataset_id"] in set(args.field_sources) else 1)]
+    weight_list = class_weights(shown,
                                 class_names_in_order, args.class_weights, args.max_per_class)
     train_loss_fn = nn.CrossEntropyLoss(
         weight=None if weight_list is None else torch.tensor(weight_list, dtype=torch.float32, device=device),
@@ -511,6 +549,11 @@ def main():
         eval_model = ema.module if ema is not None else model
         val_metrics = run_epoch(eval_model, loaders_by_split["validation"], loss_fn, device,
                                 amp=args.amp, channels_last=args.channels_last)
+        if args.field_sources:
+            field_idx = [i for i, r in enumerate(loaders_by_split["validation"].dataset.rows) if r["dataset_id"] in set(args.field_sources)]
+            val_metrics["field_accuracy"] = sum(val_metrics["y_true"][i] == val_metrics["y_pred"][i] for i in field_idx) / max(1, len(field_idx))
+            val_metrics["lab_accuracy"] = (sum(t == p for t, p in zip(val_metrics["y_true"], val_metrics["y_pred"])) -
+                                           sum(val_metrics["y_true"][i] == val_metrics["y_pred"][i] for i in field_idx)) / max(1, len(val_metrics["y_true"]) - len(field_idx))
         epoch_lr = optimizer.param_groups[0]["lr"]  # the rate this epoch trained with
         if args.scheduler == "cosine":
             scheduler.step()
@@ -578,6 +621,8 @@ def main():
         "augment": args.augment, "scheduler": args.scheduler, "head_lr_mult": args.head_lr_mult,
         "class_weights": args.class_weights, "max_per_class": args.max_per_class,
         "label_smoothing": args.label_smoothing,
+        "field_sources": args.field_sources, "field_repeat": args.field_repeat,
+        "lab_sources": args.lab_sources, "lab_background_p": args.lab_background_p,
         "device": str(device), "torch_version": torch.__version__,
         "torchvision_version": __import__("torchvision").__version__,
         "class_to_idx": class_to_idx, "test_metrics": {k: v for k, v in test_metrics.items() if k not in ("y_true", "y_pred")},
@@ -610,7 +655,8 @@ def param_groups(model, lr, weight_decay, head_lr_mult=1.0):
 
 def resume_signature(args) -> dict:
     keys = ("arch", "image_size", "batch_size", "learning_rate", "weight_decay", "head_lr_mult", "epochs", "scheduler",
-            "augment", "class_weights", "max_per_class", "label_smoothing", "ema", "mix_prob", "seed", "release")
+            "augment", "class_weights", "max_per_class", "label_smoothing", "ema", "mix_prob", "seed", "release",
+            "field_sources", "field_repeat", "lab_sources", "lab_background_p")
     return {k: getattr(args, k) for k in keys}
 
 

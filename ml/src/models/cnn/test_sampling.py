@@ -45,5 +45,26 @@ class CappedWeightTests(unittest.TestCase):
         self.assertAlmostEqual(sum(capped) / 3, 1.0)
 
 
+class RepeatTests(unittest.TestCase):
+    def test_repeated_images_appear_that_many_times_after_the_cap(self):
+        repeats = [1] * 50 + [1] * 10 + [4] * 3          # the three "small" images are the real-world ones
+        s = ClassCappedSampler(LABELS, cap=10, seed=1, repeats=repeats)
+        picked = list(s)
+        self.assertEqual(len(picked), len(s))
+        self.assertEqual(Counter(LABELS[i] for i in picked), Counter(big=10, mid=10, small=12))
+        self.assertEqual(Counter(i for i in picked if LABELS[i] == "small"), Counter({60: 4, 61: 4, 62: 4}))
+
+    def test_repeats_without_a_cap(self):
+        s = ClassCappedSampler(["a", "b"], cap=0, repeats=[1, 3])
+        self.assertEqual(sorted(s), [0, 1, 1, 1])
+        self.assertEqual(len(s), 4)
+
+    def test_bad_repeats_are_rejected(self):
+        with self.assertRaises(ValueError):
+            ClassCappedSampler(["a", "b"], cap=0, repeats=[1])
+        with self.assertRaises(ValueError):
+            ClassCappedSampler(["a", "b"], cap=0, repeats=[1, 0])
+
+
 if __name__ == "__main__":
     unittest.main()
