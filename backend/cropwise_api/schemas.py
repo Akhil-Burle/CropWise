@@ -38,7 +38,7 @@ class AppErrorOut(Wire):
 
 class UploadRefOut(Wire):
     id: str
-    kind: Literal["soil_card", "leaf"]
+    kind: Literal["soil_card", "leaf", "label"]
     file_name: str
     mime_type: str
     size_bytes: int | None = None
@@ -57,6 +57,8 @@ class AnalysisInputIn(Wire):
     area_unit: AreaUnit
     soil_upload_id: str | None = None
     leaf_upload_id: str | None = None
+    #: up to two more photos of leaves with the same signs; the model's answers are averaged
+    extra_leaf_upload_ids: list[str] = Field(default_factory=list, max_length=2)
 
 
 class SoilValueIn(Wire):
@@ -180,6 +182,9 @@ class DiseasePredictionOut(Wire):
     #: Which model and training run produced this diagnosis (extra, ignored by the web app).
     model_id: str | None = None
     run_id: str | None = None
+    #: How many leaf photos were averaged, and whether each one alone gave the same answer.
+    photo_count: int = 1
+    photos_agree: bool | None = None
 
 
 class AnalysisResultOut(Wire):
@@ -276,3 +281,63 @@ class HealthOut(Wire):
     translation: str | None = None
     detail: str | None = None
     soil_detail: str | None = None
+
+
+# ---------------------------------------------------------------- advice request (what the farmer adds)
+
+
+class SprayIn(Wire):
+    """One earlier spray on this field, as the phone remembers it."""
+
+    product: str = Field(min_length=1, max_length=160)
+    #: chemical id from GET /products when the app knows it; otherwise matched from ``product``
+    chemical_id: str | None = Field(default=None, max_length=60, pattern=r"^[a-z0-9_]+$")
+    type: Literal["chemical", "organic"]
+    days_ago: int = Field(ge=0, le=365)
+    outcome: Literal["better", "same", "worse"] | None = None
+
+
+class AdvisoryRequestIn(Wire):
+    area: float | None = Field(default=None, gt=0, le=500)
+    area_unit: AreaUnit | None = None
+    spread: Literal["few", "some", "most"] | None = None
+    #: days until the farmer next picks this crop
+    harvest_in_days: int | None = Field(default=None, ge=0, le=365)
+    sprays: list[SprayIn] = Field(default_factory=list, max_length=30)
+    #: sprayer tank size in litres
+    tank_l: float | None = Field(default=None, ge=5, le=1000)
+    #: chemical id of a product the farmer already has
+    own_product: str | None = Field(default=None, max_length=60, pattern=r"^[a-z0-9_]+$")
+
+
+# ---------------------------------------------------------------- products
+
+
+class ProductOut(Wire):
+    id: str
+    name: str
+    active: str
+    family: str
+    resistance_code: str
+    phi_days: int
+    toxicity: Literal["red", "yellow", "blue", "green"]
+
+
+class ProductIdentifyIn(Wire):
+    """A pack-label photo (an upload of kind ``label``) or typed text, and the crop it is for."""
+
+    upload_id: str | None = None
+    text: str | None = Field(default=None, max_length=2000)
+    crop_id: str | None = Field(default=None, max_length=60, pattern=r"^[a-z0-9_]+$")
+
+
+class ProductIdentifyOut(Wire):
+    status: Literal["matched", "strength_differs", "banned", "restricted", "not_listed", "unreadable"]
+    chemical_id: str | None = None
+    name: str | None = None
+    actives: list[str]
+    strengths: list[float | None]
+    #: one sentence for the farmer
+    message: str
+    #: the text that was read, so the farmer can see what the app saw
+    text: str

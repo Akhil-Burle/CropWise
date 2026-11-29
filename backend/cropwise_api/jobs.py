@@ -171,6 +171,7 @@ class JobManager:
         # -- cleaning: make sure the stored bytes decode as images.
         self._begin(job, "cleaning", planned)
         leaf_image: Image.Image | None = None
+        extra_images: list[Image.Image] = []
         leaf_error: dict[str, Any] | None = None
         soil_bytes: bytes | None = None
         soil_mime = ""
@@ -180,6 +181,13 @@ class JobManager:
                 leaf_image.load()
             except Exception:
                 leaf_error = _err("UPLOAD_FAILED", "The leaf photo could not be opened", retryable=False)
+            for extra_id in inp.get("extraLeafUploadIds") or []:
+                try:  # an extra photo that cannot be opened is left out; the first photo still counts
+                    img = Image.open(io.BytesIO(self._uploads.read_bytes(extra_id)))
+                    img.load()
+                    extra_images.append(img)
+                except Exception:
+                    log.warning("Extra leaf photo %s could not be opened; left out", extra_id)
         if soil_id:
             rec = self._uploads.get(soil_id)
             soil_bytes = self._uploads.read_bytes(soil_id)
@@ -199,7 +207,7 @@ class JobManager:
         if leaf_id:
             self._begin(job, "analysing_leaf", planned)
             if leaf_image is not None:
-                diagnosis, leaf_error = self._classify(leaf_image, analysis_id, inp)
+                diagnosis, leaf_error = self._classify([leaf_image, *extra_images], analysis_id, inp)
             job.parts["leaf"] = "failed" if leaf_error or diagnosis is None else "ok"
             self._end(job, "analysing_leaf")
 
@@ -227,6 +235,7 @@ class JobManager:
                 "areaUnit": inp["areaUnit"],
                 "soilUploadId": soil_id,
                 "leafUploadId": leaf_id,
+                "extraLeafUploadIds": list(inp.get("extraLeafUploadIds") or []),
                 "soil": soil_block,
                 "soilOverrides": None,
                 "soilSampleDate": None,
@@ -277,19 +286,30 @@ class JobManager:
             "error": None,
         }
 
-    def _classify(self, image: Image.Image, analysis_id: str, inp: dict[str, Any]):
+    def _classify(self, images: list[Image.Image], analysis_id: str, inp: dict[str, Any]):
+        """One photo, or several of leaves with the same signs: the class probabilities are averaged, the same
+        way the served model already averages two views of one photo (ml/results/CNN_TRAINING_LOG.md, section 20)."""
         try:
             model = self._leaf.get()
-            probs = model.predict(image)
-            diagnosis = build_diagnosis(
-                probs,
-                analysis_id=analysis_id,
-                crop_id=inp["cropId"],
-                info=model.info,
-                threshold=self._settings.confidence_threshold,
-                min_crop_mass=self._settings.min_crop_mass,
-                leaf_image_url=f"{self._settings.api_prefix}/uploads/{inp['leafUploadId']}/file",
-            )
+            each = [model.predict(img) for img in images]
+            probs = {label: sum(p[label] for p in each) / len(each) for label in each[0]}
+
+            def diagnose(pr: dict[str, float]) -> dict[str, Any]:
+                return build_diagnosis(
+                    pr,
+                    analysis_id=analysis_id,
+                    crop_id=inp["cropId"],
+                    info=model.info,
+                    threshold=self._settings.confidence_threshold,
+                    min_crop_mass=self._settings.min_crop_mass,
+                    leaf_image_url=f"{self._settings.api_prefix}/uploads/{inp['leafUploadId']}/file",
+                )
+
+            diagnosis = diagnose(probs)
+            diagnosis["photoCount"] = len(each)
+            if len(each) > 1:
+                answers = {(d["cropId"], d["diseaseId"]) for d in map(diagnose, each)}
+                diagnosis["photosAgree"] = answers == {(diagnosis["cropId"], diagnosis["diseaseId"])}
             return diagnosis, None
         except MlError as exc:
             return None, _err(exc.code, exc.message, exc.retryable)

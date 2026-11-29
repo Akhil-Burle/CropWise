@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 
 from . import soil as soil_rules
 from .advisory import build_advisory, load_knowledge
+from .advisory import products as product_rules
 from .advisory.models import DualAdvisoryOut, Spread
 from .advisory.share import share_lines
 from .diagnosis import humanize, model_crops
@@ -17,6 +18,7 @@ from .ml.base import MlError
 from .previews import ensure_preview
 from .render import preview_url, render_analysis, render_soil, summarize
 from .schemas import (
+    AdvisoryRequestIn,
     AnalysisInputIn,
     AreaUnit,
     AnalysisPageOut,
@@ -27,6 +29,9 @@ from .schemas import (
     JobRefOut,
     JobStatusOut,
     Lang,
+    ProductIdentifyIn,
+    ProductIdentifyOut,
+    ProductOut,
     SoilModelInputOut,
     UploadRefOut,
 )
@@ -162,10 +167,11 @@ def submit_analysis(body: AnalysisInputIn, st: St) -> dict:
     field_errors: dict[str, str] = {}
     if not body.soil_upload_id and not body.leaf_upload_id:
         field_errors["uploads"] = "required"
-    for field, upload_id, kind in (
-        ("soilUploadId", body.soil_upload_id, "soil_card"),
-        ("leafUploadId", body.leaf_upload_id, "leaf"),
-    ):
+    if body.extra_leaf_upload_ids and not body.leaf_upload_id:
+        field_errors["extraLeafUploadIds"] = "needs_leaf"
+    checks = [("soilUploadId", body.soil_upload_id, "soil_card"), ("leafUploadId", body.leaf_upload_id, "leaf")]
+    checks += [(f"extraLeafUploadIds.{i}", uid, "leaf") for i, uid in enumerate(body.extra_leaf_upload_ids)]
+    for field, upload_id, kind in checks:
         if upload_id is None:
             continue
         record = st.uploads.get(upload_id) if is_valid_id(upload_id) else None
@@ -370,8 +376,10 @@ def _advisory(
     area_unit: str | None,
     spread: str | None,
     lang: str,
+    extra: AdvisoryRequestIn | None = None,
 ) -> dict:
-    """The advisory as a camelCase dict, translated when asked and possible."""
+    """The advisory as a camelCase dict, translated when asked and possible. ``extra`` carries what the farmer
+    added on the phone: earlier sprays, the next picking, the sprayer size and a product already at home."""
     analysis = _analysis_or_404(st, analysis_id)
     use_area = area if area is not None else analysis["area"]
     use_unit = area_unit or analysis["areaUnit"]
@@ -379,7 +387,25 @@ def _advisory(
         raise HTTPException(status_code=422, detail={"fieldErrors": {"area": "range"}})
     if analysis["diagnosis"] is None and analysis["soil"] is None:
         raise HTTPException(status_code=422, detail={"message": "Nothing to advise on: the analysis has no leaf result and no soil values"})
-    advisory = build_advisory(analysis, area=use_area, area_unit=use_unit, spread=spread)
+    kw: dict = {}
+    if extra is not None:
+        kb = load_knowledge()
+
+        def chemical_id(sp) -> str | None:
+            if sp.type != "chemical":
+                return None
+            return sp.chemical_id if sp.chemical_id in kb.chemicals else product_rules.match_name(sp.product, kb=kb)
+
+        kw = {
+            "harvest_in_days": extra.harvest_in_days,
+            "tank_l": extra.tank_l,
+            "own_product": extra.own_product,
+            "sprays": [
+                {"chemical_id": chemical_id(sp), "kind": sp.type, "days_ago": sp.days_ago, "outcome": sp.outcome}
+                for sp in extra.sprays
+            ],
+        }
+    advisory = build_advisory(analysis, area=use_area, area_unit=use_unit, spread=spread, **kw)
     wire = advisory.model_dump(by_alias=True)
     return st.translator.translate(wire, lang)
 
@@ -396,6 +422,74 @@ def get_advisory(
     """Doses, safety, next steps and soil advice for one analysis, worked out by the decision engine
     (backend/cropwise_api/advisory). ``area`` and ``areaUnit`` default to what the farmer entered."""
     return _advisory(st, analysis_id, area=area, area_unit=area_unit, spread=spread, lang=lang)
+
+
+@router.post("/analysis/{analysis_id}/advisory", response_model=DualAdvisoryOut, response_model_by_alias=True, tags=["advice"])
+def post_advisory(analysis_id: str, body: AdvisoryRequestIn, st: St, lang: Lang = "en") -> dict:
+    """The same advice as the GET, using what the farmer added: earlier sprays on this field (and whether they
+    worked), days to the next picking, the sprayer tank size and a product already at home. All optional."""
+    return _advisory(st, analysis_id, area=body.area, area_unit=body.area_unit, spread=body.spread, lang=lang, extra=body)
+
+
+# ---------------------------------------------------------------- products (pack labels)
+_IDENTIFY_MESSAGES = {
+    "matched": "This is {name}. Tap \"Use this product\" to see if it fits your problem.",
+    "strength_differs": "This has the same ingredients as {name}, but a different strength. If you use it, follow the dose on its pack, not ours.",
+    "not_listed": "We found {actives}, but we have no checked advice for it. Follow the pack label and ask your KVK or agriculture officer before you spray it.",
+    "unreadable": "We could not read the ingredient on this pack. Take a sharper photo of the side that says the ingredient and its %, or choose the product from the list.",
+    "no_ocr": "Reading pack labels is not available on this server. Choose the product from the list instead.",
+}
+
+
+@router.get("/products", response_model=list[ProductOut], tags=["products"])
+def list_products() -> list[dict]:
+    """The chemical products the advice knows, for the app's "choose your product" list."""
+    return product_rules.catalog()
+
+
+@router.post("/products/identify", response_model=ProductIdentifyOut, tags=["products"])
+def identify_product(body: ProductIdentifyIn, st: St) -> dict:
+    """Which product is on this pack? Reads a label photo (upload kind ``label``) with the local OCR engine, or takes
+    typed text, and matches the active ingredient and strength. Also says when the active is banned in India or not
+    allowed on the crop."""
+    if not body.upload_id and not (body.text and body.text.strip()):
+        raise HTTPException(status_code=422, detail={"fieldErrors": {"uploadId": "required"}})
+    lines: list[str] = []
+    if body.upload_id:
+        record = st.uploads.get(body.upload_id) if is_valid_id(body.upload_id) else None
+        if record is None or record.kind != "label":
+            raise HTTPException(status_code=422, detail={"fieldErrors": {"uploadId": "not_found" if record is None else "wrong_kind"}})
+        read_text = getattr(st.soil_reader, "read_text", None)
+        if read_text is None:
+            return {"status": "unreadable", "actives": [], "strengths": [], "message": _IDENTIFY_MESSAGES["no_ocr"], "text": ""}
+        data = st.uploads.read_bytes(body.upload_id)
+        result = product_rules.Identified("unreadable")
+        for degrees in (0, 90, 270, 180):  # packs are often photographed sideways
+            try:
+                lines = read_text(data, record.mime_type, degrees)
+            except MlError:
+                return {"status": "unreadable", "actives": [], "strengths": [], "message": _IDENTIFY_MESSAGES["no_ocr"], "text": ""}
+            result = product_rules.identify("\n".join(lines), body.crop_id)
+            if result.status != "unreadable":
+                break
+    else:
+        lines = [body.text or ""]
+        result = product_rules.identify(lines[0], body.crop_id)
+    kb = load_knowledge()
+    name = kb.chemicals[result.chemical_id]["formulation"] if result.chemical_id else None
+    if result.status in ("banned", "restricted"):
+        message = f"Do not use this. {result.note} Ask your KVK or agriculture officer for a safe product, and keep the pack away from food and children."
+    else:
+        message = _IDENTIFY_MESSAGES[result.status].format(name=name or "", actives=", ".join(result.actives) or "an ingredient")
+    return {
+        "status": result.status,
+        "chemical_id": result.chemical_id,
+        "name": name,
+        "actives": result.actives,
+        "strengths": result.strengths,
+        "message": message,
+        "text": "\n".join(lines)[:1500],
+    }
 
 
 @router.post("/advisory/{advisory_id}/save", tags=["advice"])

@@ -391,3 +391,87 @@ def rationale_reliability(*, name: str, crop: str, tier: str, precision: float, 
         f"In our tests on {crop} photos, when the checker named {name} it was right about {right} times in 100{few}. "
         "We therefore never say 'sure' for it."
     )
+
+
+# ----------------------------------------------------------------------------- what the farmer told us
+
+
+def days_word(n: int) -> str:
+    return f"{n} day" + ("" if n == 1 else "s")
+
+
+def note_harvest_fits(n: int, active: str, phi: int, wait: int = 0) -> str:
+    if wait:
+        return (f"You plan to pick in {days_word(n)}. {active} can be sprayed in {days_word(wait)} and needs {days_word(phi)} "
+                "before picking, so it still fits.")
+    return f"You plan to pick in {days_word(n)}. {active} needs {days_word(phi)} before picking, so it fits."
+
+
+def note_harvest_blocks(n: int) -> str:
+    return (
+        f"You plan to pick in {days_word(n)}. Every chemical option for this needs a longer wait before picking, "
+        "so we do not suggest one now. Pick first and then spray, or use the organic option, which needs no wait."
+    )
+
+
+def note_season_limit(active: str, used: int) -> str:
+    return f"You have already sprayed {active} {used} times this season, the most that is allowed, so we do not suggest it again."
+
+
+def note_rotated(last: str, days: int, chosen: str) -> str:
+    return (
+        f"Your last chemical spray was {last}, {days_word(days)} ago. We chose {chosen} from a different group, "
+        "because the same group again and again lets the disease get used to it."
+    )
+
+
+def note_wait(last: str, days: int, wait_date: str) -> str:
+    return f"Your last chemical spray ({last}) was only {days_word(days)} ago. Do not spray a chemical again before {wait_date}."
+
+
+def note_earlier_phi(safe_date: str) -> str:
+    return f"An earlier spray is still in its waiting period. Do not pick before {safe_date}."
+
+
+def note_organic_failed() -> str:
+    return "Your last organic spray did not stop it, so this time do not wait: spray today, with the organic or the chemical option."
+
+
+def note_chemical_failed(names: str) -> str:
+    return (
+        f"Your last spray ({names}) did not stop it, so we do not suggest the same product or group again. "
+        "If the next spray does not help either, show the plant to your agriculture officer: it may be a different problem."
+    )
+
+
+CALL_AFTER_FAILED = "The last spray did not help and it is still spreading"
+
+
+def note_photos_disagree(n: int) -> str:
+    return f"Your {n} photos did not all show the same problem, so this answer is less certain. Take the photos from leaves with the same signs."
+
+
+OWN_PRODUCT = {
+    "use_it": "You can use {name} for this. The dose below is for it. Follow the pack label if it says something different.",
+    "repeat_group": "{name} is from the same group as your last spray. Use the product shown below this time, and keep {name} for a later spray.",
+    "not_for_problem": "{name} is not a treatment for this problem, so it will not help. Do not spray it for this.",
+    "not_for_crop": "{name} should not be used on {crop}. Do not spray it on this crop.",
+    "season_limit": "You have already sprayed {name} the most times allowed this season. Do not use it again now.",
+    "not_working": "{name} did not stop this last time, so do not use it again for this.",
+    "harvest_soon": "{name} needs {phi} before picking, which is longer than the time to your next picking. Pick first, or use the organic option.",
+    "not_needed": "Your plant looks healthy, so do not spray {name}. Keep it for when you need it.",
+    "not_sure": "We are not sure what the problem is, so do not spray {name} yet. Ask your agriculture officer first.",
+    "unknown": "We do not know this product, so we cannot say if it fits. Ask your agriculture officer or KVK.",
+}
+
+
+def own_product_message(status: str, *, name: str, crop: str, phi_days: int | None) -> str:
+    return OWN_PRODUCT[status].format(name=name, crop=crop, phi=days_word(phi_days or 0))
+
+
+def chemical_note_history(reason: str, *, crop: str) -> str | None:
+    return {
+        "harvest_soon": "Every chemical option for this needs a longer wait before picking than the time to your next picking. Pick first, or use the organic option, which needs no wait.",
+        "season_limit": f"You have already used the chemical options for this on {crop} the most times allowed this season. Use the organic option, and ask your agriculture officer before spraying more.",
+        "not_working": "The chemical option did not stop this last time. Do not repeat it. Ask your agriculture officer which product to try, or whether it is a different problem.",
+    }.get(reason)

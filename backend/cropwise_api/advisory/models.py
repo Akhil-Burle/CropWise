@@ -23,7 +23,13 @@ Recommendation = Literal[
 Urgency = Literal["none", "low", "medium", "high"]
 ConfidenceTier = Literal["sure", "likely", "unsure"]
 ChemicalUnavailable = Literal[
-    "healthy", "no_diagnosis", "no_protocol", "low_confidence", "no_cure", "symptom_only"
+    "healthy", "no_diagnosis", "no_protocol", "low_confidence", "no_cure", "symptom_only",
+    # from what the farmer told us
+    "harvest_soon", "season_limit", "not_working",
+]
+OwnProductStatus = Literal[
+    "use_it", "repeat_group", "not_for_problem", "not_for_crop", "season_limit", "not_working", "harvest_soon",
+    "not_needed", "not_sure", "unknown",
 ]
 
 
@@ -81,6 +87,10 @@ class ChemicalOut(Wire):
     safe_harvest_date: str | None = None
     #: NEW: why this product and not another (one plain sentence)
     why: str | None = None
+    #: NEW: FRAC or IRAC mode-of-action group, e.g. "FRAC M03"
+    resistance_code: str | None = None
+    #: NEW: earliest day for this chemical spray when an earlier chemical spray was recent (ISO date)
+    wait_until: str | None = None
 
 
 class AgentOut(Wire):
@@ -167,7 +177,7 @@ class CostOut(Wire):
 
 
 class RationaleOut(Wire):
-    source: Literal["soil", "diagnosis", "crop", "stage"]
+    source: Literal["soil", "diagnosis", "crop", "stage", "history"]
     title: str
     detail: str
 
@@ -193,6 +203,14 @@ class KnowledgeOut(Wire):
     reviewed_by: str | None = None
     reviewed_on: str | None = None
     sources: list[SourceOut]
+
+
+class OwnProductOut(Wire):
+    """NEW: the answer to "can I use the product I already have?"."""
+    chemical_id: str | None = None
+    name: str | None = None
+    status: OwnProductStatus
+    message: str
 
 
 class DualAdvisoryOut(Wire):
@@ -230,3 +248,9 @@ class DualAdvisoryOut(Wire):
     chemical_note: str | None = None
     #: True when the text was translated by a language model (numbers and names are checked in code).
     machine_translated: bool | None = None
+    #: NEW: short sentences on how the farmer's own information changed the advice (sprays, picking, product)
+    plan_notes: list[str] = []
+    harvest_in_days: int | None = None
+    own_product: OwnProductOut | None = None
+    #: NEW: how many earlier sprays from this season were taken into account
+    sprays_used: int = 0

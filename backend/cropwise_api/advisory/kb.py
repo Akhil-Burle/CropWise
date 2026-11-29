@@ -77,6 +77,20 @@ def _dose(problems: list[str], where: str, dose: Any, units: set[str]) -> None:
         problems.append(f"{where}.unit {dose['unit']!r} not one of {sorted(units)}")
 
 
+def resistance_groups(code: str) -> set[str]:
+    """'FRAC 4 + M03' -> {'FRAC 4', 'FRAC M03'}. Empty when the code is malformed."""
+    scheme, _, rest = code.strip().partition(" ")
+    if scheme not in {"FRAC", "IRAC"} or not rest:
+        return set()
+    parts = [x.strip() for x in rest.split("+")]
+    return {f"{scheme} {x}" for x in parts} if all(parts) else set()
+
+
+def risky_groups(code: str) -> set[str]:
+    """The single-site groups in a code, which resistance builds up against. FRAC M groups are multi-site."""
+    return {g for g in resistance_groups(code) if not g.startswith("FRAC M")}
+
+
 def validate(kb: KnowledgeBase) -> list[str]:
     p: list[str] = []
     for cid, c in kb.crops.items():
@@ -100,6 +114,11 @@ def validate(kb: KnowledgeBase) -> list[str]:
         for crop in c.get("avoidCrops", []):
             if crop not in kb.crops:
                 p.append(f"chemical {cid}: avoidCrops has unknown crop {crop!r}")
+        code = c.get("resistanceCode")
+        if not isinstance(code, str) or not resistance_groups(code):
+            p.append(f"chemical {cid}: resistanceCode must look like 'FRAC M03', 'FRAC 4 + M03' or 'IRAC 4A'")
+        if c.get("resistanceRisk") not in {"high", "low"}:
+            p.append(f"chemical {cid}: resistanceRisk must be high or low")
     for aid, a in kb.agents.items():
         for field in ("name", "method", "timing", "frequency"):
             if not a.get(field):

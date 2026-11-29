@@ -110,7 +110,9 @@
       "rotationNote": "For the next spray use Cymoxanil 8% + Mancozeb 64% WP instead of this one. Using the same product again and again makes the disease get used to it. This product is a systemic + contact fungicide mix (for downy mildew and late blight).",
       "requiresAcknowledgement": true,
       "safeHarvestDate": "2026-06-15",
-      "why": "Metalaxyl 8% + Mancozeb 64% WP is a standard choice against a fast-moving blight disease. It is a systemic + contact fungicide mix (for downy mildew and late blight)."
+      "why": "Metalaxyl 8% + Mancozeb 64% WP is a standard choice against a fast-moving blight disease. It is a systemic + contact fungicide mix (for downy mildew and late blight).",
+      "resistanceCode": "FRAC 4 + M03",
+      "waitUntil": null
     },
     "chemicalUnavailableReason": null,
     "organic": {
@@ -491,7 +493,11 @@
       ]
     },
     "chemicalNote": null,
-    "machineTranslated": null
+    "machineTranslated": null,
+    "planNotes": [],
+    "harvestInDays": null,
+    "ownProduct": null,
+    "spraysUsed": 0
   },
   "healthy": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -620,7 +626,11 @@
       ]
     },
     "chemicalNote": "Your plant looks healthy, so no spray is needed. Spraying a healthy crop only adds cost and residue.",
-    "machineTranslated": null
+    "machineTranslated": null,
+    "planNotes": [],
+    "harvestInDays": null,
+    "ownProduct": null,
+    "spraysUsed": 0
   },
   "unsure": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -750,7 +760,11 @@
       ]
     },
     "chemicalNote": "We are not sure enough about the problem to suggest a pesticide. A wrong spray costs money, can harm the crop and does not help. Check with your agriculture officer first.",
-    "machineTranslated": null
+    "machineTranslated": null,
+    "planNotes": [],
+    "harvestInDays": null,
+    "ownProduct": null,
+    "spraysUsed": 0
   },
   "virus": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -864,7 +878,9 @@
       "rotationNote": null,
       "requiresAcknowledgement": true,
       "safeHarvestDate": "2026-06-08",
-      "why": "Thiamethoxam 25% WG kills the insects that spread this disease. It will not cure plants that already have it."
+      "why": "Thiamethoxam 25% WG kills the insects that spread this disease. It will not cure plants that already have it.",
+      "resistanceCode": "IRAC 4A",
+      "waitUntil": null
     },
     "chemicalUnavailableReason": null,
     "organic": {
@@ -1140,6 +1156,617 @@
       ]
     },
     "chemicalNote": null,
-    "machineTranslated": null
+    "machineTranslated": null,
+    "planNotes": [],
+    "harvestInDays": null,
+    "ownProduct": null,
+    "spraysUsed": 0
+  },
+  "with_history": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Tomato",
+    "diseaseName": "Early blight",
+    "isHealthy": false,
+    "lowConfidence": false,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": {
+      "productName": null,
+      "activeIngredient": "Chlorothalonil 75% WP",
+      "formulation": "Chlorothalonil 75% WP (wettable powder)",
+      "dose": {
+        "perArea": {
+          "value": 400.0,
+          "unit": "g"
+        },
+        "total": {
+          "value": 800.0,
+          "unit": "g"
+        }
+      },
+      "water": {
+        "perArea": {
+          "value": 200.0,
+          "unit": "L"
+        },
+        "total": {
+          "value": 400.0,
+          "unit": "L"
+        }
+      },
+      "tank": {
+        "tankSizeL": 16.0,
+        "tankCount": 25,
+        "dosePerTank": {
+          "value": 32.0,
+          "unit": "g"
+        }
+      },
+      "toxicity": {
+        "class": "green",
+        "label": "Slightly toxic (green)",
+        "description": "Green triangle. Lowest hazard class, but it is still a pesticide. Protective gear is still needed."
+      },
+      "phiDays": 7,
+      "reentryHours": 24.0,
+      "sprayTiming": "Spray early morning or late evening, covering both sides of the leaves. Do not spray if rain is expected within 4 hours.",
+      "maxApplications": 3,
+      "intervalDays": 10,
+      "ppe": [
+        {
+          "id": "gloves",
+          "label": "Nitrile gloves (not cloth)",
+          "icon": "gloves",
+          "required": true
+        },
+        {
+          "id": "mask",
+          "label": "Respirator mask (N95 or better)",
+          "icon": "mask",
+          "required": true
+        },
+        {
+          "id": "goggles",
+          "label": "Splash goggles",
+          "icon": "goggles",
+          "required": true
+        },
+        {
+          "id": "coverall",
+          "label": "Full-sleeve coverall or apron",
+          "icon": "coverall",
+          "required": true
+        },
+        {
+          "id": "boots",
+          "label": "Rubber boots",
+          "icon": "boots",
+          "required": true
+        },
+        {
+          "id": "cap",
+          "label": "Head cover",
+          "icon": "cap",
+          "required": true
+        }
+      ],
+      "storage": [
+        "Keep it in the original labelled container, locked, away from food, feed and children.",
+        "Store it in a dry, shaded, ventilated place."
+      ],
+      "disposal": [
+        "Rinse the empty pack three times, pour the rinse water into the spray tank, then puncture the pack.",
+        "Never wash sprayers in ponds, wells or streams. Bury empty packs away from water or give them back to the dealer."
+      ],
+      "firstAid": [
+        "Skin: take off soaked clothes and wash the skin with soap and plenty of water for 15 minutes.",
+        "Eyes: rinse with clean running water for 15 minutes.",
+        "Swallowed or feeling dizzy: do not make the person vomit. Call 108 and take the product label to the doctor."
+      ],
+      "warnings": [
+        "Pick all the ripe fruit before you spray. You cannot harvest for the waiting period afterwards.",
+        "Do not eat, drink, smoke or chew tobacco while mixing or spraying.",
+        "Spray with the wind at your back. Do not spray when the wind is strong or when rain is expected within 6 hours.",
+        "Keep children, pregnant women and animals out of the field until the re-entry time has passed."
+      ],
+      "complianceNote": "Use only a product that is registered in India for tomato and for this problem, and follow its label. Check the registration number and expiry date before you buy, buy from a licensed dealer and keep the bill. If the label says something different from this advice, follow the label.",
+      "rotationNote": "For the next spray use Mancozeb 75% WP instead of this one. Using the same product again and again makes the disease get used to it. This product is a multi-site contact fungicide.",
+      "requiresAcknowledgement": true,
+      "safeHarvestDate": "2026-06-14",
+      "why": "Chlorothalonil 75% WP is a standard choice against a fungal leaf disease. It is a multi-site contact fungicide.",
+      "resistanceCode": "FRAC M05",
+      "waitUntil": "2026-06-07"
+    },
+    "chemicalUnavailableReason": null,
+    "organic": {
+      "agents": [
+        {
+          "id": "neem_oil",
+          "name": "Neem oil (1500 ppm azadirachtin) with a little soap",
+          "type": "botanical",
+          "dose": {
+            "perArea": {
+              "value": 600.0,
+              "unit": "ml"
+            },
+            "total": {
+              "value": 1.2,
+              "unit": "L"
+            }
+          },
+          "method": "Mix with a few drops of mild liquid soap, shake well and spray both sides of the leaves.",
+          "timing": "Early morning or evening, never in hot midday sun",
+          "frequency": "Every 7 days"
+        },
+        {
+          "id": "trichoderma_foliar",
+          "name": "Trichoderma (friendly fungus) spray",
+          "type": "fungal",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray. Do not mix with fungicides.",
+          "timing": "Evening, so sunlight does not kill the spores",
+          "frequency": "Every 10 days"
+        },
+        {
+          "id": "pseudomonas_foliar",
+          "name": "Pseudomonas fluorescens (friendly bacteria) spray",
+          "type": "bacterial",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray both sides of the leaves. Do not mix with copper or other fungicides.",
+          "timing": "Evening",
+          "frequency": "Every 10 days"
+        }
+      ],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 5.0,
+        "note": "Organic sprays protect new leaves but do not heal spots that are already there. They work best started early."
+      },
+      "recipes": [],
+      "traps": [],
+      "companionCrops": [],
+      "amendments": [],
+      "culturalPractices": [
+        "Stake the plants and keep the lower leaves off the ground.",
+        "Pick off the worst leaves and bury or burn them away from the field. Do not put them in the compost.",
+        "Water at the base of the plant, in the morning. Leaves that stay wet overnight help the fungus.",
+        "Keep plants spaced and remove low leaves touching the soil, so air can pass between them.",
+        "Do not walk or work in the field when the leaves are wet. This carries spores from plant to plant.",
+        "Next season, do not grow tomato or its close relatives in this plot again. Rotate with a different kind of crop."
+      ],
+      "usage": "Use one of these at each spray and switch between them. Do not mix them in one tank unless the pack says you can."
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": {
+        "total": 4680.0,
+        "perArea": 2340.0,
+        "lines": [
+          {
+            "label": "Product (3 sprays)",
+            "amount": 1680.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 2700.0
+          },
+          {
+            "label": "Protective gear (share per acre)",
+            "amount": 300.0
+          }
+        ]
+      },
+      "organic": {
+        "total": 4500.0,
+        "perArea": 2250.0,
+        "lines": [
+          {
+            "label": "Neem oil (1500 ppm azadirachtin) with a little soap (3 sprays)",
+            "amount": 1800.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 2700.0
+          }
+        ]
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Early blight",
+        "detail": "The leaf photo matched Early blight at 93% confidence."
+      },
+      {
+        "source": "diagnosis",
+        "title": "How much of the field",
+        "detail": "We do not know how much of the field is affected. Tell us below, and the advice will change if needed."
+      },
+      {
+        "source": "stage",
+        "title": "Fruiting",
+        "detail": "Fruiting stage: the spray volume is set to 200 litres per acre for the size of the plants. Pick ripe fruit before spraying, because of the waiting period."
+      },
+      {
+        "source": "history",
+        "title": "Your product",
+        "detail": "You can use Chlorothalonil 75% WP for this. The dose below is for it. Follow the pack label if it says something different."
+      },
+      {
+        "source": "history",
+        "title": "Next picking",
+        "detail": "You plan to pick in 14 days. Chlorothalonil 75% WP can be sprayed in 6 days and needs 7 days before picking, so it still fits."
+      },
+      {
+        "source": "history",
+        "title": "Earliest next chemical spray",
+        "detail": "Your last chemical spray (Copper oxychloride 50% WP) was only 4 days ago. Do not spray a chemical again before 7 June 2026."
+      },
+      {
+        "source": "history",
+        "title": "Earlier spray still in its waiting period",
+        "detail": "An earlier spray is still in its waiting period. Do not pick before 4 June 2026."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "Your tomato has early blight",
+    "summary": "This is a fungal leaf disease. A fungus living on the leaf makes spots. The spots grow and join up, and badly hit leaves dry out and fall early. Fewer leaves means less food for the fruit.",
+    "howItSpreads": "The spores travel by wind, rain splash, and on tools, hands and clothes. It grows fastest in warm, humid or wet weather.",
+    "recommendation": "organic_first",
+    "recommendationText": "Start with the organic steps today. Use the chemical spray only if it is still spreading after 7 days.",
+    "urgency": "medium",
+    "confidenceTier": "sure",
+    "spread": null,
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Clean up and start the organic spray",
+        "detail": "Pick off the worst leaves and bury or burn them away from the field. Do not put them in the compost. Then spray today. Use Neem oil (1500 ppm azadirachtin) with a little soap: 1.2 L for your 2 acres. Early morning or evening, never in hot midday sun."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 3,
+        "title": "Check the plants",
+        "detail": "Look at the new leaves. If there are no new spots, it is slowing down. If there are, do not wait for the next spray."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 6,
+        "title": "Earliest day for a chemical spray",
+        "detail": "Your last chemical spray was 4 days ago. Use the organic option until 7 June 2026, then the chemical option if it is still spreading."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Spray again after 7 days",
+        "detail": "Repeat the spray. Use Trichoderma (friendly fungus) spray this time, so you switch between the options."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Is it still spreading?",
+        "detail": "Look at the new leaves and at the plants nearby. If new spots are still appearing on new leaves, or more plants are affected, start the chemical option shown above, after you have read the safety steps."
+      },
+      {
+        "when": "day14",
+        "dayOffset": 14,
+        "title": "Check again with CropWise",
+        "detail": "Take a new leaf photo. If it looks healthy, stop spraying and keep watching for two more weeks. If not, show it to your agriculture officer."
+      }
+    ],
+    "watchFor": [
+      "New spots appearing on young leaves",
+      "Spots reaching the stem or the fruit",
+      "More leaves yellowing and falling each week"
+    ],
+    "callExpertIf": [
+      "The spots reach the fruit or the stem",
+      "It has spread to more plants after 7 days of treatment",
+      "More than half of the leaves are affected"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": null,
+    "machineTranslated": null,
+    "planNotes": [
+      "You can use Chlorothalonil 75% WP for this. The dose below is for it. Follow the pack label if it says something different.",
+      "You plan to pick in 14 days. Chlorothalonil 75% WP can be sprayed in 6 days and needs 7 days before picking, so it still fits.",
+      "Your last chemical spray (Copper oxychloride 50% WP) was only 4 days ago. Do not spray a chemical again before 7 June 2026.",
+      "An earlier spray is still in its waiting period. Do not pick before 4 June 2026."
+    ],
+    "harvestInDays": 14,
+    "ownProduct": {
+      "chemicalId": "chlorothalonil",
+      "name": "Chlorothalonil 75% WP (wettable powder)",
+      "status": "use_it",
+      "message": "You can use Chlorothalonil 75% WP for this. The dose below is for it. Follow the pack label if it says something different."
+    },
+    "spraysUsed": 1
+  },
+  "harvest_soon": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Tomato",
+    "diseaseName": "Early blight",
+    "isHealthy": false,
+    "lowConfidence": false,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": null,
+    "chemicalUnavailableReason": "harvest_soon",
+    "organic": {
+      "agents": [
+        {
+          "id": "neem_oil",
+          "name": "Neem oil (1500 ppm azadirachtin) with a little soap",
+          "type": "botanical",
+          "dose": {
+            "perArea": {
+              "value": 600.0,
+              "unit": "ml"
+            },
+            "total": {
+              "value": 1.2,
+              "unit": "L"
+            }
+          },
+          "method": "Mix with a few drops of mild liquid soap, shake well and spray both sides of the leaves.",
+          "timing": "Early morning or evening, never in hot midday sun",
+          "frequency": "Every 7 days"
+        },
+        {
+          "id": "trichoderma_foliar",
+          "name": "Trichoderma (friendly fungus) spray",
+          "type": "fungal",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray. Do not mix with fungicides.",
+          "timing": "Evening, so sunlight does not kill the spores",
+          "frequency": "Every 10 days"
+        },
+        {
+          "id": "pseudomonas_foliar",
+          "name": "Pseudomonas fluorescens (friendly bacteria) spray",
+          "type": "bacterial",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray both sides of the leaves. Do not mix with copper or other fungicides.",
+          "timing": "Evening",
+          "frequency": "Every 10 days"
+        }
+      ],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 5.0,
+        "note": "Organic sprays protect new leaves but do not heal spots that are already there. They work best started early."
+      },
+      "recipes": [],
+      "traps": [],
+      "companionCrops": [],
+      "amendments": [],
+      "culturalPractices": [
+        "Stake the plants and keep the lower leaves off the ground.",
+        "Pick off the worst leaves and bury or burn them away from the field. Do not put them in the compost.",
+        "Water at the base of the plant, in the morning. Leaves that stay wet overnight help the fungus.",
+        "Keep plants spaced and remove low leaves touching the soil, so air can pass between them.",
+        "Do not walk or work in the field when the leaves are wet. This carries spores from plant to plant.",
+        "Next season, do not grow tomato or its close relatives in this plot again. Rotate with a different kind of crop."
+      ],
+      "usage": "Use one of these at each spray and switch between them. Do not mix them in one tank unless the pack says you can."
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": null,
+      "organic": {
+        "total": 4500.0,
+        "perArea": 2250.0,
+        "lines": [
+          {
+            "label": "Neem oil (1500 ppm azadirachtin) with a little soap (3 sprays)",
+            "amount": 1800.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 2700.0
+          }
+        ]
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Early blight",
+        "detail": "The leaf photo matched Early blight at 93% confidence."
+      },
+      {
+        "source": "diagnosis",
+        "title": "How much of the field",
+        "detail": "We do not know how much of the field is affected. Tell us below, and the advice will change if needed."
+      },
+      {
+        "source": "stage",
+        "title": "Fruiting",
+        "detail": "Fruiting stage: the spray volume is set to 200 litres per acre for the size of the plants."
+      },
+      {
+        "source": "history",
+        "title": "Your product",
+        "detail": "Mancozeb 75% WP needs 7 days before picking, which is longer than the time to your next picking. Pick first, or use the organic option."
+      },
+      {
+        "source": "history",
+        "title": "Next picking",
+        "detail": "You plan to pick in 3 days. Every chemical option for this needs a longer wait before picking, so we do not suggest one now. Pick first and then spray, or use the organic option, which needs no wait."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "Your tomato has early blight",
+    "summary": "This is a fungal leaf disease. A fungus living on the leaf makes spots. The spots grow and join up, and badly hit leaves dry out and fall early. Fewer leaves means less food for the fruit.",
+    "howItSpreads": "The spores travel by wind, rain splash, and on tools, hands and clothes. It grows fastest in warm, humid or wet weather.",
+    "recommendation": "organic_first",
+    "recommendationText": "Start with the organic steps today. If it is still spreading after 7 days, ask your agriculture officer.",
+    "urgency": "medium",
+    "confidenceTier": "sure",
+    "spread": null,
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Clean up and start the organic spray",
+        "detail": "Pick off the worst leaves and bury or burn them away from the field. Do not put them in the compost. Then spray today. Use Neem oil (1500 ppm azadirachtin) with a little soap: 1.2 L for your 2 acres. Early morning or evening, never in hot midday sun."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 3,
+        "title": "Check the plants",
+        "detail": "Look at the new leaves. If there are no new spots, it is slowing down. If there are, do not wait for the next spray."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Spray again after 7 days",
+        "detail": "Repeat the spray. Use Trichoderma (friendly fungus) spray this time, so you switch between the options."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Is it still spreading?",
+        "detail": "Look at the new leaves and at the plants nearby. If it is still spreading, call your agriculture officer or KVK."
+      },
+      {
+        "when": "day14",
+        "dayOffset": 14,
+        "title": "Check again with CropWise",
+        "detail": "Take a new leaf photo. If it looks healthy, stop spraying and keep watching for two more weeks. If not, show it to your agriculture officer."
+      }
+    ],
+    "watchFor": [
+      "New spots appearing on young leaves",
+      "Spots reaching the stem or the fruit",
+      "More leaves yellowing and falling each week"
+    ],
+    "callExpertIf": [
+      "The spots reach the fruit or the stem",
+      "It has spread to more plants after 7 days of treatment",
+      "More than half of the leaves are affected"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": "Every chemical option for this needs a longer wait before picking than the time to your next picking. Pick first, or use the organic option, which needs no wait.",
+    "machineTranslated": null,
+    "planNotes": [
+      "Mancozeb 75% WP needs 7 days before picking, which is longer than the time to your next picking. Pick first, or use the organic option.",
+      "You plan to pick in 3 days. Every chemical option for this needs a longer wait before picking, so we do not suggest one now. Pick first and then spray, or use the organic option, which needs no wait."
+    ],
+    "harvestInDays": 3,
+    "ownProduct": {
+      "chemicalId": "mancozeb",
+      "name": "Mancozeb 75% WP (wettable powder)",
+      "status": "harvest_soon",
+      "message": "Mancozeb 75% WP needs 7 days before picking, which is longer than the time to your next picking. Pick first, or use the organic option."
+    },
+    "spraysUsed": 0
   }
 }

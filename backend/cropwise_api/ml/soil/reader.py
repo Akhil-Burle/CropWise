@@ -116,6 +116,16 @@ class LocalSoilCardReader:
 
     # ------------------------------------------------------------------ internals
 
+    def read_text(self, data: bytes, mime: str, degrees: int = 0) -> list[str]:
+        """Plain text of a photo (a pesticide pack label), turned ``degrees`` counter-clockwise first, as lines in
+        reading order. Uses the same local OCR engine as the soil cards; nothing leaves the machine."""
+        image = load_pages(data, mime, 1)[0].image
+        if degrees:
+            image = rotate_quarter(image, degrees)
+        words = self._get_engine().recognize(ocr_array(image))
+        words.sort(key=lambda w: (round(w.cy / max(w.th, 8.0)), w.x0))
+        return [w.text for w in words if w.conf >= 0.5]
+
     def _get_engine(self) -> OcrEngine:
         with self._lock:
             if self._engine is None:

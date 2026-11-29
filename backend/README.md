@@ -59,11 +59,11 @@ In this mode:
 | --- | --- |
 | `GET /health` | model, run id, device, soil reader, knowledge-base status (`draft` / `reviewed`), translation (`gemini` / `off`) |
 | `GET /crops` | crops the loaded model can diagnose (the website's crop picker uses this) |
-| `POST /uploads` | multipart `kind` (`leaf` \| `soil_card`) + `file` → `UploadRef`. File type is checked from the bytes, not the browser's header |
+| `POST /uploads` | multipart `kind` (`leaf` \| `soil_card` \| `label`, a pesticide pack) + `file` → `UploadRef`. File type is checked from the bytes, not the browser's header |
 | `GET /uploads/{id}/file` | the stored upload as sent |
 | `GET /uploads/{id}/preview` | first page of a PDF / HEIC / TIFF as a JPEG a browser can show |
 | `GET /uploads/{id}/card` | the upright page of a soil report that the OCR highlight boxes refer to |
-| `POST /analysis` | `AnalysisInput` → `{jobId}` (202) |
+| `POST /analysis` | `AnalysisInput` → `{jobId}` (202). `extraLeafUploadIds` (up to 2) adds more leaf photos; the model's answers are averaged |
 | `GET /analysis/jobs/{jobId}` | `queued` / `processing(stage, progress)` / `completed(parts)` / `failed(error)` / `cancelled` |
 | `GET /analysis/jobs/{jobId}/result` | `AnalysisResult` |
 | `POST /analysis/jobs/{jobId}/cancel` · `/retry` | cancel, or re-run with the same input |
@@ -71,6 +71,9 @@ In this mode:
 | `PUT /analysis/{id}/soil` | the farmer's final answer for the review form (range-checked). A parameter left out means "not on my report"; at least one value is required |
 | `GET /analysis/{id}/soil/model-input` | the confirmed values in the fixed form a soil model will consume (409 until confirmed) |
 | `GET /analysis/{id}/advisory` | the decision engine's advice: headline, recommendation, doses for the field, safety, next steps, soil fixes. Query: `lang`, `area`, `areaUnit` (default: what the farmer entered), `spread` (`few` \| `some` \| `most`: how much of the field is affected) |
+| `POST /analysis/{id}/advisory` | the same advice using what the farmer added on the phone. Body (all optional): `area`, `areaUnit`, `spread`, `harvestInDays`, `tankL`, `ownProduct` (a product id), `sprays` (`[{product, chemicalId?, type: chemical\|organic, daysAgo, outcome?: better\|same\|worse}]`). Query: `lang` |
+| `GET /products` | the chemical products the advice knows (id, name, active, FRAC/IRAC group, waiting period, toxicity colour) |
+| `POST /products/identify` | which product is on a pack: `{uploadId}` (a `label` upload, read by the local OCR) or `{text}`, with `cropId`. Answers `matched`, `strength_differs`, `banned`, `restricted`, `not_listed` or `unreadable`, with one sentence for the farmer |
 | `POST /advisory/{advisoryId}/save` | marks the analysis as saved (`advisoryId` is `adv-<analysisId>`) |
 | `GET /advisory/{advisoryId}/share?lang=` | plain text for WhatsApp, in the farmer's language when translation is on |
 
@@ -95,7 +98,10 @@ every response against them. The exported spec is `contracts/openapi.json`; rege
    Only a crop the model has no classes for is diagnosed over all classes, and the result then carries the crop the
    photo looks like. Nothing is rejected: a photo that is not a leaf simply comes back with a low
    confidence (under `CROPWISE_CONFIDENCE_THRESHOLD`, 0.70), which the UI shows as "not sure, ask an expert". The advice engine also answers "not sure" for classes the model is often wrong about, even when it is confident (`advisory/data/class_reliability.json`, see [docs/ADVICE_ENGINE.md](../docs/ADVICE_ENGINE.md)).
-4. Each diagnosis carries `modelId` and `runId` so results stay traceable to a checkpoint.
+4. With extra leaf photos (`extraLeafUploadIds`), the model runs on each photo and the probabilities are averaged before
+   step 3's crop rule. The diagnosis then carries `photoCount` and `photosAgree` (each photo alone gives the same answer);
+   photos that disagree are never "sure". A simulation of the gain is in ml/results/CNN_TRAINING_LOG.md section 20.
+5. Each diagnosis carries `modelId` and `runId` so results stay traceable to a checkpoint.
 
 Partial results work as the UI expects: if only one of leaf/soil succeeds the analysis completes with
 `soilError` or `diagnosisError`; if neither does the job `failed`s (for example an unreadable soil card with no leaf photo).
@@ -366,7 +372,8 @@ No model, network or Gemini key is needed: the translation tests use a fake HTTP
 `tests/dump_fixtures.py` rewrites the advisories that the web app's tests render.
 
 ## Not built yet
-- Accounts/OTP, farms, treatments and learning content are still mock.
+- Accounts/OTP, farms, treatments and learning content are still mock. In the phone build (`device`) farms and the spray
+  history are kept on the phone and sent with each advice request; the backend stores no spray history.
 - **Agronomist review of the advice.** The decision engine is complete, but the doses, waiting periods, toxicity
   colours and wording in `cropwise_api/advisory/data/` are a draft that nobody has signed off. `/health` reports
   `knowledge: "draft"` and every advice screen says so, until `data/sources.json` is marked `reviewed`.

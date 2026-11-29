@@ -47,10 +47,10 @@ TEXT_KEYS = {
     "headline", "summary", "howItSpreads", "recommendationText", "chemicalNote", "disclaimer", "diseaseName",
     "cropName", "note", "title", "detail", "label", "description", "name", "method", "timing", "frequency",
     "product", "sprayTiming", "complianceNote", "rotationNote", "why", "shelfLife", "caution", "yields",
-    "prepTime", "quantity", "benefit", "usage",
+    "prepTime", "quantity", "benefit", "usage", "message",
 }
 #: Keys whose value is a list of farmer-facing strings.
-TEXT_LIST_KEYS = {"culturalPractices", "watchFor", "callExpertIf", "storage", "disposal", "firstAid", "warnings", "steps"}
+TEXT_LIST_KEYS = {"culturalPractices", "watchFor", "callExpertIf", "storage", "disposal", "firstAid", "warnings", "steps", "planNotes"}
 #: Parent keys under which a 'name'/'title' is NOT farmer text (official source names).
 SKIP_PARENTS = {"sources", "knowledge"}
 MIN_SHARE_TRANSLATED = 0.8

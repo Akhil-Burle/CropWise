@@ -16,6 +16,14 @@ cases = {
     "healthy": advise(analysis("tomato", None)),
     "unsure": advise(analysis("tomato", "tomato_early_blight", conf=0.5)),
     "virus": advise(analysis("tomato", "tomato_tomato_yellow_leaf_curl_virus")),
+    # what the farmer added: a recent spray, a close picking date and a product at home
+    "with_history": advise(
+        analysis("tomato", "tomato_early_blight"),
+        sprays=[{"chemical_id": "copper_oxychloride", "kind": "chemical", "days_ago": 4, "outcome": None}],
+        harvest_in_days=14,
+        own_product="chlorothalonil",
+    ),
+    "harvest_soon": advise(analysis("tomato", "tomato_early_blight"), harvest_in_days=3, own_product="mancozeb"),
 }
 out = Path(__file__).resolve().parents[2] / "app" / "src" / "test" / "fixtures" / "advisories.json"
 out.parent.mkdir(parents=True, exist_ok=True)

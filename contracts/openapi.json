@@ -999,6 +999,148 @@
                         }
                     }
                 }
+            },
+            "post": {
+                "tags": [
+                    "advice"
+                ],
+                "summary": "Post Advisory",
+                "description": "The same advice as the GET, using what the farmer added: earlier sprays on this field (and whether they\nworked), days to the next picking, the sprayer tank size and a product already at home. All optional.",
+                "operationId": "post_advisory_api_analysis__analysis_id__advisory_post",
+                "parameters": [
+                    {
+                        "name": "analysis_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Analysis Id"
+                        }
+                    },
+                    {
+                        "name": "lang",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "en",
+                                "hi",
+                                "kn",
+                                "ta",
+                                "te",
+                                "mr",
+                                "bn",
+                                "gu",
+                                "ml",
+                                "pa",
+                                "or"
+                            ],
+                            "type": "string",
+                            "default": "en",
+                            "title": "Lang"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdvisoryRequestIn"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DualAdvisoryOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/products": {
+            "get": {
+                "tags": [
+                    "products"
+                ],
+                "summary": "List Products",
+                "description": "The chemical products the advice knows, for the app's \"choose your product\" list.",
+                "operationId": "list_products_api_products_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "$ref": "#/components/schemas/ProductOut"
+                                    },
+                                    "type": "array",
+                                    "title": "Response List Products Api Products Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/products/identify": {
+            "post": {
+                "tags": [
+                    "products"
+                ],
+                "summary": "Identify Product",
+                "description": "Which product is on this pack? Reads a label photo (upload kind ``label``) with the local OCR engine, or takes\ntyped text, and matches the active ingredient and strength. Also says when the active is banned in India or not\nallowed on the crop.",
+                "operationId": "identify_product_api_products_identify_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductIdentifyIn"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductIdentifyOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
             }
         },
         "/api/advisory/{advisory_id}/save": {
@@ -1116,6 +1258,103 @@
     },
     "components": {
         "schemas": {
+            "AdvisoryRequestIn": {
+                "properties": {
+                    "area": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 500.0,
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Area"
+                    },
+                    "areaUnit": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "acre",
+                                    "hectare"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Areaunit"
+                    },
+                    "spread": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "few",
+                                    "some",
+                                    "most"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Spread"
+                    },
+                    "harvestInDays": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 365.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Harvestindays"
+                    },
+                    "sprays": {
+                        "items": {
+                            "$ref": "#/components/schemas/SprayIn"
+                        },
+                        "type": "array",
+                        "maxItems": 30,
+                        "title": "Sprays"
+                    },
+                    "tankL": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 1000.0,
+                                "minimum": 5.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Tankl"
+                    },
+                    "ownProduct": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 60,
+                                "pattern": "^[a-z0-9_]+$"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Ownproduct"
+                    }
+                },
+                "type": "object",
+                "title": "AdvisoryRequestIn"
+            },
             "AgentOut": {
                 "properties": {
                     "id": {
@@ -1309,6 +1548,14 @@
                             }
                         ],
                         "title": "Leafuploadid"
+                    },
+                    "extraLeafUploadIds": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "maxItems": 2,
+                        "title": "Extraleafuploadids"
                     }
                 },
                 "type": "object",
@@ -1857,6 +2104,28 @@
                             }
                         ],
                         "title": "Why"
+                    },
+                    "resistanceCode": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resistancecode"
+                    },
+                    "waitUntil": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Waituntil"
                     }
                 },
                 "type": "object",
@@ -2216,6 +2485,22 @@
                             }
                         ],
                         "title": "Runid"
+                    },
+                    "photoCount": {
+                        "type": "integer",
+                        "title": "Photocount",
+                        "default": 1
+                    },
+                    "photosAgree": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Photosagree"
                     }
                 },
                 "type": "object",
@@ -2319,7 +2604,10 @@
                                     "no_protocol",
                                     "low_confidence",
                                     "no_cure",
-                                    "symptom_only"
+                                    "symptom_only",
+                                    "harvest_soon",
+                                    "season_limit",
+                                    "not_working"
                                 ]
                             },
                             {
@@ -2515,6 +2803,40 @@
                             }
                         ],
                         "title": "Machinetranslated"
+                    },
+                    "planNotes": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Plannotes",
+                        "default": []
+                    },
+                    "harvestInDays": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Harvestindays"
+                    },
+                    "ownProduct": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/OwnProductOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "spraysUsed": {
+                        "type": "integer",
+                        "title": "Spraysused",
+                        "default": 0
                     }
                 },
                 "type": "object",
@@ -2923,6 +3245,59 @@
                 ],
                 "title": "OrganicOut"
             },
+            "OwnProductOut": {
+                "properties": {
+                    "chemicalId": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chemicalid"
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "use_it",
+                            "repeat_group",
+                            "not_for_problem",
+                            "not_for_crop",
+                            "season_limit",
+                            "not_working",
+                            "harvest_soon",
+                            "not_needed",
+                            "not_sure",
+                            "unknown"
+                        ],
+                        "title": "Status"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "status",
+                    "message"
+                ],
+                "title": "OwnProductOut",
+                "description": "NEW: the answer to \"can I use the product I already have?\"."
+            },
             "PartsOut": {
                 "properties": {
                     "soil": {
@@ -3039,6 +3414,174 @@
                 ],
                 "title": "ProcessingOut"
             },
+            "ProductIdentifyIn": {
+                "properties": {
+                    "uploadId": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Uploadid"
+                    },
+                    "text": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 2000
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Text"
+                    },
+                    "cropId": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 60,
+                                "pattern": "^[a-z0-9_]+$"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Cropid"
+                    }
+                },
+                "type": "object",
+                "title": "ProductIdentifyIn",
+                "description": "A pack-label photo (an upload of kind ``label``) or typed text, and the crop it is for."
+            },
+            "ProductIdentifyOut": {
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "matched",
+                            "strength_differs",
+                            "banned",
+                            "restricted",
+                            "not_listed",
+                            "unreadable"
+                        ],
+                        "title": "Status"
+                    },
+                    "chemicalId": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chemicalid"
+                    },
+                    "name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Name"
+                    },
+                    "actives": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Actives"
+                    },
+                    "strengths": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Strengths"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "text": {
+                        "type": "string",
+                        "title": "Text"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "status",
+                    "actives",
+                    "strengths",
+                    "message",
+                    "text"
+                ],
+                "title": "ProductIdentifyOut"
+            },
+            "ProductOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "active": {
+                        "type": "string",
+                        "title": "Active"
+                    },
+                    "family": {
+                        "type": "string",
+                        "title": "Family"
+                    },
+                    "resistanceCode": {
+                        "type": "string",
+                        "title": "Resistancecode"
+                    },
+                    "phiDays": {
+                        "type": "integer",
+                        "title": "Phidays"
+                    },
+                    "toxicity": {
+                        "type": "string",
+                        "enum": [
+                            "red",
+                            "yellow",
+                            "blue",
+                            "green"
+                        ],
+                        "title": "Toxicity"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "name",
+                    "active",
+                    "family",
+                    "resistanceCode",
+                    "phiDays",
+                    "toxicity"
+                ],
+                "title": "ProductOut"
+            },
             "QuantityOut": {
                 "properties": {
                     "value": {
@@ -3116,7 +3659,8 @@
                             "soil",
                             "diagnosis",
                             "crop",
-                            "stage"
+                            "stage",
+                            "history"
                         ],
                         "title": "Source"
                     },
@@ -3628,6 +4172,67 @@
                 ],
                 "title": "SourceOut"
             },
+            "SprayIn": {
+                "properties": {
+                    "product": {
+                        "type": "string",
+                        "maxLength": 160,
+                        "minLength": 1,
+                        "title": "Product"
+                    },
+                    "chemicalId": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 60,
+                                "pattern": "^[a-z0-9_]+$"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chemicalid"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "chemical",
+                            "organic"
+                        ],
+                        "title": "Type"
+                    },
+                    "daysAgo": {
+                        "type": "integer",
+                        "maximum": 365.0,
+                        "minimum": 0.0,
+                        "title": "Daysago"
+                    },
+                    "outcome": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "better",
+                                    "same",
+                                    "worse"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Outcome"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "product",
+                    "type",
+                    "daysAgo"
+                ],
+                "title": "SprayIn",
+                "description": "One earlier spray on this field, as the phone remembers it."
+            },
             "StepOut": {
                 "properties": {
                     "when": {
@@ -3759,7 +4364,8 @@
                         "type": "string",
                         "enum": [
                             "soil_card",
-                            "leaf"
+                            "leaf",
+                            "label"
                         ],
                         "title": "Kind"
                     },

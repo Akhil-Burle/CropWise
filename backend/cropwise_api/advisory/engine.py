@@ -5,21 +5,28 @@ calls the network, so the same input always gives the same answer and every numb
 
     1. Gate     Is the diagnosis trustworthy? (confidence, close call between two problems, wrong crop)
     2. Look up  disease -> group -> organic agents, chemical options, cultural steps
-    3. Filter   drop products that are not suitable for this crop (e.g. sulphur on gourds, copper on peach)
-    4. Decide   recommendation + urgency from the kind of problem and how much of the field is hit
-    5. Compute  doses for the field, tank mixes, harvest-safe date, cost, soil fixes
-    6. Write    headline, summary, next steps, with the sentences from text.py
+    3. Filter   drop products that are not suitable for this crop (e.g. sulphur on gourds, mancozeb on guava),
+                then use what the farmer told us: products already sprayed the season's maximum number of times,
+                products whose waiting period runs past the planned harvest, and products that did not work are
+                dropped; a product from the same resistance group as the last spray goes to the back; a product
+                the farmer already has goes to the front when it fits
+    4. Decide   recommendation + urgency from the kind of problem, how much of the field is hit, and whether an
+                earlier spray worked
+    5. Compute  doses for the field, tank mixes for the farmer's sprayer, harvest-safe date (including an earlier
+                spray's waiting period), the earliest day for the next chemical spray, cost, soil fixes
+    6. Write    headline, summary, next steps, plan notes, with the sentences from text.py
 
 The result is in English. translate.py can turn it into another language afterwards.
 """
 from __future__ import annotations
 
 import math
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from . import text
-from .kb import SPRAYABLE_VECTORS, KnowledgeBase, load
+from .kb import SPRAYABLE_VECTORS, KnowledgeBase, load, risky_groups
 from .models import DualAdvisoryOut
 from .reliability import ClassReliability, Reliability, load as load_reliability
 from .units import (
@@ -36,6 +43,11 @@ from .units import (
 _DEFAULT = object()  # "use the installed reliability table"; pass None to switch the check off
 SURE_AT = 0.85
 CLOSE_CALL_MARGIN = 0.15
+#: a spray in the history older than this is from an earlier season and does not count towards the limits
+SEASON_DAYS = 120
+#: how recent a spray must be to decide the next product's group, or to judge whether it worked
+ROTATION_DAYS = 30
+FOLLOW_UP_DAYS = 21
 LABOUR_PER_SPRAY_ACRE = 450
 PPE_SHARE_PER_ACRE = 150
 ORGANIC_SPRAYS_COSTED = 3
@@ -119,9 +131,23 @@ def build_advisory(
     now: datetime | None = None,
     kb: KnowledgeBase | None = None,
     reliability: Reliability | None | object = _DEFAULT,
+    harvest_in_days: int | None = None,
+    sprays: list[dict[str, Any]] | None = None,
+    tank_l: float | None = None,
+    own_product: str | None = None,
 ) -> DualAdvisoryOut:
-    """``analysis`` is the rendered analysis (render.render_analysis): crop, stage, diagnosis, soil."""
+    """``analysis`` is the rendered analysis (render.render_analysis): crop, stage, diagnosis, soil.
+
+    What the farmer can add, all optional:
+      harvest_in_days  days until the next picking; products whose waiting period is longer are not offered
+      sprays           earlier sprays on this field: {chemical_id (None if not one of ours), kind
+                       ("chemical"|"organic"), days_ago, outcome ("better"|"same"|"worse"|None)}
+      tank_l           the farmer's sprayer tank size in litres (default: a 16 L knapsack)
+      own_product      chemical id of a product the farmer already has (from the pack label or the list)
+    """
     kb = kb or load()
+    sprays = sprays or []
+    tank = float(tank_l) if tank_l else float(KNAPSACK_L)
     today = today or date.today()
     now = now or datetime.now(timezone.utc)
     acres = to_acres(area, area_unit)
@@ -170,6 +196,11 @@ def build_advisory(
             tier, weak_class = "unsure", True
         elif rating.tier == "moderate" and tier == "sure":
             tier = "likely"
+    # Several photos of the same problem that point to different answers: never "sure".
+    photos = int((diag or {}).get("photoCount") or 1)
+    photos_disagree = photos > 1 and (diag or {}).get("photosAgree") is False
+    if tier == "sure" and photos_disagree:
+        tier = "likely"
     low_confidence = tier == "unsure"
     effectively_healthy = healthy and not low_confidence
     trusted = has_leaf and not low_confidence and not mismatch  # the diagnosis can drive advice
@@ -190,9 +221,11 @@ def build_advisory(
         chem_reason = "low_confidence"
     elif not crop.get("chemicalOk", True):
         chem_reason = "no_protocol"
-    elif group is not None:
+    group_chems: list[str] = []
+    if chem_reason is None and group is not None:
         virus_blocked = kind == "viral" and (disease or {}).get("vector") not in SPRAYABLE_VECTORS
-        for cid in [] if virus_blocked else group.get("chemical", []):
+        group_chems = [] if virus_blocked else list(group.get("chemical", []))
+        for cid in group_chems:
             c = kb.chemicals[cid]
             if crop_id in c.get("avoidCrops", []):
                 continue
@@ -201,6 +234,68 @@ def build_advisory(
             chem_candidates.append(cid)
         if not chem_candidates:
             chem_reason = "no_cure" if virus_blocked else (group.get("chemicalReason") or "no_protocol")
+    crop_ok = list(chem_candidates)
+    pre_reason = chem_reason
+
+    # ---- 3b. What the farmer told us: earlier sprays, the next picking, a product at home ---------
+    def code(cid: str) -> set[str]:
+        return risky_groups(kb.chemicals[cid]["resistanceCode"])
+
+    in_season = [h for h in sprays if 0 <= int(h.get("days_ago", -1)) <= SEASON_DAYS]
+    chem_sprays = [h for h in in_season if h.get("kind") == "chemical" and h.get("chemical_id") in kb.chemicals]
+    last_chem = min(chem_sprays, key=lambda h: h["days_ago"]) if chem_sprays else None
+    uses = Counter(h["chemical_id"] for h in chem_sprays)
+    failed = [h for h in in_season if h.get("outcome") in ("same", "worse") and h["days_ago"] <= FOLLOW_UP_DAYS]
+    failed_ids = {h["chemical_id"] for h in failed if h.get("chemical_id") in kb.chemicals}
+    failed_groups = set().union(*(code(cid) for cid in failed_ids)) if failed_ids else set()
+    organic_failed = any(h.get("kind") == "organic" for h in failed)
+    chem_failed = bool(failed_ids) or any(h.get("kind") == "chemical" for h in failed)
+    last_groups = code(last_chem["chemical_id"]) if last_chem and last_chem["days_ago"] <= ROTATION_DAYS else set()
+    # days until the next chemical spray may go on: the last product's spray interval, counted from when it was sprayed
+    wait_days = max(0, int(kb.chemicals[last_chem["chemical_id"]]["intervalDays"]) - int(last_chem["days_ago"])) if last_chem else 0
+
+    removed: dict[str, str] = {}  # chemical id -> why it is not offered this time
+    kept: list[str] = []
+    for cid in chem_candidates:
+        c = kb.chemicals[cid]
+        if uses[cid] >= int(c["maxSprays"]):
+            removed[cid] = "season_limit"
+        elif cid in failed_ids or code(cid) & failed_groups:
+            removed[cid] = "not_working"
+        elif harvest_in_days is not None and wait_days + int(c["phiDays"]) > harvest_in_days:
+            removed[cid] = "harvest_soon"
+        else:
+            kept.append(cid)
+    kept.sort(key=lambda cid: bool(code(cid) & last_groups))  # stable: same group as the last spray goes last
+    rotated = bool(last_groups) and bool(crop_ok) and crop_ok[0] in kept and kept[0] != crop_ok[0] and bool(code(crop_ok[0]) & last_groups)
+    if chem_candidates and not kept:
+        # the reason the farmer can act on first: picking can wait, a failed product and the season limit cannot
+        reasons = set(removed.values())
+        chem_reason = next(r for r in ("harvest_soon", "not_working", "season_limit") if r in reasons)
+    chem_candidates = kept
+
+    own_status: str | None = None
+    if own_product:
+        if own_product not in kb.chemicals:
+            own_status = "unknown"
+        elif pre_reason == "healthy":
+            own_status = "not_needed"
+        elif pre_reason in ("low_confidence", "no_diagnosis"):
+            own_status = "not_sure"
+        elif pre_reason == "no_protocol" and not crop.get("chemicalOk", True):
+            own_status = "not_for_crop"
+        elif own_product not in group_chems:
+            own_status = "not_for_problem"
+        elif own_product not in crop_ok:
+            own_status = "not_for_crop"
+        elif own_product in removed:
+            own_status = removed[own_product]
+        elif code(own_product) & last_groups and any(not code(c) & last_groups for c in kept):
+            own_status = "repeat_group"
+        else:
+            own_status = "use_it"
+            kept.remove(own_product)
+            kept.insert(0, own_product)
     vector_chem = bool(chem_candidates and group and (kind == "viral" or group.get("vectorChem")))
 
     # ---- 4. Decide ------------------------------------------------------------------------
@@ -220,6 +315,9 @@ def build_advisory(
         rec = "combined"
     else:
         rec = "organic_first"
+    escalated = rec == "organic_first" and organic_failed
+    if escalated:
+        rec = "combined"  # the organic spray was tried and did not stop it: do not wait again
 
     if rec == "monitor":
         urgency = "none"
@@ -263,10 +361,22 @@ def build_advisory(
     chem_cost: dict[str, Any] | None = None
     chem_spec: dict[str, Any] | None = None
     safe_date: str | None = None
+    wait_until: str | None = None
+    # An earlier spray whose waiting period is still running pushes the safe-to-pick day out too.
+    earlier_safe = max(
+        (today + timedelta(days=int(kb.chemicals[h["chemical_id"]]["phiDays"]) - int(h["days_ago"])) for h in chem_sprays),
+        default=None,
+    )
+    if earlier_safe is not None and earlier_safe <= today:
+        earlier_safe = None
     if chem_candidates and group:
         chem_spec = kb.chemicals[chem_candidates[0]]
         per_l = chem_spec["dosePerL"]
-        safe_date = (today + timedelta(days=int(chem_spec["phiDays"]))).isoformat()
+        new_safe = today + timedelta(days=int(chem_spec["phiDays"]))
+        if wait_days > 0:
+            wait_until = (today + timedelta(days=wait_days)).isoformat()
+            new_safe = today + timedelta(days=wait_days + int(chem_spec["phiDays"]))  # sprayed on the first allowed day
+        safe_date = max(new_safe, earlier_safe or new_safe).isoformat()
         label, description = text.TOXICITY[chem_spec["toxicity"]]
         warnings = list(text.WARNINGS)
         if stage == "fruiting":
@@ -281,9 +391,9 @@ def build_advisory(
             "dose": dose_from_per_acre(per_l["value"] * volume, per_l["unit"], area, area_unit),
             "water": dose_from_per_acre(volume, "L", area, area_unit),
             "tank": {
-                "tank_size_l": KNAPSACK_L,
-                "tank_count": tank_count(volume * acres),
-                "dose_per_tank": quantity(per_l["value"] * KNAPSACK_L, per_l["unit"]),
+                "tank_size_l": tank,
+                "tank_count": tank_count(volume * acres, tank),
+                "dose_per_tank": quantity(per_l["value"] * tank, per_l["unit"]),
             },
             "toxicity": {"toxicity_class": chem_spec["toxicity"], "label": label, "description": description},
             "phi_days": int(chem_spec["phiDays"]),
@@ -301,6 +411,8 @@ def build_advisory(
             "requires_acknowledgement": True,
             "safe_harvest_date": safe_date,
             "why": text.chem_why(chem_spec["active"], group["label"], chem_spec["family"], vector_chem),
+            "resistance_code": chem_spec["resistanceCode"],
+            "wait_until": wait_until,
         }
         sprays = min(int(chem_spec["maxSprays"]), 3)
         lines = [
@@ -405,7 +517,8 @@ def build_advisory(
         chem_interval=int(chem_spec["intervalDays"]) if chem_spec else None,
         chem_max=int(chem_spec["maxSprays"]) if chem_spec else None,
         chem_phi=int(chem_spec["phiDays"]) if chem_spec else None,
-        safe_date=_nice_date(safe_date) if safe_date else None,
+        # "if you spray today, safe from…" is wrong when the next chemical spray has to wait; that step says when
+        safe_date=_nice_date(safe_date) if (safe_date and not wait_until) else None,
         recheck=recheck,
         fruiting=stage == "fruiting",
         fast=fast,
@@ -417,6 +530,47 @@ def build_advisory(
         cultural_last=cultural[-1] if cultural else None,
         has_traps=bool(traps),
     )
+    # ---- what the farmer told us, in plain sentences (shown under the main advice) ------------
+    notes: list[str] = []
+    history_rationale: list[dict[str, str]] = []
+
+    def note(title: str, sentence: str) -> None:
+        notes.append(sentence)
+        history_rationale.append({"source": "history", "title": title, "detail": sentence})
+
+    def active_of(cid: str) -> str:
+        return kb.chemicals[cid]["active"]
+
+    if own_status:
+        name = active_of(own_product) if own_product in kb.chemicals else "This product"
+        phi = int(kb.chemicals[own_product]["phiDays"]) if own_product in kb.chemicals else None
+        note("Your product", text.own_product_message(own_status, name=name, crop=sentence_case(crop_name), phi_days=phi))
+    if organic_failed and escalated:
+        note("Earlier organic spray", text.note_organic_failed())
+    if chem_failed and trusted and group and not effectively_healthy and own_status != "not_working":
+        names = ", ".join(sorted({active_of(c) for c in failed_ids})) or "a chemical spray"
+        note("Earlier chemical spray", text.note_chemical_failed(names))
+        call_expert = [text.CALL_AFTER_FAILED, *call_expert]
+    for cid, why in removed.items():
+        if why == "season_limit" and cid != own_product:
+            note("Season limit", text.note_season_limit(active_of(cid), uses[cid]))
+    if harvest_in_days is not None and trusted and crop_ok:
+        if chem_spec:
+            note("Next picking", text.note_harvest_fits(harvest_in_days, chem_spec["active"], int(chem_spec["phiDays"]), wait_days))
+        elif chem_reason == "harvest_soon":
+            note("Next picking", text.note_harvest_blocks(harvest_in_days))
+    if rotated and chem_spec and last_chem:
+        note("Change of product group", text.note_rotated(active_of(last_chem["chemical_id"]), int(last_chem["days_ago"]), chem_spec["active"]))
+    if wait_until and last_chem:
+        note("Earliest next chemical spray", text.note_wait(active_of(last_chem["chemical_id"]), int(last_chem["days_ago"]), _nice_date(wait_until)))
+        days = (date.fromisoformat(wait_until) - today).days
+        step_list.append({"when": text.when_for(days), "day_offset": days, "title": "Earliest day for a chemical spray",
+                          "detail": f"Your last chemical spray was {text.days_word(int(last_chem['days_ago']))} ago. Use the organic option until {_nice_date(wait_until)}, then the chemical option if it is still spreading."})
+    if earlier_safe is not None:
+        note("Earlier spray still in its waiting period", text.note_earlier_phi(_nice_date(earlier_safe.isoformat())))
+    if photos_disagree:
+        note("Your photos", text.note_photos_disagree(photos))
+
     if soil and not soil_confirmed:
         step_list.append({"when": "today", "day_offset": 0, "title": "Confirm your soil values", "detail": "You added a soil report, but you have not confirmed the values yet. Confirm them to get soil advice for your field."})
     if any(a["dose"]["per_area"]["value"] > 0 for a in amendments):
@@ -430,7 +584,7 @@ def build_advisory(
         deviations=deviations, amendment_specs=amendment_specs, stage=stage, volume=volume,
         pick_first=stage == "fruiting" and bool(chem_candidates), has_leaf=has_leaf,
         rating=rating, weak_class=weak_class, crop_label=sentence_case(selected_name),
-    )
+    ) + history_rationale
 
     reviewed = kb.is_reviewed()
     advisory = {
@@ -491,6 +645,15 @@ def build_advisory(
             "sources": kb.sources["sources"],
         },
         "chemical_note": _chem_note(chem_reason, chemical, crop, sentence_case(crop_name), sn),
+        "plan_notes": notes,
+        "harvest_in_days": harvest_in_days,
+        "own_product": {
+            "chemical_id": own_product if own_product in kb.chemicals else None,
+            "name": kb.chemicals[own_product]["formulation"] if own_product in kb.chemicals else None,
+            "status": own_status,
+            "message": notes[0],
+        } if own_status else None,
+        "sprays_used": len(in_season),
     }
     return DualAdvisoryOut.model_validate(advisory)
 
@@ -539,6 +702,9 @@ def _rationale(*, diag, tier, healthy, effectively_healthy, disease_name, alt_na
 def _chem_note(reason: str | None, chemical: dict | None, crop: dict, crop_lc: str, disease_lc: str | None) -> str | None:
     if chemical is not None:
         return None
+    history = text.chemical_note_history(reason or "", crop=crop_lc)
+    if history:
+        return history
     if reason == "no_protocol" and not crop.get("chemicalOk", True):
         return text.leafy_note(crop_lc)
     return text.chemical_note(reason or "no_protocol", crop=crop_lc, disease=disease_lc)

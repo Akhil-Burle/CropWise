@@ -35,6 +35,7 @@ ID_RE = re.compile(r"^[a-z]{2,6}_[0-9a-f]{32}$")
 #: kind -> accepted mime types (mirrors DEFAULT_CONSTRAINTS in app/src/services/upload/pipeline.ts)
 ACCEPTED: dict[str, set[str]] = {
     "leaf": {"image/jpeg", "image/png", "image/webp"},
+    "label": {"image/jpeg", "image/png", "image/webp", "image/heic"},
     "soil_card": {
         "image/jpeg",
         "image/png",

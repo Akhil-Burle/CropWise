@@ -54,5 +54,5 @@ def round_money(inr: float) -> float:
     return float(round(inr / 10) * 10)
 
 
-def tank_count(total_water_l: float) -> int:
-    return max(1, math.ceil(total_water_l / KNAPSACK_L))
+def tank_count(total_water_l: float, tank_l: float = KNAPSACK_L) -> int:
+    return max(1, math.ceil(total_water_l / tank_l))
