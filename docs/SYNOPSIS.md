@@ -46,7 +46,7 @@ flowchart TD
 | Soil interpretation | Separate OCR (RapidOCR), extracted-value confirmation and history |
 | Backend | FastAPI with background analysis workers |
 | Storage | Farmer records on the phone; uploads and analyses on the local server |
-| Advisory and tracking | Reviewed protocols, field quantities, treatment records and reminders; the spray history (resistance groups, season limits, waiting periods, whether a spray helped), the next picking date and a pesticide the farmer already has (pack label read by OCR, banned and restricted ingredients flagged) change the advice |
+| Advisory and tracking | Reviewed protocols, field quantities, treatment records and reminders; the spray history (resistance groups, season limits, waiting periods, whether a spray helped), the next picking date, organic-only farming, what is near the field (bees, water, animals) and a pesticide the farmer already has (pack label read by OCR, banned and restricted ingredients flagged) change the advice, and every advice lists the inputs it was based on and those it did not use |
 | Accessibility | English, Hindi and Kannada, read-aloud, large controls, offline cache and outbox |
 ## Expected outcomes and college review evidence
 Deliver a trained CNN and a reproducible comparison of two CNN backbones: dataset/class counts, split documentation, training curves, per-class metrics, confusion matrices, paired statistics and timing measurements, plus a field evaluation on photos from outside the training sources. Discuss quality versus computational cost and make an evidence-based deployment recommendation.

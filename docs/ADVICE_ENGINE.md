@@ -13,12 +13,48 @@ only to *translate* finished English sentences, and every translated sentence is
 ```
 CNN       ─▶ crop, disease, confidence, close alternatives (averaged over up to 3 leaf photos)
 Farmer    ─▶ crop, stage, area, "how much of the field has this"                     ┐
-Phone     ─▶ earlier sprays (product, days ago, did it help), next picking,          │
-             sprayer tank size, a pesticide already at home (pack photo or list)      ├─▶ engine.py ─▶ advisory (English)
+Phone     ─▶ earlier sprays (product, days ago, did it help), next picking (a date),  │
+             sprayer tank size, a pesticide already at home (pack photo or list),     ├─▶ engine.py ─▶ advisory (English)
+             organic farming only, what is near the field (bees, water, animals)      │
 Soil card ─▶ confirmed N, P, K, pH, EC, OC                                            │        │
 Knowledge base (data/*.json) ────────────────────────────────────────────────────────┘        │
                                                                     translate.py (optional) ◀──┘─▶ farmer's language
 ```
+
+## What the advice is based on
+
+This is the complete list. The decision engine reads these twelve inputs and no others. Each advisory carries an
+`inputs` list saying which of them *this* advice used, and the app shows it on the answer screen under **"What this
+advice is based on"**, with what each input changes. An input the farmer has not given is skipped, never guessed.
+
+| Input | Where it comes from | What it changes | If it is missing |
+| --- | --- | --- | --- |
+| Crop | the farmer's field | which diseases and products are possible; products never offered on some crops (sulphur on gourds, copper on peach, mancozeb on guava, chlorothalonil on leafy crops, any spray on malabar spinach) | required |
+| Growth stage | the check | spray water per acre (70%, 85%, 100% of the crop's volume); "pick ripe fruit first" when fruiting | required |
+| Field size | the check, or the answer screen | total amount, water and number of tanks | required |
+| Leaf photos (1 to 3) | the check | what the problem is, and how sure we are; photos that disagree are never "sure" | a soil-only advice, no spray |
+| How much of the field | the answer screen | organic first, or spray now | treated as "not known": fast-moving diseases still spray today |
+| Soil health card (confirmed values) | the check, then the review form | the soil advice and its reasons; unconfirmed values are ignored | no soil advice |
+| Earlier sprays (product, days ago, did it help) | *My sprays* and the sprays marked done | season limit, resistance group, earliest next chemical spray, waiting period still running, failed products dropped, organic spray that failed means "spray today" | no history assumed |
+| Next picking (a day, or a date) | the answer screen | products whose waiting period runs past it are not offered | no limit |
+| A pesticide at home | the answer screen | whether it fits this problem, crop, picking date and history; used when it fits | the engine's own first choice |
+| Sprayer tank size | Settings | the amount to mix per tank, and the number of tanks | a 16 litre knapsack is assumed, and the panel says so |
+| Organic farming only | Settings, or the answer screen | no chemical product is shown (`chemicalUnavailableReason: organic_only`); the recommendation is organic, "spray today" for fast diseases | off: both options are shown |
+| Near the field: bees, water, animals | the answer screen | warnings on the chemical card; a product that is not dangerous to bees or water life is put first when there is a choice (sulphur before abamectin for mites; no alternative for whitefly, so thiamethoxam stays with a strong warning); animals: keep out for the re-entry hours, no feeding of leaves or grass for the waiting period | no extra warnings |
+
+**Not used by the advice, even though the app has or could have the data:**
+- the village and district. They only give the spray-time weather on Home (rain, wind, heat), which is not part of the advice;
+- the weather forecast itself;
+- the crop variety, the sowing date, irrigation, the previous crop, fertiliser use, the farmer's budget and local
+  availability of a product. The app does not ask for them yet.
+
+The app says this in the same panel. Two of them are left out on purpose: the sowing date would only duplicate the growth stage
+the farmer already gives, until there is a reviewed crop calendar for each of the 23 crops to turn it into something
+else; variety and previous crop change nothing in the knowledge base today, so asking would only look thorough.
+
+**What can never change the answer.** None of the optional inputs unlocks a chemical. When the diagnosis is not trusted,
+the plant looks healthy, the crop takes no sprays, or the farmer farms organically, no chemical is shown, whatever else
+was given. They can only make the advice more careful or swap in an equally suitable product.
 
 ## What the engine decides (`engine.py`)
 
@@ -63,7 +99,7 @@ The engine is deterministic: the same input always gives the same advice. It mak
 | `crops.json` | per crop: name, kind, spray litres per acre, whether chemical sprays are offered |
 | `diseases.json` | one record per model class (`<crop>_<disease>`): group, name, symptoms, extra steps, virus vector |
 | `groups.json` | 16 kinds of problem: what it is, how it spreads, cultural steps, organic and chemical options in order of preference, watch-for and call-an-expert lists, soil links |
-| `chemicals.json` | active ingredient, dose per litre, interval, maximum sprays, waiting period (PHI), re-entry, toxicity colour, FRAC/IRAC resistance group and risk, price, crops to avoid |
+| `chemicals.json` | active ingredient, dose per litre, interval, maximum sprays, waiting period (PHI), re-entry, toxicity colour, FRAC/IRAC resistance group and risk, hazards to bees and water life, price, crops to avoid |
 | `products.json` | what the pack-label reader looks for: active-ingredient names (with OCR-tolerant spellings), which combination and strength is which product in `chemicals.json`, and actives that are banned in India or not allowed on a crop |
 | `agents.json` | organic and biological options with dose, method, timing, price |
 | `recipes.json` | farm-made preparations (NSKE, Bordeaux mixture, garlic-chilli extract, starch wash, Jeevamrut) |
@@ -105,9 +141,11 @@ and `test_farmer_inputs_api.py`.
 | --- | --- | --- |
 | Earlier sprays: product, days ago | Every spray marked done in *My sprays*, plus "Add a spray you already did" for sprays from before the app | Sprays older than 120 days do not count. A product already sprayed its maximum number of times this season is not offered. A product sharing a single-site resistance group (FRAC 4, 27, 40, 3; IRAC 4A, 6) with a chemical sprayed in the last 30 days moves behind the alternatives, so metalaxyl is not followed by metalaxyl. Multi-site groups (FRAC M01, M02, M03, M05) may follow each other. The last product's spray interval sets the earliest day for the next chemical spray (`chemical.waitUntil`), and an earlier spray's waiting period that is still running pushes the safe-to-pick date out. |
 | Did it help? (better, same, worse) | A card on Home and a row in *My sprays*, 4 to 21 days after a spray | Only answers from the last 21 days count. An organic spray that did not help turns "organic first" into "spray today". A chemical that did not help is not offered again, nor anything sharing its single-site group, and "the last spray did not help" becomes the first reason to call an expert. |
-| Next picking: within 3 days, about a week, 2 weeks, not for a while | The answer screen, when the crop is flowering or fruiting | A product whose waiting period, plus any wait before the next spray is allowed, runs past the picking is not offered. When none is left, there is no chemical (`harvest_soon`): pick first, or use the organic option. |
+| Next picking: within 3 days, about a week, 2 weeks, not for a while, or an exact date | The answer screen, when the crop is flowering or fruiting | A product whose waiting period, plus any wait before the next spray is allowed, runs past the picking is not offered. When none is left, there is no chemical (`harvest_soon`): pick first, or use the organic option. A date is turned into whole days from today. |
 | A pesticide at home | "Have a pesticide at home?" on the answer screen: a photo of the pack, or the list | `ownProduct` says whether it fits: use it (and the dose shown is for it), same group as the last spray, not for this problem, not for this crop, season limit, did not work last time, waiting period too long, not needed (healthy), or not sure what the problem is. A product that fits replaces the engine's first choice; one that does not leaves the advice unchanged and says why. |
-| Sprayer tank size (10, 15, 16, 20 or 200 L) | Settings | The amount per tank and the number of tanks. |
+| Sprayer tank size (10, 15, 16, 20 or 200 L) | Settings | The amount per tank and the number of tanks. Until it is chosen, a 16 L knapsack is assumed. |
+| Organic farming only | Settings, or "About your field" on the answer screen | No chemical product is shown. The recommendation stays organic, and fast-moving diseases still say "spray today" with the organic option. A pack the farmer owns is answered "you farm organically, so we do not show chemical products". |
+| Near the field: bee boxes or many bees, a pond, canal, well or stream, cattle, goats or poultry | "About your field" on the answer screen | Safety warnings on the chemical card (`chemical.nearbyWarnings`). `chemicals.json` flags which products are toxic to bees or to water life (`hazards`); with a choice the engine puts the safer one first, and says so. These flags come from general hazard classifications of each active ingredient, not from a check of each formulation: the pack label and an agronomist decide. |
 | Up to 3 leaf photos | *Check my crop*, "More leaves (optional)" | See *Several photos* below. |
 
 The history can only make the advice more careful (fewer products, later dates, an earlier expert) or swap in an

@@ -152,11 +152,18 @@ The role returned at login decides the view.
     an earlier spray's waiting period counted in the safe-to-pick date;
   - "Did the spray help?" a few days later: an organic spray that did not help means "spray today" next time; a
     chemical that did not help is not suggested again and an expert comes first;
-  - "When will you pick next?": products whose waiting period runs past it are not offered;
+  - "When will you pick next?" (a few choices, or an exact date): products whose waiting period runs past it are not offered;
   - "Have a pesticide at home?": a photo of the pack (read on the server with the same OCR as soil cards) or the list
     says whether it fits this problem, crop, picking date and history, and warns when the ingredient is banned in
     India or not allowed on the crop;
-  - the sprayer tank size (Settings), for the amount per tank.
+  - the sprayer tank size (Settings), for the amount per tank;
+  - "Organic farming only" (Settings, or on the answer screen): no chemical product is shown;
+  - "Is any of this near your field?" (bees, a pond, canal or well, cattle): safety warnings, and a product that is
+    safer for bees and water life when there is a choice.
+  The answer screen ends with **"What this advice is based on"**: the twelve inputs the engine can use, which of them
+  this advice used, what each one changes, and what is *not* used (village and district only give the spray-time
+  weather; irrigation, previous crop, fertiliser, variety and budget are not asked). The full table is in
+  [docs/ADVICE_ENGINE.md](docs/ADVICE_ENGINE.md#what-the-advice-is-based-on).
 - **Agronomist / admin**: the full dashboard, wizard, OCR/diagnosis detail, transition charts, soil
   trends, analytics, rules library, farmer lookup (`/app/admin/farmers/:id`) with "send advice", and a
   review queue (`/app/admin/review`) of low-confidence / unconfirmed / partial checks. Advice appears on
