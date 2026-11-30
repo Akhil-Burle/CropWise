@@ -136,7 +136,7 @@ describe('decision-engine advisory on the farmer answer screen', () => {
     expect(onNearby).toHaveBeenCalledWith(['bees', 'livestock', 'water']);
     fireEvent.click(screen.getByText('What this advice is based on'));
     expect(screen.getByText(/of 12 possible inputs went into this advice/)).toBeInTheDocument();
-    expect(screen.getByText(/Not used for the advice: your village and district/)).toBeInTheDocument();
+    expect(screen.getByText(/Not used for this advice: your village and district/)).toBeInTheDocument();
     first.unmount();
     renderAnswer(load('organic_only'), { analysis: { ...ANALYSIS, growthStage: 'fruiting', cropId: 'potato' }, inputs: { harvest: null, onHarvest: () => undefined, onOwnProduct: () => undefined, organicOnly: true, onOrganicOnly, nearby: [], onNearby } });
     expect(screen.queryByText('Chemical way')).not.toBeInTheDocument();
