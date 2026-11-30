@@ -23,6 +23,8 @@ cases = {
         harvest_in_days=14,
         own_product="chlorothalonil",
     ),
+    "organic_only": advise(analysis("potato", "potato_late_blight"), organic_only=True, nearby=["water"]),
+    "near_bees": advise(analysis("tomato", "tomato_tomato_yellow_leaf_curl_virus"), nearby=["bees", "livestock"], harvest_in_days=14),
     "harvest_soon": advise(analysis("tomato", "tomato_early_blight"), harvest_in_days=3, own_product="mancozeb"),
 }
 out = Path(__file__).resolve().parents[2] / "app" / "src" / "test" / "fixtures" / "advisories.json"

@@ -1350,6 +1350,24 @@
                             }
                         ],
                         "title": "Ownproduct"
+                    },
+                    "organicOnly": {
+                        "type": "boolean",
+                        "title": "Organiconly",
+                        "default": false
+                    },
+                    "nearby": {
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "bees",
+                                "water",
+                                "livestock"
+                            ]
+                        },
+                        "type": "array",
+                        "maxItems": 3,
+                        "title": "Nearby"
                     }
                 },
                 "type": "object",
@@ -2126,6 +2144,14 @@
                             }
                         ],
                         "title": "Waituntil"
+                    },
+                    "nearbyWarnings": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Nearbywarnings",
+                        "default": []
                     }
                 },
                 "type": "object",
@@ -2607,7 +2633,8 @@
                                     "symptom_only",
                                     "harvest_soon",
                                     "season_limit",
-                                    "not_working"
+                                    "not_working",
+                                    "organic_only"
                                 ]
                             },
                             {
@@ -2837,6 +2864,14 @@
                         "type": "integer",
                         "title": "Spraysused",
                         "default": 0
+                    },
+                    "inputs": {
+                        "items": {
+                            "$ref": "#/components/schemas/InputUsedOut"
+                        },
+                        "type": "array",
+                        "title": "Inputs",
+                        "default": []
                     }
                 },
                 "type": "object",
@@ -3083,6 +3118,50 @@
                 ],
                 "title": "IngredientOut"
             },
+            "InputUsedOut": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "enum": [
+                            "crop",
+                            "stage",
+                            "area",
+                            "leaf_photo",
+                            "spread",
+                            "soil",
+                            "sprays",
+                            "harvest",
+                            "own_product",
+                            "tank",
+                            "organic_only",
+                            "nearby"
+                        ],
+                        "title": "Id"
+                    },
+                    "used": {
+                        "type": "boolean",
+                        "title": "Used"
+                    },
+                    "value": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Value"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "used"
+                ],
+                "title": "InputUsedOut",
+                "description": "NEW: one input the advice can be based on, and whether this advice used it."
+            },
             "JobRefOut": {
                 "properties": {
                     "jobId": {
@@ -3281,7 +3360,8 @@
                             "harvest_soon",
                             "not_needed",
                             "not_sure",
-                            "unknown"
+                            "unknown",
+                            "organic_only"
                         ],
                         "title": "Status"
                     },

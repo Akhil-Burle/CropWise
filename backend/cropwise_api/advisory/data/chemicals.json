@@ -1,11 +1,14 @@
 {
-  "_comment": "Chemical options. STATUS: DRAFT, not yet reviewed by an agronomist. Doses are typical label/extension values per litre of spray; PHI (days between last spray and harvest) is set on the cautious side. The product pack label always wins. Toxicity colour is derived from the active ingredient's oral LD50 using the CIB&RC colour bands; the pack colour is final. resistanceCode is the FRAC (fungicide) or IRAC (insecticide) mode-of-action group; resistanceRisk 'high' marks single-site groups that must not be sprayed back to back, 'low' the multi-site (M) groups. Mancozeb products avoid guava: mancozeb is banned for use on guava (S.O. 4294(E), 3 October 2023).",
+  "_comment": "Chemical options. STATUS: DRAFT, not yet reviewed by an agronomist. Doses are typical label/extension values per litre of spray; PHI (days between last spray and harvest) is set on the cautious side. The product pack label always wins. Toxicity colour is derived from the active ingredient's oral LD50 using the CIB&RC colour bands; the pack colour is final. resistanceCode is the FRAC (fungicide) or IRAC (insecticide) mode-of-action group; resistanceRisk 'high' marks single-site groups that must not be sprayed back to back, 'low' the multi-site (M) groups. Mancozeb products avoid guava: mancozeb is banned for use on guava (S.O. 4294(E), 3 October 2023). hazards lists the nearby things a product is a known danger to: 'bees' (toxic to bees) and 'water' (toxic to fish and water life). They come from general hazard classifications of the active ingredient, not from a check of each formulation: the pack label and an agronomist decide.",
   "mancozeb": {
     "active": "Mancozeb 75% WP",
     "formulation": "Mancozeb 75% WP (wettable powder)",
     "family": "multi-site contact fungicide",
     "resistanceCode": "FRAC M03",
     "resistanceRisk": "low",
+    "hazards": [
+      "water"
+    ],
     "dosePerL": {
       "value": 2.0,
       "unit": "g"
@@ -31,6 +34,9 @@
     "family": "multi-site contact fungicide",
     "resistanceCode": "FRAC M05",
     "resistanceRisk": "low",
+    "hazards": [
+      "water"
+    ],
     "dosePerL": {
       "value": 2.0,
       "unit": "g"
@@ -57,6 +63,9 @@
     "family": "copper contact fungicide and bactericide",
     "resistanceCode": "FRAC M01",
     "resistanceRisk": "low",
+    "hazards": [
+      "water"
+    ],
     "dosePerL": {
       "value": 3.0,
       "unit": "g"
@@ -82,6 +91,9 @@
     "family": "systemic + contact fungicide mix (for downy mildew and late blight)",
     "resistanceCode": "FRAC 4 + M03",
     "resistanceRisk": "high",
+    "hazards": [
+      "water"
+    ],
     "dosePerL": {
       "value": 2.5,
       "unit": "g"
@@ -107,6 +119,9 @@
     "family": "systemic + contact fungicide mix (for downy mildew and late blight)",
     "resistanceCode": "FRAC 27 + M03",
     "resistanceRisk": "high",
+    "hazards": [
+      "water"
+    ],
     "dosePerL": {
       "value": 3.0,
       "unit": "g"
@@ -132,6 +147,9 @@
     "family": "systemic fungicide (for downy mildew)",
     "resistanceCode": "FRAC 40",
     "resistanceRisk": "high",
+    "hazards": [
+      "water"
+    ],
     "dosePerL": {
       "value": 1.0,
       "unit": "g"
@@ -155,6 +173,7 @@
     "family": "contact fungicide and mite killer",
     "resistanceCode": "FRAC M02",
     "resistanceRisk": "low",
+    "hazards": [],
     "dosePerL": {
       "value": 3.0,
       "unit": "g"
@@ -187,6 +206,9 @@
     "family": "systemic fungicide (for powdery mildew, rusts and leaf spots)",
     "resistanceCode": "FRAC 3",
     "resistanceRisk": "high",
+    "hazards": [
+      "water"
+    ],
     "dosePerL": {
       "value": 1.0,
       "unit": "ml"
@@ -210,6 +232,10 @@
     "family": "miticide and insecticide",
     "resistanceCode": "IRAC 6",
     "resistanceRisk": "high",
+    "hazards": [
+      "bees",
+      "water"
+    ],
     "dosePerL": {
       "value": 0.5,
       "unit": "ml"
@@ -233,6 +259,10 @@
     "family": "systemic insecticide (for whitefly, aphids and psyllids)",
     "resistanceCode": "IRAC 4A",
     "resistanceRisk": "high",
+    "hazards": [
+      "bees",
+      "water"
+    ],
     "dosePerL": {
       "value": 0.3,
       "unit": "g"

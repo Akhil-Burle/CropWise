@@ -100,6 +100,16 @@ class FarmerInputApiTests(unittest.TestCase):
         self.assertEqual(a["spraysUsed"], 1)
         self.assertTrue(a["planNotes"])
 
+    def test_organic_only_and_nearby_reach_the_engine(self) -> None:
+        r = self.client.post(f"/api/analysis/{self.id}/advisory", json={"organicOnly": True, "nearby": ["bees"]}).json()
+        self.assertIsNone(r["chemical"])
+        self.assertEqual(r["chemicalUnavailableReason"], "organic_only")
+        used = {i["id"]: i["used"] for i in r["inputs"]}
+        self.assertTrue(used["organic_only"] and used["nearby"])
+        self.assertEqual(self.client.post(f"/api/analysis/{self.id}/advisory", json={"nearby": ["lava"]}).status_code, 422)
+        plain = self.client.post(f"/api/analysis/{self.id}/advisory", json={"nearby": ["livestock"]}).json()
+        self.assertEqual(len(plain["chemical"]["nearbyWarnings"]), 1)
+
     def test_typed_product_names_are_matched(self) -> None:
         sprays = [{"product": f"Mancozeb 75% WP {i}", "type": "chemical", "daysAgo": d} for i, d in enumerate((30, 20, 10))]
         a = self.client.post(f"/api/analysis/{self.id}/advisory", json={"sprays": sprays}).json()

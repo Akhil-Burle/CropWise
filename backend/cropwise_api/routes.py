@@ -400,6 +400,8 @@ def _advisory(
             "harvest_in_days": extra.harvest_in_days,
             "tank_l": extra.tank_l,
             "own_product": extra.own_product,
+            "organic_only": extra.organic_only,
+            "nearby": list(extra.nearby),
             "sprays": [
                 {"chemical_id": chemical_id(sp), "kind": sp.type, "days_ago": sp.days_ago, "outcome": sp.outcome}
                 for sp in extra.sprays

@@ -462,6 +462,7 @@ OWN_PRODUCT = {
     "not_needed": "Your plant looks healthy, so do not spray {name}. Keep it for when you need it.",
     "not_sure": "We are not sure what the problem is, so do not spray {name} yet. Ask your agriculture officer first.",
     "unknown": "We do not know this product, so we cannot say if it fits. Ask your agriculture officer or KVK.",
+    "organic_only": "You farm organically, so we do not show chemical products. {name} is not part of this advice.",
 }
 
 
@@ -474,4 +475,33 @@ def chemical_note_history(reason: str, *, crop: str) -> str | None:
         "harvest_soon": "Every chemical option for this needs a longer wait before picking than the time to your next picking. Pick first, or use the organic option, which needs no wait.",
         "season_limit": f"You have already used the chemical options for this on {crop} the most times allowed this season. Use the organic option, and ask your agriculture officer before spraying more.",
         "not_working": "The chemical option did not stop this last time. Do not repeat it. Ask your agriculture officer which product to try, or whether it is a different problem.",
+        "organic_only": "You farm organically, so only organic options are shown.",
     }.get(reason)
+
+
+# ----------------------------------------------------------------------------- what is near the field
+
+
+def nearby_warnings(nearby: set[str], active: str, hazards: set[str], reentry_hours: float, phi_days: int) -> list[str]:
+    """Safety sentences for what the farmer says is near the field. Shown on the chemical card."""
+    out: list[str] = []
+    if "bees" in nearby:
+        if "bees" in hazards:
+            out.append(f"{active} is very toxic to bees. Do not spray it when the crop or the weeds around it are in flower, or when bees are flying. Spray late in the evening, and move bee boxes away if you can.")
+        else:
+            out.append("Bees are near your field. Spray late in the evening, when they are back in the box, and not on flowers.")
+    if "water" in nearby:
+        if "water" in hazards:
+            out.append(f"{active} is toxic to fish and water life. Do not spray when the wind blows towards the water, and keep well away from it.")
+        out.append("A pond, canal, well or stream is near your field. Never wash the sprayer or the empty packs in it, and do not pour left-over spray into it.")
+    if "livestock" in nearby:
+        out.append(f"Keep cattle, goats and poultry out of the sprayed field for {int(reentry_hours)} hours. Do not feed them leaves or grass from it for {days_word(phi_days)}, and never give them water used to rinse the sprayer.")
+    return out
+
+
+def note_hazard_swap(nearby_what: str, chosen: str, avoided: str) -> str:
+    return f"{nearby_what} near your field, so we chose {chosen} ahead of {avoided}, which is more dangerous for them."
+
+
+def note_organic_only() -> str:
+    return "You farm organically, so we show only organic options. If it keeps spreading, ask your agriculture officer or KVK."

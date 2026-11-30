@@ -308,6 +308,10 @@ class AdvisoryRequestIn(Wire):
     tank_l: float | None = Field(default=None, ge=5, le=1000)
     #: chemical id of a product the farmer already has
     own_product: str | None = Field(default=None, max_length=60, pattern=r"^[a-z0-9_]+$")
+    #: the farmer farms organically: no chemical product is shown
+    organic_only: bool = False
+    #: what is near the field: adds safety warnings and prefers a product that is safer for it
+    nearby: list[Literal["bees", "water", "livestock"]] = Field(default_factory=list, max_length=3)
 
 
 # ---------------------------------------------------------------- products

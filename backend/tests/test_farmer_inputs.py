@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from cropwise_api.advisory.products import catalog, identify, load as load_products, match_name, validate as validate_products  # noqa: E402
-from test_advisory import KB, advise, analysis  # noqa: E402
+from test_advisory import KB, SOIL, advise, analysis  # noqa: E402
 
 LATE_BLIGHT = ("potato", "potato_late_blight")
 EARLY_BLIGHT = ("tomato", "tomato_early_blight")
@@ -116,6 +116,83 @@ class SprayHistoryTests(unittest.TestCase):
         a = advise(analysis(*EARLY_BLIGHT, conf=0.5), sprays=[organic(7, "worse")], own_product="mancozeb")
         self.assertIsNone(a.chemical)
         self.assertEqual(a.own_product.status, "not_sure")
+
+
+class OrganicOnlyTests(unittest.TestCase):
+    def test_no_chemical_is_shown_and_the_advice_still_says_what_to_do(self) -> None:
+        a = advise(analysis(*LATE_BLIGHT), organic_only=True, spread="most")
+        self.assertIsNone(a.chemical)
+        self.assertEqual(a.chemical_unavailable_reason, "organic_only")
+        self.assertTrue(a.organic.agents)
+        self.assertEqual(a.recommendation, "combined")  # spray today with the organic option, no "chemical advised"
+        self.assertTrue(any("farm organically" in n for n in a.plan_notes))
+        self.assertNotIn("chemical spray", a.recommendation_text.lower())
+
+    def test_off_by_default(self) -> None:
+        self.assertIsNotNone(advise(analysis(*LATE_BLIGHT)).chemical)
+
+    def test_an_own_chemical_is_not_used(self) -> None:
+        a = advise(analysis(*EARLY_BLIGHT), organic_only=True, own_product="mancozeb")
+        self.assertEqual(a.own_product.status, "organic_only")
+
+    def test_it_never_hides_a_healthy_or_unsure_answer(self) -> None:
+        self.assertEqual(advise(analysis("tomato", None), organic_only=True, own_product="mancozeb").own_product.status, "not_needed")
+        self.assertEqual(advise(analysis(*EARLY_BLIGHT, conf=0.5), organic_only=True).chemical_unavailable_reason, "low_confidence")
+
+
+class NearbyTests(unittest.TestCase):
+    MITE = ("tomato", "tomato_spider_mites_two_spotted_spider_mite")
+
+    def test_bees_make_the_engine_prefer_a_product_that_is_safe_for_them(self) -> None:
+        plain = advise(analysis(*self.MITE))
+        self.assertIn("Abamectin", plain.chemical.active_ingredient)
+        a = advise(analysis(*self.MITE), nearby=["bees"])
+        self.assertIn("Sulphur", a.chemical.active_ingredient)
+        self.assertTrue(any("Bees are" in n and "ahead of" in n for n in a.plan_notes))
+
+    def test_a_dangerous_product_is_kept_when_there_is_no_alternative_but_warns(self) -> None:
+        a = advise(analysis("tomato", "tomato_tomato_yellow_leaf_curl_virus"), nearby=["bees", "water"])
+        self.assertIn("Thiamethoxam", a.chemical.active_ingredient)
+        self.assertTrue(any("very toxic to bees" in w for w in a.chemical.nearby_warnings))
+        self.assertTrue(any("fish and water life" in w for w in a.chemical.nearby_warnings))
+        self.assertTrue(set(a.chemical.nearby_warnings) <= set(a.chemical.warnings))
+
+    def test_animals_get_the_reentry_and_feeding_wait(self) -> None:
+        a = advise(analysis(*EARLY_BLIGHT), nearby=["livestock"])
+        (w,) = a.chemical.nearby_warnings
+        self.assertIn("24 hours", w)
+        self.assertIn("7 days", w)
+
+    def test_nothing_near_means_no_extra_warnings(self) -> None:
+        self.assertEqual(advise(analysis(*EARLY_BLIGHT)).chemical.nearby_warnings, [])
+
+
+class InputsListTests(unittest.TestCase):
+    def used(self, a) -> dict:
+        return {i.id: i.used for i in a.inputs}
+
+    def test_lists_every_input_and_marks_what_was_used(self) -> None:
+        a = advise(analysis(*EARLY_BLIGHT))
+        u = self.used(a)
+        self.assertEqual(len(a.inputs), 12)
+        self.assertTrue(u["crop"] and u["stage"] and u["area"] and u["leaf_photo"])
+        self.assertFalse(any(u[k] for k in ("spread", "soil", "sprays", "harvest", "own_product", "tank", "organic_only", "nearby")))
+
+    def test_marks_the_extras_that_were_given(self) -> None:
+        a = advise(analysis(*EARLY_BLIGHT, soil=SOIL, confirmed=True), spread="some", harvest_in_days=14, tank_l=20,
+                   sprays=[chem("mancozeb", 5)], own_product="chlorothalonil", organic_only=False, nearby=["water"])
+        u = self.used(a)
+        self.assertTrue(all(u[k] for k in ("spread", "soil", "sprays", "harvest", "own_product", "tank", "nearby")))
+        self.assertFalse(u["organic_only"])
+        self.assertEqual({i.id: i.value for i in a.inputs}["sprays"], "1")
+
+    def test_an_unconfirmed_soil_card_is_not_used(self) -> None:
+        a = advise(analysis(*EARLY_BLIGHT, soil=SOIL, confirmed=False))
+        soil = next(i for i in a.inputs if i.id == "soil")
+        self.assertEqual((soil.used, soil.value), (False, "unconfirmed"))
+
+    def test_no_leaf_photo_means_it_was_not_used(self) -> None:
+        self.assertFalse(self.used(advise(analysis("tomato", None, leaf=False, soil=SOIL, confirmed=True)))["leaf_photo"])
 
 
 class OwnProductTests(unittest.TestCase):

@@ -117,6 +117,8 @@ def validate(kb: KnowledgeBase) -> list[str]:
         code = c.get("resistanceCode")
         if not isinstance(code, str) or not resistance_groups(code):
             p.append(f"chemical {cid}: resistanceCode must look like 'FRAC M03', 'FRAC 4 + M03' or 'IRAC 4A'")
+        if not isinstance(c.get("hazards"), list) or not set(c["hazards"]) <= {"bees", "water"}:
+            p.append(f"chemical {cid}: hazards must be a list with 'bees' and/or 'water'")
         if c.get("resistanceRisk") not in {"high", "low"}:
             p.append(f"chemical {cid}: resistanceRisk must be high or low")
     for aid, a in kb.agents.items():

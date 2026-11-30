@@ -112,7 +112,8 @@
       "safeHarvestDate": "2026-06-15",
       "why": "Metalaxyl 8% + Mancozeb 64% WP is a standard choice against a fast-moving blight disease. It is a systemic + contact fungicide mix (for downy mildew and late blight).",
       "resistanceCode": "FRAC 4 + M03",
-      "waitUntil": null
+      "waitUntil": null,
+      "nearbyWarnings": []
     },
     "chemicalUnavailableReason": null,
     "organic": {
@@ -497,7 +498,69 @@
     "planNotes": [],
     "harvestInDays": null,
     "ownProduct": null,
-    "spraysUsed": 0
+    "spraysUsed": 0,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Potato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "flowering"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": true,
+        "value": "some"
+      },
+      {
+        "id": "soil",
+        "used": true,
+        "value": "confirmed"
+      },
+      {
+        "id": "sprays",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "harvest",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "own_product",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "nearby",
+        "used": false,
+        "value": null
+      }
+    ]
   },
   "healthy": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -630,7 +693,69 @@
     "planNotes": [],
     "harvestInDays": null,
     "ownProduct": null,
-    "spraysUsed": 0
+    "spraysUsed": 0,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Tomato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "fruiting"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "soil",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "sprays",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "harvest",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "own_product",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "nearby",
+        "used": false,
+        "value": null
+      }
+    ]
   },
   "unsure": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -764,7 +889,69 @@
     "planNotes": [],
     "harvestInDays": null,
     "ownProduct": null,
-    "spraysUsed": 0
+    "spraysUsed": 0,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Tomato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "fruiting"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "soil",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "sprays",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "harvest",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "own_product",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "nearby",
+        "used": false,
+        "value": null
+      }
+    ]
   },
   "virus": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -880,7 +1067,8 @@
       "safeHarvestDate": "2026-06-08",
       "why": "Thiamethoxam 25% WG kills the insects that spread this disease. It will not cure plants that already have it.",
       "resistanceCode": "IRAC 4A",
-      "waitUntil": null
+      "waitUntil": null,
+      "nearbyWarnings": []
     },
     "chemicalUnavailableReason": null,
     "organic": {
@@ -1160,7 +1348,69 @@
     "planNotes": [],
     "harvestInDays": null,
     "ownProduct": null,
-    "spraysUsed": 0
+    "spraysUsed": 0,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Tomato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "fruiting"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "soil",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "sprays",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "harvest",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "own_product",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "nearby",
+        "used": false,
+        "value": null
+      }
+    ]
   },
   "with_history": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -1276,7 +1526,8 @@
       "safeHarvestDate": "2026-06-14",
       "why": "Chlorothalonil 75% WP is a standard choice against a fungal leaf disease. It is a multi-site contact fungicide.",
       "resistanceCode": "FRAC M05",
-      "waitUntil": "2026-06-07"
+      "waitUntil": "2026-06-07",
+      "nearbyWarnings": []
     },
     "chemicalUnavailableReason": null,
     "organic": {
@@ -1534,7 +1785,847 @@
       "status": "use_it",
       "message": "You can use Chlorothalonil 75% WP for this. The dose below is for it. Follow the pack label if it says something different."
     },
-    "spraysUsed": 1
+    "spraysUsed": 1,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Tomato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "fruiting"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "soil",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "sprays",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "harvest",
+        "used": true,
+        "value": "14"
+      },
+      {
+        "id": "own_product",
+        "used": true,
+        "value": "Chlorothalonil 75% WP"
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "nearby",
+        "used": false,
+        "value": null
+      }
+    ]
+  },
+  "organic_only": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Potato",
+    "diseaseName": "Late blight",
+    "isHealthy": false,
+    "lowConfidence": false,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": null,
+    "chemicalUnavailableReason": "organic_only",
+    "organic": {
+      "agents": [
+        {
+          "id": "bordeaux",
+          "name": "Copper sulphate for Bordeaux mixture (1%)",
+          "type": "other",
+          "dose": {
+            "perArea": {
+              "value": 2.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 4.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Mix it with the same weight of fresh lime, using the recipe below, and use it the same day.",
+          "timing": "Early morning or evening. Do not use on young tender leaves",
+          "frequency": "Every 14 days, at most 3 times"
+        },
+        {
+          "id": "trichoderma_foliar",
+          "name": "Trichoderma (friendly fungus) spray",
+          "type": "fungal",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray. Do not mix with fungicides.",
+          "timing": "Evening, so sunlight does not kill the spores",
+          "frequency": "Every 10 days"
+        },
+        {
+          "id": "pseudomonas_foliar",
+          "name": "Pseudomonas fluorescens (friendly bacteria) spray",
+          "type": "bacterial",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water, leave 30 minutes, then spray both sides of the leaves. Do not mix with copper or other fungicides.",
+          "timing": "Evening",
+          "frequency": "Every 10 days"
+        }
+      ],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 5.0,
+        "note": "Organic sprays only protect healthy leaves. This disease is too fast for them alone once it is spreading, so act early."
+      },
+      "recipes": [
+        {
+          "id": "bordeaux",
+          "title": "Bordeaux mixture 1%",
+          "yields": "10 litres of spray",
+          "prepTime": "20 minutes",
+          "ingredients": [
+            {
+              "name": "Copper sulphate (blue vitriol)",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Fresh quicklime (or 130 g slaked lime)",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Clean water, in two plastic or earthen pots (never metal)",
+              "quantity": "10 litres in all"
+            }
+          ],
+          "steps": [
+            "Dissolve the copper sulphate in 5 litres of water in one pot.",
+            "Mix the lime in 5 litres of water in the other pot.",
+            "Pour the copper sulphate solution slowly into the lime milk while stirring.",
+            "Dip a clean iron nail for one minute. If it turns reddish, add a little more lime until it stays clean.",
+            "Strain and spray the same day."
+          ],
+          "shelfLife": "Use within 24 hours.",
+          "caution": "Do not mix or store in metal vessels. Wear gloves and goggles. Copper builds up in soil, so do not use it more than the 3 sprays suggested."
+        }
+      ],
+      "traps": [],
+      "companionCrops": [],
+      "amendments": [],
+      "culturalPractices": [
+        "Remove and bury the badly hit leaves and stems at once. Take them out in a bag so spores do not fall on healthy plants.",
+        "Do not irrigate by sprinkler and do not water in the evening. Keep the leaves as dry as you can.",
+        "Earth up potato rows well so tubers are covered. Do not store tubers from badly hit plants.",
+        "Check the field every 2 to 3 days while the weather stays cool and wet.",
+        "Next season, use healthy seed and do not grow potato or its relatives in this plot again."
+      ],
+      "usage": "Use one of these at each spray and switch between them. Do not mix them in one tank unless the pack says you can."
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": null,
+      "organic": {
+        "total": 7500.0,
+        "perArea": 3750.0,
+        "lines": [
+          {
+            "label": "Copper sulphate for Bordeaux mixture (1%) (3 sprays)",
+            "amount": 4800.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 2700.0
+          }
+        ]
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Late blight",
+        "detail": "The leaf photo matched Late blight at 93% confidence."
+      },
+      {
+        "source": "diagnosis",
+        "title": "How much of the field",
+        "detail": "We do not know how much of the field is affected. Tell us below, and the advice will change if needed."
+      },
+      {
+        "source": "stage",
+        "title": "Fruiting",
+        "detail": "Fruiting stage: the spray volume is set to 200 litres per acre for the size of the plants."
+      },
+      {
+        "source": "history",
+        "title": "Organic only",
+        "detail": "You farm organically, so we show only organic options. If it keeps spreading, ask your agriculture officer or KVK."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "Your potato has late blight",
+    "summary": "This is a fast-moving blight disease. A water mould that makes dark, greasy patches on leaves and stems. In damp weather you may see white fuzz under the leaf. In cool, wet weather it can destroy a field in a few days.",
+    "howItSpreads": "Spores travel on wind and rain, and also on infected seed potatoes and seedlings. It spreads fastest in cool, cloudy, wet or foggy weather.",
+    "recommendation": "combined",
+    "recommendationText": "Spray today with the organic option and repeat on schedule. This problem spreads fast, so do not wait.",
+    "urgency": "high",
+    "confidenceTier": "sure",
+    "spread": null,
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Clean up and spray today",
+        "detail": "Remove and bury the badly hit leaves and stems at once. Take them out in a bag so spores do not fall on healthy plants. Then spray today. Use Copper sulphate for Bordeaux mixture (1%): 4 kg for your 2 acres. Early morning or evening. Do not use on young tender leaves. If you have ripe fruit, pick it before you spray."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 4,
+        "title": "Is it still spreading?",
+        "detail": "Look at the new leaves and at the plants nearby. If it is still spreading after this spray, call your agriculture officer or KVK. Do not keep spraying more and more."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Spray again after 7 days",
+        "detail": "Repeat the spray. Use Trichoderma (friendly fungus) spray this time, so you switch between the options."
+      },
+      {
+        "when": "day14",
+        "dayOffset": 14,
+        "title": "Check again with CropWise",
+        "detail": "Take a new leaf photo. If it looks healthy, stop spraying and keep watching for two more weeks. If not, show it to your agriculture officer."
+      }
+    ],
+    "watchFor": [
+      "New dark patches on young leaves or stems",
+      "White fuzz under the leaves in the morning",
+      "Brown, firm rot on fruit or tubers"
+    ],
+    "callExpertIf": [
+      "It reaches the fruit, tubers or stems",
+      "It has spread to more plants after 3 days of treatment",
+      "The weather stays cool and wet for several more days"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": "You farm organically, so only organic options are shown.",
+    "machineTranslated": null,
+    "planNotes": [
+      "You farm organically, so we show only organic options. If it keeps spreading, ask your agriculture officer or KVK."
+    ],
+    "harvestInDays": null,
+    "ownProduct": null,
+    "spraysUsed": 0,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Potato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "fruiting"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "soil",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "sprays",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "harvest",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "own_product",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": true,
+        "value": "on"
+      },
+      {
+        "id": "nearby",
+        "used": true,
+        "value": "water"
+      }
+    ]
+  },
+  "near_bees": {
+    "id": "adv-an_00000000000000000000000000000000",
+    "analysisId": "an_00000000000000000000000000000000",
+    "cropName": "Tomato",
+    "diseaseName": "Tomato yellow leaf curl virus",
+    "isHealthy": false,
+    "lowConfidence": false,
+    "area": 2.0,
+    "areaUnit": "acre",
+    "chemical": {
+      "productName": null,
+      "activeIngredient": "Thiamethoxam 25% WG",
+      "formulation": "Thiamethoxam 25% WG (water-dispersible granules)",
+      "dose": {
+        "perArea": {
+          "value": 60.0,
+          "unit": "g"
+        },
+        "total": {
+          "value": 120.0,
+          "unit": "g"
+        }
+      },
+      "water": {
+        "perArea": {
+          "value": 200.0,
+          "unit": "L"
+        },
+        "total": {
+          "value": 400.0,
+          "unit": "L"
+        }
+      },
+      "tank": {
+        "tankSizeL": 16.0,
+        "tankCount": 25,
+        "dosePerTank": {
+          "value": 4.8,
+          "unit": "g"
+        }
+      },
+      "toxicity": {
+        "class": "blue",
+        "label": "Moderately toxic (blue)",
+        "description": "Blue triangle. Harmful. Always wear protective gear and keep away from children and animals."
+      },
+      "phiDays": 7,
+      "reentryHours": 48.0,
+      "sprayTiming": "Spray in the evening when bees are not flying, and not on open flowers. Use at most 2 times in a season.",
+      "maxApplications": 2,
+      "intervalDays": 14,
+      "ppe": [
+        {
+          "id": "gloves",
+          "label": "Nitrile gloves (not cloth)",
+          "icon": "gloves",
+          "required": true
+        },
+        {
+          "id": "mask",
+          "label": "Respirator mask (N95 or better)",
+          "icon": "mask",
+          "required": true
+        },
+        {
+          "id": "goggles",
+          "label": "Splash goggles",
+          "icon": "goggles",
+          "required": true
+        },
+        {
+          "id": "coverall",
+          "label": "Full-sleeve coverall or apron",
+          "icon": "coverall",
+          "required": true
+        },
+        {
+          "id": "boots",
+          "label": "Rubber boots",
+          "icon": "boots",
+          "required": true
+        },
+        {
+          "id": "cap",
+          "label": "Head cover",
+          "icon": "cap",
+          "required": true
+        }
+      ],
+      "storage": [
+        "Keep it in the original labelled container, locked, away from food, feed and children.",
+        "Store it in a dry, shaded, ventilated place."
+      ],
+      "disposal": [
+        "Rinse the empty pack three times, pour the rinse water into the spray tank, then puncture the pack.",
+        "Never wash sprayers in ponds, wells or streams. Bury empty packs away from water or give them back to the dealer."
+      ],
+      "firstAid": [
+        "Skin: take off soaked clothes and wash the skin with soap and plenty of water for 15 minutes.",
+        "Eyes: rinse with clean running water for 15 minutes.",
+        "Swallowed or feeling dizzy: do not make the person vomit. Call 108 and take the product label to the doctor."
+      ],
+      "warnings": [
+        "Thiamethoxam 25% WG is very toxic to bees. Do not spray it when the crop or the weeds around it are in flower, or when bees are flying. Spray late in the evening, and move bee boxes away if you can.",
+        "Keep cattle, goats and poultry out of the sprayed field for 48 hours. Do not feed them leaves or grass from it for 7 days, and never give them water used to rinse the sprayer.",
+        "Pick all the ripe fruit before you spray. You cannot harvest for the waiting period afterwards.",
+        "Do not eat, drink, smoke or chew tobacco while mixing or spraying.",
+        "Spray with the wind at your back. Do not spray when the wind is strong or when rain is expected within 6 hours.",
+        "Keep children, pregnant women and animals out of the field until the re-entry time has passed."
+      ],
+      "complianceNote": "Use only a product that is registered in India for tomato and for this problem, and follow its label. Check the registration number and expiry date before you buy, buy from a licensed dealer and keep the bill. If the label says something different from this advice, follow the label.",
+      "rotationNote": null,
+      "requiresAcknowledgement": true,
+      "safeHarvestDate": "2026-06-08",
+      "why": "Thiamethoxam 25% WG kills the insects that spread this disease. It will not cure plants that already have it.",
+      "resistanceCode": "IRAC 4A",
+      "waitUntil": null,
+      "nearbyWarnings": [
+        "Thiamethoxam 25% WG is very toxic to bees. Do not spray it when the crop or the weeds around it are in flower, or when bees are flying. Spray late in the evening, and move bee boxes away if you can.",
+        "Keep cattle, goats and poultry out of the sprayed field for 48 hours. Do not feed them leaves or grass from it for 7 days, and never give them water used to rinse the sprayer."
+      ]
+    },
+    "chemicalUnavailableReason": null,
+    "organic": {
+      "agents": [
+        {
+          "id": "neem_oil",
+          "name": "Neem oil (1500 ppm azadirachtin) with a little soap",
+          "type": "botanical",
+          "dose": {
+            "perArea": {
+              "value": 600.0,
+              "unit": "ml"
+            },
+            "total": {
+              "value": 1.2,
+              "unit": "L"
+            }
+          },
+          "method": "Mix with a few drops of mild liquid soap, shake well and spray both sides of the leaves.",
+          "timing": "Early morning or evening, never in hot midday sun",
+          "frequency": "Every 7 days"
+        },
+        {
+          "id": "beauveria",
+          "name": "Beauveria bassiana (insect-killing fungus)",
+          "type": "fungal",
+          "dose": {
+            "perArea": {
+              "value": 1.0,
+              "unit": "kg"
+            },
+            "total": {
+              "value": 2.0,
+              "unit": "kg"
+            }
+          },
+          "method": "Stir the powder in clean water and spray the underside of the leaves. Do not mix with fungicides.",
+          "timing": "Evening. It needs humid weather to work",
+          "frequency": "Every 7 days, 3 times"
+        },
+        {
+          "id": "garlic_chilli",
+          "name": "Garlic and chilli extract",
+          "type": "botanical",
+          "dose": {
+            "perArea": {
+              "value": 6.0,
+              "unit": "L"
+            },
+            "total": {
+              "value": 12.0,
+              "unit": "L"
+            }
+          },
+          "method": "Make it with the recipe below, then mix 30 ml of the extract in each litre of water.",
+          "timing": "Evening. Test on a few plants first",
+          "frequency": "Every 7 days"
+        }
+      ],
+      "effectiveness": {
+        "relativePct": 0.0,
+        "onsetDays": 0.0,
+        "note": "Nothing cures a plant that already has the virus. These steps only protect the healthy plants by keeping the insects down."
+      },
+      "recipes": [
+        {
+          "id": "garlic_chilli",
+          "title": "Garlic and chilli extract",
+          "yields": "About 1 litre of extract (makes 30 litres of spray)",
+          "prepTime": "Overnight (about 20 minutes of work)",
+          "ingredients": [
+            {
+              "name": "Garlic",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Green chillies",
+              "quantity": "100 g"
+            },
+            {
+              "name": "Water",
+              "quantity": "1 litre"
+            },
+            {
+              "name": "Mild liquid soap",
+              "quantity": "5 ml"
+            }
+          ],
+          "steps": [
+            "Grind the garlic and chillies to a fine paste.",
+            "Mix the paste into the water and leave it overnight.",
+            "Strain through a cloth and add the soap.",
+            "Mix 30 ml of this extract in each litre of spray water."
+          ],
+          "shelfLife": "Keeps for up to 3 days in a cool, shaded place.",
+          "caution": "Wear gloves and keep it away from your eyes. Test on a few plants first."
+        }
+      ],
+      "traps": [
+        {
+          "name": "Yellow sticky traps",
+          "detail": "Hang just above the plant tops. They catch whitefly and aphids and tell you how many insects there are. Clean or replace when full.",
+          "perArea": {
+            "value": 20.0,
+            "unit": "traps"
+          }
+        }
+      ],
+      "companionCrops": [
+        {
+          "name": "Maize or sorghum border rows",
+          "benefit": "Tall rows around the field stop insects flying in and carrying the virus"
+        }
+      ],
+      "amendments": [],
+      "culturalPractices": [
+        "Pull out the plants that are clearly sick, put them in a bag and bury or burn them. Do not leave them lying in the field.",
+        "Control the small insects that carry the virus. Look under the leaves and use the sticky traps below.",
+        "Weed the field and bunds. Weeds hide the insects and the virus.",
+        "Wash your hands with soap before touching healthy plants after you have handled sick ones.",
+        "Next season, buy healthy seedlings or seed, and choose a variety that is tolerant to this virus if one is sold near you."
+      ],
+      "usage": "Use one of these at each spray and switch between them. Do not mix them in one tank unless the pack says you can."
+    },
+    "cost": {
+      "currency": "INR",
+      "chemical": {
+        "total": 4260.0,
+        "perArea": 2130.0,
+        "lines": [
+          {
+            "label": "Product (2 sprays)",
+            "amount": 2160.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 1800.0
+          },
+          {
+            "label": "Protective gear (share per acre)",
+            "amount": 300.0
+          }
+        ]
+      },
+      "organic": {
+        "total": 4500.0,
+        "perArea": 2250.0,
+        "lines": [
+          {
+            "label": "Neem oil (1500 ppm azadirachtin) with a little soap (3 sprays)",
+            "amount": 1800.0
+          },
+          {
+            "label": "Spraying labour",
+            "amount": 2700.0
+          }
+        ]
+      },
+      "note": "This is the cost of protecting the crop for this season only, at typical shop prices. Your prices will differ, so use it to compare the two options and not as a quote. It counts labour at about ₹450 per spray per acre. The organic cost is for the first option, sprayed 3 times, and the chemical cost is for the number of sprays shown."
+    },
+    "rationale": [
+      {
+        "source": "diagnosis",
+        "title": "Tomato yellow leaf curl virus",
+        "detail": "The leaf photo matched Tomato yellow leaf curl virus at 93% confidence."
+      },
+      {
+        "source": "diagnosis",
+        "title": "How much of the field",
+        "detail": "We do not know how much of the field is affected. Tell us below, and the advice will change if needed."
+      },
+      {
+        "source": "stage",
+        "title": "Fruiting",
+        "detail": "Fruiting stage: the spray volume is set to 200 litres per acre for the size of the plants. Pick ripe fruit before spraying, because of the waiting period."
+      },
+      {
+        "source": "history",
+        "title": "Next picking",
+        "detail": "You plan to pick in 14 days. Thiamethoxam 25% WG needs 7 days before picking, so it fits."
+      }
+    ],
+    "disclaimer": "This advice is a draft that follows general crop-protection guidance. It has not yet been checked by an agronomist. Always check with your local Krishi Vigyan Kendra (KVK) or agriculture officer before you spray, and read the product label. The label dose and waiting period always come first.",
+    "saved": false,
+    "generatedAt": "2026-06-01T06:00:00+00:00",
+    "contentLang": "en",
+    "headline": "Your tomato has yellow leaf curl virus",
+    "summary": "This is a virus disease. A virus inside the plant. It makes leaves curl, twist, turn yellow or show a light and dark green mosaic, and the plant stays small with poor fruit. There is no medicine that cures a virus. The aim is to stop it reaching healthy plants.",
+    "howItSpreads": "Small insects such as whitefly, aphids and thrips carry the virus from sick plants to healthy ones. Some viruses also spread on hands and tools, or through seed.",
+    "recommendation": "remove_and_protect",
+    "recommendationText": "There is no medicine for a virus. Remove the sick plants and keep the small insects down, to protect the healthy plants.",
+    "urgency": "medium",
+    "confidenceTier": "sure",
+    "spread": null,
+    "steps": [
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Remove sick plants and set traps",
+        "detail": "Pull out the plants that are clearly sick, put them in a bag and bury or burn them. Do not leave them lying in the field. Hang the sticky traps shown below, just above the plant tops."
+      },
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "Spray to keep the insects down",
+        "detail": "Use Neem oil (1500 ppm azadirachtin) with a little soap: 1.2 L for your 2 acres. Early morning or evening, never in hot midday sun. Spray the underside of the leaves."
+      },
+      {
+        "when": "today",
+        "dayOffset": 0,
+        "title": "If the insects are many, use the chemical option",
+        "detail": "The chemical option shown above kills the insects that spread the virus, but it will not cure plants that already have it. Use it only if the traps are full or the insects keep coming back. If you spray today, the crop is safe to harvest from 8 June 2026."
+      },
+      {
+        "when": "day3",
+        "dayOffset": 3,
+        "title": "Check the traps and the plants",
+        "detail": "Count the insects on the traps. If the number grows, spray again. Pull out any new plants that show the signs."
+      },
+      {
+        "when": "day7",
+        "dayOffset": 7,
+        "title": "Spray again",
+        "detail": "Repeat the spray, and clear the weeds on the bunds and around the field, where the insects live."
+      },
+      {
+        "when": "day14",
+        "dayOffset": 14,
+        "title": "Check the whole field",
+        "detail": "Walk the field and look for new plants with curled or mottled leaves. Remove them at once."
+      },
+      {
+        "when": "ongoing",
+        "dayOffset": 30,
+        "title": "Next season",
+        "detail": "Next season, buy healthy seedlings or seed, and choose a variety that is tolerant to this virus if one is sold near you."
+      }
+    ],
+    "watchFor": [
+      "New plants with curled, twisted or mottled leaves",
+      "Many small white insects flying up when you shake the plants",
+      "Plants that stay small and flower poorly"
+    ],
+    "callExpertIf": [
+      "More than a quarter of the plants show the symptoms",
+      "New plants keep showing it after you removed the sick ones",
+      "You cannot tell which insect is spreading it"
+    ],
+    "knowledge": {
+      "status": "draft",
+      "reviewedBy": null,
+      "reviewedOn": null,
+      "sources": [
+        {
+          "title": "Registered pesticide uses, doses and waiting periods (label claims)",
+          "org": "Central Insecticides Board & Registration Committee (CIB&RC), Government of India"
+        },
+        {
+          "title": "Crop-wise package of practices and plant protection",
+          "org": "State agricultural universities (for Karnataka: UAS Bangalore, UAS Dharwad, UAS Raichur) and TNAU Agritech"
+        },
+        {
+          "title": "Integrated pest management guidelines and crop advisories",
+          "org": "ICAR institutes, National Centre for Integrated Pest Management (NCIPM) and Krishi Vigyan Kendras"
+        },
+        {
+          "title": "Organic inputs and standards",
+          "org": "National Programme for Organic Production (NPOP) and PGS-India"
+        },
+        {
+          "title": "Soil Health Card ratings for N, P, K, pH, EC and organic carbon",
+          "org": "Soil Health Card scheme, Ministry of Agriculture & Farmers Welfare"
+        },
+        {
+          "title": "Maximum residue limits (the reason for waiting periods)",
+          "org": "Food Safety and Standards Authority of India (FSSAI)"
+        }
+      ]
+    },
+    "chemicalNote": null,
+    "machineTranslated": null,
+    "planNotes": [
+      "You plan to pick in 14 days. Thiamethoxam 25% WG needs 7 days before picking, so it fits."
+    ],
+    "harvestInDays": 14,
+    "ownProduct": null,
+    "spraysUsed": 0,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Tomato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "fruiting"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "soil",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "sprays",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "harvest",
+        "used": true,
+        "value": "14"
+      },
+      {
+        "id": "own_product",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "nearby",
+        "used": true,
+        "value": "bees,livestock"
+      }
+    ]
   },
   "harvest_soon": {
     "id": "adv-an_00000000000000000000000000000000",
@@ -1767,6 +2858,68 @@
       "status": "harvest_soon",
       "message": "Mancozeb 75% WP needs 7 days before picking, which is longer than the time to your next picking. Pick first, or use the organic option."
     },
-    "spraysUsed": 0
+    "spraysUsed": 0,
+    "inputs": [
+      {
+        "id": "crop",
+        "used": true,
+        "value": "Tomato"
+      },
+      {
+        "id": "stage",
+        "used": true,
+        "value": "fruiting"
+      },
+      {
+        "id": "area",
+        "used": true,
+        "value": null
+      },
+      {
+        "id": "leaf_photo",
+        "used": true,
+        "value": "1"
+      },
+      {
+        "id": "spread",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "soil",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "sprays",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "harvest",
+        "used": true,
+        "value": "3"
+      },
+      {
+        "id": "own_product",
+        "used": true,
+        "value": "Mancozeb 75% WP"
+      },
+      {
+        "id": "tank",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "organic_only",
+        "used": false,
+        "value": null
+      },
+      {
+        "id": "nearby",
+        "used": false,
+        "value": null
+      }
+    ]
   }
 }

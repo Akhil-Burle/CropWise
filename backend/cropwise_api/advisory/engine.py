@@ -135,6 +135,8 @@ def build_advisory(
     sprays: list[dict[str, Any]] | None = None,
     tank_l: float | None = None,
     own_product: str | None = None,
+    organic_only: bool = False,
+    nearby: list[str] | None = None,
 ) -> DualAdvisoryOut:
     """``analysis`` is the rendered analysis (render.render_analysis): crop, stage, diagnosis, soil.
 
@@ -144,9 +146,16 @@ def build_advisory(
                        ("chemical"|"organic"), days_ago, outcome ("better"|"same"|"worse"|None)}
       tank_l           the farmer's sprayer tank size in litres (default: a 16 L knapsack)
       own_product      chemical id of a product the farmer already has (from the pack label or the list)
+      organic_only     the farmer farms organically: no chemical product is shown
+      nearby           what is near the field: "bees", "water", "livestock". Adds safety warnings, and puts a product
+                       that is dangerous to bees or water life behind one that is not, when there is a choice
+
+    ``inputs`` in the result lists every input above (and the ones from the photos and the soil card) and says which
+    of them this advice used, so the app can show what the advice is based on.
     """
     kb = kb or load()
     sprays = sprays or []
+    nearby_set = set(nearby or [])
     tank = float(tank_l) if tank_l else float(KNAPSACK_L)
     today = today or date.today()
     now = now or datetime.now(timezone.utc)
@@ -266,9 +275,18 @@ def build_advisory(
             removed[cid] = "harvest_soon"
         else:
             kept.append(cid)
-    kept.sort(key=lambda cid: bool(code(cid) & last_groups))  # stable: same group as the last spray goes last
+    def hazards(cid: str) -> set[str]:
+        return {h for h in kb.chemicals[cid].get("hazards", []) if h in nearby_set}
+
+    first_before = kept[0] if kept else None
+    # stable: a product dangerous to what is near the field goes last, then one from the same group as the last spray
+    kept.sort(key=lambda cid: (len(hazards(cid)), bool(code(cid) & last_groups)))
+    hazard_swap = (first_before, kept[0]) if kept and kept[0] != first_before and len(hazards(first_before)) > len(hazards(kept[0])) else None
     rotated = bool(last_groups) and bool(crop_ok) and crop_ok[0] in kept and kept[0] != crop_ok[0] and bool(code(crop_ok[0]) & last_groups)
-    if chem_candidates and not kept:
+    organic_blocked = bool(organic_only and chem_candidates)  # a chemical would have been offered
+    if organic_blocked:
+        chem_reason, kept = "organic_only", []
+    elif chem_candidates and not kept:
         # the reason the farmer can act on first: picking can wait, a failed product and the season limit cannot
         reasons = set(removed.values())
         chem_reason = next(r for r in ("harvest_soon", "not_working", "season_limit") if r in reasons)
@@ -284,6 +302,8 @@ def build_advisory(
             own_status = "not_sure"
         elif pre_reason == "no_protocol" and not crop.get("chemicalOk", True):
             own_status = "not_for_crop"
+        elif organic_only:
+            own_status = "organic_only"
         elif own_product not in group_chems:
             own_status = "not_for_problem"
         elif own_product not in crop_ok:
@@ -381,6 +401,8 @@ def build_advisory(
         warnings = list(text.WARNINGS)
         if stage == "fruiting":
             warnings.insert(0, text.pick_ripe_warning())
+        near_warnings = text.nearby_warnings(nearby_set, chem_spec["active"], set(chem_spec.get("hazards", [])), float(chem_spec["reentryHours"]), int(chem_spec["phiDays"]))
+        warnings = [*near_warnings, *warnings]
         rotation = None
         if len(chem_candidates) > 1:
             rotation = text.rotation_note(kb.chemicals[chem_candidates[1]]["active"], chem_spec["family"])
@@ -411,6 +433,7 @@ def build_advisory(
             "requires_acknowledgement": True,
             "safe_harvest_date": safe_date,
             "why": text.chem_why(chem_spec["active"], group["label"], chem_spec["family"], vector_chem),
+            "nearby_warnings": near_warnings,
             "resistance_code": chem_spec["resistanceCode"],
             "wait_until": wait_until,
         }
@@ -551,8 +574,13 @@ def build_advisory(
         names = ", ".join(sorted({active_of(c) for c in failed_ids})) or "a chemical spray"
         note("Earlier chemical spray", text.note_chemical_failed(names))
         call_expert = [text.CALL_AFTER_FAILED, *call_expert]
+    if organic_blocked:
+        note("Organic only", text.note_organic_only())
+    if hazard_swap and chem_spec:
+        what = " and ".join(w for w, key in (("Bees are", "bees"), ("Water is", "water")) if key in nearby_set and key in hazard_swap_keys(kb, hazard_swap[0]))
+        note("Safer for what is near", text.note_hazard_swap(what, chem_spec["active"], active_of(hazard_swap[0])))
     for cid, why in removed.items():
-        if why == "season_limit" and cid != own_product:
+        if why == "season_limit" and cid != own_product and not organic_only:
             note("Season limit", text.note_season_limit(active_of(cid), uses[cid]))
     if harvest_in_days is not None and trusted and crop_ok:
         if chem_spec:
@@ -654,6 +682,20 @@ def build_advisory(
             "message": notes[0],
         } if own_status else None,
         "sprays_used": len(in_season),
+        "inputs": [
+            {"id": "crop", "used": True, "value": selected_name},
+            {"id": "stage", "used": True, "value": stage},
+            {"id": "area", "used": True, "value": None},
+            {"id": "leaf_photo", "used": has_leaf, "value": str(photos) if has_leaf else None},
+            {"id": "spread", "used": spread is not None, "value": spread},
+            {"id": "soil", "used": bool(soil and soil_confirmed), "value": None if not soil else ("confirmed" if soil_confirmed else "unconfirmed")},
+            {"id": "sprays", "used": bool(in_season), "value": str(len(in_season)) if in_season else None},
+            {"id": "harvest", "used": harvest_in_days is not None, "value": None if harvest_in_days is None else str(harvest_in_days)},
+            {"id": "own_product", "used": bool(own_status), "value": active_of(own_product) if own_status and own_product in kb.chemicals else None},
+            {"id": "tank", "used": tank_l is not None, "value": None if tank_l is None else f"{tank:g}"},
+            {"id": "organic_only", "used": bool(organic_only), "value": "on" if organic_only else None},
+            {"id": "nearby", "used": bool(nearby_set), "value": ",".join(sorted(nearby_set)) or None},
+        ],
     }
     return DualAdvisoryOut.model_validate(advisory)
 
@@ -697,6 +739,10 @@ def _rationale(*, diag, tier, healthy, effectively_healthy, disease_name, alt_na
     if has_leaf and rec not in ("monitor", "see_expert"):
         out.append({"source": "stage", "title": text.STAGE_NAME[stage], "detail": text.rationale_stage(stage, volume, pick_first)})
     return out
+
+
+def hazard_swap_keys(kb: KnowledgeBase, cid: str) -> set[str]:
+    return set(kb.chemicals[cid].get("hazards", []))
 
 
 def _chem_note(reason: str | None, chemical: dict | None, crop: dict, crop_lc: str, disease_lc: str | None) -> str | None:

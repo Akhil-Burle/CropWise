@@ -25,11 +25,11 @@ ConfidenceTier = Literal["sure", "likely", "unsure"]
 ChemicalUnavailable = Literal[
     "healthy", "no_diagnosis", "no_protocol", "low_confidence", "no_cure", "symptom_only",
     # from what the farmer told us
-    "harvest_soon", "season_limit", "not_working",
+    "harvest_soon", "season_limit", "not_working", "organic_only",
 ]
 OwnProductStatus = Literal[
     "use_it", "repeat_group", "not_for_problem", "not_for_crop", "season_limit", "not_working", "harvest_soon",
-    "not_needed", "not_sure", "unknown",
+    "not_needed", "not_sure", "unknown", "organic_only",
 ]
 
 
@@ -91,6 +91,8 @@ class ChemicalOut(Wire):
     resistance_code: str | None = None
     #: NEW: earliest day for this chemical spray when an earlier chemical spray was recent (ISO date)
     wait_until: str | None = None
+    #: NEW: safety sentences for what the farmer said is near the field (bees, water, animals)
+    nearby_warnings: list[str] = []
 
 
 class AgentOut(Wire):
@@ -213,6 +215,17 @@ class OwnProductOut(Wire):
     message: str
 
 
+class InputUsedOut(Wire):
+    """NEW: one input the advice can be based on, and whether this advice used it."""
+    id: Literal[
+        "crop", "stage", "area", "leaf_photo", "spread", "soil", "sprays", "harvest",
+        "own_product", "tank", "organic_only", "nearby",
+    ]
+    used: bool
+    #: the value, as a short token the app formats in the farmer's language (a count, a day number, a choice)
+    value: str | None = None
+
+
 class DualAdvisoryOut(Wire):
     id: str
     analysis_id: str
@@ -254,3 +267,5 @@ class DualAdvisoryOut(Wire):
     own_product: OwnProductOut | None = None
     #: NEW: how many earlier sprays from this season were taken into account
     sprays_used: int = 0
+    #: NEW: every input the advice can use, and which of them this advice did use
+    inputs: list[InputUsedOut] = []

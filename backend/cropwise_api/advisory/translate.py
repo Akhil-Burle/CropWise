@@ -50,7 +50,7 @@ TEXT_KEYS = {
     "prepTime", "quantity", "benefit", "usage", "message",
 }
 #: Keys whose value is a list of farmer-facing strings.
-TEXT_LIST_KEYS = {"culturalPractices", "watchFor", "callExpertIf", "storage", "disposal", "firstAid", "warnings", "steps", "planNotes"}
+TEXT_LIST_KEYS = {"culturalPractices", "watchFor", "callExpertIf", "storage", "disposal", "firstAid", "warnings", "steps", "planNotes", "nearbyWarnings"}
 #: Parent keys under which a 'name'/'title' is NOT farmer text (official source names).
 SKIP_PARENTS = {"sources", "knowledge"}
 MIN_SHARE_TRANSLATED = 0.8
