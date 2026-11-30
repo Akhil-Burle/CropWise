@@ -188,7 +188,7 @@ const soil: SoilService = {
  * advice worked out from the diagnosis and the farmer's field. The server computes every number.
  */
 export const httpAdvisory: AdvisoryService = {
-  async getAdvisory({ analysisId, area, areaUnit, lang, spread, harvestInDays, sprays, tankL, ownProduct }) {
+  async getAdvisory({ analysisId, area, areaUnit, lang, spread, harvestInDays, sprays, tankL, ownProduct, organicOnly, nearby }) {
     // POST so the farmer's spray history fits; the GET with query parameters stays for links and the share text.
     const raw = await request(`/analysis/${seg(analysisId)}/advisory`, {
       method: 'POST',
@@ -201,6 +201,8 @@ export const httpAdvisory: AdvisoryService = {
         sprays: sprays ?? [],
         tankL: tankL ?? null,
         ownProduct: ownProduct ?? null,
+        organicOnly: organicOnly ?? false,
+        nearby: nearby ?? [],
       },
     });
     return decode(DualAdvisorySchema, raw, toAdvisory);

@@ -9,7 +9,7 @@ import { useLang } from '@/hooks/useLang';
 import { formatCurrency, formatDate, formatNumber, formatQuantity } from '@/utils/format';
 import { cx } from '@/utils/browser';
 import { KnowledgeBanner, KnowledgeSources, NextSteps, ReportTranslation, SimpleSoil, SpreadChooser, UrgencyChip, WatchAndCall } from './FarmerBits';
-import { HarvestChooser, OwnProductCheck, PlanNotes } from './FarmerInputs';
+import { BasedOn, FieldContext, HarvestChooser, OwnProductCheck, PlanNotes } from './FarmerInputs';
 
 /** Used only for advice that the demo engine produced (it has no confidenceTier). */
 function sureness(d) {
@@ -80,7 +80,8 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
   const unsure = sure === 'unsure';
   const historyBlocked = ['harvest_soon', 'season_limit', 'not_working'].includes(adv.chemicalUnavailableReason);
   const askHarvest = Boolean(inputs) && analysis.growthStage !== 'vegetative' && (Boolean(c) || adv.chemicalUnavailableReason === 'harvest_soon');
-  const askProduct = Boolean(inputs) && !unsure && treat && (Boolean(c) || historyBlocked || Boolean(adv.ownProduct));
+  const askProduct = Boolean(inputs) && !unsure && treat && (Boolean(c) || historyBlocked || Boolean(adv.ownProduct)) && adv.chemicalUnavailableReason !== 'organic_only';
+  const askContext = Boolean(inputs) && !unsure && treat;
 
   const spoken = () =>
     [
@@ -230,6 +231,13 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
                     {safeFrom ? <span className="mt-0.5 block text-sm font-semibold">{safeFrom}</span> : null}
                   </span>
                 </p>
+                {c.nearbyWarnings?.length ? (
+                  <ul className="space-y-2 rounded-lg border-2 border-warn/60 bg-warn/10 p-3" aria-label={t('farmer.inputs.nearWarningsTitle')}>
+                    {c.nearbyWarnings.map((w) => (
+                      <li key={w} className="flex gap-2 font-semibold"><AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warn" aria-hidden="true" /><span>{w}</span></li>
+                    ))}
+                  </ul>
+                ) : null}
                 {c.waitUntil ? (
                   <p className="flex items-start gap-3 rounded-lg bg-warn/10 p-3 font-semibold text-warn">
                     <CalendarClock className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
@@ -273,6 +281,7 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
           )}
 
           {askProduct ? <OwnProductCheck cropId={analysis.cropId} check={adv.ownProduct} onUse={inputs.onOwnProduct} onClear={() => inputs.onOwnProduct(null)} busy={spreadBusy} /> : null}
+          {askContext ? <FieldContext organicOnly={inputs.organicOnly} onOrganicOnly={inputs.onOrganicOnly} nearby={inputs.nearby} onNearby={inputs.onNearby} /> : null}
         </>
       ) : (
         practices
@@ -309,6 +318,8 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
 
       <KnowledgeBanner knowledge={adv.knowledge} machineTranslated={adv.machineTranslated} />
       {!draftShown && adv.disclaimer ? <p className="rounded-lg bg-surface-2 p-3 text-sm text-ink-muted">{adv.disclaimer}</p> : null}
+
+      <BasedOn inputs={adv.inputs} />
 
       <Disclosure summary={t('farmer.answer.details')}>
         <div className="space-y-6">

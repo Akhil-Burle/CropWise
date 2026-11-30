@@ -27,7 +27,7 @@ import { useIsFarmer } from '@/store/authStore';
 import { useWizard } from '@/store/wizardStore';
 import { usePrefs } from '@/store/prefsStore';
 import FarmerAnswer from '@/farmer/FarmerAnswer';
-import { HARVEST_CHOICES } from '@/farmer/FarmerInputs';
+import { harvestDays } from '@/farmer/FarmerInputs';
 import { KnowledgeBanner, KnowledgeSources, NextSteps, SpreadChooser, UrgencyChip, WatchAndCall } from '@/farmer/FarmerBits';
 import { toast } from '@/store/toastStore';
 import { Button, Card, ContentLangNotice, ErrorState, NumberInput, PageHeader, SkeletonCards, Spinner, Tabs } from '@/components/ui';
@@ -132,6 +132,10 @@ export default function Advisory() {
   const farmId = analysis.data?.farmId;
   const history = useServiceQuery((s) => s.treatments.list({ lang, farmId, status: 'done', pageSize: 50, sort: 'date_desc' }), [farmId, lang], { enabled: Boolean(farmId) });
   const tankL = usePrefs((s) => s.tankL);
+  const organicOnly = usePrefs((s) => s.organicOnly);
+  const setOrganicOnly = usePrefs((s) => s.setOrganicOnly);
+  const nearby = usePrefs((s) => s.nearby);
+  const setNearby = usePrefs((s) => s.setNearby);
   const [area, setArea] = useState(null);
   const [spread, setSpread] = useState(null);
   const [harvest, setHarvest] = useState(null);
@@ -151,10 +155,10 @@ export default function Advisory() {
   const validArea = typeof debouncedArea === 'number' && debouncedArea > 0 && debouncedArea <= 500;
   const sprays = toSprayRecords(history.data?.items);
   const sprayKey = JSON.stringify(sprays);
-  const harvestInDays = HARVEST_CHOICES.find((h) => h.id === harvest)?.days ?? null;
+  const harvestInDays = harvestDays(harvest);
   const advisory = useServiceQuery(
-    (s) => s.advisory.getAdvisory({ analysisId: id, area: debouncedArea, areaUnit, lang, spread, harvestInDays, sprays, tankL, ownProduct }),
-    [id, debouncedArea, areaUnit, lang, spread, harvestInDays, sprayKey, tankL, ownProduct],
+    (s) => s.advisory.getAdvisory({ analysisId: id, area: debouncedArea, areaUnit, lang, spread, harvestInDays, sprays, tankL, ownProduct, organicOnly, nearby }),
+    [id, debouncedArea, areaUnit, lang, spread, harvestInDays, sprayKey, tankL, ownProduct, organicOnly, nearby.join()],
     // wait for the spray history, so the advice does not change a second after it first shows
     { enabled: Boolean(analysis.data) && validArea && Boolean(history.data || history.error) },
   );
@@ -381,7 +385,7 @@ export default function Advisory() {
       <>
         <FarmerAnswer
           areaControl={areaControl}
-          inputs={{ harvest, onHarvest: setHarvest, onOwnProduct: setOwnProduct }}
+          inputs={{ harvest, onHarvest: setHarvest, onOwnProduct: setOwnProduct, organicOnly, onOrganicOnly: setOrganicOnly, nearby, onNearby: setNearby }}
           analysis={a}
           advisory={adv}
           acknowledged={acknowledged}

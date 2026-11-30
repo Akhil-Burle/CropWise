@@ -110,17 +110,38 @@ describe('decision-engine advisory on the farmer answer screen', () => {
             onShare={() => undefined}
             retake={() => undefined}
             details={null}
-            inputs={{ harvest: '14', onHarvest: () => undefined, onOwnProduct: () => undefined }}
+            inputs={{ harvest: '14', onHarvest: () => undefined, onOwnProduct: () => undefined, organicOnly: false, onOrganicOnly: () => undefined, nearby: [], onNearby: () => undefined }}
           />
         </MemoryRouter>
       </ServicesProvider>,
     );
     expect(screen.getByText('We used what you told us')).toBeInTheDocument();
-    expect(screen.getByText('1 earlier spray counted')).toBeInTheDocument();
+    expect(screen.getAllByText('1 earlier spray counted').length).toBeGreaterThan(0);
     expect(screen.getByText(/Do not spray a chemical again before 7 June 2026/)).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'In 2 weeks' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByText(/Not before 7 June 2026: your last chemical spray was recent/)).toBeInTheDocument();
     expect(screen.getByText(/If you spray on 7 June 2026, safe to harvest from/)).toBeInTheDocument();
+  });
+
+  it('shows organic-only, what is near the field and what the advice is based on', () => {
+    const onOrganicOnly = vi.fn();
+    const onNearby = vi.fn();
+    const a = load('near_bees');
+    expect(a.chemical.nearbyWarnings.length).toBe(2);
+    const first = renderAnswer(a, { analysis: { ...ANALYSIS, growthStage: 'fruiting', cropId: 'tomato' }, inputs: { harvest: null, onHarvest: () => undefined, onOwnProduct: () => undefined, organicOnly: false, onOrganicOnly, nearby: ['bees', 'livestock'], onNearby } });
+    expect(screen.getByText(/very toxic to bees/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('switch', { name: /I farm organically/ }));
+    expect(onOrganicOnly).toHaveBeenCalledWith(true);
+    fireEvent.click(screen.getByRole('checkbox', { name: /Pond, canal, well or stream/ }));
+    expect(onNearby).toHaveBeenCalledWith(['bees', 'livestock', 'water']);
+    fireEvent.click(screen.getByText('What this advice is based on'));
+    expect(screen.getByText(/of 12 possible inputs went into this advice/)).toBeInTheDocument();
+    expect(screen.getByText(/Not used for the advice: your village and district/)).toBeInTheDocument();
+    first.unmount();
+    renderAnswer(load('organic_only'), { analysis: { ...ANALYSIS, growthStage: 'fruiting', cropId: 'potato' }, inputs: { harvest: null, onHarvest: () => undefined, onOwnProduct: () => undefined, organicOnly: true, onOrganicOnly, nearby: [], onNearby } });
+    expect(screen.queryByText('Chemical way')).not.toBeInTheDocument();
+    expect(screen.getByText('You farm organically, so only organic options are shown.')).toBeInTheDocument();
+    expect(screen.queryByText('Have a pesticide at home?')).not.toBeInTheDocument();
   });
 
   it('lists the reasons from the spray history in "why this advice"', () => {
@@ -130,7 +151,7 @@ describe('decision-engine advisory on the farmer answer screen', () => {
 
   it('withholds the chemical when every option needs a longer wait than the next picking', () => {
     const onHarvest = vi.fn();
-    renderAnswer(load('harvest_soon'), { analysis: { ...ANALYSIS, growthStage: 'fruiting', cropId: 'tomato' }, inputs: { harvest: '3', onHarvest, onOwnProduct: () => undefined } });
+    renderAnswer(load('harvest_soon'), { analysis: { ...ANALYSIS, growthStage: 'fruiting', cropId: 'tomato' }, inputs: { harvest: '3', onHarvest, onOwnProduct: () => undefined, organicOnly: false, onOrganicOnly: () => undefined, nearby: [], onNearby: () => undefined } });
     expect(screen.queryByText('Chemical way')).not.toBeInTheDocument();
     expect(screen.getAllByText(/Pick first/).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('radio', { name: 'Not for a while' }));

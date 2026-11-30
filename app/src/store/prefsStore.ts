@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AreaUnit, Lang } from '@/types';
+import type { AreaUnit, Lang, NearbyThing } from '@/types';
 import { LANGS } from '@/types';
 
 export type ThemePref = 'light' | 'dark' | 'system';
@@ -20,8 +20,15 @@ interface PrefsState {
   lastCheck: { farmId: string; cropId: string; growthStage: 'vegetative' | 'flowering' | 'fruiting' } | null;
   activeFarmId: string | null;
   /** Sprayer tank size in litres, for "per tank" amounts. */
-  tankL: number;
+  /** null until the farmer chooses one: then a 16 L knapsack is assumed and the advice says it was not given. */
+  tankL: number | null;
   setTankL: (litres: number) => void;
+  /** The farmer farms organically: the advice shows no chemical product. */
+  organicOnly: boolean;
+  setOrganicOnly: (on: boolean) => void;
+  /** What is near the field (bees, water, livestock): safety warnings and a safer product when there is a choice. */
+  nearby: NearbyThing[];
+  setNearby: (things: NearbyThing[]) => void;
   /** null = decide from role (farmers get the simple view, experts the full one). */
   simpleMode: boolean | null;
   setSimpleMode: (v: boolean | null) => void;
@@ -56,8 +63,12 @@ export const usePrefs = create<PrefsState>()(
       langChosen: false,
       lastCheck: null,
       activeFarmId: null,
-      tankL: 16,
+      tankL: null,
       setTankL: (tankL) => set({ tankL }),
+      organicOnly: false,
+      setOrganicOnly: (organicOnly) => set({ organicOnly }),
+      nearby: [],
+      setNearby: (nearby) => set({ nearby }),
       simpleMode: null,
       setSimpleMode: (simpleMode) => set({ simpleMode }),
       setLang: (lang) => set({ lang }),

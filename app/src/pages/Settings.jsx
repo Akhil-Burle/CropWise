@@ -153,7 +153,7 @@ export default function Settings() {
   const services = useServices();
   const toMessage = useErrorMessage();
   const { logout } = useAuthActions();
-  const { lang, setLang, theme, setTheme, textSize, stepTextSize, areaUnit, setAreaUnit, setTourDone, tankL, setTankL } = usePrefs();
+  const { lang, setLang, theme, setTheme, textSize, stepTextSize, areaUnit, setAreaUnit, setTourDone, tankL, setTankL, organicOnly, setOrganicOnly } = usePrefs();
   const [exporting, setExporting] = useState(false);
   const [resetting, setResetting] = useState(false);
 
@@ -228,8 +228,9 @@ export default function Settings() {
                 <SegmentedControl label={t('settings.units')} value={areaUnit} onChange={setAreaUnit} options={[{ value: 'acre', label: t('units.acre_other') }, { value: 'hectare', label: t('units.hectare_other') }]} />
                 <p className="mt-1 text-sm text-ink-muted">{t('settings.unitsHint')}</p>
               </div>
+              <Switch checked={organicOnly} onChange={setOrganicOnly} label={t('settings.organicOnly')} description={t('settings.organicOnlyHint')} />
               <Field label={t('settings.tank')} hint={t('settings.tankHint')}>
-                <Select value={String(tankL)} onChange={(e) => setTankL(Number(e.target.value))}>
+                <Select value={String(tankL ?? 16)} onChange={(e) => setTankL(Number(e.target.value))}>
                   {TANK_SIZES.map((l) => <option key={l} value={l}>{t('settings.tankLitres', { count: l })}</option>)}
                 </Select>
               </Field>

@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { AlertTriangle, Ban, CalendarClock, CheckCircle2, Info, Package, ScanLine, X } from 'lucide-react';
+import { AlertTriangle, Ban, CalendarClock, CheckCircle2, CircleDashed, Droplets, Flower2, Info, Package, PawPrint, ScanLine, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toAppError, useServices } from '@/services';
 import { useServiceQuery } from '@/hooks/useServiceQuery';
 import { useErrorMessage } from '@/hooks/useErrorMessage';
-import { Button, Field, Modal, Select } from '@/components/ui';
+import { Button, Checkbox, Disclosure, Field, Modal, Select, Switch, TextInput } from '@/components/ui';
+import { dayKey, formatNumber } from '@/utils/format';
+import { useLang } from '@/hooks/useLang';
 import UploadPanel from '@/components/features/analysis/UploadPanel';
 import { cx } from '@/utils/browser';
 
@@ -16,13 +18,22 @@ import { cx } from '@/utils/browser';
  *   PlanNotes        how the farmer's information (these answers and the spray history) changed the advice
  */
 
-/** Days to the next picking, sent as harvestInDays. "later" sends nothing. */
+/** Days to the next picking, sent as harvestInDays. "later" sends nothing. A chosen date is stored as "date:YYYY-MM-DD". */
 export const HARVEST_CHOICES = [
   { id: '3', days: 3 },
   { id: '7', days: 7 },
   { id: '14', days: 14 },
   { id: 'later', days: null },
 ];
+
+const DAY_MS = 86_400_000;
+
+/** Whole days from today to the picking the farmer chose, or null when no date is chosen. */
+export function harvestDays(choice, today = dayKey(new Date())) {
+  if (!choice) return null;
+  if (choice.startsWith('date:')) return Math.max(0, Math.round((Date.parse(choice.slice(5)) - Date.parse(today)) / DAY_MS));
+  return HARVEST_CHOICES.find((h) => h.id === choice)?.days ?? null;
+}
 
 export function HarvestChooser({ value, onChange, busy }) {
   const { t } = useTranslation();
@@ -50,6 +61,15 @@ export function HarvestChooser({ value, onChange, busy }) {
           </button>
         ))}
       </div>
+      <Field label={t('farmer.inputs.harvestDate')} className="mt-3">
+        <TextInput
+          type="date"
+          min={dayKey(new Date())}
+          max={dayKey(new Date(Date.now() + 365 * DAY_MS))}
+          value={value?.startsWith('date:') ? value.slice(5) : ''}
+          onChange={(e) => onChange(e.target.value ? `date:${e.target.value}` : null)}
+        />
+      </Field>
     </section>
   );
 }
@@ -73,6 +93,93 @@ export function PlanNotes({ notes, spraysUsed }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+const NEAR = [
+  { id: 'bees', icon: Flower2 },
+  { id: 'water', icon: Droplets },
+  { id: 'livestock', icon: PawPrint },
+];
+
+/**
+ * About the farmer's field: organic farming only, and what is near it. Kept on the phone and sent with every
+ * advice request. Organic only removes the chemical option; what is near adds safety warnings and, when there is a
+ * choice, picks the product that is safer for bees and water life.
+ */
+export function FieldContext({ organicOnly = false, onOrganicOnly, nearby = [], onNearby }) {
+  const { t } = useTranslation();
+  const toggle = (id, on) => onNearby(on ? [...nearby, id] : nearby.filter((x) => x !== id));
+  return (
+    <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="ctx-h">
+      <h2 id="ctx-h" className="font-sans text-lg font-bold">{t('farmer.inputs.context.title')}</h2>
+      <p className="text-sm text-ink-muted">{t('farmer.inputs.context.hint')}</p>
+      <div className="mt-2 border-t border-line pt-2">
+        <Switch checked={organicOnly} onChange={onOrganicOnly} label={t('farmer.inputs.context.organic')} />
+      </div>
+      <fieldset className="mt-1 border-t border-line pt-3">
+        <legend className="mb-1 font-semibold">{t('farmer.inputs.context.nearTitle')}</legend>
+        {NEAR.map(({ id, icon: Icon }) => (
+          <Checkbox key={id} checked={nearby.includes(id)} onChange={(on) => toggle(id, on)} label={<span className="flex items-center gap-2"><Icon className="h-5 w-5 shrink-0 text-forest" aria-hidden="true" />{t(`farmer.inputs.near.${id}`)}</span>} />
+        ))}
+      </fieldset>
+    </section>
+  );
+}
+
+/** What each input changes, in the order the panel lists them. The wording lives in farmer.basis.* in the locale files. */
+const BASIS_ORDER = ['crop', 'stage', 'area', 'leaf_photo', 'spread', 'soil', 'sprays', 'harvest', 'own_product', 'tank', 'organic_only', 'nearby'];
+
+function basisValue(t, lang, item, extra) {
+  const v = item.value;
+  if (v === null) return null;
+  switch (item.id) {
+    case 'stage': return t(`stage.${v}`);
+    case 'leaf_photo': return t('farmer.answer.photos', { count: Number(v) });
+    case 'spread': return t(`farmer.answer.spread.${v}`);
+    case 'soil': return t(`farmer.basis.soilState.${v}`);
+    case 'sprays': return t('farmer.inputs.spraysUsed', { count: Number(v) });
+    case 'harvest': return t('farmer.basis.inDays', { count: Number(v) });
+    case 'tank': return t('settings.tankLitres', { count: Number(v) });
+    case 'nearby': return v.split(',').map((x) => t(`farmer.inputs.near.${x}`)).join(', ');
+    case 'organic_only': return t('farmer.basis.on');
+    default: return v === 'on' ? null : v + (extra ?? '');
+  }
+}
+
+/**
+ * "What this advice is based on": every input the advice can use, whether this advice used it, and what it changes.
+ * The list comes from the decision engine (`advisory.inputs`), so it shows what really went in, not what could have.
+ */
+export function BasedOn({ inputs }) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  if (!inputs?.length) return null;
+  const byId = Object.fromEntries(inputs.map((i) => [i.id, i]));
+  const usedCount = inputs.filter((i) => i.used).length;
+  return (
+    <Disclosure summary={t('farmer.basis.title')} icon={Info}>
+      <p className="mb-3 text-sm text-ink-muted">{t('farmer.basis.intro', { used: formatNumber(usedCount, lang), total: formatNumber(inputs.length, lang) })}</p>
+      <ul className="space-y-3">
+        {BASIS_ORDER.filter((id) => byId[id]).map((id) => {
+          const item = byId[id];
+          const value = basisValue(t, lang, item);
+          return (
+            <li key={id} className="flex gap-3">
+              {item.used ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" /> : <CircleDashed className="mt-0.5 h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />}
+              <div className="min-w-0">
+                <p className="font-semibold">{t(`farmer.basis.${id}.label`)}</p>
+                <p className={item.used ? 'text-sm font-semibold text-success' : 'text-sm font-semibold text-ink-muted'}>
+                  {item.used ? (value ?? t('farmer.basis.used')) : item.value === 'unconfirmed' ? t('farmer.basis.soilState.unconfirmed') : t('farmer.basis.notGiven')}
+                </p>
+                <p className="text-sm text-ink-muted">{t(`farmer.basis.${id}.effect`)}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-4 rounded-lg bg-surface-2 p-3 text-sm">{t('farmer.basis.notUsed')}</p>
+    </Disclosure>
   );
 }
 

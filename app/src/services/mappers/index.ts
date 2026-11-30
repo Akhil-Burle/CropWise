@@ -334,6 +334,7 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
         why: d.chemical.why ?? null,
         resistanceCode: d.chemical.resistanceCode ?? null,
         waitUntil: d.chemical.waitUntil ?? null,
+        nearbyWarnings: d.chemical.nearbyWarnings ?? [],
       }
     : null,
   chemicalUnavailableReason: d.chemicalUnavailableReason ?? null,
@@ -376,6 +377,7 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
   harvestInDays: d.harvestInDays ?? null,
   ownProduct: d.ownProduct ? { ...d.ownProduct, chemicalId: d.ownProduct.chemicalId ?? null, name: d.ownProduct.name ?? null } : null,
   spraysUsed: d.spraysUsed ?? 0,
+  inputs: (d.inputs ?? []).map((i) => ({ ...i, value: i.value ?? null })),
 });
 
 export const toProduct = (d: S.ProductDto): Product => d;

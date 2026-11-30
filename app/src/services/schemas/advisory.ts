@@ -15,6 +15,7 @@ export const OwnProductStatusSchema = z.enum([
   'not_needed',
   'not_sure',
   'unknown',
+  'organic_only',
 ]);
 
 /** GET /products: the chemical products the advice knows. */
@@ -73,6 +74,13 @@ export const ChemicalAdvisorySchema = z.object({
   why: z.string().nullish(),
   resistanceCode: z.string().nullish(),
   waitUntil: z.string().nullish(),
+  nearbyWarnings: z.array(z.string()).nullish(),
+});
+
+export const AdviceInputSchema = z.object({
+  id: z.enum(['crop', 'stage', 'area', 'leaf_photo', 'spread', 'soil', 'sprays', 'harvest', 'own_product', 'tank', 'organic_only', 'nearby']),
+  used: z.boolean(),
+  value: z.string().nullish(),
 });
 
 export const OrganicAdvisorySchema = z.object({
@@ -158,7 +166,7 @@ export const DualAdvisorySchema = z.object({
   areaUnit: AreaUnitSchema,
   chemical: ChemicalAdvisorySchema.nullish(),
   chemicalUnavailableReason: z
-    .enum(['healthy', 'no_diagnosis', 'no_protocol', 'low_confidence', 'no_cure', 'symptom_only', 'harvest_soon', 'season_limit', 'not_working'])
+    .enum(['healthy', 'no_diagnosis', 'no_protocol', 'low_confidence', 'no_cure', 'symptom_only', 'harvest_soon', 'season_limit', 'not_working', 'organic_only'])
     .nullish(),
   organic: OrganicAdvisorySchema,
   cost: z.object({
@@ -203,6 +211,7 @@ export const DualAdvisorySchema = z.object({
     })
     .nullish(),
   spraysUsed: z.number().int().nullish(),
+  inputs: z.array(AdviceInputSchema).nullish(),
 });
 
 export const AdvisoryReportSchema = z.discriminatedUnion('kind', [

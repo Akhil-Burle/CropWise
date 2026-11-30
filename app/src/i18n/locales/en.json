@@ -574,6 +574,10 @@
       "not_working": {
         "title": "The last chemical did not work",
         "text": "Do not repeat it. Ask your agriculture officer which product to try, or whether it is a different problem."
+      },
+      "organic_only": {
+        "title": "Organic options only",
+        "text": "You farm organically, so only organic options are shown. You can change this in Settings."
       }
     },
     "product": "Product",
@@ -995,7 +999,9 @@
     "tank": "Sprayer tank size",
     "tankHint": "Used for the amount to mix in each tank.",
     "tankLitres_one": "{{count}} litre",
-    "tankLitres_other": "{{count}} litres"
+    "tankLitres_other": "{{count}} litres",
+    "organicOnly": "Organic farming only",
+    "organicOnlyHint": "The advice shows no chemical product."
   },
   "admin": {
     "eyebrow": "Agronomist",
@@ -1391,7 +1397,20 @@
       "orPick": "Or choose it from the list",
       "pickPlaceholder": "Choose a product",
       "waitUntil": "Not before {{date}}: your last chemical spray was recent.",
-      "safeFromWait": "If you spray on {{when}}, safe to harvest from {{date}}"
+      "safeFromWait": "If you spray on {{when}}, safe to harvest from {{date}}",
+      "harvestDate": "Or choose the date",
+      "context": {
+        "title": "About your field",
+        "hint": "Used for safety warnings, and to choose a safer product when there is a choice.",
+        "organic": "I farm organically: show only organic options",
+        "nearTitle": "Is any of this near your field?"
+      },
+      "near": {
+        "bees": "Bee boxes, or many bees",
+        "water": "Pond, canal, well or stream",
+        "livestock": "Cattle, goats or poultry"
+      },
+      "nearWarningsTitle": "Safety for what is near your field"
     },
     "followUp": {
       "question": "Did the spray help?",
@@ -1428,6 +1447,68 @@
       "daysAgo_other": "{{count}} days ago",
       "save": "Save",
       "saved": "Spray added. The next advice will count it."
+    },
+    "basis": {
+      "title": "What this advice is based on",
+      "intro": "{{used}} of {{total}} possible inputs went into this advice. The ones you have not given are skipped, never guessed.",
+      "used": "Used",
+      "notGiven": "Not given",
+      "on": "On",
+      "inDays_one": "in {{count}} day",
+      "inDays_other": "in {{count}} days",
+      "soilState": {
+        "confirmed": "Confirmed",
+        "unconfirmed": "Added, not confirmed yet, so not used"
+      },
+      "crop": {
+        "label": "Your crop",
+        "effect": "Decides which problems and products are possible. Some products are never offered on some crops."
+      },
+      "stage": {
+        "label": "How the crop is now",
+        "effect": "Changes how much water to spray per acre, and adds \"pick ripe fruit first\" when fruiting."
+      },
+      "area": {
+        "label": "Field size",
+        "effect": "Sets the total amount, the water and the number of tanks."
+      },
+      "leaf_photo": {
+        "label": "Leaf photos",
+        "effect": "Decide what the problem is. More photos make the answer surer, and photos that disagree make it less sure."
+      },
+      "spread": {
+        "label": "How much of the field has it",
+        "effect": "Decides whether to start with organic steps or spray now."
+      },
+      "soil": {
+        "label": "Soil health card",
+        "effect": "Gives the soil advice. Only values you have confirmed are used."
+      },
+      "sprays": {
+        "label": "Earlier sprays",
+        "effect": "Avoids the same product group again and again, keeps to the season's safe number of sprays, and sets the earliest day for the next chemical spray."
+      },
+      "harvest": {
+        "label": "Next picking",
+        "effect": "A product that needs a longer wait before picking is not offered."
+      },
+      "own_product": {
+        "label": "Pesticide at home",
+        "effect": "Checked against the problem, crop, picking date and earlier sprays, and used if it fits."
+      },
+      "tank": {
+        "label": "Sprayer tank size",
+        "effect": "Sets how much to mix in each tank. If you have not given it, a 16 litre knapsack is assumed."
+      },
+      "organic_only": {
+        "label": "Organic farming only",
+        "effect": "When on, no chemical product is shown."
+      },
+      "nearby": {
+        "label": "Near your field",
+        "effect": "Adds safety warnings, and picks the product that is safer for bees and water life when there is a choice."
+      },
+      "notUsed": "Not used for the advice: your village and district (they only give the spray-time weather on Home), the weather forecast, irrigation, the previous crop, fertiliser, the crop variety and your budget. We do not ask for these yet."
     }
   },
   "expert": {

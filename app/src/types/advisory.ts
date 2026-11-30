@@ -54,6 +54,8 @@ export interface ChemicalAdvisory {
   resistanceCode: string | null;
   /** Earliest day for this spray, when an earlier chemical spray was recent (ISO date). */
   waitUntil: string | null;
+  /** Safety sentences for what the farmer said is near the field (bees, water, animals). */
+  nearbyWarnings: string[];
 }
 
 export interface BioAgent {
@@ -127,7 +129,8 @@ export type ChemicalUnavailableReason =
   | 'symptom_only'
   | 'harvest_soon'
   | 'season_limit'
-  | 'not_working';
+  | 'not_working'
+  | 'organic_only';
 
 export type Recommendation =
   | 'monitor'
@@ -195,7 +198,33 @@ export interface DualAdvisory extends Localized {
   ownProduct: OwnProductCheck | null;
   /** How many earlier sprays from this season the engine took into account. */
   spraysUsed: number;
+  /** Every input the advice can use, and whether this advice used it ("What this advice is based on"). */
+  inputs: AdviceInput[];
 }
+
+export type AdviceInputId =
+  | 'crop'
+  | 'stage'
+  | 'area'
+  | 'leaf_photo'
+  | 'spread'
+  | 'soil'
+  | 'sprays'
+  | 'harvest'
+  | 'own_product'
+  | 'tank'
+  | 'organic_only'
+  | 'nearby';
+
+export interface AdviceInput {
+  id: AdviceInputId;
+  used: boolean;
+  /** A short token (a count, a number of days, a choice) that the app writes out in the farmer's language. */
+  value: string | null;
+}
+
+/** What can be near a field. */
+export type NearbyThing = 'bees' | 'water' | 'livestock';
 
 export type OwnProductStatus =
   | 'use_it'
@@ -207,7 +236,8 @@ export type OwnProductStatus =
   | 'harvest_soon'
   | 'not_needed'
   | 'not_sure'
-  | 'unknown';
+  | 'unknown'
+  | 'organic_only';
 
 /** The answer to "can I use the product I already have?". */
 export interface OwnProductCheck {
@@ -265,6 +295,10 @@ export interface AdvisoryParams {
   tankL?: number | null;
   /** Chemical id of a product the farmer already has. */
   ownProduct?: string | null;
+  /** The farmer farms organically: no chemical product is shown. */
+  organicOnly?: boolean;
+  /** What is near the field: safety warnings, and a safer product when there is a choice. */
+  nearby?: NearbyThing[];
 }
 
 export type AdvisoryReport =
