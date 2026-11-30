@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Clock, FlaskConical, Leaf, ListTodo, ShieldCheck } from 'lucide-react';
+import { Check, Clock, FlaskConical, Leaf, ListTodo, QrCode, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toAppError, useServices } from '@/services';
 import { useServiceQuery } from '@/hooks/useServiceQuery';
@@ -111,6 +111,7 @@ export default function FarmerSprays() {
           </ul>
         ) : done.loading ? <SkeletonCards count={2} cardClassName="h-16" /> : <p className="text-ink-muted">{t('tracker.emptyHistoryText')}</p>}
         <AddPastSpray onAdded={() => done.reload()} />
+        <Button variant="secondary" size="lg" fullWidth icon={QrCode} to="/app/passport">{t('farmer.passport.open')}</Button>
         <p className="text-sm text-ink-muted">{t('farmer.addSpray.why')}</p>
       </section>
     </div>

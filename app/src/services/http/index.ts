@@ -36,8 +36,11 @@ import {
   DualAdvisorySchema,
   JobRefSchema,
   JobStatusSchema,
+  PassportSchema,
+  PassportVerifySchema,
   ProductIdentifySchema,
   ProductSchema,
+  RiskSchema,
   SavedSchema,
   ShareMessageSchema,
 } from '../schemas';
@@ -48,8 +51,11 @@ import {
   toCrop,
   toJobRef,
   toJobStatus,
+  toPassport,
+  toPassportVerification,
   toProduct,
   toProductIdentity,
+  toRisk,
   toSaved,
   toShareMessage,
 } from '../mappers';
@@ -207,6 +213,19 @@ export const httpAdvisory: AdvisoryService = {
     });
     return decode(DualAdvisorySchema, raw, toAdvisory);
   },
+  async getRisk({ cropId, weather }) {
+    const raw = await request('/risk', {
+      method: 'POST',
+      body: { cropId, now: weather.now, hours: weather.hours },
+    });
+    return decode(RiskSchema, raw, toRisk);
+  },
+  async issuePassport(input) {
+    return decode(PassportSchema, await request('/passport', { method: 'POST', body: input }), toPassport);
+  },
+  async verifyPassport(text) {
+    return decode(PassportVerifySchema, await request('/passport/verify', { method: 'POST', body: { text } }), toPassportVerification);
+  },
   async listProducts() {
     return decodeList(ProductSchema, await request('/products'), toProduct);
   },
@@ -271,6 +290,7 @@ const chat: ChatService = {
 const weather: WeatherService = {
   // TODO: WeatherSchema → toWeather.
   getForFarm: todo('weather.getForFarm'),
+  getHourly: todo('weather.getHourly'),
 };
 
 const admin: AdminService = {

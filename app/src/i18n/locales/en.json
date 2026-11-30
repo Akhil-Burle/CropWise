@@ -1274,7 +1274,8 @@
       "plan": "Organic plan",
       "history": "My past checks",
       "checkShort": "Check",
-      "spraysShort": "My sprays"
+      "spraysShort": "My sprays",
+      "passport": "Spray passport"
     },
     "check": {
       "title": "Check my crop",
@@ -1348,7 +1349,17 @@
       "practices": "More things you can do",
       "doseFor": "for your {{field}}",
       "photos_one": "{{count}} photo",
-      "photos_other": "From {{count}} photos"
+      "photos_other": "From {{count}} photos",
+      "showMap": "Where we looked",
+      "showPhoto": "Show my photo",
+      "mapAlt": "Your leaf photo with red and yellow marking what the answer is based on",
+      "mapCaption": "Red and yellow: what the computer used for this answer. The dark edge is outside what it looks at. This picture explains the answer and does not change it.",
+      "foldFit": "Make this advice fit your field",
+      "foldFitBadge_one": "{{count}} given",
+      "foldFitBadge_other": "{{count}} given",
+      "foldNext": "What to do in the next days",
+      "foldWatch": "What to watch, and when to call",
+      "foldAbout": "About this problem"
     },
     "sprays": {
       "title": "My sprays",
@@ -1508,7 +1519,91 @@
         "label": "Near your field",
         "effect": "Adds safety warnings, and picks the product that is safer for bees and water life when there is a choice."
       },
-      "notUsed": "Not used for the advice: your village and district (they only give the spray-time weather on Home), the weather forecast, irrigation, the previous crop, fertiliser, the crop variety and your budget. We do not ask for these yet."
+      "notUsed": "Not used for this advice: your village and district (they only give the weather on Home: the spray time and the disease-risk warning), irrigation, the previous crop, fertiliser, the crop variety and your budget. We do not ask for these yet."
+    },
+    "risk": {
+      "high": "High risk of {{disease}} on your {{crop}}",
+      "moderate": "Some risk of {{disease}} on your {{crop}}",
+      "none": "The weather is not right for {{disease}} on your {{crop}} in the next 3 days.",
+      "when": {
+        "now": "The weather is right for it now, until {{to}}.",
+        "coming": "The weather will be right for it from {{from}}.",
+        "recent": "A wet spell just ended on {{to}}. Spots can show in the next few days."
+      },
+      "facts": {
+        "wetDays": "{{days}} days in a row with many humid hours (humidity 90% or more): {{hours}}. Nights not colder than {{temp}}°C.",
+        "wetSpell": "A wet spell of {{hours}} hours at about {{temp}}°C. About {{needed}} hours is enough for an infection.",
+        "rain": "{{rain}} mm of rain on {{days}} day(s), at about {{temp}}°C.",
+        "humid": "{{days}} days in a row with at least {{hours}} humid or wet hours each."
+      },
+      "check": "Check my crop",
+      "askExpert": "Ask an expert",
+      "why": "More to do, and why we say this",
+      "basis": {
+        "published": "This uses a forecasting rule that is published and used by growers. It has not been tested on farms in India.",
+        "rule_of_thumb": "This is a general rule of thumb, not a published model, so it can only say \"some risk\". It has not been tested on farms in India."
+      },
+      "notifyTitle": "Disease risk",
+      "notifyBody": "{{disease}} risk is high for your {{crop}}. Look at the leaves today.",
+      "rule": {
+        "late_blight": {
+          "name": "late blight",
+          "do1": "Walk the field every day. Look under the leaves for dark patches and white fuzz.",
+          "do2": "Pull off and bury any leaf with spots. Do not leave it in the field.",
+          "do3": "Do not work in the field or water when the leaves are wet.",
+          "do4": "In a spell like this, ask your agriculture officer or KVK about a protective spray."
+        },
+        "apple_scab": {
+          "name": "apple scab",
+          "do1": "Look at young leaves and fruit for olive-green or brown spots.",
+          "do2": "Rake up and bury fallen leaves: the fungus lives in them.",
+          "do3": "If you see spots, check here before you spray."
+        },
+        "grape_downy_mildew": {
+          "name": "grape downy mildew",
+          "do1": "Look for yellow oily patches on top of the leaves and white fuzz underneath.",
+          "do2": "Keep the vines open so the leaves dry fast. Do not water over the leaves.",
+          "do3": "We cannot check this disease from a photo yet. If you see it, show a leaf to your agriculture officer."
+        },
+        "wet_weather": {
+          "name": "leaf diseases",
+          "do1": "Look under the leaves and at the new growth for spots.",
+          "do2": "Do not work in the field when the leaves are wet.",
+          "do3": "If you see spots, check here before you spray."
+        }
+      }
+    },
+    "passport": {
+      "title": "Spray passport",
+      "lead": "A record of what you sprayed, and the day your crop is safe to sell. Show it to your buyer.",
+      "status": {
+        "wait": "Not safe to harvest yet",
+        "safe": "Safe to harvest",
+        "no_chemical": "No chemical spray recorded",
+        "unknown": "Waiting period not known for one spray"
+      },
+      "safeFrom": "Safe from {{date}}",
+      "daysToGo_one": "{{count}} day to go",
+      "daysToGo_other": "{{count}} days to go",
+      "lastChemical_one": "Last chemical spray: {{count}} day ago",
+      "lastChemical_other": "Last chemical spray: {{count}} days ago",
+      "sprays": "Your sprays",
+      "safeOn": "safe from {{date}}",
+      "noWait": "waiting period unknown",
+      "none": "No sprays recorded yet.",
+      "addHint": "Every spray you mark done in",
+      "qrTitle": "For your buyer",
+      "qrHint": "Any phone camera can read this code. It shows the whole record as text.",
+      "qrAlt": "QR code with your spray record",
+      "code": "Check code",
+      "checked": "Any change to this record can be found",
+      "print": "Print or save",
+      "copy": "Copy text",
+      "copiedShort": "Copied",
+      "copied": "Record copied.",
+      "honest": "This is your own record of your sprays. The check code shows it has not been changed since it was made. It does not prove what was sprayed.",
+      "checkLink": "Buyer: check a record",
+      "open": "Spray passport for my buyer"
     }
   },
   "expert": {
@@ -1556,5 +1651,17 @@
     "farmName": "{{place}} field",
     "privacy": "Your name, fields and sprays stay on this phone. Leaf and soil-card photos are sent to the CropWise server to be checked.",
     "nameRequired": "Please write your name."
+  },
+  "checkRecord": {
+    "title": "Check a spray record",
+    "lead": "Scan the QR code on a farmer's CropWise spray passport with your phone camera, paste the text here, and check that it has not been changed.",
+    "placeholder": "Paste the record here, from \"CROPWISE SPRAY RECORD\" to the line that starts with \"Check:\"",
+    "check": "Check this record",
+    "valid": "This record is exactly as it was issued. Nothing in it has been changed.",
+    "selfReported": "The record is the farmer's own. The check shows it was not changed after it was issued, not that the sprays happened as written.",
+    "invalid": {
+      "changed": "Do not trust this record. It does not match its check code: something in it was changed, or it was not issued by this server.",
+      "not_a_record": "This is not a CropWise spray record. Paste the whole text, from the first line to the line that starts with \"Check:\"."
+    }
   }
 }

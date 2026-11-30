@@ -226,6 +226,73 @@ export interface AdviceInput {
 /** What can be near a field. */
 export type NearbyThing = 'bees' | 'water' | 'livestock';
 
+/* ---------- Disease risk from the weather ---------- */
+
+/** The farm's hourly weather, local clock: the last two days and the next few. */
+export interface HourlyWeather {
+  farmId: string;
+  /** Local time now, same clock as the hours ("2026-12-01T09:00"). */
+  now: string;
+  hours: { time: string; tempC: number | null; rhPct: number | null; rainMm: number | null }[];
+}
+
+export type RiskLevel = 'none' | 'moderate' | 'high';
+
+/** Is the weather right for a disease on this crop? Rules in backend/cropwise_api/advisory/data/disease_risk.json. */
+export interface DiseaseRisk {
+  cropId: string;
+  ruleId: 'late_blight' | 'apple_scab' | 'grape_downy_mildew' | 'wet_weather';
+  /** published = a published forecasting rule; rule_of_thumb = a general rule that can only say "moderate". */
+  basis: 'published' | 'rule_of_thumb';
+  /** True when "Check my crop" can look for it from a leaf photo. */
+  canDiagnose: boolean;
+  level: RiskLevel;
+  phase: 'recent' | 'now' | 'coming' | null;
+  fromDate: ISODate | null;
+  toDate: ISODate | null;
+  /** The numbers behind the answer (humid hours, lowest temperature, rain), written out by the app. */
+  facts: Record<string, number | number[]>;
+  daysChecked: number;
+  citation: string;
+}
+
+/* ---------- Spray passport ---------- */
+
+export interface PassportInput {
+  farmerName: string;
+  /** Village, district, state as the farmer wrote them. */
+  place: string;
+  cropId: string;
+  area: number;
+  areaUnit: AreaUnit;
+  sprays: { product: string; chemicalId?: string | null; type: 'chemical' | 'organic'; doneOn: ISODate; phiDays?: number | null }[];
+}
+
+export type PassportStatus = 'safe' | 'wait' | 'no_chemical' | 'unknown';
+
+/** A farmer's spray record with the safe-to-harvest day, as text with a check code and a QR code. Self-reported. */
+export interface Passport {
+  issuedOn: ISODate;
+  cropName: string;
+  status: PassportStatus;
+  safeFrom: ISODate | null;
+  daysToSafe: number;
+  lastChemicalDaysAgo: number | null;
+  chemicalCount: number;
+  organicCount: number;
+  sprays: { date: ISODate; product: string; type: 'chemical' | 'organic'; phiDays: number | null; safeFrom: ISODate | null }[];
+  text: string;
+  code: string;
+  /** The QR code as an SVG data URI. */
+  qr: string;
+}
+
+export interface PassportVerification {
+  valid: boolean;
+  reason: 'not_a_record' | 'changed' | null;
+  lines: string[];
+}
+
 export type OwnProductStatus =
   | 'use_it'
   | 'repeat_group'

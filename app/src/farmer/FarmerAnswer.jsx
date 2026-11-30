@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { AlertTriangle, ArrowRightCircle, CalendarClock, Camera, CalendarPlus, Images, CheckCircle2, Clock, FlaskConical, Info, Leaf, Phone, Repeat, Share2, ShieldCheck } from 'lucide-react';
+import {
+  AlertTriangle, ArrowRightCircle, BookOpen, CalendarClock, CalendarPlus, Camera, CheckCircle2, Clock, Eye, FlaskConical, Images,
+  Info, Leaf, ListChecks, Phone, Repeat, Share2, ShieldCheck, SlidersHorizontal, TestTube,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button, Checkbox, ContentLangNotice, Disclosure } from '@/components/ui';
 import { PPE_ICONS, ToxicityBand } from '@/components/features/advisory/Safety';
@@ -8,7 +11,7 @@ import ReadAloudButton from '@/components/features/common/ReadAloudButton';
 import { useLang } from '@/hooks/useLang';
 import { formatCurrency, formatDate, formatNumber, formatQuantity } from '@/utils/format';
 import { cx } from '@/utils/browser';
-import { KnowledgeBanner, KnowledgeSources, NextSteps, ReportTranslation, SimpleSoil, SpreadChooser, UrgencyChip, WatchAndCall } from './FarmerBits';
+import { Fold, KnowledgeBanner, KnowledgeSources, NextSteps, ReportTranslation, SimpleSoil, SpreadChooser, UrgencyChip, WatchAndCall } from './FarmerBits';
 import { BasedOn, FieldContext, HarvestChooser, OwnProductCheck, PlanNotes } from './FarmerInputs';
 
 /** Used only for advice that the demo engine produced (it has no confidenceTier). */
@@ -21,31 +24,32 @@ function sureness(d) {
 /** Treatable problems are the only ones where "how much of the field" changes the advice. */
 const ASKS_SPREAD = new Set(['organic_first', 'combined', 'chemical_advised', 'remove_and_protect']);
 
-const CARD = 'overflow-hidden rounded-xl border border-line bg-surface shadow-card dark:shadow-none';
+/** The inputs that sit in "Make this advice fit your field"; the badge counts how many of them the advice used. */
+const FIT_INPUTS = new Set(['sprays', 'harvest', 'own_product', 'tank', 'organic_only', 'nearby']);
 
-/** Coloured header strip shared by the organic and chemical cards. */
-function WayHeader({ id, icon: Icon, title, cost, tone }) {
-  return (
-    <div className={cx('flex items-center gap-3 px-4 py-3', tone === 'chem' ? 'bg-chem-soft' : 'bg-organic-soft')}>
-      <Icon className={cx('h-6 w-6 shrink-0', tone === 'chem' ? 'text-chem' : 'text-organic')} aria-hidden="true" />
-      <h3 id={id} className="flex-1 font-sans text-lg font-bold">{title}</h3>
-      {cost ? <span className="rounded-full bg-surface px-2.5 py-0.5 text-sm font-bold tabular">{cost}</span> : null}
-    </div>
-  );
+/** First sentence and the rest ("Start with the organic steps today." / "Use the chemical spray only if..."). */
+function firstSentence(text) {
+  const m = text.match(/^(.+?[.!?\u0964])\s+(.+)$/s);
+  return m ? [m[1], m[2]] : [text, ''];
 }
 
+const CARD = 'overflow-hidden rounded-xl border border-line bg-surface shadow-card dark:shadow-none';
+
 /**
- * Farmer answer screen, built for a small phone. Order: what's wrong → the one thing to do →
- * organic and chemical as two equal choices → safety → day-by-day steps → soil → actions.
- * Long explanations stay in "See all details".
+ * Farmer answer screen, built to be read on a small phone in a few seconds.
  *
- * The words, doses and dates come from the decision engine (backend/cropwise_api/advisory). The
- * mock engine fills only the older fields, so every new field falls back to the older wording.
+ * The first screen holds only the verdict: the photo, what is wrong, how sure we are, and ONE sentence on what to do.
+ * Below it, organic and chemical are two tabs that show one way at a time, never both stacked. Everything else
+ * (next days, what to watch, soil, how to make the advice fit the field, why we say this) is a collapsed section.
+ *
+ * The words, doses and dates come from the decision engine (backend/cropwise_api/advisory). The mock engine fills only
+ * the older fields, so every new field falls back to the older wording.
  */
 export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, onAcknowledge, onSchedule, onShare, scheduling, retake, details, spread, onSpread, spreadBusy, areaControl, inputs }) {
   const { t } = useTranslation();
   const lang = useLang();
   const [readSafety, setReadSafety] = useState(false);
+  const [showMap, setShowMap] = useState(false);
   const d = analysis.diagnosis;
   const sure = adv.confidenceTier ?? sureness(d);
   const unit = t(`units.${adv.areaUnit}`, { count: adv.area });
@@ -58,14 +62,8 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
     (d ? (d.isHealthy ? t('farmer.answer.healthy', { crop: adv.cropName }) : t('farmer.answer.problem', { crop: adv.cropName, disease: d.name })) : t('farmer.answer.noLeaf'));
 
   const agents = o.agents.slice(0, 3);
-  const organicLines = agents.map((a) => t('farmer.answer.agentLine', { name: a.name, dose: formatQuantity(a.dose.total, lang), field: fieldText, when: a.frequency ? `${a.timing}. ${a.frequency}` : a.timing }));
   const chemLine = c
-    ? t('farmer.answer.chemLine', {
-        dose: formatQuantity(c.dose.total, lang),
-        product: c.formulation,
-        water: formatQuantity(c.water.total, lang),
-        field: fieldText,
-      })
+    ? t('farmer.answer.chemLine', { dose: formatQuantity(c.dose.total, lang), product: c.formulation, water: formatQuantity(c.water.total, lang), field: fieldText })
     : null;
   const tankLine = c?.tank ? t('farmer.answer.tankLine', { dose: formatQuantity(c.tank.dosePerTank, lang), size: c.tank.tankSizeL, count: c.tank.tankCount }) : null;
   const longDate = (iso) => formatDate(iso, lang, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -75,13 +73,25 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
       ? t('farmer.inputs.safeFromWait', { when: longDate(c.waitUntil), date: longDate(c.safeHarvestDate) })
       : t('farmer.answer.safeFrom', { date: longDate(c.safeHarvestDate) });
   const noChemicalText = adv.chemicalNote ?? t(`advisory.noChemical.${adv.chemicalUnavailableReason ?? 'no_diagnosis'}.title`);
-  /** Healthy and unsure answers have nothing to buy or mix, so the two treatment cards are left out. */
+  /** Healthy and unsure answers have nothing to buy or mix, so there is nothing to choose between. */
   const treat = agents.length > 0 || Boolean(c);
   const unsure = sure === 'unsure';
+  const healthy = Boolean(adv.isHealthy);
+  const showSpread = ASKS_SPREAD.has(adv.recommendation) || Boolean(spread);
   const historyBlocked = ['harvest_soon', 'season_limit', 'not_working'].includes(adv.chemicalUnavailableReason);
   const askHarvest = Boolean(inputs) && analysis.growthStage !== 'vegetative' && (Boolean(c) || adv.chemicalUnavailableReason === 'harvest_soon');
   const askProduct = Boolean(inputs) && !unsure && treat && (Boolean(c) || historyBlocked || Boolean(adv.ownProduct)) && adv.chemicalUnavailableReason !== 'organic_only';
   const askContext = Boolean(inputs) && !unsure && treat;
+  const fitUsed = (adv.inputs ?? []).filter((i) => FIT_INPUTS.has(i.id) && i.used).length;
+  const organicCost = agents.length ? formatCurrency(adv.cost.organic.total, adv.cost.currency, lang) : null;
+  const chemCost = c && adv.cost.chemical ? formatCurrency(adv.cost.chemical.total, adv.cost.currency, lang) : null;
+
+  // Which way is open first: the one the advice leans to. The farmer can switch with one tap.
+  const [way, setWay] = useState(adv.recommendation === 'chemical_advised' && c ? 'chemical' : 'organic');
+  const open = c && agents.length ? way : c ? 'chemical' : 'organic';
+
+  const tone = unsure ? 'warn' : healthy || adv.urgency === 'none' ? 'ok' : adv.urgency === 'high' ? 'danger' : 'warn';
+  const TONE_BAR = { ok: 'border-t-success', warn: 'border-t-warn', danger: 'border-t-danger' };
 
   const spoken = () =>
     [
@@ -90,7 +100,7 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
       unsure ? t('farmer.answer.unsureText') : '',
       adv.recommendationText ?? '',
       treat ? t('farmer.answer.organicWay') : '',
-      ...organicLines,
+      ...agents.map((a) => t('farmer.answer.agentLine', { name: a.name, dose: formatQuantity(a.dose.total, lang), field: fieldText, when: a.frequency ? `${a.timing}. ${a.frequency}` : a.timing })),
       c ? t('farmer.answer.chemicalWay') : '',
       c && acknowledged ? `${chemLine} ${tankLine ?? ''}` : '',
       c ? t('farmer.answer.dontHarvest', { count: c.phiDays }) : '',
@@ -100,7 +110,6 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
       .filter(Boolean)
       .join('. ');
 
-  const showSpread = ASKS_SPREAD.has(adv.recommendation) || Boolean(spread);
   const practices = o.culturalPractices.length ? (
     <Disclosure summary={t('farmer.answer.practices')}>
       <ul className="list-disc space-y-1 pl-5">{o.culturalPractices.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -114,9 +123,29 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
     <div className="mx-auto max-w-2xl space-y-4">
       <ContentLangNotice contentLang={adv.contentLang} lang={lang} />
 
-      {/* 1. What's wrong */}
-      <section className={CARD}>
-        {d?.leafImageUrl ? <img src={d.leafImageUrl} alt="" aria-hidden="true" className="h-44 w-full object-cover sm:h-56" /> : null}
+      {/* 1. The verdict: the whole first screen */}
+      <section className={cx(CARD, 'border-t-[6px]', TONE_BAR[tone])}>
+        {d?.leafImageUrl ? (
+          <div className="relative">
+            {showMap && d.attentionUrl ? (
+              <img src={d.attentionUrl} alt={t('farmer.answer.mapAlt')} className="max-h-72 w-full bg-surface-2 object-contain" />
+            ) : (
+              <img src={d.leafImageUrl} alt="" aria-hidden="true" className="h-44 w-full object-cover sm:h-56" />
+            )}
+            {d.attentionUrl ? (
+              <button
+                type="button"
+                onClick={() => setShowMap((v) => !v)}
+                aria-pressed={showMap}
+                className="absolute bottom-2 right-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-black/70 px-3.5 text-sm font-bold text-white"
+              >
+                <Eye className="h-5 w-5" aria-hidden="true" />
+                {showMap ? t('farmer.answer.showPhoto') : t('farmer.answer.showMap')}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+        {showMap && d?.attentionUrl ? <p className="border-b border-line bg-surface-2 px-4 py-2 text-sm text-ink-muted">{t('farmer.answer.mapCaption')}</p> : null}
         <div className="space-y-3 p-4">
           <div className="flex flex-wrap items-center gap-2">
             {sure ? (
@@ -134,91 +163,115 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
             ) : null}
           </div>
           <h1 className="text-[1.75rem] font-bold leading-tight">{problem}</h1>
-          {adv.summary ? <p className="text-ink-muted">{adv.summary}</p> : null}
-          <div className="grid grid-cols-2 gap-2 pt-1">
+          {/* the one sentence: what to do */}
+          {unsure ? (
+            <div className="space-y-3 rounded-xl border-2 border-warn bg-warn/10 p-3" role="alert">
+              <p className="text-lg font-bold leading-snug">{adv.recommendationText ?? t('farmer.answer.unsureText')}</p>
+              <div className="grid gap-2">
+                <Button size="lg" icon={Phone} href="tel:18001801551" fullWidth>{t('diagnosis.callKcc')}</Button>
+                <Button size="lg" variant="secondary" icon={Camera} onClick={retake} fullWidth>{t('diagnosis.retakeShort')}</Button>
+              </div>
+            </div>
+          ) : adv.recommendationText ? (
+            <div className="flex gap-3 rounded-xl bg-forest p-3.5 text-on-forest">
+              <ArrowRightCircle className="mt-0.5 h-6 w-6 shrink-0 text-ochre" aria-hidden="true" />
+              <div className="min-w-0 space-y-1.5">
+                <p className="text-xl font-bold leading-snug">{firstSentence(adv.recommendationText)[0]}</p>
+                {firstSentence(adv.recommendationText)[1] ? <p className="text-on-forest/85">{firstSentence(adv.recommendationText)[1]}</p> : null}
+                {!treat && !healthy ? <p className="text-on-forest/85">{noChemicalText}</p> : null}
+              </div>
+            </div>
+          ) : null}
+          <div className="grid grid-cols-2 gap-2">
             <ReadAloudButton getText={spoken} variant="primary" className="w-full" />
-            <Button variant="secondary" icon={Camera} onClick={retake} className="w-full">{t('diagnosis.retakeShort')}</Button>
+            {unsure ? <Button variant="secondary" to="/app/help" fullWidth>{t('diagnosis.askExpert')}</Button> : <Button variant="secondary" icon={Camera} onClick={retake} className="w-full">{t('diagnosis.retakeShort')}</Button>}
           </div>
         </div>
       </section>
 
-      {/* 2. The one thing to do. When there is nothing to treat, the engine's reason sits under it. */}
-      {unsure ? (
-        <div className="rounded-xl border-2 border-warn bg-warn/10 p-4" role="alert">
-          <div className="flex gap-3">
-            <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-warn" aria-hidden="true" />
-            <div className="min-w-0 space-y-2">
-              <p className="text-lg font-bold leading-snug">{adv.recommendationText ?? t('farmer.answer.unsureText')}</p>
-              {!c ? <p className="text-ink-muted">{noChemicalText}</p> : null}
-            </div>
-          </div>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            <Button size="lg" icon={Phone} href="tel:18001801551" fullWidth>{t('diagnosis.callKcc')}</Button>
-            <Button size="lg" variant="secondary" to="/app/help" fullWidth>{t('diagnosis.askExpert')}</Button>
-          </div>
-        </div>
-      ) : adv.recommendationText ? (
-        <div className="flex gap-3 rounded-xl bg-forest p-4 text-on-forest">
-          <ArrowRightCircle className="mt-0.5 h-6 w-6 shrink-0 text-ochre" aria-hidden="true" />
-          <div className="min-w-0 space-y-2">
-            <p className="text-lg font-bold leading-snug">{adv.recommendationText}</p>
-            {!treat ? <p className="text-on-forest/85">{noChemicalText}</p> : null}
-          </div>
-        </div>
-      ) : null}
-
       {showSpread && onSpread ? <SpreadChooser value={spread} onChange={onSpread} busy={spreadBusy} /> : null}
 
-      <PlanNotes notes={adv.planNotes} spraysUsed={adv.spraysUsed} />
-
+      {/* 2. What to do today: one way at a time */}
       {treat ? (
-        <>
-          <div className="space-y-3 pt-2">
-            <h2 className="font-sans text-xl font-bold">{t('farmer.answer.today')}</h2>
-            {areaControl}
-          </div>
-
-          {/* 3a. Organic way */}
-          <section className={CARD} aria-labelledby="org-way">
-            <WayHeader id="org-way" icon={Leaf} tone="organic" title={t('farmer.answer.organicWay')} cost={agents.length ? formatCurrency(adv.cost.organic.total, adv.cost.currency, lang) : null} />
-            <div className="space-y-4 p-4">
-              {agents.length ? (
-                <>
-                  {o.usage ? <p className="text-sm text-ink-muted">{o.usage}</p> : null}
-                  <ol className="space-y-4">
-                    {agents.map((a, i) => (
-                      <li key={a.name} className="flex gap-3">
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-organic text-sm font-bold text-white dark:text-forest-deep">{i + 1}</span>
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <p className="font-bold leading-snug">{a.name}</p>
-                          <p>
-                            <span className="rounded-md bg-organic-soft px-2 py-0.5 font-bold tabular text-organic">{formatQuantity(a.dose.total, lang)}</span>{' '}
-                            <span className="text-ink-muted">{t('farmer.answer.doseFor', { field: fieldText })}</span>
-                          </p>
-                          {a.timing ? <p className="flex gap-1.5 text-sm text-ink-muted"><Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{a.timing}</p> : null}
-                          {a.frequency ? <p className="flex gap-1.5 text-sm text-ink-muted"><Repeat className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{a.frequency}</p> : null}
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </>
-              ) : (
-                <p>{o.effectiveness.note}</p>
-              )}
-              {o.effectiveness.onsetDays > 0 && c && agents.length ? (
-                <p className="flex gap-2 rounded-lg bg-surface-2 p-3 text-sm"><Info className="mt-0.5 h-4 w-4 shrink-0 text-organic" aria-hidden="true" />{t('farmer.answer.organicSlow', { days: o.effectiveness.onsetDays })}</p>
-              ) : null}
-              {o.recipes[0] ? <RecipeViewer recipe={o.recipes[0]} /> : null}
-              {practices}
+        <section className="space-y-3" aria-labelledby="today-h">
+          <h2 id="today-h" className="pt-1 font-sans text-xl font-bold">{t('farmer.answer.today')}</h2>
+          {areaControl}
+          {c && agents.length ? (
+            <div className="grid grid-cols-2 gap-2" role="tablist" aria-label={t('farmer.answer.today')}>
+              {[
+                { id: 'organic', icon: Leaf, label: t('farmer.answer.organicWay'), cost: organicCost, tone: 'organic' },
+                { id: 'chemical', icon: FlaskConical, label: t('farmer.answer.chemicalWay'), cost: chemCost, tone: 'chem' },
+              ].map(({ id, icon: Icon, label, cost, tone: wayTone }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  id={`way-${id}`}
+                  aria-selected={open === id}
+                  aria-controls={`panel-${id}`}
+                  onClick={() => setWay(id)}
+                  className={cx(
+                    'flex min-h-[72px] flex-col items-start justify-center gap-0.5 rounded-xl border-2 px-3 py-2 text-left transition-colors',
+                    open === id ? (wayTone === 'chem' ? 'border-chem bg-chem-soft' : 'border-organic bg-organic-soft') : 'border-line bg-surface',
+                  )}
+                >
+                  <span className="flex items-center gap-2 font-bold leading-tight">
+                    <Icon className={cx('h-5 w-5 shrink-0', wayTone === 'chem' ? 'text-chem' : 'text-organic')} aria-hidden="true" />
+                    {label}
+                  </span>
+                  {cost ? <span className="text-sm font-semibold tabular text-ink-muted">{cost}</span> : null}
+                </button>
+              ))}
             </div>
-          </section>
+          ) : null}
 
-          {askHarvest ? <HarvestChooser value={inputs.harvest} onChange={inputs.onHarvest} busy={spreadBusy} /> : null}
+          {/* organic */}
+          {agents.length ? (
+            <section className={cx(CARD, open !== 'organic' && 'hidden')} role="tabpanel" id="panel-organic" aria-labelledby={c ? 'way-organic' : 'org-way'}>
+              {!c ? (
+                <div className="flex items-center gap-3 bg-organic-soft px-4 py-3">
+                  <Leaf className="h-6 w-6 shrink-0 text-organic" aria-hidden="true" />
+                  <h3 id="org-way" className="flex-1 font-sans text-lg font-bold">{t('farmer.answer.organicWay')}</h3>
+                  {organicCost ? <span className="rounded-full bg-surface px-2.5 py-0.5 text-sm font-bold tabular">{organicCost}</span> : null}
+                </div>
+              ) : null}
+              <div className="space-y-4 p-4">
+                {o.usage ? <p className="text-sm text-ink-muted">{o.usage}</p> : null}
+                <ol className="space-y-4">
+                  {agents.map((a, i) => (
+                    <li key={a.name} className="flex gap-3">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-organic text-sm font-bold text-white dark:text-forest-deep">{i + 1}</span>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <p className="font-bold leading-snug">{a.name}</p>
+                        <p>
+                          <span className="rounded-md bg-organic-soft px-2 py-0.5 font-bold tabular text-organic">{formatQuantity(a.dose.total, lang)}</span>{' '}
+                          <span className="text-ink-muted">{t('farmer.answer.doseFor', { field: fieldText })}</span>
+                        </p>
+                        {a.timing ? <p className="flex gap-1.5 text-sm text-ink-muted"><Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{a.timing}</p> : null}
+                        {a.frequency ? <p className="flex gap-1.5 text-sm text-ink-muted"><Repeat className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{a.frequency}</p> : null}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                {o.effectiveness.onsetDays > 0 && c ? (
+                  <p className="flex gap-2 rounded-lg bg-surface-2 p-3 text-sm"><Info className="mt-0.5 h-4 w-4 shrink-0 text-organic" aria-hidden="true" />{t('farmer.answer.organicSlow', { days: o.effectiveness.onsetDays })}</p>
+                ) : null}
+                {o.recipes[0] ? <RecipeViewer recipe={o.recipes[0]} /> : null}
+                {practices}
+              </div>
+            </section>
+          ) : null}
 
-          {/* 3b. Chemical way – amount only after the safety check */}
+          {/* chemical: the amount only after the safety promise */}
           {c ? (
-            <section className={CARD} aria-labelledby="chem-way">
-              <WayHeader id="chem-way" icon={FlaskConical} tone="chem" title={t('farmer.answer.chemicalWay')} cost={adv.cost.chemical ? formatCurrency(adv.cost.chemical.total, adv.cost.currency, lang) : null} />
+            <section className={cx(CARD, open !== 'chemical' && 'hidden')} role="tabpanel" id="panel-chemical" aria-labelledby={agents.length ? 'way-chemical' : 'chem-way'}>
+              {!agents.length ? (
+                <div className="flex items-center gap-3 bg-chem-soft px-4 py-3">
+                  <FlaskConical className="h-6 w-6 shrink-0 text-chem" aria-hidden="true" />
+                  <h3 id="chem-way" className="flex-1 font-sans text-lg font-bold">{t('farmer.answer.chemicalWay')}</h3>
+                  {chemCost ? <span className="rounded-full bg-surface px-2.5 py-0.5 text-sm font-bold tabular">{chemCost}</span> : null}
+                </div>
+              ) : null}
               <div className="space-y-4 p-4">
                 <div>
                   <p className="text-lg font-bold leading-snug">{c.formulation}</p>
@@ -279,38 +332,64 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
           ) : (
             <p className="flex gap-3 rounded-xl bg-surface-2 p-4 font-semibold"><FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />{noChemicalText}</p>
           )}
-
-          {askProduct ? <OwnProductCheck cropId={analysis.cropId} check={adv.ownProduct} onUse={inputs.onOwnProduct} onClear={() => inputs.onOwnProduct(null)} busy={spreadBusy} /> : null}
-          {askContext ? <FieldContext organicOnly={inputs.organicOnly} onOrganicOnly={inputs.onOrganicOnly} nearby={inputs.nearby} onNearby={inputs.onNearby} /> : null}
-        </>
-      ) : (
-        practices
-      )}
-
-      {/* 4. Day-by-day steps */}
-      <NextSteps steps={adv.steps} />
-
-      {/* 5. Soil */}
-      {analysis.soil ? (
-        <section className={cx(CARD, 'p-4')} aria-labelledby="soil-h">
-          <h2 id="soil-h" className="mb-3 font-sans text-xl font-bold">{t('farmer.answer.soil')}</h2>
-          <SimpleSoil report={analysis.soil} />
-          {amendments.length ? (
-            <ul className="mt-3 space-y-2">
-              {amendments.map((m) => (
-                <li key={m.id} className="rounded-lg bg-organic-soft p-3">
-                  {t('farmer.answer.soilFix', { product: m.product, dose: formatQuantity(m.dose.total, lang), when: m.timing })}
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </section>
-      ) : null}
+      ) : practices}
 
-      {/* 6. What to watch, and when to call */}
-      <WatchAndCall watchFor={adv.watchFor} callExpertIf={adv.callExpertIf} showCall={!unsure} />
+      {/* 3. Everything else, closed until asked for */}
+      <div className="space-y-3">
+        {treat && inputs ? (
+          <Fold title={t('farmer.answer.foldFit')} icon={SlidersHorizontal} badge={fitUsed ? t('farmer.answer.foldFitBadge', { count: fitUsed }) : null}>
+            <PlanNotes notes={adv.planNotes} spraysUsed={adv.spraysUsed} bare />
+            {askHarvest ? <HarvestChooser value={inputs.harvest} onChange={inputs.onHarvest} busy={spreadBusy} bare /> : null}
+            {askProduct ? <OwnProductCheck cropId={analysis.cropId} check={adv.ownProduct} onUse={inputs.onOwnProduct} onClear={() => inputs.onOwnProduct(null)} busy={spreadBusy} bare /> : null}
+            {askContext ? <FieldContext organicOnly={inputs.organicOnly} onOrganicOnly={inputs.onOrganicOnly} nearby={inputs.nearby} onNearby={inputs.onNearby} bare /> : null}
+          </Fold>
+        ) : (
+          <PlanNotes notes={adv.planNotes} spraysUsed={adv.spraysUsed} />
+        )}
 
-      {/* 7. Actions */}
+        {adv.steps?.length ? (
+          <Fold title={t('farmer.answer.foldNext')} icon={ListChecks} badge={formatNumber(adv.steps.length, lang)}>
+            <NextSteps steps={adv.steps} bare />
+          </Fold>
+        ) : null}
+
+        {adv.watchFor?.length || adv.callExpertIf?.length ? (
+          <Fold title={t('farmer.answer.foldWatch')} icon={Eye}>
+            <WatchAndCall watchFor={adv.watchFor} callExpertIf={adv.callExpertIf} showCall={!unsure} />
+          </Fold>
+        ) : null}
+
+        {analysis.soil ? (
+          <Fold title={t('farmer.answer.soil')} icon={TestTube} defaultOpen={!d}>
+            <SimpleSoil report={analysis.soil} />
+            {amendments.length ? (
+              <ul className="space-y-2">
+                {amendments.map((m) => (
+                  <li key={m.id} className="rounded-lg bg-organic-soft p-3">
+                    {t('farmer.answer.soilFix', { product: m.product, dose: formatQuantity(m.dose.total, lang), when: m.timing })}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </Fold>
+        ) : null}
+
+        {adv.summary || adv.howItSpreads || !treat ? (
+          <Fold title={t('farmer.answer.foldAbout')} icon={BookOpen}>
+            {adv.summary ? <p className="text-lg">{adv.summary}</p> : null}
+            {!treat ? <p className="rounded-lg bg-surface-2 p-3 font-semibold">{noChemicalText}</p> : null}
+            {adv.howItSpreads ? (
+              <div>
+                <h3 className="font-semibold">{t('farmer.answer.howItSpreads')}</h3>
+                <p className="text-ink-muted">{adv.howItSpreads}</p>
+              </div>
+            ) : null}
+          </Fold>
+        ) : null}
+      </div>
+
+      {/* 4. Actions */}
       <div className={cx('grid gap-2', treat && 'sm:grid-cols-2')}>
         {treat ? <Button size="lg" icon={CalendarPlus} onClick={onSchedule} loading={scheduling}>{t('farmer.answer.remind')}</Button> : null}
         <Button size="lg" variant="secondary" icon={Share2} onClick={onShare}>{t('advisory.whatsapp')}</Button>
@@ -324,7 +403,7 @@ export default function FarmerAnswer({ analysis, advisory: adv, acknowledged, on
       <Disclosure summary={t('farmer.answer.details')}>
         <div className="space-y-6">
           {draftShown && adv.disclaimer ? <p className="text-sm text-ink-muted">{adv.disclaimer}</p> : null}
-          <KnowledgeSources knowledge={adv.knowledge} howItSpreads={adv.howItSpreads} />
+          <KnowledgeSources knowledge={adv.knowledge} howItSpreads={null} />
           {details}
         </div>
       </Disclosure>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, CalendarDays, Eye, FileWarning, Flag, Phone } from 'lucide-react';
+import { AlertTriangle, CalendarDays, ChevronDown, Eye, FileWarning, Flag, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { config } from '@/config';
 import { useServices } from '@/services';
@@ -8,6 +8,24 @@ import { toast } from '@/store/toastStore';
 import { Button, Disclosure, Modal, Textarea } from '@/components/ui';
 import { formatDate, formatNumber } from '@/utils/format';
 import { cx } from '@/utils/browser';
+
+/**
+ * One collapsed section of the answer screen: a big tap target with an icon, a title and a small badge (a count or a
+ * word), closed until the farmer opens it. Everything the first screen does not need lives in these.
+ */
+export function Fold({ title, icon: Icon, badge, children, defaultOpen = false, tone = 'default' }) {
+  return (
+    <details open={defaultOpen} className={cx('group overflow-hidden rounded-xl border bg-surface shadow-card dark:shadow-none', tone === 'warn' ? 'border-warn/50' : 'border-line')}>
+      <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+        {Icon ? <Icon className={cx('h-6 w-6 shrink-0', tone === 'warn' ? 'text-warn' : 'text-forest')} aria-hidden="true" /> : null}
+        <span className="min-w-0 flex-1 text-lg font-bold leading-snug">{title}</span>
+        {badge ? <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-0.5 text-sm font-bold tabular">{badge}</span> : null}
+        <ChevronDown className="h-5 w-5 shrink-0 text-ink-muted transition-transform group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="space-y-4 border-t border-line p-4">{children}</div>
+    </details>
+  );
+}
 
 const DOT = { deficient: 'bg-status-deficient', sufficient: 'bg-status-sufficient', excess: 'bg-status-excess' };
 
@@ -166,12 +184,12 @@ export function SpreadChooser({ value, onChange, busy }) {
 }
 
 /** The day-by-day plan: what to do today, what to check, when to spray again, when to look again. */
-export function NextSteps({ steps }) {
+export function NextSteps({ steps, bare = false }) {
   const { t } = useTranslation();
   if (!steps?.length) return null;
   return (
-    <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="steps-h">
-      <h2 id="steps-h" className="mb-4 font-sans text-xl font-bold">{t('farmer.answer.nextSteps')}</h2>
+    <section className={bare ? undefined : 'rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none'} aria-labelledby="steps-h">
+      <h2 id="steps-h" className={bare ? 'sr-only' : 'mb-4 font-sans text-xl font-bold'}>{t('farmer.answer.nextSteps')}</h2>
       <ol>
         {steps.map((s, i) => (
           <li key={`${s.dayOffset}-${i}`} className="relative flex gap-3 pb-5 last:pb-0">
@@ -199,7 +217,7 @@ export function WatchAndCall({ watchFor, callExpertIf, showCall = true }) {
   const { t } = useTranslation();
   if (!watchFor?.length && !callExpertIf?.length) return null;
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3">
       {watchFor?.length ? (
         <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="watch-h">
           <h2 id="watch-h" className="mb-2 flex items-center gap-2 font-sans text-lg font-bold">

@@ -327,6 +327,9 @@ export const mockAdvisory: AdvisoryService = {
   },
 
   // The demo engine has no product catalogue: the "product at home" check needs the real backend.
+  getRisk: () => Promise.reject(appError('NOT_IMPLEMENTED', 'Disease risk is worked out by the backend', { retryable: false })),
+  issuePassport: () => Promise.reject(appError('NOT_IMPLEMENTED', 'The spray passport is made by the backend', { retryable: false })),
+  verifyPassport: () => Promise.reject(appError('NOT_IMPLEMENTED', 'Records are checked by the backend', { retryable: false })),
   listProducts: () => Promise.resolve([]),
   identifyProduct: () => Promise.reject(appError('NOT_IMPLEMENTED', 'Pack labels are read by the backend', { retryable: false })),
   async getShareMessage(advisoryId, lang) {

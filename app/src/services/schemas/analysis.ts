@@ -46,6 +46,7 @@ export const DiseasePredictionSchema = z.object({
   contentLang: LangSchema.nullish(),
   photoCount: z.number().int().positive().nullish(),
   photosAgree: z.boolean().nullish(),
+  attentionUrl: z.string().nullish(),
 });
 
 export const AnalysisResultSchema = z.object({

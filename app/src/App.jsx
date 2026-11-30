@@ -42,6 +42,8 @@ const FarmerHome = lazy(() => import('@/farmer/FarmerHome'));
 const FarmerCheck = lazy(() => import('@/farmer/FarmerCheck'));
 const FarmerSprays = lazy(() => import('@/farmer/FarmerSprays'));
 const FarmerPlan = lazy(() => import('@/farmer/FarmerPlan'));
+const FarmerPassport = lazy(() => import('@/farmer/FarmerPassport'));
+const CheckRecord = lazy(() => import('@/pages/CheckRecord'));
 
 /** Same route, simple screen for farmers, full screen for agronomists/admins. */
 function ByRole({ farmer, expert }) {
@@ -57,6 +59,7 @@ function AppRoutes() {
     <Suspense fallback={<FullScreenLoader />}>
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/check-record" element={<CheckRecord />} />
         <Route element={<PublicOnly />}>
           {/* Device mode keeps the profile on the phone: one setup form instead of phone number + OTP. */}
           <Route path="/login" element={config.flags.deviceProfile ? <Setup /> : <Login />} />
@@ -74,6 +77,7 @@ function AppRoutes() {
             <Route path="analysis/:id/advisory" element={<Advisory />} />
             <Route path="transition" element={<ByRole farmer={<FarmerPlan />} expert={<Transition />} />} />
             <Route path="tracker" element={<ByRole farmer={<FarmerSprays />} expert={<Tracker />} />} />
+            <Route path="passport" element={<FarmerPassport />} />
             <Route path="soil" element={<SoilHistory />} />
             <Route path="farms" element={<Farms />} />
             <Route path="reports" element={<Reports />} />

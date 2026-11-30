@@ -246,6 +246,7 @@ export const mockSoil: SoilService = {
 };
 
 export const mockWeather: WeatherService = {
+  getHourly: () => Promise.reject(appError('NOT_IMPLEMENTED', 'No live weather in the sample data', { retryable: false })),
   async getForFarm(farmId, lang) {
     const farm = findFarm(farmId);
     const spec = WEATHER[farm.id] ?? WEATHER['farm-hosahalli'];

@@ -39,6 +39,7 @@ import type {
   FarmerSummary,
   GlossaryTerm,
   HarvestSafeResult,
+  HourlyWeather,
   Helpline,
   ISODate,
   Lang,
@@ -47,6 +48,10 @@ import type {
   OtpChallenge,
   PageParams,
   Paginated,
+  DiseaseRisk,
+  Passport,
+  PassportInput,
+  PassportVerification,
   PhiAlert,
   Product,
   ProductIdentity,
@@ -182,6 +187,12 @@ export interface AdvisoryService {
   getShareMessage(advisoryId: string, lang: Lang): Promise<ShareMessage>;
   /** Chemical products the advice knows (for "choose your product"). Empty when the source has none. */
   listProducts(): Promise<Product[]>;
+  /** Is the weather right for a disease on this crop? Hourly weather in, a risk level and the numbers behind it out. */
+  getRisk(input: { cropId: string; weather: HourlyWeather }): Promise<DiseaseRisk>;
+  /** A spray record with the safe-to-harvest day, a check code and a QR code (self-reported by the farmer). */
+  issuePassport(input: PassportInput): Promise<Passport>;
+  /** Is this record exactly as the server issued it? Needs no sign-in. */
+  verifyPassport(text: string): Promise<PassportVerification>;
   /** Which product is on a pack: a label photo (upload kind `label`) or typed text, for a crop. */
   identifyProduct(input: { uploadId?: string; text?: string; cropId?: string | null }): Promise<ProductIdentity>;
 }
@@ -228,6 +239,8 @@ export interface ChatService {
 
 export interface WeatherService {
   getForFarm(farmId: string, lang: Lang): Promise<WeatherReport>;
+  /** The last two days and the next few, hour by hour (for the disease-risk rules). Rejects when there is no live weather. */
+  getHourly(farmId: string): Promise<HourlyWeather>;
 }
 
 export interface AdminService {

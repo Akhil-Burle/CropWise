@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, BookOpen, CalendarCheck, ChevronRight, CloudUpload, History, Phone, Plus, ScanLine, Sprout, UserRound } from 'lucide-react';
+import { AlertTriangle, BookOpen, CalendarCheck, ChevronRight, CloudUpload, History, Phone, Plus, QrCode, ScanLine, Sprout, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useServices } from '@/services';
 import { useServiceQuery } from '@/hooks/useServiceQuery';
@@ -13,6 +13,7 @@ import { formatDate } from '@/utils/format';
 import { BigTile, ReportTranslation } from './FarmerBits';
 import SprayWeather from './SprayWeather';
 import { FollowUpCard } from './SprayFollowUp';
+import RiskCard from './RiskCard';
 
 /** Farmer home: one alert when it matters, four big buttons, nothing else to learn. */
 export default function FarmerHome() {
@@ -26,9 +27,11 @@ export default function FarmerHome() {
   const notes = useServiceQuery((s) => s.chat.listExpertNotes(), []);
   const farms = useServiceQuery((s) => s.farms.list({ pageSize: 50 }), []);
   const activeFarmId = usePrefs((s) => s.activeFarmId);
+  const crops = useServiceQuery((s) => s.farms.listCrops(lang), [lang]);
   const farmList = farms.data?.items ?? [];
   const farm = farmList.find((f) => f.id === activeFarmId) ?? farmList[0] ?? null;
   const name = user?.name.split(' ')[0] ?? '';
+  const cropName = crops.data?.find((c) => c.id === farm?.cropIds?.[0])?.name ?? null;
   const firstPhi = phi.data?.[0];
   const overdue = todo.data?.items.filter((x) => x.status === 'overdue') ?? [];
   const nextSpray = todo.data?.items[0];
@@ -86,6 +89,8 @@ export default function FarmerHome() {
 
       {farm ? <SprayWeather farmId={farm.id} /> : null}
 
+      {farm ? <RiskCard farm={farm} cropName={cropName} /> : null}
+
       <FollowUpCard />
 
       {overdue.length ? (
@@ -116,6 +121,7 @@ export default function FarmerHome() {
       <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface shadow-card dark:shadow-none">
         {[
           { to: '/app/transition', icon: Sprout, label: t('farmer.tiles.plan') },
+          { to: '/app/passport', icon: QrCode, label: t('farmer.tiles.passport') },
           { to: '/app/reports', icon: History, label: t('farmer.tiles.history') },
         ].map(({ to, icon: Icon, label }) => (
           <li key={to}>

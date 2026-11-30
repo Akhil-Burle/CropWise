@@ -25,6 +25,9 @@ export function createServices(): Services {
     getAdvisoryReport: (id, lang) => mock.advisory.getAdvisoryReport(id, lang),
     getShareMessage: (id, lang) =>
       httpAdvisory.getShareMessage(id, lang).catch((e) => (isNotFound(e) ? mock.advisory.getShareMessage(id, lang) : Promise.reject(e))),
+    getRisk: (input) => httpAdvisory.getRisk(input),
+    issuePassport: (input) => httpAdvisory.issuePassport(input),
+    verifyPassport: (text) => httpAdvisory.verifyPassport(text),
     listProducts: () => httpAdvisory.listProducts(),
     identifyProduct: (input) => httpAdvisory.identifyProduct(input),
   };

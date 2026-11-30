@@ -28,6 +28,9 @@ export const HARVEST_CHOICES = [
 
 const DAY_MS = 86_400_000;
 
+/** The look of one input card: its own card on a page, or just the content inside a collapsed section (`bare`). */
+const card = (bare, extra = '') => (bare ? `pt-1 ${extra}`.trim() : `rounded-xl border p-4 shadow-card dark:shadow-none ${extra || 'border-line bg-surface'}`);
+
 /** Whole days from today to the picking the farmer chose, or null when no date is chosen. */
 export function harvestDays(choice, today = dayKey(new Date())) {
   if (!choice) return null;
@@ -35,10 +38,10 @@ export function harvestDays(choice, today = dayKey(new Date())) {
   return HARVEST_CHOICES.find((h) => h.id === choice)?.days ?? null;
 }
 
-export function HarvestChooser({ value, onChange, busy }) {
+export function HarvestChooser({ value, onChange, busy, bare = false }) {
   const { t } = useTranslation();
   return (
-    <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="harvest-h">
+    <section className={cx(card(bare), bare && 'border-t border-line')} aria-labelledby="harvest-h">
       <h2 id="harvest-h" className="flex items-center gap-2 font-sans text-lg font-bold">
         <CalendarClock className="h-5 w-5 shrink-0 text-clay" aria-hidden="true" />
         {t('farmer.inputs.harvestTitle')}
@@ -74,11 +77,11 @@ export function HarvestChooser({ value, onChange, busy }) {
   );
 }
 
-export function PlanNotes({ notes, spraysUsed }) {
+export function PlanNotes({ notes, spraysUsed, bare = false }) {
   const { t } = useTranslation();
   if (!notes?.length) return null;
   return (
-    <section className="rounded-xl border border-info/40 bg-info/5 p-4" aria-labelledby="plan-notes-h">
+    <section className={bare ? 'rounded-lg bg-info/5 p-3' : 'rounded-xl border border-info/40 bg-info/5 p-4'} aria-labelledby="plan-notes-h">
       <h2 id="plan-notes-h" className="flex items-center gap-2 font-sans text-base font-bold">
         <Info className="h-5 w-5 shrink-0 text-info" aria-hidden="true" />
         {t('farmer.inputs.notesTitle')}
@@ -107,11 +110,11 @@ const NEAR = [
  * advice request. Organic only removes the chemical option; what is near adds safety warnings and, when there is a
  * choice, picks the product that is safer for bees and water life.
  */
-export function FieldContext({ organicOnly = false, onOrganicOnly, nearby = [], onNearby }) {
+export function FieldContext({ organicOnly = false, onOrganicOnly, nearby = [], onNearby, bare = false }) {
   const { t } = useTranslation();
   const toggle = (id, on) => onNearby(on ? [...nearby, id] : nearby.filter((x) => x !== id));
   return (
-    <section className="rounded-xl border border-line bg-surface p-4 shadow-card dark:shadow-none" aria-labelledby="ctx-h">
+    <section className={cx(card(bare), bare && 'border-t border-line')} aria-labelledby="ctx-h">
       <h2 id="ctx-h" className="font-sans text-lg font-bold">{t('farmer.inputs.context.title')}</h2>
       <p className="text-sm text-ink-muted">{t('farmer.inputs.context.hint')}</p>
       <div className="mt-2 border-t border-line pt-2">
@@ -218,7 +221,7 @@ function IdentityResult({ result, onUse }) {
  * "Have a pesticide at home?" The pack is read for its active ingredient (never the brand), or picked from the
  * list. The engine then says whether it fits this problem, crop, picking date and spray history.
  */
-export function OwnProductCheck({ cropId, check, onUse, onClear, busy }) {
+export function OwnProductCheck({ cropId, check, onUse, onClear, busy, bare = false }) {
   const { t } = useTranslation();
   const services = useServices();
   const toMessage = useErrorMessage();
@@ -253,7 +256,7 @@ export function OwnProductCheck({ cropId, check, onUse, onClear, busy }) {
 
   const tone = check ? (GOOD.has(check.status) ? 'border-success/50 bg-success/5' : 'border-warn/60 bg-warn/10') : 'border-line bg-surface';
   return (
-    <section className={cx('rounded-xl border p-4 shadow-card dark:shadow-none', tone)} aria-labelledby="own-h" aria-busy={busy}>
+    <section className={cx(bare ? 'border-t border-line pt-3' : card(false, tone), bare && check && 'rounded-lg p-3', bare && check && tone)} aria-labelledby="own-h" aria-busy={busy}>
       <h2 id="own-h" className="flex items-center gap-2 font-sans text-lg font-bold">
         <Package className="h-5 w-5 shrink-0 text-chem" aria-hidden="true" />
         {check?.name ?? t('farmer.inputs.ownTitle')}

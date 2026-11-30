@@ -10,7 +10,7 @@
  *   - only in the cool part of the day: 6–10 AM or 4–6 PM.
  */
 import i18n from 'i18next';
-import type { Farm, Lang, WeatherCondition, WeatherReport } from '@/types';
+import type { Farm, HourlyWeather, Lang, WeatherCondition, WeatherReport } from '@/types';
 import type { WeatherService } from '../contracts';
 import { appError } from '../errors';
 
@@ -199,6 +199,18 @@ export function toWeatherReport(farm: FarmPlace, f: Forecast, lang: Lang): Weath
   };
 }
 
+/**
+ * The hourly series the disease-risk rules read: the last two days and the next three, local clock. Humidity and rain
+ * are what a leaf-wetness rule needs; the rules themselves live in the backend (advisory/risk.py).
+ */
+export function toHourlyWeather(farmId: string, f: { current: { time: string }; hourly: { time: string[]; temperature_2m: (number | null)[]; relative_humidity_2m: (number | null)[]; precipitation: (number | null)[] } }): HourlyWeather {
+  return {
+    farmId,
+    now: f.current.time,
+    hours: f.hourly.time.map((time, i) => ({ time, tempC: f.hourly.temperature_2m[i], rhPct: f.hourly.relative_humidity_2m[i], rainMm: f.hourly.precipitation[i] })),
+  };
+}
+
 export function createOpenMeteoWeather(getFarm: (id: string) => Promise<FarmPlace>, fetchImpl: typeof fetch = (...a) => fetch(...a)): WeatherService {
   return {
     async getForFarm(farmId, lang) {
@@ -215,6 +227,20 @@ export function createOpenMeteoWeather(getFarm: (id: string) => Promise<FarmPlac
         wind_speed_unit: 'kmh',
       });
       return toWeatherReport(farm, await getJson<Forecast>(`${FORECAST_URL}?${q}`, fetchImpl), lang);
+    },
+    async getHourly(farmId) {
+      const farm = await getFarm(farmId);
+      const { lat, lon } = await locate(farm, fetchImpl);
+      const q = new URLSearchParams({
+        latitude: lat.toFixed(4),
+        longitude: lon.toFixed(4),
+        current: 'temperature_2m',
+        hourly: 'temperature_2m,relative_humidity_2m,precipitation',
+        timezone: 'auto',
+        past_days: '2',
+        forecast_days: '4',
+      });
+      return toHourlyWeather(farm.id, await getJson(`${FORECAST_URL}?${q}`, fetchImpl));
     },
   };
 }

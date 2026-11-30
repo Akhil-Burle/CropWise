@@ -20,6 +20,9 @@ import type {
   DemoScenario,
   DiseasePrediction,
   DualAdvisory,
+  DiseaseRisk,
+  Passport,
+  PassportVerification,
   Product,
   ProductIdentity,
   ExpertNote,
@@ -257,6 +260,7 @@ export const toDiagnosis = (d: S.DiseasePredictionDto): DiseasePrediction => {
     leafImageUrl: d.leafImageUrl ?? null,
     photoCount: d.photoCount ?? 1,
     photosAgree: d.photosAgree ?? null,
+    attentionUrl: d.attentionUrl ?? null,
     contentLang: lang(d.contentLang),
   };
 };
@@ -379,6 +383,10 @@ export const toAdvisory = (d: S.DualAdvisoryDto): DualAdvisory => ({
   spraysUsed: d.spraysUsed ?? 0,
   inputs: (d.inputs ?? []).map((i) => ({ ...i, value: i.value ?? null })),
 });
+
+export const toRisk = (d: S.RiskDto): DiseaseRisk => ({ ...d, phase: d.phase ?? null, fromDate: d.fromDate ?? null, toDate: d.toDate ?? null, facts: d.facts ?? {} });
+export const toPassport = (d: S.PassportDto): Passport => ({ ...d, safeFrom: d.safeFrom ?? null, lastChemicalDaysAgo: d.lastChemicalDaysAgo ?? null, sprays: d.sprays.map((s) => ({ ...s, phiDays: s.phiDays ?? null, safeFrom: s.safeFrom ?? null })) });
+export const toPassportVerification = (d: S.PassportVerifyDto): PassportVerification => ({ valid: d.valid, reason: d.reason ?? null, lines: d.lines ?? [] });
 
 export const toProduct = (d: S.ProductDto): Product => d;
 export const toProductIdentity = (d: S.ProductIdentifyDto): ProductIdentity => ({

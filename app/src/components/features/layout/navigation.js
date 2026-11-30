@@ -3,6 +3,7 @@ import {
   CalendarCheck,
   ClipboardCheck,
   Phone,
+  QrCode,
   Sprout,
   BookOpen,
   CalendarDays,
@@ -75,6 +76,7 @@ export const FARMER_NAV = [
 ];
 
 export const FARMER_EXTRA = [
+  { to: '/app/passport', icon: QrCode, labelKey: 'farmer.tiles.passport' },
   { to: '/app/transition', icon: Sprout, labelKey: 'farmer.tiles.plan', tour: 'nav-transition' },
   { to: '/app/reports', icon: History, labelKey: 'farmer.tiles.history' },
   { to: '/app/farms', icon: Tractor, labelKey: 'nav.farms' },

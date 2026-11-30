@@ -225,6 +225,44 @@ export const SavedSchema = z.object({ saved: z.boolean() });
 export type ChemicalAdvisoryDto = z.infer<typeof ChemicalAdvisorySchema>;
 export type OrganicAdvisoryDto = z.infer<typeof OrganicAdvisorySchema>;
 export type DualAdvisoryDto = z.infer<typeof DualAdvisorySchema>;
+export const RiskSchema = z.object({
+  cropId: z.string(),
+  ruleId: z.enum(['late_blight', 'apple_scab', 'grape_downy_mildew', 'wet_weather']),
+  basis: z.enum(['published', 'rule_of_thumb']),
+  canDiagnose: z.boolean(),
+  level: z.enum(['none', 'moderate', 'high']),
+  phase: z.enum(['recent', 'now', 'coming']).nullish(),
+  fromDate: z.string().nullish(),
+  toDate: z.string().nullish(),
+  facts: z.record(z.union([z.number(), z.array(z.number())])).nullish(),
+  daysChecked: z.number().int(),
+  citation: z.string(),
+});
+
+export const PassportSchema = z.object({
+  issuedOn: z.string(),
+  cropName: z.string(),
+  status: z.enum(['safe', 'wait', 'no_chemical', 'unknown']),
+  safeFrom: z.string().nullish(),
+  daysToSafe: z.number().int(),
+  lastChemicalDaysAgo: z.number().int().nullish(),
+  chemicalCount: z.number().int(),
+  organicCount: z.number().int(),
+  sprays: z.array(z.object({ date: z.string(), product: z.string(), type: z.enum(['chemical', 'organic']), phiDays: z.number().int().nullish(), safeFrom: z.string().nullish() })),
+  text: z.string(),
+  code: z.string(),
+  qr: z.string(),
+});
+
+export const PassportVerifySchema = z.object({
+  valid: z.boolean(),
+  reason: z.enum(['not_a_record', 'changed']).nullish(),
+  lines: z.array(z.string()).nullish(),
+});
+
+export type RiskDto = z.infer<typeof RiskSchema>;
+export type PassportDto = z.infer<typeof PassportSchema>;
+export type PassportVerifyDto = z.infer<typeof PassportVerifySchema>;
 export type ProductDto = z.infer<typeof ProductSchema>;
 export type ProductIdentifyDto = z.infer<typeof ProductIdentifySchema>;
 export type AdvisoryReportDto = z.infer<typeof AdvisoryReportSchema>;

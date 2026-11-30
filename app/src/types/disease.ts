@@ -32,4 +32,6 @@ export interface DiseasePrediction extends Localized {
   photoCount: number;
   /** With several photos: whether each one alone gave the same answer. */
   photosAgree: boolean | null;
+  /** The photo with the model's evidence painted on it, made on request. Null when there was no leaf photo. */
+  attentionUrl: string | null;
 }
