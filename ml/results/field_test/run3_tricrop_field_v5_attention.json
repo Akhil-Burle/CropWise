@@ -1,0 +1,52 @@
+{
+  "photos": 900,
+  "wrong": 521,
+  "answered": 443,
+  "wrong_when_answered": 174,
+  "by_statistic": {
+    "concentration": {
+      "mean_when_right": 0.728,
+      "mean_when_wrong": 0.727,
+      "auc_all": 0.499,
+      "auc_all_95ci": [
+        0.459,
+        0.536
+      ],
+      "auc_answered": 0.544,
+      "auc_answered_95ci": [
+        0.489,
+        0.597
+      ]
+    },
+    "on_plant": {
+      "mean_when_right": 0.866,
+      "mean_when_wrong": 0.799,
+      "auc_all": 0.416,
+      "auc_all_95ci": [
+        0.378,
+        0.457
+      ],
+      "auc_answered": 0.554,
+      "auc_answered_95ci": [
+        0.499,
+        0.609
+      ]
+    },
+    "edge": {
+      "mean_when_right": 0.392,
+      "mean_when_wrong": 0.358,
+      "auc_all": 0.437,
+      "auc_all_95ci": [
+        0.397,
+        0.475
+      ],
+      "auc_answered": 0.444,
+      "auc_answered_95ci": [
+        0.388,
+        0.501
+      ]
+    }
+  },
+  "confidence_alone_auc_all": 0.762,
+  "note": "AUC of each attention statistic as a predictor of a wrong answer (0.5 = chance; for 'on_plant' a value below 0.5 means less attention on plant pixels goes with more errors). Photos of the set the app answered for, the map is that of the answer shown."
+}

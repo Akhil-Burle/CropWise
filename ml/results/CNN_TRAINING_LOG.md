@@ -672,3 +672,29 @@ ml/.venv/bin/python ml/src/evaluation/multi_photo.py --dataset-id tricrop_field_
 ml/.venv/bin/python ml/src/evaluation/multi_photo.py --dataset-id rw_test \
     --logits ml/checkpoints/cnn/6c350e9162d24f3a_convnext_tiny/logits_test.npz --out-name run3_rw_test
 ```
+## 21. Does where the model looks tell us when it is wrong? (1 Dec 2026)
+The app shows farmers a picture of where the model looked (Grad-CAM on the last feature map of the served ConvNeXt-Tiny, for
+the answer given; `backend/cropwise_api/attention.py`). It was tempting to also use the map as a warning ("the model is looking at
+the background, be careful"). This was tested first, on real-world photos, with `ml/src/evaluation/attention_check.py`, and
+the answer is no, so the map is only an explanation.
+
+Method. Each photo's map (for the answer the app gave, with the crop rule) is summarised by three statistics defined before looking
+at any result: **concentration** (share of the attention on the strongest 20% of the view), **on plant** (share on pixels that are not
+plain grey, white or black background, by colour; soil and skin count as plant, so this can only under-report background) and
+**edge** (share in the outer 15% frame). Each is scored as a predictor of a wrong answer by the area under the ROC curve (0.5 is
+chance), with a 95% bootstrap interval, and compared with plain confidence. Nothing was tuned.
+
+| Set | Photos (wrong) | Concentration | On plant | Edge | Confidence alone |
+| --- | --- | --- | --- | --- | --- |
+| Real-world validation (PlantDoc + PlantWild) | 566 (100) | 0.505 [0.45, 0.56] | 0.523 [0.46, 0.59] | 0.551 [0.49, 0.62] | 0.787 |
+| TriCrop-Field, a fixed random sample | 900 (521) | 0.499 [0.46, 0.54] | 0.416 [0.38, 0.46] | 0.437 [0.40, 0.48] | 0.762 |
+
+Every interval for the first set contains 0.5. On TriCrop-Field "on plant" and "edge" are below 0.5 (more attention on plant
+goes with *more* errors, the opposite of the idea) but not among the answers the app gives with confidence (0.55 and 0.44), so
+the sign is not stable. Confidence is far better than any of them. Run 3 was trained with the background of plain-surface photos
+replaced (section 16), which is a likely reason the background does not matter any more. Conclusion: the map is shown as an
+explanation, labelled as one in the app ("This picture explains the answer and does not change it"), and is not used as a warning.
+
+**Files.** `ml/results/field_test/run3_rw_validation_attention.json`, `run3_tricrop_field_v5_attention.json`.
+Reproduce: `ml/.venv/bin/python ml/src/evaluation/attention_check.py --manifest rw_validation --predictions run3_rw_validation --out-name run3_rw_validation`
+(about 2 minutes on a laptop CPU for 566 photos; `--limit 900` for TriCrop-Field).
