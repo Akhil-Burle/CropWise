@@ -91,6 +91,11 @@ drawing the extra photos from other photos with the same label (log section 20):
 The extra photos come from other plants, days and cameras, so this estimates the direction of the effect, not its size
 on a farmer's photos from one field.
 
+## Where the model looks
+The app can show a farmer where the model looked (Grad-CAM). It was tested as an error warning on 566 + 900 real-world
+photos and does not work as one: the statistics of the map predict a wrong answer no better than chance (AUC about 0.5),
+while confidence reaches 0.76 to 0.79. So it is an explanation only (log section 21).
+
 ## What would close the gap
 
 Field photos of the served crops, from the region where the app is used, labelled by plant pathologists, added to training,

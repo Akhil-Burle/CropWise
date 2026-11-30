@@ -160,6 +160,12 @@ The role returned at login decides the view.
   - "Organic farming only" (Settings, or on the answer screen): no chemical product is shown;
   - "Is any of this near your field?" (bees, a pond, canal or well, cattle): safety warnings, and a product that is
     safer for bees and water life when there is a choice.
+  Two more things come from outside the check: a **disease-risk warning** on Home from the farm's weather (published
+  rules: Smith/Hutton for late blight, Mills for apple scab, 10-10-10 for grape downy mildew, a rule of thumb for the
+  rest), and a **spray passport**: the record of every spray with the safe-to-harvest day, as a QR code a buyer can read
+  with any phone camera and check at `/check-record` (any change to it is detected; it is self-reported).
+  The photo has a **"Where we looked"** button that paints the model's evidence on the leaf; it was tested as an
+  error warning and does not work as one, so it is only an explanation.
   The answer screen ends with **"What this advice is based on"**: the twelve inputs the engine can use, which of them
   this advice used, what each one changes, and what is *not* used (village and district only give the spray-time
   weather; irrigation, previous crop, fertiliser, variety and budget are not asked). The full table is in
