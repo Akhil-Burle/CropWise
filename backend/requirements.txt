@@ -13,6 +13,8 @@ opencv-python-headless==5.0.0.93
 pypdfium2==5.15.0
 pillow-heif==1.8.1
 
+# the spray passport's QR code (pure Python, no other dependencies)
+segno==1.6.6
 # only needed for the tests (cd backend && python -m pytest tests)
 httpx==0.28.1
 pytest>=8

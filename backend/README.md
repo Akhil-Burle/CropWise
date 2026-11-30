@@ -74,6 +74,10 @@ In this mode:
 | `POST /analysis/{id}/advisory` | the same advice using what the farmer added on the phone. Body (all optional): `area`, `areaUnit`, `spread`, `harvestInDays`, `tankL`, `ownProduct` (a product id), `organicOnly` (no chemical is shown), `nearby` (`bees`, `water`, `livestock`: safety warnings and a safer product when there is a choice), `sprays` (`[{product, chemicalId?, type: chemical\|organic, daysAgo, outcome?: better\|same\|worse}]`). Query: `lang` |
 | `GET /products` | the chemical products the advice knows (id, name, active, FRAC/IRAC group, waiting period, toxicity colour) |
 | `POST /products/identify` | which product is on a pack: `{uploadId}` (a `label` upload, read by the local OCR) or `{text}`, with `cropId`. Answers `matched`, `strength_differs`, `banned`, `restricted`, `not_listed` or `unreadable`, with one sentence for the farmer |
+| `GET /analysis/{id}/attention` | the leaf photo with the model's evidence painted on it (Grad-CAM, JPEG, made on first request). 404 when the check had no leaf photo |
+| `POST /risk` | `{cropId, hours: [{time, tempC, rhPct, rainMm}], now}` (the farm's weather, last 2 days and next 3, local clock) → `none` / `moderate` / `high`, `recent` / `now` / `coming`, the numbers behind it, and the rule's citation. Rules in `advisory/data/disease_risk.json` |
+| `POST /passport` | `{farmerName, place, cropId, area, areaUnit, sprays[]}` → the spray record as text with a check code, the safe-to-harvest day, a QR code (SVG data URI) |
+| `POST /passport/verify` | `{text}` → is this record exactly as this server issued it? (HMAC; the key is `storage/passport.key`) |
 | `POST /advisory/{advisoryId}/save` | marks the analysis as saved (`advisoryId` is `adv-<analysisId>`) |
 | `GET /advisory/{advisoryId}/share?lang=` | plain text for WhatsApp, in the farmer's language when translation is on |
 

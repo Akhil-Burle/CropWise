@@ -833,6 +833,47 @@
                 }
             }
         },
+        "/api/analysis/{analysis_id}/attention": {
+            "get": {
+                "tags": [
+                    "analysis"
+                ],
+                "summary": "Get Attention",
+                "description": "The leaf photo with the evidence behind the answer painted on it (Grad-CAM on the served model).\nMade on first request and kept next to the upload. 404 when the check had no leaf photo.",
+                "operationId": "get_attention_api_analysis__analysis_id__attention_get",
+                "parameters": [
+                    {
+                        "name": "analysis_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Analysis Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/analysis/{analysis_id}/soil/model-input": {
             "get": {
                 "tags": [
@@ -1058,6 +1099,132 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/DualAdvisoryOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/passport": {
+            "post": {
+                "tags": [
+                    "passport"
+                ],
+                "summary": "Issue Passport",
+                "description": "A spray record for one field, with the safe-to-harvest day, as text, a QR code and a check code (see passport.py).",
+                "operationId": "issue_passport_api_passport_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PassportIn"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PassportOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/passport/verify": {
+            "post": {
+                "tags": [
+                    "passport"
+                ],
+                "summary": "Verify Passport",
+                "description": "Is this record exactly as this server issued it? Anyone may ask; nothing is stored.",
+                "operationId": "verify_passport_api_passport_verify_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PassportVerifyIn"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PassportVerifyOut"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/risk": {
+            "post": {
+                "tags": [
+                    "advice"
+                ],
+                "summary": "Disease Risk",
+                "description": "Is the weather right for a disease on this crop? Rules in advisory/data/disease_risk.json (Smith and Hutton for\nlate blight, Mills for apple scab, 10-10-10 for grape downy mildew, a rule of thumb for the rest) applied to the\nhourly weather the phone sends: the last 2 days and the next 3.",
+                "operationId": "disease_risk_api_risk_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RiskIn"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RiskOut"
                                 }
                             }
                         }
@@ -2527,6 +2694,17 @@
                             }
                         ],
                         "title": "Photosagree"
+                    },
+                    "attentionUrl": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Attentionurl"
                     }
                 },
                 "type": "object",
@@ -3100,6 +3278,60 @@
                 ],
                 "title": "HealthOut"
             },
+            "HourIn": {
+                "properties": {
+                    "time": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}",
+                        "title": "Time"
+                    },
+                    "tempC": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 60.0,
+                                "minimum": -40.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Tempc"
+                    },
+                    "rhPct": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 100.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Rhpct"
+                    },
+                    "rainMm": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 500.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Rainmm"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "time"
+                ],
+                "title": "HourIn",
+                "description": "One hour of the farm's weather, local clock, as the phone fetched it."
+            },
             "IngredientOut": {
                 "properties": {
                     "name": {
@@ -3405,6 +3637,305 @@
                     "leaf"
                 ],
                 "title": "PartsOut"
+            },
+            "PassportIn": {
+                "properties": {
+                    "farmerName": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "title": "Farmername"
+                    },
+                    "place": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 1,
+                        "title": "Place"
+                    },
+                    "cropId": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9_]+$",
+                        "title": "Cropid"
+                    },
+                    "area": {
+                        "type": "number",
+                        "maximum": 500.0,
+                        "exclusiveMinimum": 0.0,
+                        "title": "Area"
+                    },
+                    "areaUnit": {
+                        "type": "string",
+                        "enum": [
+                            "acre",
+                            "hectare"
+                        ],
+                        "title": "Areaunit"
+                    },
+                    "sprays": {
+                        "items": {
+                            "$ref": "#/components/schemas/PassportSprayIn"
+                        },
+                        "type": "array",
+                        "maxItems": 40,
+                        "title": "Sprays"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "farmerName",
+                    "place",
+                    "cropId",
+                    "area",
+                    "areaUnit"
+                ],
+                "title": "PassportIn"
+            },
+            "PassportOut": {
+                "properties": {
+                    "issuedOn": {
+                        "type": "string",
+                        "title": "Issuedon"
+                    },
+                    "cropName": {
+                        "type": "string",
+                        "title": "Cropname"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "safe",
+                            "wait",
+                            "no_chemical",
+                            "unknown"
+                        ],
+                        "title": "Status"
+                    },
+                    "safeFrom": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Safefrom"
+                    },
+                    "daysToSafe": {
+                        "type": "integer",
+                        "title": "Daystosafe",
+                        "default": 0
+                    },
+                    "lastChemicalDaysAgo": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Lastchemicaldaysago"
+                    },
+                    "chemicalCount": {
+                        "type": "integer",
+                        "title": "Chemicalcount"
+                    },
+                    "organicCount": {
+                        "type": "integer",
+                        "title": "Organiccount"
+                    },
+                    "sprays": {
+                        "items": {
+                            "$ref": "#/components/schemas/PassportSprayOut"
+                        },
+                        "type": "array",
+                        "title": "Sprays"
+                    },
+                    "text": {
+                        "type": "string",
+                        "title": "Text"
+                    },
+                    "code": {
+                        "type": "string",
+                        "title": "Code"
+                    },
+                    "qr": {
+                        "type": "string",
+                        "title": "Qr"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "issuedOn",
+                    "cropName",
+                    "status",
+                    "chemicalCount",
+                    "organicCount",
+                    "sprays",
+                    "text",
+                    "code",
+                    "qr"
+                ],
+                "title": "PassportOut"
+            },
+            "PassportSprayIn": {
+                "properties": {
+                    "product": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "minLength": 1,
+                        "title": "Product"
+                    },
+                    "chemicalId": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 60,
+                                "pattern": "^[a-z0-9_]+$"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Chemicalid"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "chemical",
+                            "organic"
+                        ],
+                        "title": "Type"
+                    },
+                    "doneOn": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                        "title": "Doneon"
+                    },
+                    "phiDays": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "maximum": 180.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Phidays"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "product",
+                    "type",
+                    "doneOn"
+                ],
+                "title": "PassportSprayIn"
+            },
+            "PassportSprayOut": {
+                "properties": {
+                    "date": {
+                        "type": "string",
+                        "title": "Date"
+                    },
+                    "product": {
+                        "type": "string",
+                        "title": "Product"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "chemical",
+                            "organic"
+                        ],
+                        "title": "Type"
+                    },
+                    "phiDays": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Phidays"
+                    },
+                    "safeFrom": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Safefrom"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "date",
+                    "product",
+                    "type"
+                ],
+                "title": "PassportSprayOut"
+            },
+            "PassportVerifyIn": {
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "maxLength": 4000,
+                        "minLength": 10,
+                        "title": "Text"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "text"
+                ],
+                "title": "PassportVerifyIn"
+            },
+            "PassportVerifyOut": {
+                "properties": {
+                    "valid": {
+                        "type": "boolean",
+                        "title": "Valid"
+                    },
+                    "reason": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "not_a_record",
+                                    "changed"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Reason"
+                    },
+                    "lines": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Lines",
+                        "default": []
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "valid"
+                ],
+                "title": "PassportVerifyOut"
             },
             "PpeOut": {
                 "properties": {
@@ -3848,6 +4379,162 @@
                     "h"
                 ],
                 "title": "RegionOut"
+            },
+            "RiskIn": {
+                "properties": {
+                    "cropId": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9_]+$",
+                        "title": "Cropid"
+                    },
+                    "hours": {
+                        "items": {
+                            "$ref": "#/components/schemas/HourIn"
+                        },
+                        "type": "array",
+                        "maxItems": 200,
+                        "minItems": 24,
+                        "title": "Hours"
+                    },
+                    "now": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Now"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "cropId",
+                    "hours"
+                ],
+                "title": "RiskIn"
+            },
+            "RiskOut": {
+                "properties": {
+                    "cropId": {
+                        "type": "string",
+                        "title": "Cropid"
+                    },
+                    "ruleId": {
+                        "type": "string",
+                        "title": "Ruleid"
+                    },
+                    "basis": {
+                        "type": "string",
+                        "enum": [
+                            "published",
+                            "rule_of_thumb"
+                        ],
+                        "title": "Basis"
+                    },
+                    "canDiagnose": {
+                        "type": "boolean",
+                        "title": "Candiagnose"
+                    },
+                    "level": {
+                        "type": "string",
+                        "enum": [
+                            "none",
+                            "moderate",
+                            "high"
+                        ],
+                        "title": "Level"
+                    },
+                    "phase": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "recent",
+                                    "now",
+                                    "coming"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Phase"
+                    },
+                    "fromDate": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Fromdate"
+                    },
+                    "toDate": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Todate"
+                    },
+                    "facts": {
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "type": "number"
+                                },
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "type": "integer"
+                                            },
+                                            {
+                                                "type": "number"
+                                            }
+                                        ]
+                                    },
+                                    "type": "array"
+                                }
+                            ]
+                        },
+                        "type": "object",
+                        "title": "Facts",
+                        "default": {}
+                    },
+                    "daysChecked": {
+                        "type": "integer",
+                        "title": "Dayschecked"
+                    },
+                    "citation": {
+                        "type": "string",
+                        "title": "Citation"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "cropId",
+                    "ruleId",
+                    "basis",
+                    "canDiagnose",
+                    "level",
+                    "daysChecked",
+                    "citation"
+                ],
+                "title": "RiskOut"
             },
             "SoilModelInputOut": {
                 "properties": {

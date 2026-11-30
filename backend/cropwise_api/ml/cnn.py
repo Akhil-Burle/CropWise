@@ -33,6 +33,33 @@ def pick_device(requested: str) -> str:
     return "cpu"
 
 
+def center_crop_box(width: int, height: int, size: int) -> tuple[float, float, float, float]:
+    """Where the model's view lies in the original photo: Resize(size + 32) on the shorter side, then CenterCrop(size).
+    Returned as (x0, y0, x1, y1) in the photo's own pixels. Everything outside it is never seen by the model."""
+    scale = min(width, height) / (size + 32)
+    side = size * scale
+    x0, y0 = (width - side) / 2, (height - side) / 2
+    return (x0, y0, x0 + side, y0 + side)
+
+
+def grad_cam(torch, model, x, class_index: int):
+    """Grad-CAM (Selvaraju et al. 2017) of one class on the last feature map of a torchvision backbone
+    (features -> avgpool -> classifier, true for the ConvNeXt and EfficientNet families used here).
+    Returns an (h, w) float array in [0, 1], the same size as the model input, 1 where the class evidence is strongest."""
+    import numpy as np
+    from torch.nn import functional as F
+
+    with torch.enable_grad():
+        feats = model.features(x.requires_grad_(False))
+        logits = model.classifier(model.avgpool(feats))
+        (grad,) = torch.autograd.grad(logits[0, class_index], feats)
+    weights = grad.mean(dim=(2, 3), keepdim=True)
+    cam = F.relu((weights * feats).sum(dim=1, keepdim=True))
+    cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[0, 0].detach().cpu().numpy()
+    peak = float(cam.max())
+    return (cam / peak).astype(np.float32) if peak > 0 else np.zeros_like(cam, dtype=np.float32)
+
+
 class CnnLeafClassifier:
     def __init__(self, checkpoint: Path, device: str = "cpu") -> None:
         import torch
@@ -87,6 +114,20 @@ class CnnLeafClassifier:
         with self._lock, torch.inference_mode():
             probs = torch.softmax(self._model(batch) / self._temperature, dim=1)[0].cpu().tolist()
         return dict(zip(self._labels, probs))
+
+    def attention(self, image: Image.Image, label: str):
+        """(heatmap over the model's view, that view's box in the photo, photo size) for one class. See grad_cam()."""
+        size = self._transform.transforms[1].size
+        return _attention(self, image, self._model, self._transform, size, self._labels.index(label))
+
+
+def _attention(owner, image: Image.Image, model, transform, size: int, class_index: int):
+    torch = owner._torch
+    rgb = ImageOps.exif_transpose(image).convert("RGB")
+    x = transform(rgb).unsqueeze(0).to(owner._device)
+    with owner._lock:
+        heat = grad_cam(torch, model, x, class_index)
+    return heat, center_crop_box(rgb.width, rgb.height, size), rgb.size
 
 
 #: The served configuration, chosen on validation by ml/src/evaluation/ensemble.py (tracked in Git).
@@ -192,3 +233,10 @@ class EnsembleLeafClassifier:
                 mixed = probs * weight if mixed is None else mixed + probs * weight
             out = torch.softmax(torch.log(mixed.clamp_min(1e-12)) / self._temperature, dim=0).cpu().tolist()
         return dict(zip(self._labels, out))
+
+    def attention(self, image: Image.Image, label: str):
+        """Grad-CAM of the heaviest member on its first view, for one class (the same view the answer is mostly made of)."""
+        model, _, _, views = max(self._members, key=lambda m: m[2])
+        size = views[0][0]
+        class_index = self._keep[self._labels.index(label)]  # an index into the full class list the member outputs
+        return _attention(self, image, model, self._transforms[size], size, class_index)

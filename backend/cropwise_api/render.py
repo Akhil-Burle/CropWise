@@ -59,6 +59,13 @@ def render_soil(record: dict[str, Any], settings: Settings, uploads: UploadStore
     return report, error
 
 
+def _with_attention(record: dict[str, Any], settings: Settings) -> dict[str, Any] | None:
+    diagnosis = record.get("diagnosis")
+    if diagnosis is None or not record.get("leafUploadId"):
+        return diagnosis
+    return {**diagnosis, "attentionUrl": f"{settings.api_prefix}/analysis/{record['id']}/attention"}
+
+
 def render_analysis(record: dict[str, Any], settings: Settings, uploads: UploadStore) -> dict[str, Any]:
     soil, soil_error = render_soil(record, settings, uploads)
     return {
@@ -73,7 +80,7 @@ def render_analysis(record: dict[str, Any], settings: Settings, uploads: UploadS
         "areaUnit": record["areaUnit"],
         "soil": soil,
         "soilError": soil_error,
-        "diagnosis": record.get("diagnosis"),
+        "diagnosis": _with_attention(record, settings),
         "diagnosisError": record.get("diagnosisError"),
         "soilConfirmed": bool(record.get("soilConfirmed")),
         "saved": bool(record.get("saved")),

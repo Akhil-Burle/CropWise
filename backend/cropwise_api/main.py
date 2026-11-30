@@ -40,6 +40,9 @@ def create_app(settings: Settings | None = None, *, leaf_factory=build_leaf_clas
         leaf = ModelHost(settings, leaf_factory)
         soil_reader = build_soil_reader(settings)
         jobs = JobManager(settings, uploads, repo, leaf, soil_reader)
+        from .advisory import products as _products, risk as _risk
+
+        _products.load(), _risk.load()  # the product and weather-risk rules fail here too, not in front of a farmer
         kb = load_knowledge()  # fails here, not in front of a farmer, if a data file is broken
         translator = build_translator(settings)
         log.info("Advice knowledge base: %s, %d diseases. Translation: %s", kb.sources["status"], len(kb.diseases), "gemini" if translator.available else "off")

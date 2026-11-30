@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import io
 from datetime import datetime, timezone
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.responses import FileResponse
+from PIL import Image
 
 from . import soil as soil_rules
 from .advisory import build_advisory, load_knowledge
+from . import attention as attention_rules
+from . import passport as passport_rules
 from .advisory import products as product_rules
+from .advisory import risk as risk_rules
 from .advisory.models import DualAdvisoryOut, Spread
 from .advisory.share import share_lines
 from .diagnosis import humanize, model_crops
@@ -29,7 +34,13 @@ from .schemas import (
     JobRefOut,
     JobStatusOut,
     Lang,
+    PassportIn,
+    PassportOut,
+    PassportVerifyIn,
+    PassportVerifyOut,
     ProductIdentifyIn,
+    RiskIn,
+    RiskOut,
     ProductIdentifyOut,
     ProductOut,
     SoilModelInputOut,
@@ -340,6 +351,36 @@ def confirm_soil(analysis_id: str, body: ConfirmSoilIn, st: St, lang: Lang = "en
     return render_analysis(updated, st.settings, st.uploads)
 
 
+@router.get("/analysis/{analysis_id}/attention", tags=["analysis"])
+def get_attention(analysis_id: str, st: St) -> FileResponse:
+    """The leaf photo with the evidence behind the answer painted on it (Grad-CAM on the served model).
+    Made on first request and kept next to the upload. 404 when the check had no leaf photo."""
+    record = st.repo.get(analysis_id) if is_valid_id(analysis_id) else None
+    if record is None:
+        raise _not_found("Analysis")
+    diagnosis, upload_id = record.get("diagnosis"), record.get("leafUploadId")
+    if diagnosis is None or not upload_id or st.uploads.get(upload_id) is None:
+        raise _not_found("Leaf photo")
+    suffix = f"attention-{analysis_id}.jpg"
+    if not st.uploads.has_derived(upload_id, suffix):
+        try:
+            model = st.leaf.get()
+            label = attention_rules.label_of(diagnosis)
+            if label not in model.labels or not hasattr(model, "attention"):
+                raise _not_found("Attention picture")
+            image = Image.open(io.BytesIO(st.uploads.read_bytes(upload_id)))
+            image.load()
+            heat, box, _ = model.attention(image, label)
+        except MlError as exc:
+            raise HTTPException(status_code=503, detail={"code": exc.code, "message": exc.message}) from exc
+        st.uploads.write_derived(upload_id, suffix, attention_rules.compose(image, heat, box))
+    return FileResponse(
+        st.uploads.derived_path(upload_id, suffix),
+        media_type="image/jpeg",
+        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600"},
+    )
+
+
 @router.get("/analysis/{analysis_id}/soil/model-input", response_model=SoilModelInputOut, tags=["analysis"])
 def soil_model_input(analysis_id: str, st: St) -> dict:
     """Confirmed soil values in the fixed form a soil model will consume (no model uses them yet)."""
@@ -441,6 +482,51 @@ _IDENTIFY_MESSAGES = {
     "unreadable": "We could not read the ingredient on this pack. Take a sharper photo of the side that says the ingredient and its %, or choose the product from the list.",
     "no_ocr": "Reading pack labels is not available on this server. Choose the product from the list instead.",
 }
+
+
+@router.post("/passport", response_model=PassportOut, tags=["passport"])
+def issue_passport(body: PassportIn, st: St) -> dict:
+    """A spray record for one field, with the safe-to-harvest day, as text, a QR code and a check code (see passport.py)."""
+    from datetime import date, timedelta
+
+    today = passport_rules.today_india()
+    kb = load_knowledge()
+    if body.crop_id not in kb.crops:
+        raise HTTPException(status_code=422, detail={"fieldErrors": {"cropId": "unknown"}})
+    sprays = []
+    for i, s in enumerate(body.sprays):
+        try:
+            done = date.fromisoformat(s.done_on)
+        except ValueError:
+            raise HTTPException(status_code=422, detail={"fieldErrors": {f"sprays.{i}.doneOn": "invalid"}}) from None
+        if done > today + timedelta(days=1) or done < today - timedelta(days=366):
+            raise HTTPException(status_code=422, detail={"fieldErrors": {f"sprays.{i}.doneOn": "range"}})
+        sprays.append({"product": s.product, "chemical_id": s.chemical_id, "type": s.type, "done_on": done, "phi_days": s.phi_days})
+    return passport_rules.build(
+        kb, st.settings.storage_dir, farmer_name=body.farmer_name, place=body.place, crop_id=body.crop_id,
+        area=body.area, area_unit=body.area_unit, sprays=sprays, today=today,
+    )
+
+
+@router.post("/passport/verify", response_model=PassportVerifyOut, tags=["passport"])
+def verify_passport(body: PassportVerifyIn, st: St) -> dict:
+    """Is this record exactly as this server issued it? Anyone may ask; nothing is stored."""
+    return passport_rules.verify(st.settings.storage_dir, body.text)
+
+
+@router.post("/risk", response_model=RiskOut, tags=["advice"])
+def disease_risk(body: RiskIn) -> dict:
+    """Is the weather right for a disease on this crop? Rules in advisory/data/disease_risk.json (Smith and Hutton for
+    late blight, Mills for apple scab, 10-10-10 for grape downy mildew, a rule of thumb for the rest) applied to the
+    hourly weather the phone sends: the last 2 days and the next 3."""
+    from datetime import datetime
+
+    kb = load_knowledge()
+    if body.crop_id not in kb.crops:
+        raise HTTPException(status_code=422, detail={"fieldErrors": {"cropId": "unknown"}})
+    rows = [{"time": h.time, "temp_c": h.temp_c, "rh_pct": h.rh_pct, "rain_mm": h.rain_mm} for h in body.hours]
+    now = datetime.fromisoformat(body.now[:16]) if body.now else datetime.fromisoformat(max(r["time"] for r in rows)[:10] + "T12:00")
+    return risk_rules.assess(body.crop_id, rows, now)
 
 
 @router.get("/products", response_model=list[ProductOut], tags=["products"])

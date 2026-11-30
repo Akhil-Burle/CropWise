@@ -1,0 +1,155 @@
+{
+  "_comment": "Weather rules that warn BEFORE a disease shows up. STATUS: DRAFT, not reviewed by an agronomist, and none was validated on Indian farm data. Three rules are published, widely used forecasting rules, applied exactly as published except that 'wet' is read from the hourly forecast (relative humidity, and rain where noted) because leaf wetness is not forecast. One rule ('wet_weather') is a general rule of thumb, not a published model: it can only ever say 'moderate'. 'method' picks how risk.py reads a rule: wet_days (a run of days that each have enough wet hours), wet_period (one continuous wet spell, with the hours needed at each temperature), rain_day (one day with enough rain). Temperatures in 'table' are in degrees Fahrenheit, as published. 'diseaseIds' are the classes the CNN can name; a rule with none (grape downy mildew) warns about a disease the app cannot diagnose from a photo, and says so. 'levels' lists the strongest first.",
+  "rules": {
+    "late_blight": {
+      "crops": [
+        "potato",
+        "tomato"
+      ],
+      "diseaseIds": [
+        "potato_late_blight",
+        "tomato_late_blight"
+      ],
+      "method": "wet_days",
+      "basis": "published",
+      "wet": "rh",
+      "rhPct": 90,
+      "minTempC": 10,
+      "levels": [
+        {
+          "level": "high",
+          "hours": 11,
+          "days": 2
+        },
+        {
+          "level": "moderate",
+          "hours": 6,
+          "days": 2
+        }
+      ],
+      "citation": "High = Smith period (Smith 1956, UK): two consecutive days with a minimum temperature of 10 C or more and relative humidity of 90% or more for at least 11 hours on each. Moderate = Hutton criteria: the same with at least 6 hours. Both are used in the UK to time late blight sprays; the Oregon State IPPC late blight risk model for potato and tomato uses a similar humidity and temperature rule."
+    },
+    "apple_scab": {
+      "crops": [
+        "apple"
+      ],
+      "diseaseIds": [
+        "apple_apple_scab"
+      ],
+      "method": "wet_period",
+      "basis": "published",
+      "wet": "rh_or_rain",
+      "rhPct": 90,
+      "table": [
+        [
+          34,
+          41
+        ],
+        [
+          36,
+          35
+        ],
+        [
+          37,
+          30
+        ],
+        [
+          39,
+          28
+        ],
+        [
+          41,
+          21
+        ],
+        [
+          43,
+          18
+        ],
+        [
+          45,
+          15
+        ],
+        [
+          46,
+          13
+        ],
+        [
+          48,
+          12
+        ],
+        [
+          50,
+          11
+        ],
+        [
+          52,
+          9
+        ],
+        [
+          54,
+          8
+        ],
+        [
+          57,
+          7
+        ],
+        [
+          61,
+          6
+        ],
+        [
+          77,
+          8
+        ],
+        [
+          79,
+          11
+        ]
+      ],
+      "citation": "Hours of continuous leaf wetting needed for a primary apple scab infection at each mean temperature (Mills, revised by MacHardy and Gadoury, as amended by Stensvand et al., 1997; as printed by Penn State Extension). High = the wet spell has lasted that long; moderate = at least three quarters of it. It applies while the tree carries leaves and spores are being released."
+    },
+    "grape_downy_mildew": {
+      "crops": [
+        "grape"
+      ],
+      "diseaseIds": [],
+      "method": "rain_day",
+      "basis": "published",
+      "minRainMm": 10,
+      "minMeanTempC": 10,
+      "citation": "The 10-10-10 rule (Michigan State University Extension): shoots at least 10 cm long, at least 10 mm of rain and a temperature of at least 10 C within 24 hours means primary downy mildew infection is possible and scouting should start. Shoot length is not known to the app, so it applies once the vines are growing. One such day is 'moderate' (start scouting); two in a row is 'high'.",
+      "levels": [
+        {
+          "level": "high",
+          "days": 2
+        },
+        {
+          "level": "moderate",
+          "days": 1
+        }
+      ]
+    },
+    "wet_weather": {
+      "crops": [
+        "*"
+      ],
+      "diseaseIds": [],
+      "method": "wet_days",
+      "basis": "rule_of_thumb",
+      "wet": "rh_or_rain",
+      "rhPct": 90,
+      "meanTempBand": [
+        15,
+        30
+      ],
+      "levels": [
+        {
+          "level": "moderate",
+          "hours": 10,
+          "days": 3
+        }
+      ],
+      "citation": "A general rule of thumb, not a published model: three days in a row with at least 10 wet hours and a mean temperature of 15 to 30 C favour fungal and bacterial leaf diseases on most crops. Used only for crops that have no rule of their own, and only ever as 'moderate'."
+    }
+  }
+}

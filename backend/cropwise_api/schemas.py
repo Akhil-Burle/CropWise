@@ -185,6 +185,8 @@ class DiseasePredictionOut(Wire):
     #: How many leaf photos were averaged, and whether each one alone gave the same answer.
     photo_count: int = 1
     photos_agree: bool | None = None
+    #: A picture of the photo with the model's evidence painted on it (GET /analysis/{id}/attention).
+    attention_url: str | None = None
 
 
 class AnalysisResultOut(Wire):
@@ -312,6 +314,100 @@ class AdvisoryRequestIn(Wire):
     organic_only: bool = False
     #: what is near the field: adds safety warnings and prefers a product that is safer for it
     nearby: list[Literal["bees", "water", "livestock"]] = Field(default_factory=list, max_length=3)
+
+
+# ---------------------------------------------------------------- spray passport
+
+
+class PassportSprayIn(Wire):
+    product: str = Field(min_length=1, max_length=120)
+    chemical_id: str | None = Field(default=None, max_length=60, pattern=r"^[a-z0-9_]+$")
+    type: Literal["chemical", "organic"]
+    #: the day it was done (yyyy-mm-dd), not in the future and within the last year
+    done_on: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    #: waiting period the app knew when it recorded the spray; the knowledge base wins for known products
+    phi_days: int | None = Field(default=None, ge=0, le=180)
+
+
+class PassportIn(Wire):
+    farmer_name: str = Field(min_length=1, max_length=80)
+    #: village, district, state as the farmer wrote them
+    place: str = Field(min_length=1, max_length=120)
+    crop_id: str = Field(min_length=1, max_length=60, pattern=r"^[a-z0-9_]+$")
+    area: float = Field(gt=0, le=500)
+    area_unit: AreaUnit
+    sprays: list[PassportSprayIn] = Field(default_factory=list, max_length=40)
+
+
+class PassportSprayOut(Wire):
+    date: str
+    product: str
+    type: Literal["chemical", "organic"]
+    phi_days: int | None = None
+    safe_from: str | None = None
+
+
+class PassportOut(Wire):
+    issued_on: str
+    crop_name: str
+    #: safe: waiting periods are over; wait: a waiting period is still running; no_chemical: none recorded; unknown: a product's waiting period is not known
+    status: Literal["safe", "wait", "no_chemical", "unknown"]
+    safe_from: str | None = None
+    days_to_safe: int = 0
+    last_chemical_days_ago: int | None = None
+    chemical_count: int
+    organic_count: int
+    sprays: list[PassportSprayOut]
+    #: the record as plain text, ending with the check code line; this is what the QR code holds
+    text: str
+    code: str
+    #: the QR code as an SVG data URI
+    qr: str
+
+
+class PassportVerifyIn(Wire):
+    text: str = Field(min_length=10, max_length=4000)
+
+
+class PassportVerifyOut(Wire):
+    valid: bool
+    #: not_a_record: the text is not a CropWise record; changed: it does not match its check code
+    reason: Literal["not_a_record", "changed"] | None = None
+    lines: list[str] = []
+
+
+# ---------------------------------------------------------------- weather risk
+
+
+class HourIn(Wire):
+    """One hour of the farm's weather, local clock, as the phone fetched it."""
+
+    time: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
+    temp_c: float | None = Field(default=None, ge=-40, le=60)
+    rh_pct: float | None = Field(default=None, ge=0, le=100)
+    rain_mm: float | None = Field(default=None, ge=0, le=500)
+
+
+class RiskIn(Wire):
+    crop_id: str = Field(min_length=1, max_length=60, pattern=r"^[a-z0-9_]+$")
+    hours: list[HourIn] = Field(min_length=24, max_length=200)
+    #: the phone's local time now (same clock as the hours); defaults to the last hour's day
+    now: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
+
+
+class RiskOut(Wire):
+    crop_id: str
+    rule_id: str
+    basis: Literal["published", "rule_of_thumb"]
+    can_diagnose: bool
+    level: Literal["none", "moderate", "high"]
+    phase: Literal["recent", "now", "coming"] | None = None
+    from_date: str | None = None
+    to_date: str | None = None
+    #: the numbers behind the answer (hours of humidity, lowest temperature, rain); the app writes them out
+    facts: dict[str, float | int | list[int | float]] = {}
+    days_checked: int
+    citation: str
 
 
 # ---------------------------------------------------------------- products
